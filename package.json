@@ -24,12 +24,12 @@
   "devDependencies": {
     "@tsconfig/node24": "^24.0.6",
     "@types/node": "^24.19.4",
-    "elm": "0.19.3-0",
+    "elm": "catalog:",
     "elm-format": "^0.8.8",
     "elm-review": "^2.13.5",
-    "elm-test": "0.19.3-0",
+    "elm-test": "catalog:",
     "prettier": "^3.10.2",
-    "typescript": "^6.0.3"
+    "typescript": "catalog:"
   },
   "packageManager": "yarn@4.19.0",
   "engines": {

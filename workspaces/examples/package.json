@@ -10,12 +10,11 @@
   "devDependencies": {
     "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz",
     "@types/elm": "^0.19.6",
-    "@types/node": "^24.19.4",
-    "elm": "0.19.3-0",
+    "elm": "catalog:",
     "graphql": "^17.1.0",
     "html-webpack-plugin": "^5.6.8",
     "ts-loader": "^9.6.2",
-    "typescript": "^6.0.3",
+    "typescript": "catalog:",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.1",
     "webpack-dev-server": "^6.1.0"

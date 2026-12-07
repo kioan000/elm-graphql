@@ -46,15 +46,11 @@ __metadata:
   dependencies:
     "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz"
     "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz"
-    "@tsconfig/node24": "npm:^24.0.6"
-    "@types/node": "npm:^24.19.4"
     commander: "npm:^15.1.0"
-    elm: "npm:0.19.3-0"
-    elm-format: "npm:^0.8.8"
-    elm-test: "npm:0.19.3-0"
+    elm: "catalog:"
+    elm-test: "catalog:"
     graphql: "npm:^17.1.0"
-    prettier: "npm:^3.10.2"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
   bin:
     elm-graphql: dist/cli.js
   languageName: unknown
@@ -1793,12 +1789,12 @@ __metadata:
   dependencies:
     "@tsconfig/node24": "npm:^24.0.6"
     "@types/node": "npm:^24.19.4"
-    elm: "npm:0.19.3-0"
+    elm: "catalog:"
     elm-format: "npm:^0.8.8"
     elm-review: "npm:^2.13.5"
-    elm-test: "npm:0.19.3-0"
+    elm-test: "catalog:"
     prettier: "npm:^3.10.2"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -1806,9 +1802,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "elm-library@workspace:workspaces/elm-library"
   dependencies:
-    elm: "npm:0.19.3-0"
-    elm-format: "npm:^0.8.8"
-    elm-test: "npm:0.19.3-0"
+    elm: "catalog:"
+    elm-test: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -1915,7 +1910,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "end-to-end@workspace:workspaces/end-to-end"
   dependencies:
-    elm: "npm:0.19.3-0"
+    elm: "catalog:"
   languageName: unknown
   linkType: soft
 
@@ -2009,12 +2004,11 @@ __metadata:
   dependencies:
     "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz"
     "@types/elm": "npm:^0.19.6"
-    "@types/node": "npm:^24.19.4"
-    elm: "npm:0.19.3-0"
+    elm: "catalog:"
     graphql: "npm:^17.1.0"
     html-webpack-plugin: "npm:^5.6.8"
     ts-loader: "npm:^9.6.2"
-    typescript: "npm:^6.0.3"
+    typescript: "catalog:"
     webpack: "npm:^5.113.0"
     webpack-cli: "npm:^7.3.1"
     webpack-dev-server: "npm:^6.1.0"

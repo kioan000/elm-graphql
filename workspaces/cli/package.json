@@ -27,12 +27,8 @@
   "devDependencies": {
     "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
     "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz",
-    "@tsconfig/node24": "^24.0.6",
-    "@types/node": "^24.19.4",
-    "elm": "0.19.3-0",
-    "elm-format": "^0.8.8",
-    "elm-test": "0.19.3-0",
-    "prettier": "^3.10.2",
-    "typescript": "^6.0.3"
+    "elm": "catalog:",
+    "elm-test": "catalog:",
+    "typescript": "catalog:"
   }
 }
