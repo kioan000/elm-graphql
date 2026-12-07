@@ -49,15 +49,30 @@ all =
         ]
 
 
-{-| A GraphQL name: a letter or `_`, then letters, digits and `_`. The letters
-are few and in both cases, so that the fuzzer meets underscores, digits and
-changes of case often.
+{-| A GraphQL name: a first character, then up to six more.
 -}
 graphqlName : Fuzzer String
 graphqlName =
     Fuzz.map2 (\first rest -> String.fromList (first :: rest))
-        (Fuzz.oneOfValues [ '_', 'a', 'b', 'X', 'Y' ])
-        (Fuzz.listOfLengthBetween 0 6 (Fuzz.oneOfValues [ '_', 'a', 'b', 'X', 'Y', '0', '1' ]))
+        firstNameChar
+        (Fuzz.listOfLengthBetween 0 6 nameChar)
+
+
+{-| The first character of a GraphQL name: a letter or `_`. The letters are few
+and in both cases, so that the fuzzer meets underscores and changes of case
+often.
+-}
+firstNameChar : Fuzzer Char
+firstNameChar =
+    Fuzz.oneOfValues [ '_', 'a', 'b', 'X', 'Y' ]
+
+
+{-| A character after the first one of a GraphQL name: the same letters and `_`,
+and digits.
+-}
+nameChar : Fuzzer Char
+nameChar =
+    Fuzz.oneOfValues [ '_', 'a', 'b', 'X', 'Y', '0', '1' ]
 
 
 expectMatch : Regex -> String -> String -> Expect.Expectation
