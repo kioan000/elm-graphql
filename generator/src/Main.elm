@@ -16,7 +16,7 @@ import Cli.Validate
 import Dict exposing (Dict)
 import Graphql.Parser
 import Json.Decode as Decode exposing (Decoder)
-import Json.Encode
+import Json.Encode as Encode
 import ModuleName exposing (ModuleName)
 import Result.Extra
 import String.Interpolate exposing (interpolate)
@@ -48,12 +48,12 @@ port exitWithError : { title : String, body : String } -> Cmd msg
   - `WriteGeneratedFiles` writes the generated files and formats them.
 
 -}
-port request : Json.Encode.Value -> Cmd msg
+port request : Encode.Value -> Cmd msg
 
 
 {-| The introspection JSON of the schema, after a request for it.
 -}
-port gotSchema : (Json.Encode.Value -> msg) -> Sub msg
+port gotSchema : (Encode.Value -> msg) -> Sub msg
 
 
 
@@ -61,7 +61,7 @@ port gotSchema : (Json.Encode.Value -> msg) -> Sub msg
 
 
 type Msg
-    = GotSchema Json.Encode.Value
+    = GotSchema Encode.Value
 
 
 main : Program.StatefulProgram () Msg CliOptions {}
@@ -78,50 +78,50 @@ main =
 
 {-| The request for the schema, from the options of the command line.
 -}
-schemaRequest : CliOptions -> Json.Encode.Value
+schemaRequest : CliOptions -> Encode.Value
 schemaRequest cliOptions =
     case cliOptions of
         FromUrl options ->
-            Json.Encode.object
-                [ ( "type_", Json.Encode.string "IntrospectSchemaFromUrl" )
-                , ( "graphqlUrl", Json.Encode.string options.url )
-                , ( "excludeDeprecated", Json.Encode.bool options.excludeDeprecated )
-                , ( "outputPath", Json.Encode.string options.outputPath )
-                , ( "baseModule", Json.Encode.list Json.Encode.string options.base )
-                , ( "headers", Json.Encode.dict identity Json.Encode.string options.headers )
+            Encode.object
+                [ ( "type_", Encode.string "IntrospectSchemaFromUrl" )
+                , ( "graphqlUrl", Encode.string options.url )
+                , ( "excludeDeprecated", Encode.bool options.excludeDeprecated )
+                , ( "outputPath", Encode.string options.outputPath )
+                , ( "baseModule", Encode.list Encode.string options.base )
+                , ( "headers", Encode.dict identity Encode.string options.headers )
                 , ( "customDecodersModule", encodeCustomDecodersModule options )
                 ]
 
         FromIntrospectionFile options ->
-            Json.Encode.object
-                [ ( "type_", Json.Encode.string "IntrospectSchemaFromFile" )
-                , ( "introspectionFilePath", Json.Encode.string options.file )
-                , ( "outputPath", Json.Encode.string options.outputPath )
-                , ( "baseModule", Json.Encode.list Json.Encode.string options.base )
+            Encode.object
+                [ ( "type_", Encode.string "IntrospectSchemaFromFile" )
+                , ( "introspectionFilePath", Encode.string options.file )
+                , ( "outputPath", Encode.string options.outputPath )
+                , ( "baseModule", Encode.list Encode.string options.base )
                 , ( "customDecodersModule", encodeCustomDecodersModule options )
                 ]
 
         FromSchemaFile options ->
-            Json.Encode.object
-                [ ( "type_", Json.Encode.string "SchemaFromFile" )
-                , ( "schemaFilePath", Json.Encode.string options.file )
-                , ( "outputPath", Json.Encode.string options.outputPath )
-                , ( "baseModule", Json.Encode.list Json.Encode.string options.base )
+            Encode.object
+                [ ( "type_", Encode.string "SchemaFromFile" )
+                , ( "schemaFilePath", Encode.string options.file )
+                , ( "outputPath", Encode.string options.outputPath )
+                , ( "baseModule", Encode.list Encode.string options.base )
                 , ( "customDecodersModule", encodeCustomDecodersModule options )
                 ]
 
 
 {-| The scalar codecs module to check after the generation, unless `--skip-validation`.
 -}
-encodeCustomDecodersModule : { options | skipValidation : Bool, scalarCodecsModule : Maybe ModuleName } -> Json.Encode.Value
+encodeCustomDecodersModule : { options | skipValidation : Bool, scalarCodecsModule : Maybe ModuleName } -> Encode.Value
 encodeCustomDecodersModule options =
     if options.skipValidation then
-        Json.Encode.null
+        Encode.null
 
     else
         options.scalarCodecsModule
-            |> Maybe.map (ModuleName.toString >> Json.Encode.string)
-            |> Maybe.withDefault Json.Encode.null
+            |> Maybe.map (ModuleName.toString >> Encode.string)
+            |> Maybe.withDefault Encode.null
 
 
 type alias GenerateOptions =
@@ -159,7 +159,7 @@ generateOptions cliOptions =
 
 {-| Generates the modules from the introspection JSON and asks Node to write them.
 -}
-generate : GenerateOptions -> Json.Encode.Value -> Cmd msg
+generate : GenerateOptions -> Encode.Value -> Cmd msg
 generate { apiSubmodule, scalarCodecsModule, skipElmFormat, outputPath } introspectionQueryJson =
     let
         decoder : Decoder (Dict String String)
@@ -171,13 +171,13 @@ generate { apiSubmodule, scalarCodecsModule, skipElmFormat, outputPath } introsp
     in
     case Decode.decodeValue decoder introspectionQueryJson of
         Ok fields ->
-            Json.Encode.object
-                [ ( "type_", Json.Encode.string "WriteGeneratedFiles" )
-                , ( "generatedFile", Json.Encode.dict identity Json.Encode.string fields )
-                , ( "skipElmFormat", Json.Encode.bool skipElmFormat )
-                , ( "baseModule", Json.Encode.list Json.Encode.string apiSubmodule )
-                , ( "outputPath", Json.Encode.string outputPath )
-                , ( "customDecodersModule", scalarCodecsModule |> Maybe.map ModuleName.toString |> Maybe.withDefault "" |> Json.Encode.string )
+            Encode.object
+                [ ( "type_", Encode.string "WriteGeneratedFiles" )
+                , ( "generatedFile", Encode.dict identity Encode.string fields )
+                , ( "skipElmFormat", Encode.bool skipElmFormat )
+                , ( "baseModule", Encode.list Encode.string apiSubmodule )
+                , ( "outputPath", Encode.string outputPath )
+                , ( "customDecodersModule", scalarCodecsModule |> Maybe.map ModuleName.toString |> Maybe.withDefault "" |> Encode.string )
                 ]
                 |> request
 

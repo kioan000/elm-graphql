@@ -9,7 +9,7 @@ import Graphql.RawField exposing (RawField(..))
 import Graphql.SelectionSet exposing (SelectionSet(..))
 import Http
 import Json.Decode as Decode
-import Json.Encode
+import Json.Encode as Encode
 import Test exposing (Test, describe, test)
 
 
@@ -65,7 +65,7 @@ all =
                     |> Expect.equal
                         { method = QueryHelper.Post
                         , url = "https://elm-graphql.onrender.com/api"
-                        , body = Http.jsonBody (Json.Encode.object [ ( "query", Json.Encode.string (Document.serializeQuery queryDocument) ) ])
+                        , body = Http.jsonBody (Encode.object [ ( "query", Encode.string (Document.serializeQuery queryDocument) ) ])
                         }
         , test "uses POST when it too long" <|
             \() ->
@@ -84,7 +84,7 @@ all =
                     |> Expect.equal
                         { method = QueryHelper.Post
                         , url = "https://elm-graphql.onrender.com/api"
-                        , body = Http.jsonBody (Json.Encode.object [ ( "query", Json.Encode.string (Document.serializeQuery queryDocument) ) ])
+                        , body = Http.jsonBody (Encode.object [ ( "query", Encode.string (Document.serializeQuery queryDocument) ) ])
                         }
         , test "passes through query params for POST requests" <|
             \() ->
@@ -106,7 +106,7 @@ all =
                     |> Expect.equal
                         { method = QueryHelper.Post
                         , url = "https://elm-graphql.onrender.com/api?send=it"
-                        , body = Http.jsonBody (Json.Encode.object [ ( "query", Json.Encode.string (Document.serializeQuery queryDocument) ) ])
+                        , body = Http.jsonBody (Encode.object [ ( "query", Encode.string (Document.serializeQuery queryDocument) ) ])
                         }
         , test "uses POST when it too long, with operation name" <|
             \() ->
@@ -127,9 +127,9 @@ all =
                         , url = "https://elm-graphql.onrender.com/api"
                         , body =
                             Http.jsonBody <|
-                                Json.Encode.object
-                                    [ ( "query", Json.Encode.string (Document.serializeQueryWithOperationName "OpName" queryDocument) )
-                                    , ( "operationName", Json.Encode.string "OpName" )
+                                Encode.object
+                                    [ ( "query", Encode.string (Document.serializeQueryWithOperationName "OpName" queryDocument) )
+                                    , ( "operationName", Encode.string "OpName" )
                                     ]
                         }
         ]

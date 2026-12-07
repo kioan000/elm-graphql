@@ -5,7 +5,7 @@ import Graphql.Http.QueryParams as QueryParams
 import Graphql.Operation exposing (RootQuery)
 import Graphql.SelectionSet exposing (SelectionSet)
 import Http
-import Json.Encode
+import Json.Encode as Encode
 
 
 type HttpMethod
@@ -53,7 +53,7 @@ build forceMethod url queryParams maybeOperationName queryDocument =
                 case maybeOperationName of
                     Just operationName ->
                         ( Document.serializeQueryWithOperationName operationName queryDocument
-                        , [ ( "operationName", Json.Encode.string operationName ) ]
+                        , [ ( "operationName", Encode.string operationName ) ]
                         )
 
                     Nothing ->
@@ -63,8 +63,8 @@ build forceMethod url queryParams maybeOperationName queryDocument =
         , url = QueryParams.urlWithQueryParams queryParams url
         , body =
             Http.jsonBody <|
-                Json.Encode.object <|
-                    ( "query", Json.Encode.string serializedQuery )
+                Encode.object <|
+                    ( "query", Encode.string serializedQuery )
                         :: operationNameParamForPostRequest
         }
 

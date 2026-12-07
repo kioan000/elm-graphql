@@ -8,13 +8,13 @@ See an example and steps for how to set this up in your codebase here:
 
 -}
 
-import Json.Decode
-import Json.Encode
+import Json.Decode as Decode
+import Json.Encode as Encode
 
 
 {-| A simple definition of a decoder/encoder pair.
 -}
 type alias Codec elmValue =
-    { encoder : elmValue -> Json.Encode.Value
-    , decoder : Json.Decode.Decoder elmValue
+    { encoder : elmValue -> Encode.Value
+    , decoder : Decode.Decoder elmValue
     }

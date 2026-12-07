@@ -67,8 +67,8 @@ import Graphql.Http.QueryParams as QueryParams
 import Graphql.Operation exposing (RootMutation, RootQuery)
 import Graphql.SelectionSet exposing (SelectionSet)
 import Http
-import Json.Decode
-import Json.Encode
+import Json.Decode as Decode
+import Json.Encode as Encode
 import Task exposing (Task)
 
 
@@ -80,7 +80,7 @@ type Request decodesTo
         { details : Details decodesTo
         , headers : List Http.Header
         , baseUrl : String
-        , expect : Json.Decode.Decoder decodesTo
+        , expect : Decode.Decoder decodesTo
         , timeout : Maybe Float
         , withCredentials : Bool
         , queryParams : List ( String, String )
@@ -94,7 +94,7 @@ type alias ReadyRequest decodesTo =
     , url : String
     , body : Http.Body
     , timeout : Maybe Float
-    , decoder : Json.Decode.Decoder (DataResult decodesTo)
+    , decoder : Decode.Decoder (DataResult decodesTo)
     }
 
 
@@ -224,7 +224,7 @@ toSimpleHttpError httpError =
             Http.BadStatus metadata.statusCode
 
         BadPayload jsonError ->
-            Http.BadBody (Json.Decode.errorToString jsonError)
+            Http.BadBody (Decode.errorToString jsonError)
 
 
 {-| An Http Error. A Request can fail in a few ways:
@@ -241,7 +241,7 @@ type HttpError
     | Timeout
     | NetworkError
     | BadStatus Http.Metadata String
-    | BadPayload Json.Decode.Error
+    | BadPayload Decode.Error
 
 
 {-| Map the error data if it is `ParsedData`.
@@ -354,7 +354,7 @@ discardParsedErrorData result =
             Err (HttpError httpError)
 
         Err (GraphqlError (GraphqlError.ParsedData _) errorList) ->
-            Err (GraphqlError (GraphqlError.UnparsedData Json.Encode.null) errorList)
+            Err (GraphqlError (GraphqlError.UnparsedData Encode.null) errorList)
 
         Err (GraphqlError (GraphqlError.UnparsedData value) errorList) ->
             Err (GraphqlError (GraphqlError.UnparsedData value) errorList)
@@ -496,7 +496,7 @@ toHttpRequestRecord resultToMessage ((Request _) as fullRequest) =
            )
 
 
-expectJson : (Result HttpError decodesTo -> msg) -> Json.Decode.Decoder decodesTo -> Http.Expect msg
+expectJson : (Result HttpError decodesTo -> msg) -> Decode.Decoder decodesTo -> Http.Expect msg
 expectJson toMsg decoder =
     Http.expectStringResponse toMsg <|
         \response ->
@@ -514,7 +514,7 @@ expectJson toMsg decoder =
                     BadStatus metadata body |> Err
 
                 Http.GoodStatus_ _ body ->
-                    case Json.Decode.decodeString decoder body of
+                    case Decode.decodeString decoder body of
                         Ok value ->
                             Ok value
 
@@ -522,7 +522,7 @@ expectJson toMsg decoder =
                             BadPayload err |> Err
 
 
-jsonResolver : Json.Decode.Decoder decodesTo -> Http.Resolver HttpError decodesTo
+jsonResolver : Decode.Decoder decodesTo -> Http.Resolver HttpError decodesTo
 jsonResolver decoder =
     Http.stringResolver <|
         \response ->
@@ -540,7 +540,7 @@ jsonResolver decoder =
                     BadStatus metadata body |> Err
 
                 Http.GoodStatus_ _ body ->
-                    case Json.Decode.decodeString decoder body of
+                    case Decode.decodeString decoder body of
                         Ok value ->
                             Ok value
 
@@ -599,16 +599,16 @@ toReadyRequest (Request request) =
             , url = request.baseUrl |> QueryParams.urlWithQueryParams request.queryParams
             , body =
                 Http.jsonBody
-                    (Json.Encode.object
+                    (Encode.object
                         (List.append
                             [ ( "query"
-                              , Json.Encode.string serializedMutation
+                              , Encode.string serializedMutation
                               )
                             ]
                             (case request.operationName of
                                 Just operationName ->
                                     [ ( "operationName"
-                                      , Json.Encode.string operationName
+                                      , Encode.string operationName
                                       )
                                     ]
 
@@ -666,34 +666,34 @@ failTaskOnHttpSuccessWithErrors successOrError =
             Task.fail (GraphqlError possiblyParsedData graphqlErrorGraphqlErrorList)
 
 
-decoderOrError : Json.Decode.Decoder a -> Json.Decode.Decoder (DataResult a)
+decoderOrError : Decode.Decoder a -> Decode.Decoder (DataResult a)
 decoderOrError decoder =
-    Json.Decode.oneOf
+    Decode.oneOf
         [ errorDecoder decoder
-        , decoder |> Json.Decode.map Ok
+        , decoder |> Decode.map Ok
         ]
 
 
-errorDecoder : Json.Decode.Decoder a -> Json.Decode.Decoder (DataResult a)
+errorDecoder : Decode.Decoder a -> Decode.Decoder (DataResult a)
 errorDecoder decoder =
-    Json.Decode.oneOf
+    Decode.oneOf
         [ decoder
-            |> Json.Decode.map GraphqlError.ParsedData
-            |> Json.Decode.andThen decodeErrorWithData
-        , Json.Decode.field "data" Json.Decode.value
-            |> Json.Decode.map GraphqlError.UnparsedData
-            |> Json.Decode.andThen decodeErrorWithData
-        , Json.Decode.succeed (GraphqlError.UnparsedData (nullJsonValue ()))
-            |> Json.Decode.andThen decodeErrorWithData
+            |> Decode.map GraphqlError.ParsedData
+            |> Decode.andThen decodeErrorWithData
+        , Decode.field "data" Decode.value
+            |> Decode.map GraphqlError.UnparsedData
+            |> Decode.andThen decodeErrorWithData
+        , Decode.succeed (GraphqlError.UnparsedData (nullJsonValue ()))
+            |> Decode.andThen decodeErrorWithData
         ]
 
 
 {-| A function, not a constant: it calls itself when decoding fails, and a
 constant that refers to itself is a cyclic definition.
 -}
-nullJsonValue : () -> Json.Decode.Value
+nullJsonValue : () -> Decode.Value
 nullJsonValue () =
-    case Json.Decode.decodeString Json.Decode.value "null" of
+    case Decode.decodeString Decode.value "null" of
         Ok value ->
             value
 
@@ -701,9 +701,9 @@ nullJsonValue () =
             nullJsonValue ()
 
 
-decodeErrorWithData : GraphqlError.PossiblyParsedData a -> Json.Decode.Decoder (DataResult a)
+decodeErrorWithData : GraphqlError.PossiblyParsedData a -> Decode.Decoder (DataResult a)
 decodeErrorWithData data =
-    GraphqlError.decoder |> Json.Decode.map (Tuple.pair data) |> Json.Decode.map Err
+    GraphqlError.decoder |> Decode.map (Tuple.pair data) |> Decode.map Err
 
 
 {-| Add a header.

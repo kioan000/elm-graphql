@@ -2,7 +2,7 @@ module EncodeTests exposing (all)
 
 import Expect
 import Graphql.Internal.Encode
-import Json.Encode
+import Json.Encode as Encode
 import Test exposing (Test, describe, test)
 
 
@@ -41,10 +41,10 @@ all =
                     |> Expect.equal """{number: 47, boolean: true, enum: EMPIRE}"""
         , test "json" <|
             \() ->
-                Json.Encode.object
-                    [ ( "foo", Json.Encode.int 47 )
-                    , ( "bar", Json.Encode.bool True )
-                    , ( "baz", Json.Encode.list Json.Encode.string [ "Hello, ", "world!" ] )
+                Encode.object
+                    [ ( "foo", Encode.int 47 )
+                    , ( "bar", Encode.bool True )
+                    , ( "baz", Encode.list Encode.string [ "Hello, ", "world!" ] )
                     ]
                     |> Graphql.Internal.Encode.fromJson
                     |> Graphql.Internal.Encode.serialize
