@@ -48,16 +48,16 @@ __metadata:
     "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz"
     "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz"
     "@tsconfig/node24": "npm:^24.0.6"
-    "@types/elm": "npm:^0"
-    "@types/node": "npm:^24"
+    "@types/elm": "npm:^0.19.6"
+    "@types/node": "npm:^24.19.4"
     commander: "npm:^15.1.0"
     elm: "npm:0.19.3-0"
     elm-format: "npm:^0.8.8"
     elm-review: "npm:^2.13.5"
     elm-test: "npm:0.19.3-0"
     graphql: "npm:^17.1.0"
-    html-webpack-plugin: "npm:^5"
-    prettier: "npm:^3.10.1"
+    html-webpack-plugin: "npm:^5.6.8"
+    prettier: "npm:^3.10.2"
     ts-loader: "npm:^9.6.2"
     typescript: "npm:^6.0.3"
     webpack: "npm:^5.113.0"
@@ -664,7 +664,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/elm@npm:^0":
+"@types/elm@npm:^0.19.6":
   version: 0.19.6
   resolution: "@types/elm@npm:0.19.6"
   checksum: 10c0/e86833f1dd004d7c1975ad7722daefddfa1f9d13c1d5822e10f7abf5a5857e56e97de95864cfc973cabb7b0a7236568736fcf701cb8b886e6349cc33a9157910
@@ -747,7 +747,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^24":
+"@types/node@npm:^24.19.4":
   version: 24.19.4
   resolution: "@types/node@npm:24.19.4"
   dependencies:
@@ -2303,7 +2303,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"html-webpack-plugin@npm:^5":
+"html-webpack-plugin@npm:^5.6.8":
   version: 5.6.8
   resolution: "html-webpack-plugin@npm:5.6.8"
   dependencies:
@@ -3181,7 +3181,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:^3.10.1":
+"prettier@npm:^3.10.2":
   version: 3.10.2
   resolution: "prettier@npm:3.10.2"
   bin:
