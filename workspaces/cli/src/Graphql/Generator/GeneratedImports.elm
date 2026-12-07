@@ -1,6 +1,6 @@
 module Graphql.Generator.GeneratedImports exposing
     ( Import, file
-    , jsonDecode
+    , jsonDecode, scalar
     )
 
 {-| The imports of the generated code, as the generator wrote them before
@@ -19,7 +19,7 @@ code uses.
 
 ## Imports
 
-@docs jsonDecode
+@docs jsonDecode, scalar
 
 -}
 
@@ -51,6 +51,16 @@ jsonDecode =
     { moduleName = [ "Json", "Decode" ]
     , alias = Just "Decode"
     , exposing_ = [ { name = "Decoder", constructors = [] } ]
+    }
+
+
+{-| `import Api.Scalar exposing (defaultCodecs)`, for the given base module.
+-}
+scalar : List String -> Import
+scalar apiSubmodule =
+    { moduleName = apiSubmodule ++ [ "Scalar" ]
+    , alias = Nothing
+    , exposing_ = [ { name = "defaultCodecs", constructors = [] } ]
     }
 
 
@@ -292,13 +302,38 @@ literalStep end state input =
             ( state, [] )
 
 
-{-| The end of a name: replaced when it is a qualified name to write by name.
+{-| The end of a name: replaced when it is a qualified name to write by name,
+or starts with one, as `Api.Scalar.defaultCodecs.codecId`, a field of a value.
 -}
 flush : Dict String String -> State -> State
 flush names state =
-    case Dict.get (String.fromList (List.reverse state.word)) names of
-        Just name ->
-            { state | word = [], out = List.reverse (String.toList name) ++ state.out, used = Set.insert name state.used }
+    let
+        text : String
+        text =
+            String.fromList (List.reverse state.word)
+    in
+    case qualifiedPrefix names (String.split "." text) of
+        Just ( name, fields ) ->
+            { state
+                | word = []
+                , out = List.reverse (String.toList (String.join "." (name :: fields))) ++ state.out
+                , used = Set.insert name state.used
+            }
 
         Nothing ->
             { state | word = [], out = state.word ++ state.out }
+
+
+{-| The longest start of the parts of a name that is a qualified name to write
+by name: that name, and the parts after it.
+-}
+qualifiedPrefix : Dict String String -> List String -> Maybe ( String, List String )
+qualifiedPrefix names parts =
+    List.range 2 (List.length parts)
+        |> List.reverse
+        |> List.filterMap
+            (\count ->
+                Dict.get (String.join "." (List.take count parts)) names
+                    |> Maybe.map (\name -> ( name, List.drop count parts ))
+            )
+        |> List.head
