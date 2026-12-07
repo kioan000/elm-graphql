@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.ReactionContent exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Emojis that can be attached to Issues, Pull Requests and Comments.
@@ -35,7 +35,7 @@ list =
     [ ThumbsUp, ThumbsDown, Laugh, Hooray, Confused, Heart ]
 
 
-decoder : Decode.Decoder ReactionContent
+decoder : Decoder ReactionContent
 decoder =
     Decode.string
         |> Decode.andThen

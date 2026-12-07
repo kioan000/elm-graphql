@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.CommentCannotUpdateReason exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible errors that will prevent a user from updating a comment.
@@ -38,7 +38,7 @@ list =
     ]
 
 
-decoder : Decode.Decoder CommentCannotUpdateReason
+decoder : Decoder CommentCannotUpdateReason
 decoder =
     Decode.string
         |> Decode.andThen

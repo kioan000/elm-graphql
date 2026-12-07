@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.StatusState exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible commit status states.
@@ -33,7 +33,7 @@ list =
     [ Expected, Error, Failure, Pending, Success ]
 
 
-decoder : Decode.Decoder StatusState
+decoder : Decoder StatusState
 decoder =
     Decode.string
         |> Decode.andThen

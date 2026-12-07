@@ -10,7 +10,7 @@ module Github.Enum.SearchType exposing (SearchType(..), list, decoder, toString,
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Represents the individual results of a search.
@@ -31,7 +31,7 @@ list =
     [ Issue, Repository, User ]
 
 
-decoder : Decode.Decoder SearchType
+decoder : Decoder SearchType
 decoder =
     Decode.string
         |> Decode.andThen

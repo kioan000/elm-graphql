@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.MilestoneState exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible states of a milestone.
@@ -27,7 +27,7 @@ list =
     [ Open, Closed ]
 
 
-decoder : Decode.Decoder MilestoneState
+decoder : Decoder MilestoneState
 decoder =
     Decode.string
         |> Decode.andThen

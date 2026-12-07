@@ -10,7 +10,7 @@ module Github.Enum.RepositoryLockReason exposing (RepositoryLockReason(..), list
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible reasons a given repository could be in a locked state.
@@ -33,7 +33,7 @@ list =
     [ Moving, Billing, Rename, Migrating ]
 
 
-decoder : Decode.Decoder RepositoryLockReason
+decoder : Decoder RepositoryLockReason
 decoder =
     Decode.string
         |> Decode.andThen

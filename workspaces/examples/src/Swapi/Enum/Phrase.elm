@@ -10,7 +10,7 @@ module Swapi.Enum.Phrase exposing (Phrase(..), list, decoder, toString, fromStri
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Phrases for StarChat
@@ -43,7 +43,7 @@ list =
     [ Faith, Try, Help, BadFeeling, Droids, Father, TheForce, Traitor, Trap ]
 
 
-decoder : Decode.Decoder Phrase
+decoder : Decoder Phrase
 decoder =
     Decode.string
         |> Decode.andThen

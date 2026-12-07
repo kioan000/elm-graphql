@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.IssueState exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible states of an issue.
@@ -27,7 +27,7 @@ list =
     [ Open, Closed ]
 
 
-decoder : Decode.Decoder IssueState
+decoder : Decoder IssueState
 decoder =
     Decode.string
         |> Decode.andThen

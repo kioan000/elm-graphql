@@ -10,7 +10,7 @@ module Github.Enum.MilestoneOrderField exposing (MilestoneOrderField(..), list, 
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which milestone connections can be ordered.
@@ -33,7 +33,7 @@ list =
     [ DueDate, CreatedAt, UpdatedAt, Number ]
 
 
-decoder : Decode.Decoder MilestoneOrderField
+decoder : Decoder MilestoneOrderField
 decoder =
     Decode.string
         |> Decode.andThen

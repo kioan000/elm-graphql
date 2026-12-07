@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.MergeableState exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Whether or not a PullRequest can be merged.
@@ -29,7 +29,7 @@ list =
     [ Mergeable, Conflicting, Unknown ]
 
 
-decoder : Decode.Decoder MergeableState
+decoder : Decoder MergeableState
 decoder =
     Decode.string
         |> Decode.andThen

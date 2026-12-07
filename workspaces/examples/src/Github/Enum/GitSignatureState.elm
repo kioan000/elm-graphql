@@ -10,7 +10,7 @@ module Github.Enum.GitSignatureState exposing (GitSignatureState(..), list, deco
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The state of a Git signature.
@@ -64,7 +64,7 @@ list =
     ]
 
 
-decoder : Decode.Decoder GitSignatureState
+decoder : Decoder GitSignatureState
 decoder =
     Decode.string
         |> Decode.andThen

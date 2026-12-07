@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.PullRequestPubSubTopic exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible PubSub channels for a pull request.
@@ -29,7 +29,7 @@ list =
     [ Updated, Markasread, HeadRef ]
 
 
-decoder : Decode.Decoder PullRequestPubSubTopic
+decoder : Decoder PullRequestPubSubTopic
 decoder =
     Decode.string
         |> Decode.andThen

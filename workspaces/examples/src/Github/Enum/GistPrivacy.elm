@@ -10,7 +10,7 @@ module Github.Enum.GistPrivacy exposing (GistPrivacy(..), list, decoder, toStrin
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The privacy of a Gist
@@ -31,7 +31,7 @@ list =
     [ Public, Secret, All ]
 
 
-decoder : Decode.Decoder GistPrivacy
+decoder : Decoder GistPrivacy
 decoder =
     Decode.string
         |> Decode.andThen

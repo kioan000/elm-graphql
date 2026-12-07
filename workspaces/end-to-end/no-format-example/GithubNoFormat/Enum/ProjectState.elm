@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.ProjectState exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| State of the project; either 'open' or 'closed'
@@ -27,7 +27,7 @@ list =
     [ Open, Closed ]
 
 
-decoder : Decode.Decoder ProjectState
+decoder : Decoder ProjectState
 decoder =
     Decode.string
         |> Decode.andThen

@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.RepositoryPrivacy exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The privacy of a repository
@@ -27,7 +27,7 @@ list =
     [ Public, Private ]
 
 
-decoder : Decode.Decoder RepositoryPrivacy
+decoder : Decoder RepositoryPrivacy
 decoder =
     Decode.string
         |> Decode.andThen

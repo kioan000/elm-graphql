@@ -10,7 +10,7 @@ module Swapi.Enum.Language exposing (Language(..), list, decoder, toString, from
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-|
@@ -31,7 +31,7 @@ list =
     [ No, Es, En ]
 
 
-decoder : Decode.Decoder Language
+decoder : Decoder Language
 decoder =
     Decode.string
         |> Decode.andThen

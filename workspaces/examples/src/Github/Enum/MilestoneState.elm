@@ -10,7 +10,7 @@ module Github.Enum.MilestoneState exposing (MilestoneState(..), list, decoder, t
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible states of a milestone.
@@ -29,7 +29,7 @@ list =
     [ Open, Closed ]
 
 
-decoder : Decode.Decoder MilestoneState
+decoder : Decoder MilestoneState
 decoder =
     Decode.string
         |> Decode.andThen

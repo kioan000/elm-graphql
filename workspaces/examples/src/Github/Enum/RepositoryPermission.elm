@@ -10,7 +10,7 @@ module Github.Enum.RepositoryPermission exposing (RepositoryPermission(..), list
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The access level to a repository
@@ -31,7 +31,7 @@ list =
     [ Admin, Write, Read ]
 
 
-decoder : Decode.Decoder RepositoryPermission
+decoder : Decoder RepositoryPermission
 decoder =
     Decode.string
         |> Decode.andThen

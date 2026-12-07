@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.ReleaseOrderField exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which release connections can be ordered.
@@ -27,7 +27,7 @@ list =
     [ CreatedAt, Name ]
 
 
-decoder : Decode.Decoder ReleaseOrderField
+decoder : Decoder ReleaseOrderField
 decoder =
     Decode.string
         |> Decode.andThen

@@ -10,7 +10,7 @@ module Github.Enum.OrderDirection exposing (OrderDirection(..), list, decoder, t
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Possible directions in which to order a list of items when provided an `orderBy` argument.
@@ -29,7 +29,7 @@ list =
     [ Asc, Desc ]
 
 
-decoder : Decode.Decoder OrderDirection
+decoder : Decoder OrderDirection
 decoder =
     Decode.string
         |> Decode.andThen

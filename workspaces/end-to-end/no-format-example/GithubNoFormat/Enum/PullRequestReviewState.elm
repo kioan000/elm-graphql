@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.PullRequestReviewState exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible states of a pull request review.
@@ -33,7 +33,7 @@ list =
     [ Pending, Commented, Approved, ChangesRequested, Dismissed ]
 
 
-decoder : Decode.Decoder PullRequestReviewState
+decoder : Decoder PullRequestReviewState
 decoder =
     Decode.string
         |> Decode.andThen

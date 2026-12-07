@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.RepositoryOrderField exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which repository connections can be ordered.
@@ -33,7 +33,7 @@ list =
     [ CreatedAt, UpdatedAt, PushedAt, Name, Stargazers ]
 
 
-decoder : Decode.Decoder RepositoryOrderField
+decoder : Decoder RepositoryOrderField
 decoder =
     Decode.string
         |> Decode.andThen

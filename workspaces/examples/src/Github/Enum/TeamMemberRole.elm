@@ -10,7 +10,7 @@ module Github.Enum.TeamMemberRole exposing (TeamMemberRole(..), list, decoder, t
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible team member roles; either 'maintainer' or 'member'.
@@ -29,7 +29,7 @@ list =
     [ Maintainer, Member ]
 
 
-decoder : Decode.Decoder TeamMemberRole
+decoder : Decoder TeamMemberRole
 decoder =
     Decode.string
         |> Decode.andThen

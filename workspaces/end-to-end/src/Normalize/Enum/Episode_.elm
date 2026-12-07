@@ -10,7 +10,7 @@ module Normalize.Enum.Episode_ exposing (Episode_(..), list, decoder, toString, 
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| One of the films in the Star Wars Trilogy
@@ -31,7 +31,7 @@ list =
     [ Jedi_, Empire, Newhope_ ]
 
 
-decoder : Decode.Decoder Episode_
+decoder : Decoder Episode_
 decoder =
     Decode.string
         |> Decode.andThen

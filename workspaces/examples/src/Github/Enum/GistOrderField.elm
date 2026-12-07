@@ -10,7 +10,7 @@ module Github.Enum.GistOrderField exposing (GistOrderField(..), list, decoder, t
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which gist connections can be ordered.
@@ -31,7 +31,7 @@ list =
     [ CreatedAt, UpdatedAt, PushedAt ]
 
 
-decoder : Decode.Decoder GistOrderField
+decoder : Decoder GistOrderField
 decoder =
     Decode.string
         |> Decode.andThen

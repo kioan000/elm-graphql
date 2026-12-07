@@ -10,7 +10,7 @@ module Github.Enum.TeamPrivacy exposing (TeamPrivacy(..), list, decoder, toStrin
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible team privacy values.
@@ -29,7 +29,7 @@ list =
     [ Secret, Visible ]
 
 
-decoder : Decode.Decoder TeamPrivacy
+decoder : Decoder TeamPrivacy
 decoder =
     Decode.string
         |> Decode.andThen

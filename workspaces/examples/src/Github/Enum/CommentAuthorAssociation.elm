@@ -10,7 +10,7 @@ module Github.Enum.CommentAuthorAssociation exposing (CommentAuthorAssociation(.
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| A comment author association with repository.
@@ -46,7 +46,7 @@ list =
     ]
 
 
-decoder : Decode.Decoder CommentAuthorAssociation
+decoder : Decoder CommentAuthorAssociation
 decoder =
     Decode.string
         |> Decode.andThen

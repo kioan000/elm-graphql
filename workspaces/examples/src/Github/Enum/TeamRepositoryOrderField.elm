@@ -10,7 +10,7 @@ module Github.Enum.TeamRepositoryOrderField exposing (TeamRepositoryOrderField(.
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which team repository connections can be ordered.
@@ -37,7 +37,7 @@ list =
     [ CreatedAt, UpdatedAt, PushedAt, Name, Permission, Stargazers ]
 
 
-decoder : Decode.Decoder TeamRepositoryOrderField
+decoder : Decoder TeamRepositoryOrderField
 decoder =
     Decode.string
         |> Decode.andThen

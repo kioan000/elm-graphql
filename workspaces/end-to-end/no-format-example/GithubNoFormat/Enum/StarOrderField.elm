@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.StarOrderField exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which star connections can be ordered.
@@ -25,7 +25,7 @@ list =
     [ StarredAt ]
 
 
-decoder : Decode.Decoder StarOrderField
+decoder : Decoder StarOrderField
 decoder =
     Decode.string
         |> Decode.andThen

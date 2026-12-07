@@ -10,7 +10,7 @@ module Github.Enum.DefaultRepositoryPermissionField exposing (DefaultRepositoryP
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible default permissions for organization-owned repositories.
@@ -31,7 +31,7 @@ list =
     [ Read, Write, Admin ]
 
 
-decoder : Decode.Decoder DefaultRepositoryPermissionField
+decoder : Decoder DefaultRepositoryPermissionField
 decoder =
     Decode.string
         |> Decode.andThen

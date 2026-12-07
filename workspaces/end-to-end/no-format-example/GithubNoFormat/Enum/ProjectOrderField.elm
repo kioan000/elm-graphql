@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.ProjectOrderField exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which project connections can be ordered.
@@ -29,7 +29,7 @@ list =
     [ CreatedAt, UpdatedAt, Name ]
 
 
-decoder : Decode.Decoder ProjectOrderField
+decoder : Decoder ProjectOrderField
 decoder =
     Decode.string
         |> Decode.andThen

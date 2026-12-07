@@ -10,7 +10,7 @@ module Github.Enum.LanguageOrderField exposing (LanguageOrderField(..), list, de
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which language connections can be ordered.
@@ -27,7 +27,7 @@ list =
     [ Size ]
 
 
-decoder : Decode.Decoder LanguageOrderField
+decoder : Decoder LanguageOrderField
 decoder =
     Decode.string
         |> Decode.andThen

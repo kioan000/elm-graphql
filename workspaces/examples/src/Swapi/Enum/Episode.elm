@@ -10,7 +10,7 @@ module Swapi.Enum.Episode exposing (Episode(..), list, decoder, toString, fromSt
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| One of the films in the Star Wars Trilogy
@@ -31,7 +31,7 @@ list =
     [ Jedi, Empire, Newhope ]
 
 
-decoder : Decode.Decoder Episode
+decoder : Decoder Episode
 decoder =
     Decode.string
         |> Decode.andThen

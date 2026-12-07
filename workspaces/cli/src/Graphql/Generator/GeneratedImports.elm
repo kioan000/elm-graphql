@@ -1,0 +1,304 @@
+module Graphql.Generator.GeneratedImports exposing
+    ( Import, file
+    , jsonDecode
+    )
+
+{-| The imports of the generated code, as the generator wrote them before
+elm-codegen: some modules have an alias, and expose the types and constructors
+that the code uses by name, such as `SelectionSet String RootQuery` instead of
+`Graphql.SelectionSet.SelectionSet String Graphql.Operation.RootQuery`.
+
+elm-codegen writes only the imports that the code uses, and never `exposing`:
+it writes every name with its module, or with the alias of its module. `file`
+writes the file with elm-codegen, then writes by name what the imports expose,
+and adds to each import what it exposes. An import exposes only the names the
+code uses.
+
+@docs Import, file
+
+
+## Imports
+
+@docs jsonDecode
+
+-}
+
+import Dict exposing (Dict)
+import Elm
+import Set exposing (Set)
+
+
+{-| An import: its module, its alias, and what it exposes. A type can expose its
+constructors too, as `OptionalArgument(..)`.
+-}
+type alias Import =
+    { moduleName : List String
+    , alias : Maybe String
+    , exposing_ : List Exposed
+    }
+
+
+type alias Exposed =
+    { name : String
+    , constructors : List String
+    }
+
+
+{-| `import Json.Decode as Decode exposing (Decoder)`
+-}
+jsonDecode : Import
+jsonDecode =
+    { moduleName = [ "Json", "Decode" ]
+    , alias = Just "Decode"
+    , exposing_ = [ { name = "Decoder", constructors = [] } ]
+    }
+
+
+{-| The text of a module, with these imports.
+-}
+file : List String -> List Import -> List Elm.Declaration -> String
+file moduleName imports declarations =
+    let
+        written : String
+        written =
+            declarations
+                |> Elm.fileWith moduleName
+                    { docs = ""
+                    , aliases = List.filterMap (\import_ -> Maybe.map (Tuple.pair import_.moduleName) import_.alias) imports
+                    }
+                |> .contents
+
+        ( code, used ) =
+            byName (qualifiedNames imports) written
+    in
+    code
+        |> String.lines
+        |> List.map (importLine imports used)
+        |> String.join "\n"
+
+
+{-| Each name that an import exposes, as elm-codegen writes it, with the alias
+of its module or with its module, to the name alone.
+-}
+qualifiedNames : List Import -> Dict String String
+qualifiedNames imports =
+    imports
+        |> List.concatMap
+            (\import_ ->
+                import_.exposing_
+                    |> List.concatMap (\exposed -> exposed.name :: exposed.constructors)
+                    |> List.map (\name -> ( qualifier import_ ++ "." ++ name, name ))
+            )
+        |> Dict.fromList
+
+
+qualifier : Import -> String
+qualifier import_ =
+    import_.alias |> Maybe.withDefault (String.join "." import_.moduleName)
+
+
+{-| The line of an import that elm-codegen wrote, with what the import exposes
+among the names that the code uses.
+-}
+importLine : List Import -> Set String -> String -> String
+importLine imports used line =
+    imports
+        |> List.filter (\import_ -> line == codegenImport import_)
+        |> List.head
+        |> Maybe.map (render used)
+        |> Maybe.withDefault line
+
+
+codegenImport : Import -> String
+codegenImport import_ =
+    "import "
+        ++ String.join "." import_.moduleName
+        ++ (import_.alias |> Maybe.map ((++) " as ") |> Maybe.withDefault "")
+
+
+render : Set String -> Import -> String
+render used import_ =
+    case List.filterMap (exposedText used) import_.exposing_ of
+        [] ->
+            codegenImport import_
+
+        exposed ->
+            codegenImport import_ ++ " exposing (" ++ String.join ", " exposed ++ ")"
+
+
+exposedText : Set String -> Exposed -> Maybe String
+exposedText used exposed =
+    if List.any (\name -> Set.member name used) (exposed.name :: exposed.constructors) then
+        Just
+            (if exposed.constructors == [] then
+                exposed.name
+
+             else
+                exposed.name ++ "(..)"
+            )
+
+    else
+        Nothing
+
+
+
+-- WRITING NAMES BY NAME
+
+
+{-| Where the scan is in the text: in code, or in a comment or a literal, where
+nothing changes.
+-}
+type Mode
+    = Code
+    | LineComment
+    | BlockComment Int
+    | SingleString
+    | TripleString
+    | CharLiteral
+
+
+{-| The text, with the qualified names of the code replaced by name, and the
+names that it replaced. Comments and literals do not change.
+-}
+byName : Dict String String -> String -> ( String, Set String )
+byName names text =
+    loop names { mode = Code, word = [], out = [], used = Set.empty } (String.toList text)
+
+
+{-| Where the scan is: its mode, the qualified name being read and the text so
+far, both reversed, and the names replaced so far.
+-}
+type alias State =
+    { mode : Mode
+    , word : List Char
+    , out : List Char
+    , used : Set String
+    }
+
+
+{-| One step after the other: a loop, which does not grow the stack.
+-}
+loop : Dict String String -> State -> List Char -> ( String, Set String )
+loop names state input =
+    case input of
+        [] ->
+            let
+                done : State
+                done =
+                    flush names state
+            in
+            ( String.fromList (List.reverse done.out), done.used )
+
+        _ ->
+            let
+                ( next, rest ) =
+                    step names state input
+            in
+            loop names next rest
+
+
+{-| Reads one character, or the two or three that start or end a comment or a
+literal.
+-}
+step : Dict String String -> State -> List Char -> ( State, List Char )
+step names state input =
+    case ( state.mode, input ) of
+        ( Code, c :: rest ) ->
+            if Char.isAlphaNum c || c == '_' || c == '.' then
+                ( { state | word = c :: state.word }, rest )
+
+            else
+                codeStep (flush names state) input
+
+        ( LineComment, '\n' :: rest ) ->
+            ( { state | mode = Code, out = '\n' :: state.out }, rest )
+
+        ( BlockComment depth, '{' :: '-' :: rest ) ->
+            ( { state | mode = BlockComment (depth + 1), out = '-' :: '{' :: state.out }, rest )
+
+        ( BlockComment depth, '-' :: '}' :: rest ) ->
+            ( { state
+                | mode =
+                    if depth == 1 then
+                        Code
+
+                    else
+                        BlockComment (depth - 1)
+                , out = '}' :: '-' :: state.out
+              }
+            , rest
+            )
+
+        ( SingleString, _ ) ->
+            literalStep [ '"' ] state input
+
+        ( TripleString, _ ) ->
+            literalStep [ '"', '"', '"' ] state input
+
+        ( CharLiteral, _ ) ->
+            literalStep [ '\'' ] state input
+
+        ( _, c :: rest ) ->
+            ( { state | out = c :: state.out }, rest )
+
+        ( _, [] ) ->
+            ( state, [] )
+
+
+{-| In code, at a character that ends a name.
+-}
+codeStep : State -> List Char -> ( State, List Char )
+codeStep state input =
+    case input of
+        '-' :: '-' :: rest ->
+            ( { state | mode = LineComment, out = '-' :: '-' :: state.out }, rest )
+
+        '{' :: '-' :: rest ->
+            ( { state | mode = BlockComment 1, out = '-' :: '{' :: state.out }, rest )
+
+        '"' :: '"' :: '"' :: rest ->
+            ( { state | mode = TripleString, out = '"' :: '"' :: '"' :: state.out }, rest )
+
+        '"' :: rest ->
+            ( { state | mode = SingleString, out = '"' :: state.out }, rest )
+
+        '\'' :: rest ->
+            ( { state | mode = CharLiteral, out = '\'' :: state.out }, rest )
+
+        c :: rest ->
+            ( { state | out = c :: state.out }, rest )
+
+        [] ->
+            ( state, [] )
+
+
+{-| Inside a literal, until the characters that end it. A backslash escapes the
+next character.
+-}
+literalStep : List Char -> State -> List Char -> ( State, List Char )
+literalStep end state input =
+    case input of
+        '\\' :: c :: rest ->
+            ( { state | out = c :: '\\' :: state.out }, rest )
+
+        c :: rest ->
+            if List.take (List.length end) input == end then
+                ( { state | mode = Code, out = end ++ state.out }, List.drop (List.length end) input )
+
+            else
+                ( { state | out = c :: state.out }, rest )
+
+        [] ->
+            ( state, [] )
+
+
+{-| The end of a name: replaced when it is a qualified name to write by name.
+-}
+flush : Dict String String -> State -> State
+flush names state =
+    case Dict.get (String.fromList (List.reverse state.word)) names of
+        Just name ->
+            { state | word = [], out = List.reverse (String.toList name) ++ state.out, used = Set.insert name state.used }
+
+        Nothing ->
+            { state | word = [], out = state.word ++ state.out }

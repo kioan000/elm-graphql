@@ -12,6 +12,7 @@ import Elm.Case
 import Elm.Op
 import Gen.Json.Decode as Decode
 import Graphql.Generator.DocComment as DocComment
+import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
 import Graphql.Parser.Type exposing (EnumValue)
 
@@ -32,8 +33,7 @@ generate enumName moduleName enumValues description =
     , toString enum
     , fromString enum
     ]
-        |> Elm.fileWith moduleName { docs = "", aliases = [ ( [ "Json", "Decode" ], "Decode" ) ] }
-        |> .contents
+        |> GeneratedImports.file moduleName [ GeneratedImports.jsonDecode ]
 
 
 type alias Enum =

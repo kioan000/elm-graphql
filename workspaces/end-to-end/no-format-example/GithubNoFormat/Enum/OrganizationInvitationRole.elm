@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.OrganizationInvitationRole exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible organization invitation roles.
@@ -31,7 +31,7 @@ list =
     [ DirectMember, Admin, BillingManager, Reinstate ]
 
 
-decoder : Decode.Decoder OrganizationInvitationRole
+decoder : Decoder OrganizationInvitationRole
 decoder =
     Decode.string
         |> Decode.andThen

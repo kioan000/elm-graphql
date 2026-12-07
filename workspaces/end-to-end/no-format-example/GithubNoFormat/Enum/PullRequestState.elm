@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.PullRequestState exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible states of a pull request.
@@ -29,7 +29,7 @@ list =
     [ Open, Closed, Merged ]
 
 
-decoder : Decode.Decoder PullRequestState
+decoder : Decoder PullRequestState
 decoder =
     Decode.string
         |> Decode.andThen

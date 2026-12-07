@@ -10,7 +10,7 @@ module Github.Enum.DeploymentStatusState exposing (DeploymentStatusState(..), li
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible states for a deployment status.
@@ -35,7 +35,7 @@ list =
     [ Pending, Success, Failure, Inactive, Error ]
 
 
-decoder : Decode.Decoder DeploymentStatusState
+decoder : Decoder DeploymentStatusState
 decoder =
     Decode.string
         |> Decode.andThen

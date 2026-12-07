@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.ReactionOrderField exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| A list of fields that reactions can be ordered by.
@@ -25,7 +25,7 @@ list =
     [ CreatedAt ]
 
 
-decoder : Decode.Decoder ReactionOrderField
+decoder : Decoder ReactionOrderField
 decoder =
     Decode.string
         |> Decode.andThen

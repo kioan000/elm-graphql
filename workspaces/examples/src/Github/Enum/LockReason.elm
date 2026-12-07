@@ -10,7 +10,7 @@ module Github.Enum.LockReason exposing (LockReason(..), list, decoder, toString,
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible reasons that an issue or pull request was locked.
@@ -33,7 +33,7 @@ list =
     [ OffTopic, TooHeated, Resolved, Spam ]
 
 
-decoder : Decode.Decoder LockReason
+decoder : Decoder LockReason
 decoder =
     Decode.string
         |> Decode.andThen

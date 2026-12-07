@@ -10,7 +10,7 @@ module Github.Enum.ProjectCardState exposing (ProjectCardState(..), list, decode
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Various content states of a ProjectCard
@@ -31,7 +31,7 @@ list =
     [ ContentOnly, NoteOnly, Redacted ]
 
 
-decoder : Decode.Decoder ProjectCardState
+decoder : Decoder ProjectCardState
 decoder =
     Decode.string
         |> Decode.andThen

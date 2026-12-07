@@ -10,7 +10,7 @@ module Github.Enum.IssueOrderField exposing (IssueOrderField(..), list, decoder,
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which issue connections can be ordered.
@@ -31,7 +31,7 @@ list =
     [ CreatedAt, UpdatedAt, Comments ]
 
 
-decoder : Decode.Decoder IssueOrderField
+decoder : Decoder IssueOrderField
 decoder =
     Decode.string
         |> Decode.andThen

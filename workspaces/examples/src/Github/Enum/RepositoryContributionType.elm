@@ -10,7 +10,7 @@ module Github.Enum.RepositoryContributionType exposing (RepositoryContributionTy
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The reason a repository is listed as 'contributed'.
@@ -35,7 +35,7 @@ list =
     [ Commit, Issue, PullRequest, Repository, PullRequestReview ]
 
 
-decoder : Decode.Decoder RepositoryContributionType
+decoder : Decoder RepositoryContributionType
 decoder =
     Decode.string
         |> Decode.andThen

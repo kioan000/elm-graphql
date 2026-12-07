@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.OrganizationInvitationType exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible organization invitation types.
@@ -27,7 +27,7 @@ list =
     [ User, Email ]
 
 
-decoder : Decode.Decoder OrganizationInvitationType
+decoder : Decoder OrganizationInvitationType
 decoder =
     Decode.string
         |> Decode.andThen

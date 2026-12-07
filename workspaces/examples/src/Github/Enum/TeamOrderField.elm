@@ -10,7 +10,7 @@ module Github.Enum.TeamOrderField exposing (TeamOrderField(..), list, decoder, t
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which team connections can be ordered.
@@ -27,7 +27,7 @@ list =
     [ Name ]
 
 
-decoder : Decode.Decoder TeamOrderField
+decoder : Decoder TeamOrderField
 decoder =
     Decode.string
         |> Decode.andThen

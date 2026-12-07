@@ -10,7 +10,7 @@ module Github.Enum.TopicSuggestionDeclineReason exposing (TopicSuggestionDecline
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Reason that the suggested topic is declined.
@@ -33,7 +33,7 @@ list =
     [ NotRelevant, TooSpecific, PersonalPreference, TooGeneral ]
 
 
-decoder : Decode.Decoder TopicSuggestionDeclineReason
+decoder : Decoder TopicSuggestionDeclineReason
 decoder =
     Decode.string
         |> Decode.andThen

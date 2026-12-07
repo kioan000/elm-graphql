@@ -10,7 +10,7 @@ module Github.Enum.PullRequestReviewEvent exposing (PullRequestReviewEvent(..), 
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible events to perform on a pull request review.
@@ -33,7 +33,7 @@ list =
     [ Comment, Approve, RequestChanges, Dismiss ]
 
 
-decoder : Decode.Decoder PullRequestReviewEvent
+decoder : Decoder PullRequestReviewEvent
 decoder =
     Decode.string
         |> Decode.andThen

@@ -10,7 +10,7 @@ module Github.Enum.IssuePubSubTopic exposing (IssuePubSubTopic(..), list, decode
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible PubSub channels for an issue.
@@ -29,7 +29,7 @@ list =
     [ Updated, Markasread ]
 
 
-decoder : Decode.Decoder IssuePubSubTopic
+decoder : Decoder IssuePubSubTopic
 decoder =
     Decode.string
         |> Decode.andThen

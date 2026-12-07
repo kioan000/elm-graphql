@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.RepositoryCollaboratorAffiliation exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The affiliation type between collaborator and repository.
@@ -27,7 +27,7 @@ list =
     [ All, Outside ]
 
 
-decoder : Decode.Decoder RepositoryCollaboratorAffiliation
+decoder : Decoder RepositoryCollaboratorAffiliation
 decoder =
     Decode.string
         |> Decode.andThen

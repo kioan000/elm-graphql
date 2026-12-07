@@ -10,7 +10,7 @@ module Github.Enum.TeamMembershipType exposing (TeamMembershipType(..), list, de
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Defines which types of team members are included in the returned list. Can be one of IMMEDIATE, CHILD\_TEAM or ALL.
@@ -31,7 +31,7 @@ list =
     [ Immediate, ChildTeam, All ]
 
 
-decoder : Decode.Decoder TeamMembershipType
+decoder : Decoder TeamMembershipType
 decoder =
     Decode.string
         |> Decode.andThen

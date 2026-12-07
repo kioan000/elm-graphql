@@ -10,7 +10,7 @@ module Github.Enum.CollaboratorAffiliation exposing (CollaboratorAffiliation(..)
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Collaborators affiliation level with a repository.
@@ -31,7 +31,7 @@ list =
     [ Outside, Direct, All ]
 
 
-decoder : Decode.Decoder CollaboratorAffiliation
+decoder : Decoder CollaboratorAffiliation
 decoder =
     Decode.string
         |> Decode.andThen

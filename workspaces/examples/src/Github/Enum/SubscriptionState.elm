@@ -10,7 +10,7 @@ module Github.Enum.SubscriptionState exposing (SubscriptionState(..), list, deco
 
 -}
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| The possible states of a subscription.
@@ -33,7 +33,7 @@ list =
     [ Unsubscribed, Subscribed, Ignored, Unavailable ]
 
 
-decoder : Decode.Decoder SubscriptionState
+decoder : Decoder SubscriptionState
 decoder =
     Decode.string
         |> Decode.andThen

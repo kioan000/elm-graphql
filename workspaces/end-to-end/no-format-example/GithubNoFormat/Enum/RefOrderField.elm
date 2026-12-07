@@ -9,7 +9,7 @@ module GithubNoFormat.Enum.RefOrderField exposing
 -}
 
 
-import Json.Decode as Decode
+import Json.Decode as Decode exposing (Decoder)
 
 
 {-| Properties by which ref connections can be ordered.
@@ -27,7 +27,7 @@ list =
     [ TagCommitDate, Alphabetical ]
 
 
-decoder : Decode.Decoder RefOrderField
+decoder : Decoder RefOrderField
 decoder =
     Decode.string
         |> Decode.andThen
