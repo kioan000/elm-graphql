@@ -5,7 +5,7 @@ import Graphql.Generator.Group as Group
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Scalar as Scalar
-import Graphql.Parser.Type exposing (..)
+import Graphql.Parser.Type exposing (DefinableType(..), IsNullable(..), ReferrableType(..), TypeReference(..), decoder, typeDefinition)
 import Json.Decode as Decode
 import Test exposing (Test, describe, test)
 

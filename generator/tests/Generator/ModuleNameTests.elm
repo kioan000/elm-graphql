@@ -4,7 +4,7 @@ import Expect
 import Graphql.Generator.Context exposing (stub)
 import Graphql.Generator.ModuleName as ModuleName
 import Graphql.Parser.ClassCaseName as ClassCaseName
-import Test exposing (..)
+import Test exposing (Test, describe, test)
 
 
 all : Test

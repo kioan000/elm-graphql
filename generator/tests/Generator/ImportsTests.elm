@@ -5,7 +5,7 @@ import Graphql.Generator.Imports as Imports
 import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Scalar as Scalar
 import Graphql.Parser.Type as Type exposing (TypeReference)
-import Test exposing (..)
+import Test exposing (Test, describe, test)
 
 
 all : Test

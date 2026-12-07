@@ -8,7 +8,7 @@ import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Scalar as Scalar
 import Graphql.Parser.Type as Type exposing (TypeDefinition)
-import Test exposing (..)
+import Test exposing (Test, describe, test)
 
 
 contextWith : Maybe (Dict.Dict String (List TypeDefinition)) -> Context

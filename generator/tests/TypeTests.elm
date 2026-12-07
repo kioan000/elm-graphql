@@ -5,7 +5,7 @@ import Graphql.Parser.Scalar as Scalar
 import Graphql.Parser.Type as Type exposing (RawTypeRef(..))
 import Graphql.Parser.TypeKind exposing (TypeKind(..))
 import Json.Decode as Decode
-import Test exposing (..)
+import Test exposing (Test, describe, test)
 
 
 all : Test

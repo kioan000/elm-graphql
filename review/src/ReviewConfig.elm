@@ -45,8 +45,7 @@ config =
     , NoDebug.TodoOrToString.rule
         |> Review.Rule.ignoreErrorsForDirectories [ "tests" ]
     , NoExposingEverything.rule
-
-    --, NoImportingEverything.rule []
+    , NoImportingEverything.rule []
     , NoMissingTypeAnnotation.rule
 
     --, NoInconsistentAliases.config
