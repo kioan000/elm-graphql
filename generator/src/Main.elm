@@ -1,191 +1,102 @@
 port module Main exposing (main)
 
-{-| The elm-graphql command. It parses the command line, asks Node for the
-schema, generates the Elm modules from it, and asks Node to write them.
+{-| The generator of elm-graphql.
 
-Node does the work that Elm cannot do: reading files, fetching the schema,
-writing and formatting the generated files. The two sides talk through ports.
-`generator/node/cli.ts` starts this program and answers its requests.
+`generator/node/cli.ts` reads the command line, gets the schema and starts this
+program with them as flags. The program generates the Elm modules and sends them
+back through `generated`, and Node writes them. It does no input or output of its
+own.
 
 -}
 
-import Cli.Option as Option
-import Cli.OptionsParser as OptionsParser exposing (with)
-import Cli.Program as Program
-import Cli.Validate
-import Dict exposing (Dict)
 import Graphql.Parser
 import Json.Decode as Decode exposing (Decoder)
 import Json.Encode as Encode
-import ModuleName exposing (ModuleName)
-import Result.Extra
-import String.Interpolate exposing (interpolate)
+import ModuleName
 
 
 
 -- PORTS
 
 
-{-| Prints a message of the command line parser, such as the help, and exits with code 1.
+{-| The generated modules, as an object from file paths to their code.
 -}
-port printAndExitFailure : String -> Cmd msg
+port generated : Encode.Value -> Cmd msg
 
 
-{-| Prints a message of the command line parser, such as the version, and exits with code 0.
+{-| An error with a title, which Node prints before it exits with code 1.
 -}
-port printAndExitSuccess : String -> Cmd msg
-
-
-{-| Prints an error with a title and exits with code 1.
--}
-port exitWithError : { title : String, body : String } -> Cmd msg
-
-
-{-| Asks Node for some work. Each request is an object with a `type_`:
-
-  - `IntrospectSchemaFromUrl`, `IntrospectSchemaFromFile` and `SchemaFromFile`
-    get the introspection JSON of the schema, which comes back through `gotSchema`;
-  - `WriteGeneratedFiles` writes the generated files and formats them.
-
--}
-port request : Encode.Value -> Cmd msg
-
-
-{-| The introspection JSON of the schema, after a request for it.
--}
-port gotSchema : (Encode.Value -> msg) -> Sub msg
+port failed : { title : String, body : String } -> Cmd msg
 
 
 
 -- PROGRAM
 
 
-type Msg
-    = GotSchema Encode.Value
-
-
-main : Program.StatefulProgram () Msg CliOptions {}
+main : Program Decode.Value () Never
 main =
-    Program.stateful
-        { printAndExitFailure = printAndExitFailure
-        , printAndExitSuccess = printAndExitSuccess
-        , init = \_ options -> ( (), request (schemaRequest options) )
-        , update = \options (GotSchema introspectionJson) () -> ( (), generate (generateOptions options) introspectionJson )
-        , subscriptions = \() -> gotSchema GotSchema
-        , config = program
+    Platform.worker
+        { init = \flags -> ( (), generate flags )
+        , update = \_ model -> ( model, Cmd.none )
+        , subscriptions = \_ -> Sub.none
         }
 
 
-{-| The request for the schema, from the options of the command line.
+{-| The flags of the program:
+
+  - `apiSubmodule`: the modules of `--base`, such as `[ "Api" ]`;
+  - `scalarCodecsModule`: the module of `--scalar-codecs`, or `null`;
+  - `introspection`: the introspection JSON of the schema.
+
 -}
-schemaRequest : CliOptions -> Encode.Value
-schemaRequest cliOptions =
-    case cliOptions of
-        FromUrl options ->
-            Encode.object
-                [ ( "type_", Encode.string "IntrospectSchemaFromUrl" )
-                , ( "graphqlUrl", Encode.string options.url )
-                , ( "excludeDeprecated", Encode.bool options.excludeDeprecated )
-                , ( "outputPath", Encode.string options.outputPath )
-                , ( "baseModule", Encode.list Encode.string options.base )
-                , ( "headers", Encode.dict identity Encode.string options.headers )
-                , ( "customDecodersModule", encodeCustomDecodersModule options )
-                ]
-
-        FromIntrospectionFile options ->
-            Encode.object
-                [ ( "type_", Encode.string "IntrospectSchemaFromFile" )
-                , ( "introspectionFilePath", Encode.string options.file )
-                , ( "outputPath", Encode.string options.outputPath )
-                , ( "baseModule", Encode.list Encode.string options.base )
-                , ( "customDecodersModule", encodeCustomDecodersModule options )
-                ]
-
-        FromSchemaFile options ->
-            Encode.object
-                [ ( "type_", Encode.string "SchemaFromFile" )
-                , ( "schemaFilePath", Encode.string options.file )
-                , ( "outputPath", Encode.string options.outputPath )
-                , ( "baseModule", Encode.list Encode.string options.base )
-                , ( "customDecodersModule", encodeCustomDecodersModule options )
-                ]
-
-
-{-| The scalar codecs module to check after the generation, unless `--skip-validation`.
--}
-encodeCustomDecodersModule : { options | skipValidation : Bool, scalarCodecsModule : Maybe ModuleName } -> Encode.Value
-encodeCustomDecodersModule options =
-    if options.skipValidation then
-        Encode.null
-
-    else
-        options.scalarCodecsModule
-            |> Maybe.map (ModuleName.toString >> Encode.string)
-            |> Maybe.withDefault Encode.null
-
-
-type alias GenerateOptions =
+type alias Flags =
     { apiSubmodule : List String
-    , scalarCodecsModule : Maybe ModuleName
-    , skipElmFormat : Bool
-    , outputPath : String
+    , scalarCodecsModule : Maybe (List String)
+    , introspection : Decode.Value
     }
 
 
-generateOptions : CliOptions -> GenerateOptions
-generateOptions cliOptions =
-    case cliOptions of
-        FromUrl options ->
-            { apiSubmodule = options.base
-            , scalarCodecsModule = options.scalarCodecsModule
-            , skipElmFormat = options.skipElmFormat
-            , outputPath = options.outputPath
-            }
-
-        FromIntrospectionFile options ->
-            { apiSubmodule = options.base
-            , scalarCodecsModule = options.scalarCodecsModule
-            , skipElmFormat = options.skipElmFormat
-            , outputPath = options.outputPath
-            }
-
-        FromSchemaFile options ->
-            { apiSubmodule = options.base
-            , scalarCodecsModule = options.scalarCodecsModule
-            , skipElmFormat = options.skipElmFormat
-            , outputPath = options.outputPath
-            }
+flagsDecoder : Decoder Flags
+flagsDecoder =
+    Decode.map3 Flags
+        (Decode.field "apiSubmodule" (Decode.list Decode.string))
+        (Decode.field "scalarCodecsModule" (Decode.nullable (Decode.list Decode.string)))
+        (Decode.field "introspection" Decode.value)
 
 
-{-| Generates the modules from the introspection JSON and asks Node to write them.
+{-| Generates the modules from the introspection JSON and sends them to Node.
 -}
-generate : GenerateOptions -> Encode.Value -> Cmd msg
-generate { apiSubmodule, scalarCodecsModule, skipElmFormat, outputPath } introspectionQueryJson =
-    let
-        decoder : Decoder (Dict String String)
-        decoder =
-            Graphql.Parser.decoder
-                { apiSubmodule = apiSubmodule
-                , scalarCodecsModule = scalarCodecsModule
-                }
-    in
-    case Decode.decodeValue decoder introspectionQueryJson of
-        Ok fields ->
-            Encode.object
-                [ ( "type_", Encode.string "WriteGeneratedFiles" )
-                , ( "generatedFile", Encode.dict identity Encode.string fields )
-                , ( "skipElmFormat", Encode.bool skipElmFormat )
-                , ( "baseModule", Encode.list Encode.string apiSubmodule )
-                , ( "outputPath", Encode.string outputPath )
-                , ( "customDecodersModule", scalarCodecsModule |> Maybe.map ModuleName.toString |> Maybe.withDefault "" |> Encode.string )
-                ]
-                |> request
-
+generate : Decode.Value -> Cmd msg
+generate flagsJson =
+    case Decode.decodeValue flagsDecoder flagsJson of
         Err error ->
-            exitWithError
-                { title = "Invalid introspection schema"
-                , body =
-                    """I couldn't understand the JSON for this schema. Here are some reasons this could fail:
+            failed
+                { title = "Unexpected error"
+                , body = "The command started the generator with flags it does not understand:\n\n" ++ Decode.errorToString error
+                }
+
+        Ok flags ->
+            let
+                decoder =
+                    Graphql.Parser.decoder
+                        { apiSubmodule = flags.apiSubmodule
+                        , scalarCodecsModule = Maybe.map ModuleName.fromList flags.scalarCodecsModule
+                        }
+            in
+            case Decode.decodeValue decoder flags.introspection of
+                Ok files ->
+                    generated (Encode.dict identity Encode.string files)
+
+                Err error ->
+                    failed
+                        { title = "Invalid introspection schema"
+                        , body = invalidSchemaMessage ++ Decode.errorToString error
+                        }
+
+
+invalidSchemaMessage : String
+invalidSchemaMessage =
+    """I couldn't understand the JSON for this schema. Here are some reasons this could fail:
 
 - You may have provided a part of the introspection schema that is incomplete or invalid. Be sure you got it using the correct introspection query, or consider using another option like `elm-graphql --schema-file` if you want to use SDL syntax instead of JSON.
 - Perhaps the schema is invalid (even well-established tools sometimes generate incorrect values)
@@ -193,134 +104,4 @@ generate { apiSubmodule, scalarCodecsModule, skipElmFormat, outputPath } introsp
 
 
 
-            """ ++ Decode.errorToString error
-                }
-
-
-
--- COMMAND LINE
-
-
-type CliOptions
-    = FromUrl UrlArgs
-    | FromIntrospectionFile FileArgs
-    | FromSchemaFile FileArgs
-
-
-type alias UrlArgs =
-    { url : String
-    , base : List String
-    , outputPath : String
-    , excludeDeprecated : Bool
-    , headers : Dict String String
-    , scalarCodecsModule : Maybe ModuleName
-    , skipElmFormat : Bool
-    , skipValidation : Bool
-    }
-
-
-type alias FileArgs =
-    { file : String
-    , base : List String
-    , outputPath : String
-    , scalarCodecsModule : Maybe ModuleName
-    , skipElmFormat : Bool
-    , skipValidation : Bool
-    }
-
-
-parseHeaders : List String -> Result String (Dict String String)
-parseHeaders headers =
-    headers
-        |> List.map parseHeader
-        |> Result.Extra.combine
-        |> Result.map Dict.fromList
-
-
-parseHeader : String -> Result String ( String, String )
-parseHeader header =
-    case String.split ":" header of
-        key :: valueHead :: valueTail ->
-            Ok ( key, String.join ":" (valueHead :: valueTail) )
-
-        _ ->
-            interpolate "Could not parse header `{0}`. Must be of form `<key>: <value>`, for example `authorization: Bearer abcdefg1234567`."
-                [ header ]
-                |> Err
-
-
-program : Program.Config CliOptions
-program =
-    Program.config
-        |> Program.add
-            (OptionsParser.build UrlArgs
-                |> with (Option.requiredPositionalArg "url")
-                |> with baseOption
-                |> with outputPathOption
-                |> with (Option.flag "exclude-deprecated")
-                |> with
-                    (Option.keywordArgList "header"
-                        |> Option.validateMap parseHeaders
-                    )
-                |> with scalarCodecsOption
-                |> with skipElmFormatOption
-                |> with skipScalarCodecValidationOption
-                |> OptionsParser.withDoc "generate files based on the schema at `url`"
-                |> OptionsParser.map FromUrl
-            )
-        |> Program.add
-            (OptionsParser.build FileArgs
-                |> with (Option.requiredKeywordArg "introspection-file")
-                |> with baseOption
-                |> with outputPathOption
-                |> with scalarCodecsOption
-                |> with skipElmFormatOption
-                |> with skipScalarCodecValidationOption
-                |> OptionsParser.map FromIntrospectionFile
-            )
-        |> Program.add
-            (OptionsParser.build FileArgs
-                |> with (Option.requiredKeywordArg "schema-file")
-                |> with baseOption
-                |> with outputPathOption
-                |> with scalarCodecsOption
-                |> with skipElmFormatOption
-                |> with skipScalarCodecValidationOption
-                |> OptionsParser.map FromSchemaFile
-            )
-
-
-scalarCodecsOption : Option.Option (Maybe String) (Maybe ModuleName) Option.BeginningOption
-scalarCodecsOption =
-    Option.optionalKeywordArg "scalar-codecs"
-        |> Option.validateIfPresent validateModuleName
-        |> Option.map (Maybe.map (String.split "."))
-        |> Option.map (Maybe.map ModuleName.fromList)
-
-
-skipElmFormatOption : Option.Option Bool Bool Option.BeginningOption
-skipElmFormatOption =
-    Option.flag "skip-elm-format"
-
-
-skipScalarCodecValidationOption : Option.Option Bool Bool Option.BeginningOption
-skipScalarCodecValidationOption =
-    Option.flag "skip-validation"
-
-
-outputPathOption : Option.Option (Maybe String) String Option.BeginningOption
-outputPathOption =
-    Option.optionalKeywordArg "output" |> Option.withDefault "./src"
-
-
-baseOption : Option.Option (Maybe String) (List String) Option.BeginningOption
-baseOption =
-    Option.optionalKeywordArg "base"
-        |> Option.validateIfPresent validateModuleName
-        |> Option.map (Maybe.map (String.split "."))
-        |> Option.withDefault [ "Api" ]
-
-
-validateModuleName : String -> Cli.Validate.ValidationResult
-validateModuleName =
-    Cli.Validate.regexWithMessage "I expected an Elm module name" "^[A-Z][A-Za-z_]*(\\.[A-Z][A-Za-z_]*)*$"
+            """
