@@ -3,14 +3,26 @@
 
 
 module Github.Object.StatusContext exposing
-    ( commit, context, createdAt, creator, description, id
-    , state, targetUrl
+    ( commit
+    , context
+    , createdAt
+    , creator
+    , description
+    , id
+    , state
+    , targetUrl
     )
 
-{-|
+{-| The fields of the object `StatusContext`.
 
-@docs commit, context, createdAt, creator, description, id
-@docs state, targetUrl
+@docs commit
+@docs context
+@docs createdAt
+@docs creator
+@docs description
+@docs id
+@docs state
+@docs targetUrl
 
 -}
 

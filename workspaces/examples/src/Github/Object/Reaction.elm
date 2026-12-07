@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Reaction exposing (content, createdAt, databaseId, id, reactable, user)
+module Github.Object.Reaction exposing
+    ( content
+    , createdAt
+    , databaseId
+    , id
+    , reactable
+    , user
+    )
 
-{-|
+{-| The fields of the object `Reaction`.
 
-@docs content, createdAt, databaseId, id, reactable, user
+@docs content
+@docs createdAt
+@docs databaseId
+@docs id
+@docs reactable
+@docs user
 
 -}
 

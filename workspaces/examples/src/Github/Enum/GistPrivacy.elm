@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.GistPrivacy exposing (GistPrivacy(..), list, decoder, toString, fromString)
+module Github.Enum.GistPrivacy exposing
+    ( GistPrivacy(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs GistPrivacy, list, decoder, toString, fromString
+@docs GistPrivacy, list
+@docs decoder, toString, fromString
 
 -}
 

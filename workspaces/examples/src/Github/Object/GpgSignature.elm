@@ -3,13 +3,23 @@
 
 
 module Github.Object.GpgSignature exposing
-    ( email, isValid, keyId, payload, signature, signer
+    ( email
+    , isValid
+    , keyId
+    , payload
+    , signature
+    , signer
     , state
     )
 
-{-|
+{-| The fields of the object `GpgSignature`.
 
-@docs email, isValid, keyId, payload, signature, signer
+@docs email
+@docs isValid
+@docs keyId
+@docs payload
+@docs signature
+@docs signer
 @docs state
 
 -}

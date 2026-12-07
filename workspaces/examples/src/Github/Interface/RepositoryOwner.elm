@@ -3,16 +3,35 @@
 
 
 module Github.Interface.RepositoryOwner exposing
-    ( Fragments, fragments, maybeFragments, AvatarUrlOptionalArguments, avatarUrl, id
-    , login, PinnedRepositoriesOptionalArguments, pinnedRepositories, RepositoriesOptionalArguments, repositories, RepositoryRequiredArguments
-    , repository, resourcePath, url
+    ( Fragments, fragments, maybeFragments
+    , avatarUrl, AvatarUrlOptionalArguments
+    , id
+    , login
+    , pinnedRepositories, PinnedRepositoriesOptionalArguments
+    , repositories, RepositoriesOptionalArguments
+    , repository, RepositoryRequiredArguments
+    , resourcePath
+    , url
     )
 
-{-|
+{-| The fragments and the fields of the interface `RepositoryOwner`.
 
-@docs Fragments, fragments, maybeFragments, AvatarUrlOptionalArguments, avatarUrl, id
-@docs login, PinnedRepositoriesOptionalArguments, pinnedRepositories, RepositoriesOptionalArguments, repositories, RepositoryRequiredArguments
-@docs repository, resourcePath, url
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs avatarUrl, AvatarUrlOptionalArguments
+@docs id
+@docs login
+@docs pinnedRepositories, PinnedRepositoriesOptionalArguments
+@docs repositories, RepositoriesOptionalArguments
+@docs repository, RepositoryRequiredArguments
+@docs resourcePath
+@docs url
 
 -}
 
@@ -62,10 +81,6 @@ maybeFragments =
     }
 
 
-type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
-
-
 {-| A URL pointing to the owner's public avatar.
 
   - size - The size of the resulting square image.
@@ -90,6 +105,10 @@ avatarUrl fillInOptionals____ =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
+type alias AvatarUrlOptionalArguments =
+    { size : OptionalArgument Int }
+
+
 id : SelectionSet Github.ScalarCodecs.Id Github.Interface.RepositoryOwner
 id =
     Object.selectionForField
@@ -104,21 +123,6 @@ id =
 login : SelectionSet String Github.Interface.RepositoryOwner
 login =
     Object.selectionForField "String" "login" [] Decode.string
-
-
-type alias PinnedRepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy :
-        OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    }
 
 
 {-| A list of repositories this user has pinned to their profile
@@ -192,7 +196,7 @@ pinnedRepositories fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias RepositoriesOptionalArguments =
+type alias PinnedRepositoriesOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
@@ -204,7 +208,6 @@ type alias RepositoriesOptionalArguments =
     , affiliations :
         OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
     , isLocked : OptionalArgument Bool
-    , isFork : OptionalArgument Bool
     }
 
 
@@ -285,8 +288,20 @@ repositories fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias RepositoryRequiredArguments =
-    { name : String }
+type alias RepositoriesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    , isFork : OptionalArgument Bool
+    }
 
 
 {-| Find Repository.
@@ -304,6 +319,10 @@ repository requiredArgs____ object____ =
         [ Argument.required "name" requiredArgs____.name Encode.string ]
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias RepositoryRequiredArguments =
+    { name : String }
 
 
 {-| The HTTP URL for the owner.

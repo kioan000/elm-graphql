@@ -15,6 +15,9 @@ writes the file with elm-codegen, then writes by name what the imports expose,
 and adds to each import what it exposes. An import exposes only the names the
 code uses.
 
+`file` also takes out the empty lines between the lines `@docs` of the
+documentation of the module.
+
 @docs Import, file
 
 
@@ -161,7 +164,37 @@ file moduleName imports declarations =
     code
         |> String.lines
         |> List.map (importLine imports used)
+        |> moduleDocumentation
         |> String.join "\n"
+
+
+{-| The lines of the file, without the empty lines between two lines `@docs` of
+the documentation of the module: elm-codegen writes one between two groups of
+declarations, and one group of the generated code is often a single field.
+-}
+moduleDocumentation : List String -> List String
+moduleDocumentation =
+    withoutEmptyDocsLines []
+
+
+{-| `kept` is the lines so far, reversed: the recursion is a loop, for files of
+thousands of lines.
+-}
+withoutEmptyDocsLines : List String -> List String -> List String
+withoutEmptyDocsLines kept lines =
+    case lines of
+        first :: "" :: ((third :: _) as rest) ->
+            if String.startsWith "@docs " first && String.startsWith "@docs " third then
+                withoutEmptyDocsLines (first :: kept) rest
+
+            else
+                withoutEmptyDocsLines ("" :: first :: kept) rest
+
+        first :: rest ->
+            withoutEmptyDocsLines (first :: kept) rest
+
+        [] ->
+            List.reverse kept
 
 
 {-| Each name that an import exposes, as elm-codegen writes it, with the alias

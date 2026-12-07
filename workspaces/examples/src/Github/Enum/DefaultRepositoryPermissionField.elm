@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.DefaultRepositoryPermissionField exposing (DefaultRepositoryPermissionField(..), list, decoder, toString, fromString)
+module Github.Enum.DefaultRepositoryPermissionField exposing
+    ( DefaultRepositoryPermissionField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs DefaultRepositoryPermissionField, list, decoder, toString, fromString
+@docs DefaultRepositoryPermissionField, list
+@docs decoder, toString, fromString
 
 -}
 

@@ -2,11 +2,24 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Closable exposing (Fragments, fragments, maybeFragments, closed, closedAt)
+module Github.Interface.Closable exposing
+    ( Fragments, fragments, maybeFragments
+    , closed
+    , closedAt
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Closable`.
 
-@docs Fragments, fragments, maybeFragments, closed, closedAt
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs closed
+@docs closedAt
 
 -}
 

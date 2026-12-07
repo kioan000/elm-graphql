@@ -2,11 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Assignable exposing (Fragments, fragments, maybeFragments, AssigneesOptionalArguments, assignees)
+module Github.Interface.Assignable exposing
+    ( Fragments, fragments, maybeFragments
+    , assignees, AssigneesOptionalArguments
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Assignable`.
 
-@docs Fragments, fragments, maybeFragments, AssigneesOptionalArguments, assignees
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs assignees, AssigneesOptionalArguments
 
 -}
 
@@ -47,14 +58,6 @@ maybeFragments =
         Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     , onPullRequest =
         Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    }
-
-
-type alias AssigneesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
     }
 
 
@@ -99,3 +102,11 @@ assignees fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias AssigneesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }

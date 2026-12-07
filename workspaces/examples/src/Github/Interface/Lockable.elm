@@ -2,11 +2,24 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Lockable exposing (Fragments, fragments, maybeFragments, activeLockReason, locked)
+module Github.Interface.Lockable exposing
+    ( Fragments, fragments, maybeFragments
+    , activeLockReason
+    , locked
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Lockable`.
 
-@docs Fragments, fragments, maybeFragments, activeLockReason, locked
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs activeLockReason
+@docs locked
 
 -}
 

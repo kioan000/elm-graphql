@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Object.Human exposing (name, numberOfHearts, ogTerrain)
+module EdgeCases.Object.Human exposing
+    ( name
+    , numberOfHearts
+    , ogTerrain
+    )
 
-{-|
+{-| The fields of the object `Human`.
 
-@docs name, numberOfHearts, ogTerrain
+@docs name
+@docs numberOfHearts
+@docs ogTerrain
 
 -}
 

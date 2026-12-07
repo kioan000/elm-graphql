@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TeamRepositoryEdge exposing (cursor, node, permission)
+module Github.Object.TeamRepositoryEdge exposing
+    ( cursor
+    , node
+    , permission
+    )
 
-{-|
+{-| The fields of the object `TeamRepositoryEdge`.
 
-@docs cursor, node, permission
+@docs cursor
+@docs node
+@docs permission
 
 -}
 

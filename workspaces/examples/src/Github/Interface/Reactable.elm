@@ -3,14 +3,29 @@
 
 
 module Github.Interface.Reactable exposing
-    ( Fragments, fragments, maybeFragments, databaseId, id, reactionGroups
-    , ReactionsOptionalArguments, reactions, viewerCanReact
+    ( Fragments, fragments, maybeFragments
+    , databaseId
+    , id
+    , reactionGroups
+    , reactions, ReactionsOptionalArguments
+    , viewerCanReact
     )
 
-{-|
+{-| The fragments and the fields of the interface `Reactable`.
 
-@docs Fragments, fragments, maybeFragments, databaseId, id, reactionGroups
-@docs ReactionsOptionalArguments, reactions, viewerCanReact
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs databaseId
+@docs id
+@docs reactionGroups
+@docs reactions, ReactionsOptionalArguments
+@docs viewerCanReact
 
 -}
 
@@ -110,18 +125,6 @@ reactionGroups object____ =
         (\decoder -> decoder |> Decode.list |> Decode.nullable)
 
 
-type alias ReactionsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , content :
-        OptionalArgument Github.Enum.ReactionContent.ReactionContent
-    , orderBy :
-        OptionalArgument Github.InputObject.ReactionOrder
-    }
-
-
 {-| A list of Reactions left on the Issue.
 
   - first - Returns the first _n_ elements from the list.
@@ -175,6 +178,18 @@ reactions fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias ReactionsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , content :
+        OptionalArgument Github.Enum.ReactionContent.ReactionContent
+    , orderBy :
+        OptionalArgument Github.InputObject.ReactionOrder
+    }
 
 
 {-| Can user react to this subject

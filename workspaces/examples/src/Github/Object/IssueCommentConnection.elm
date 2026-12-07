@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.IssueCommentConnection exposing (edges, nodes, pageInfo, totalCount)
+module Github.Object.IssueCommentConnection exposing
+    ( edges
+    , nodes
+    , pageInfo
+    , totalCount
+    )
 
-{-|
+{-| The fields of the object `IssueCommentConnection`.
 
-@docs edges, nodes, pageInfo, totalCount
+@docs edges
+@docs nodes
+@docs pageInfo
+@docs totalCount
 
 -}
 

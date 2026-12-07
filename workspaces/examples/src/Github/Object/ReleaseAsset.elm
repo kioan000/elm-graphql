@@ -3,14 +3,32 @@
 
 
 module Github.Object.ReleaseAsset exposing
-    ( contentType, createdAt, downloadCount, downloadUrl, id, name
-    , release, size, updatedAt, uploadedBy, url
+    ( contentType
+    , createdAt
+    , downloadCount
+    , downloadUrl
+    , id
+    , name
+    , release
+    , size
+    , updatedAt
+    , uploadedBy
+    , url
     )
 
-{-|
+{-| The fields of the object `ReleaseAsset`.
 
-@docs contentType, createdAt, downloadCount, downloadUrl, id, name
-@docs release, size, updatedAt, uploadedBy, url
+@docs contentType
+@docs createdAt
+@docs downloadCount
+@docs downloadUrl
+@docs id
+@docs name
+@docs release
+@docs size
+@docs updatedAt
+@docs uploadedBy
+@docs url
 
 -}
 

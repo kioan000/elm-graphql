@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.IssueTimelineItemEdge exposing (cursor, node)
+module Github.Object.IssueTimelineItemEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `IssueTimelineItemEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ProtectedBranchEdge exposing (cursor, node)
+module Github.Object.ProtectedBranchEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `ProtectedBranchEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

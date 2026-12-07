@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.SearchResultItemEdge exposing (cursor, node, textMatches)
+module Github.Object.SearchResultItemEdge exposing
+    ( cursor
+    , node
+    , textMatches
+    )
 
-{-|
+{-| The fields of the object `SearchResultItemEdge`.
 
-@docs cursor, node, textMatches
+@docs cursor
+@docs node
+@docs textMatches
 
 -}
 

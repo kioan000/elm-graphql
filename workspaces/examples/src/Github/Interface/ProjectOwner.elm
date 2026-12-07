@@ -3,14 +3,31 @@
 
 
 module Github.Interface.ProjectOwner exposing
-    ( Fragments, fragments, maybeFragments, id, ProjectRequiredArguments, project
-    , ProjectsOptionalArguments, projects, projectsResourcePath, projectsUrl, viewerCanCreateProjects
+    ( Fragments, fragments, maybeFragments
+    , id
+    , project, ProjectRequiredArguments
+    , projects, ProjectsOptionalArguments
+    , projectsResourcePath
+    , projectsUrl
+    , viewerCanCreateProjects
     )
 
-{-|
+{-| The fragments and the fields of the interface `ProjectOwner`.
 
-@docs Fragments, fragments, maybeFragments, id, ProjectRequiredArguments, project
-@docs ProjectsOptionalArguments, projects, projectsResourcePath, projectsUrl, viewerCanCreateProjects
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs id
+@docs project, ProjectRequiredArguments
+@docs projects, ProjectsOptionalArguments
+@docs projectsResourcePath
+@docs projectsUrl
+@docs viewerCanCreateProjects
 
 -}
 
@@ -69,10 +86,6 @@ id =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
-type alias ProjectRequiredArguments =
-    { number : Int }
-
-
 {-| Find project by number.
 
   - number - The project number to find.
@@ -90,17 +103,8 @@ project requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ProjectsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.ProjectOrder
-    , search : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.ProjectState.ProjectState)
-    }
+type alias ProjectRequiredArguments =
+    { number : Int }
 
 
 {-| A list of projects under the owner.
@@ -162,6 +166,19 @@ projects fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias ProjectsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.ProjectOrder
+    , search : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.ProjectState.ProjectState)
+    }
 
 
 {-| The HTTP path listing owners projects

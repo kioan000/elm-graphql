@@ -3,14 +3,27 @@
 
 
 module Github.Interface.Actor exposing
-    ( Fragments, fragments, maybeFragments, AvatarUrlOptionalArguments, avatarUrl, login
-    , resourcePath, url
+    ( Fragments, fragments, maybeFragments
+    , avatarUrl, AvatarUrlOptionalArguments
+    , login
+    , resourcePath
+    , url
     )
 
-{-|
+{-| The fragments and the fields of the interface `Actor`.
 
-@docs Fragments, fragments, maybeFragments, AvatarUrlOptionalArguments, avatarUrl, login
-@docs resourcePath, url
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs avatarUrl, AvatarUrlOptionalArguments
+@docs login
+@docs resourcePath
+@docs url
 
 -}
 
@@ -61,10 +74,6 @@ maybeFragments =
     }
 
 
-type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
-
-
 {-| A URL pointing to the actor's public avatar.
 
   - size - The size of the resulting square image.
@@ -87,6 +96,10 @@ avatarUrl fillInOptionals____ =
         "avatarUrl"
         optionalArgs____
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+
+
+type alias AvatarUrlOptionalArguments =
+    { size : OptionalArgument Int }
 
 
 {-| The username of the actor.

@@ -3,6 +3,8 @@
 module GithubNoFormat.Union.ProjectCardItem exposing ( Fragments, fragments, maybeFragments )
 
 {-|
+The fragments of the union `ProjectCardItem`.
+
 @docs Fragments, fragments, maybeFragments
 -}
 

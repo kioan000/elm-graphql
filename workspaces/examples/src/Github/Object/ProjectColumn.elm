@@ -3,14 +3,28 @@
 
 
 module Github.Object.ProjectColumn exposing
-    ( CardsOptionalArguments, cards, createdAt, databaseId, id, name
-    , project, resourcePath, updatedAt, url
+    ( cards, CardsOptionalArguments
+    , createdAt
+    , databaseId
+    , id
+    , name
+    , project
+    , resourcePath
+    , updatedAt
+    , url
     )
 
-{-|
+{-| The fields of the object `ProjectColumn`.
 
-@docs CardsOptionalArguments, cards, createdAt, databaseId, id, name
-@docs project, resourcePath, updatedAt, url
+@docs cards, CardsOptionalArguments
+@docs createdAt
+@docs databaseId
+@docs id
+@docs name
+@docs project
+@docs resourcePath
+@docs updatedAt
+@docs url
 
 -}
 
@@ -23,14 +37,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias CardsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| List of cards in the column
@@ -74,6 +80,14 @@ cards fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias CardsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies the date and time when the object was created.

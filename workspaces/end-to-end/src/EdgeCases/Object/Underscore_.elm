@@ -4,7 +4,7 @@
 
 module EdgeCases.Object.Underscore_ exposing (underscore2d_)
 
-{-|
+{-| The fields of the object `Underscore_`.
 
 @docs underscore2d_
 

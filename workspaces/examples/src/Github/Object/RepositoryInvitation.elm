@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RepositoryInvitation exposing (id, invitee, inviter, permission, repository)
+module Github.Object.RepositoryInvitation exposing
+    ( id
+    , invitee
+    , inviter
+    , permission
+    , repository
+    )
 
-{-|
+{-| The fields of the object `RepositoryInvitation`.
 
-@docs id, invitee, inviter, permission, repository
+@docs id
+@docs invitee
+@docs inviter
+@docs permission
+@docs repository
 
 -}
 

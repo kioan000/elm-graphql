@@ -3,14 +3,28 @@
 
 
 module Github.Object.ReferencedEvent exposing
-    ( actor, commit, commitRepository, createdAt, id, isCrossReference
-    , isCrossRepository, isDirectReference, subject
+    ( actor
+    , commit
+    , commitRepository
+    , createdAt
+    , id
+    , isCrossReference
+    , isCrossRepository
+    , isDirectReference
+    , subject
     )
 
-{-|
+{-| The fields of the object `ReferencedEvent`.
 
-@docs actor, commit, commitRepository, createdAt, id, isCrossReference
-@docs isCrossRepository, isDirectReference, subject
+@docs actor
+@docs commit
+@docs commitRepository
+@docs createdAt
+@docs id
+@docs isCrossReference
+@docs isCrossRepository
+@docs isDirectReference
+@docs subject
 
 -}
 

@@ -3,14 +3,30 @@
 
 
 module Github.Object.CrossReferencedEvent exposing
-    ( actor, createdAt, id, isCrossRepository, referencedAt, resourcePath
-    , source, target, url, willCloseTarget
+    ( actor
+    , createdAt
+    , id
+    , isCrossRepository
+    , referencedAt
+    , resourcePath
+    , source
+    , target
+    , url
+    , willCloseTarget
     )
 
-{-|
+{-| The fields of the object `CrossReferencedEvent`.
 
-@docs actor, createdAt, id, isCrossRepository, referencedAt, resourcePath
-@docs source, target, url, willCloseTarget
+@docs actor
+@docs createdAt
+@docs id
+@docs isCrossRepository
+@docs referencedAt
+@docs resourcePath
+@docs source
+@docs target
+@docs url
+@docs willCloseTarget
 
 -}
 

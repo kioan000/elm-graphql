@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.LockLockablePayload exposing (clientMutationId, lockedRecord)
+module Github.Object.LockLockablePayload exposing
+    ( clientMutationId
+    , lockedRecord
+    )
 
-{-|
+{-| The fields of the object `LockLockablePayload`.
 
-@docs clientMutationId, lockedRecord
+@docs clientMutationId
+@docs lockedRecord
 
 -}
 

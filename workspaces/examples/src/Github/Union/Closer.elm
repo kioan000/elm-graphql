@@ -4,7 +4,7 @@
 
 module Github.Union.Closer exposing (Fragments, fragments, maybeFragments)
 
-{-|
+{-| The fragments of the union `Closer`.
 
 @docs Fragments, fragments, maybeFragments
 

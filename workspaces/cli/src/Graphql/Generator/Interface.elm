@@ -5,6 +5,7 @@ it, then the declarations of each of its fields, as for an object.
 -}
 
 import Dict
+import Elm
 import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.Field as Field
 import Graphql.Generator.Fragments as Fragments exposing (Fragment)
@@ -21,7 +22,10 @@ generate context name moduleName fields =
         scope =
             GeneratedModule.scopeType (GeneratedModule.interface context (ClassCaseName.build name))
     in
-    (context.interfaces
+    [ [ Elm.docs ("The fragments and the fields of the interface `" ++ ClassCaseName.normalized (ClassCaseName.build name) ++ "`.")
+      , Elm.docs "# Fragments"
+      ]
+    , context.interfaces
         |> Dict.get name
         |> Maybe.withDefault []
         |> List.filterMap (fragment context)
@@ -29,8 +33,13 @@ generate context name moduleName fields =
             { documentation = "Build an exhaustive selection of type-specific fragments."
             , scope = scope
             }
-    )
-        ++ List.concatMap (Field.forObject context scope) fields
+    , if List.isEmpty fields then
+        []
+
+      else
+        Elm.docs "# Fields" :: List.concatMap (Field.forObject context scope) fields
+    ]
+        |> List.concat
         |> GeneratedImports.file moduleName imports
 
 

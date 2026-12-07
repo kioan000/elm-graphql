@@ -2,11 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.RepositoryNode exposing (Fragments, fragments, maybeFragments, repository)
+module Github.Interface.RepositoryNode exposing
+    ( Fragments, fragments, maybeFragments
+    , repository
+    )
 
-{-|
+{-| The fragments and the fields of the interface `RepositoryNode`.
 
-@docs Fragments, fragments, maybeFragments, repository
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs repository
 
 -}
 

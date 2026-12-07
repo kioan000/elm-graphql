@@ -4,7 +4,7 @@
 
 module Swapi.Subscription exposing (newMessage)
 
-{-|
+{-| The fields of the subscription type.
 
 @docs newMessage
 

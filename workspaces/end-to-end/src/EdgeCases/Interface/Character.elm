@@ -2,11 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Interface.Character exposing (Fragments, fragments, maybeFragments, name)
+module EdgeCases.Interface.Character exposing
+    ( Fragments, fragments, maybeFragments
+    , name
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Character`.
 
-@docs Fragments, fragments, maybeFragments, name
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs name
 
 -}
 

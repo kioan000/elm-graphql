@@ -3,13 +3,23 @@
 
 
 module Github.Object.DeployedEvent exposing
-    ( actor, createdAt, databaseId, deployment, id, pullRequest
+    ( actor
+    , createdAt
+    , databaseId
+    , deployment
+    , id
+    , pullRequest
     , ref
     )
 
-{-|
+{-| The fields of the object `DeployedEvent`.
 
-@docs actor, createdAt, databaseId, deployment, id, pullRequest
+@docs actor
+@docs createdAt
+@docs databaseId
+@docs deployment
+@docs id
+@docs pullRequest
 @docs ref
 
 -}

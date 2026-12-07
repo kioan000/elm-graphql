@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UnlockedEvent exposing (actor, createdAt, id, lockable)
+module Github.Object.UnlockedEvent exposing
+    ( actor
+    , createdAt
+    , id
+    , lockable
+    )
 
-{-|
+{-| The fields of the object `UnlockedEvent`.
 
-@docs actor, createdAt, id, lockable
+@docs actor
+@docs createdAt
+@docs id
+@docs lockable
 
 -}
 

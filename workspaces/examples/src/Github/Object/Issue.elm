@@ -3,26 +3,88 @@
 
 
 module Github.Object.Issue exposing
-    ( activeLockReason, AssigneesOptionalArguments, assignees, author, authorAssociation, body
-    , bodyHTML, bodyText, closed, closedAt, CommentsOptionalArguments, comments
-    , createdAt, createdViaEmail, databaseId, editor, id, LabelsOptionalArguments
-    , labels, lastEditedAt, locked, milestone, number, ParticipantsOptionalArguments
-    , participants, ProjectCardsOptionalArguments, projectCards, publishedAt, reactionGroups, ReactionsOptionalArguments
-    , reactions, repository, resourcePath, state, TimelineOptionalArguments, timeline
-    , title, updatedAt, url, UserContentEditsOptionalArguments, userContentEdits, viewerCanReact
-    , viewerCanSubscribe, viewerCanUpdate, viewerCannotUpdateReasons, viewerDidAuthor, viewerSubscription
+    ( activeLockReason
+    , assignees, AssigneesOptionalArguments
+    , author
+    , authorAssociation
+    , body
+    , bodyHTML
+    , bodyText
+    , closed
+    , closedAt
+    , comments, CommentsOptionalArguments
+    , createdAt
+    , createdViaEmail
+    , databaseId
+    , editor
+    , id
+    , labels, LabelsOptionalArguments
+    , lastEditedAt
+    , locked
+    , milestone
+    , number
+    , participants, ParticipantsOptionalArguments
+    , projectCards, ProjectCardsOptionalArguments
+    , publishedAt
+    , reactionGroups
+    , reactions, ReactionsOptionalArguments
+    , repository
+    , resourcePath
+    , state
+    , timeline, TimelineOptionalArguments
+    , title
+    , updatedAt
+    , url
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerCanReact
+    , viewerCanSubscribe
+    , viewerCanUpdate
+    , viewerCannotUpdateReasons
+    , viewerDidAuthor
+    , viewerSubscription
     )
 
-{-|
+{-| The fields of the object `Issue`.
 
-@docs activeLockReason, AssigneesOptionalArguments, assignees, author, authorAssociation, body
-@docs bodyHTML, bodyText, closed, closedAt, CommentsOptionalArguments, comments
-@docs createdAt, createdViaEmail, databaseId, editor, id, LabelsOptionalArguments
-@docs labels, lastEditedAt, locked, milestone, number, ParticipantsOptionalArguments
-@docs participants, ProjectCardsOptionalArguments, projectCards, publishedAt, reactionGroups, ReactionsOptionalArguments
-@docs reactions, repository, resourcePath, state, TimelineOptionalArguments, timeline
-@docs title, updatedAt, url, UserContentEditsOptionalArguments, userContentEdits, viewerCanReact
-@docs viewerCanSubscribe, viewerCanUpdate, viewerCannotUpdateReasons, viewerDidAuthor, viewerSubscription
+@docs activeLockReason
+@docs assignees, AssigneesOptionalArguments
+@docs author
+@docs authorAssociation
+@docs body
+@docs bodyHTML
+@docs bodyText
+@docs closed
+@docs closedAt
+@docs comments, CommentsOptionalArguments
+@docs createdAt
+@docs createdViaEmail
+@docs databaseId
+@docs editor
+@docs id
+@docs labels, LabelsOptionalArguments
+@docs lastEditedAt
+@docs locked
+@docs milestone
+@docs number
+@docs participants, ParticipantsOptionalArguments
+@docs projectCards, ProjectCardsOptionalArguments
+@docs publishedAt
+@docs reactionGroups
+@docs reactions, ReactionsOptionalArguments
+@docs repository
+@docs resourcePath
+@docs state
+@docs timeline, TimelineOptionalArguments
+@docs title
+@docs updatedAt
+@docs url
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerCanReact
+@docs viewerCanSubscribe
+@docs viewerCanUpdate
+@docs viewerCannotUpdateReasons
+@docs viewerDidAuthor
+@docs viewerSubscription
 
 -}
 
@@ -54,14 +116,6 @@ activeLockReason =
         "activeLockReason"
         []
         (Github.Enum.LockReason.decoder |> Decode.nullable)
-
-
-type alias AssigneesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of Users assigned to this object.
@@ -105,6 +159,14 @@ assignees fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias AssigneesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The actor who authored the comment.
@@ -176,14 +238,6 @@ closedAt =
         )
 
 
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of comments associated with the Issue.
 
   - first - Returns the first _n_ elements from the list.
@@ -225,6 +279,14 @@ comments fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias CommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies the date and time when the object was created.
@@ -279,14 +341,6 @@ id =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
-type alias LabelsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of labels associated with the object.
 
   - first - Returns the first _n_ elements from the list.
@@ -330,6 +384,14 @@ labels fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias LabelsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
+
+
 {-| The moment the editor made the last edit
 -}
 lastEditedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Issue
@@ -368,14 +430,6 @@ milestone object____ =
 number : SelectionSet Int Github.Object.Issue
 number =
     Object.selectionForField "Int" "number" [] Decode.int
-
-
-type alias ParticipantsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of Users that are participating in the Issue conversation.
@@ -421,7 +475,7 @@ participants fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias ProjectCardsOptionalArguments =
+type alias ParticipantsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
@@ -472,6 +526,14 @@ projectCards fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ProjectCardsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
+
+
 {-| Identifies when the comment was published at.
 -}
 publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Issue
@@ -496,18 +558,6 @@ reactionGroups object____ =
         []
         object____
         (\decoder -> decoder |> Decode.list |> Decode.nullable)
-
-
-type alias ReactionsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , content :
-        OptionalArgument Github.Enum.ReactionContent.ReactionContent
-    , orderBy :
-        OptionalArgument Github.InputObject.ReactionOrder
-    }
 
 
 {-| A list of Reactions left on the Issue.
@@ -565,6 +615,18 @@ reactions fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ReactionsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , content :
+        OptionalArgument Github.Enum.ReactionContent.ReactionContent
+    , orderBy :
+        OptionalArgument Github.InputObject.ReactionOrder
+    }
+
+
 {-| The repository associated with this node.
 -}
 repository :
@@ -594,16 +656,6 @@ state =
         "state"
         []
         Github.Enum.IssueState.decoder
-
-
-type alias TimelineOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , since :
-        OptionalArgument Github.ScalarCodecs.DateTime
-    }
 
 
 {-| A list of events, comments, commits, etc. associated with the issue.
@@ -658,6 +710,16 @@ timeline fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias TimelineOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , since :
+        OptionalArgument Github.ScalarCodecs.DateTime
+    }
+
+
 {-| Identifies the issue title.
 -}
 title : SelectionSet String Github.Object.Issue
@@ -686,14 +748,6 @@ url =
         "url"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
-
-
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of edits to this content.
@@ -737,6 +791,14 @@ userContentEdits fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Can user react to this subject

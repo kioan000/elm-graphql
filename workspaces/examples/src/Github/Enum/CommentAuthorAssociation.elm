@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.CommentAuthorAssociation exposing (CommentAuthorAssociation(..), list, decoder, toString, fromString)
+module Github.Enum.CommentAuthorAssociation exposing
+    ( CommentAuthorAssociation(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs CommentAuthorAssociation, list, decoder, toString, fromString
+@docs CommentAuthorAssociation, list
+@docs decoder, toString, fromString
 
 -}
 

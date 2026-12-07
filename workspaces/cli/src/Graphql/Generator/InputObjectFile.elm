@@ -78,13 +78,16 @@ declarations context inputObjects =
 
 inputObjectDeclarations : Context -> InputObject -> List Elm.Declaration
 inputObjectDeclarations context object =
-    [ [ build object ]
-    , fieldsAlias context (object.name ++ "RequiredFields") (requiredFields object)
-    , fieldsAlias context (object.name ++ "OptionalFields") (optionalFields object)
-    , inputObjectType context object
-    , [ encode context object ]
-    ]
+    [ Elm.docs ("# " ++ object.name)
+    , [ inputObjectType context object
+      , [ build object ]
+      , fieldsAlias context (object.name ++ "RequiredFields") (requiredFields object)
+      , fieldsAlias context (object.name ++ "OptionalFields") (optionalFields object)
+      , [ encode context object ]
+      ]
         |> List.concat
+        |> Elm.group
+    ]
 
 
 isNullable : Type.Field -> Bool

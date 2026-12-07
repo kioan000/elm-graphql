@@ -3,24 +3,82 @@
 
 
 module Github.Object.Commit exposing
-    ( abbreviatedOid, additions, author, authoredByCommitter, authoredDate, BlameRequiredArguments
-    , blame, changedFiles, CommentsOptionalArguments, comments, commitResourcePath, commitUrl
-    , committedDate, committedViaWeb, committer, deletions, HistoryOptionalArguments, history
-    , id, message, messageBody, messageBodyHTML, messageHeadline, messageHeadlineHTML
-    , oid, ParentsOptionalArguments, parents, pushedDate, repository, resourcePath
-    , signature, status, tarballUrl, tree, treeResourcePath, treeUrl
-    , url, viewerCanSubscribe, viewerSubscription, zipballUrl
+    ( abbreviatedOid
+    , additions
+    , author
+    , authoredByCommitter
+    , authoredDate
+    , blame, BlameRequiredArguments
+    , changedFiles
+    , comments, CommentsOptionalArguments
+    , commitResourcePath
+    , commitUrl
+    , committedDate
+    , committedViaWeb
+    , committer
+    , deletions
+    , history, HistoryOptionalArguments
+    , id
+    , message
+    , messageBody
+    , messageBodyHTML
+    , messageHeadline
+    , messageHeadlineHTML
+    , oid
+    , parents, ParentsOptionalArguments
+    , pushedDate
+    , repository
+    , resourcePath
+    , signature
+    , status
+    , tarballUrl
+    , tree
+    , treeResourcePath
+    , treeUrl
+    , url
+    , viewerCanSubscribe
+    , viewerSubscription
+    , zipballUrl
     )
 
-{-|
+{-| The fields of the object `Commit`.
 
-@docs abbreviatedOid, additions, author, authoredByCommitter, authoredDate, BlameRequiredArguments
-@docs blame, changedFiles, CommentsOptionalArguments, comments, commitResourcePath, commitUrl
-@docs committedDate, committedViaWeb, committer, deletions, HistoryOptionalArguments, history
-@docs id, message, messageBody, messageBodyHTML, messageHeadline, messageHeadlineHTML
-@docs oid, ParentsOptionalArguments, parents, pushedDate, repository, resourcePath
-@docs signature, status, tarballUrl, tree, treeResourcePath, treeUrl
-@docs url, viewerCanSubscribe, viewerSubscription, zipballUrl
+@docs abbreviatedOid
+@docs additions
+@docs author
+@docs authoredByCommitter
+@docs authoredDate
+@docs blame, BlameRequiredArguments
+@docs changedFiles
+@docs comments, CommentsOptionalArguments
+@docs commitResourcePath
+@docs commitUrl
+@docs committedDate
+@docs committedViaWeb
+@docs committer
+@docs deletions
+@docs history, HistoryOptionalArguments
+@docs id
+@docs message
+@docs messageBody
+@docs messageBodyHTML
+@docs messageHeadline
+@docs messageHeadlineHTML
+@docs oid
+@docs parents, ParentsOptionalArguments
+@docs pushedDate
+@docs repository
+@docs resourcePath
+@docs signature
+@docs status
+@docs tarballUrl
+@docs tree
+@docs treeResourcePath
+@docs treeUrl
+@docs url
+@docs viewerCanSubscribe
+@docs viewerSubscription
+@docs zipballUrl
 
 -}
 
@@ -83,10 +141,6 @@ authoredDate =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-type alias BlameRequiredArguments =
-    { path : String }
-
-
 {-| Fetches `git blame` information.
 
   - path - The file whose Git blame information you want.
@@ -104,19 +158,15 @@ blame requiredArgs____ object____ =
         Basics.identity
 
 
+type alias BlameRequiredArguments =
+    { path : String }
+
+
 {-| The number of changed files in this commit.
 -}
 changedFiles : SelectionSet Int Github.Object.Commit
 changedFiles =
     Object.selectionForField "Int" "changedFiles" [] Decode.int
-
-
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| Comments made on the commit.
@@ -160,6 +210,14 @@ comments fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias CommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The HTTP path for this Git object
@@ -220,21 +278,6 @@ committer object____ =
 deletions : SelectionSet Int Github.Object.Commit
 deletions =
     Object.selectionForField "Int" "deletions" [] Decode.int
-
-
-type alias HistoryOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , path : OptionalArgument String
-    , author :
-        OptionalArgument Github.InputObject.CommitAuthor
-    , since :
-        OptionalArgument Github.ScalarCodecs.GitTimestamp
-    , until :
-        OptionalArgument Github.ScalarCodecs.GitTimestamp
-    }
 
 
 {-| The linear commit history starting from (and including) this commit, in the same order as `git log`.
@@ -307,6 +350,21 @@ history fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias HistoryOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , path : OptionalArgument String
+    , author :
+        OptionalArgument Github.InputObject.CommitAuthor
+    , since :
+        OptionalArgument Github.ScalarCodecs.GitTimestamp
+    , until :
+        OptionalArgument Github.ScalarCodecs.GitTimestamp
+    }
+
+
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.Commit
 id =
     Object.selectionForField
@@ -370,14 +428,6 @@ oid =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitObjectID.decoder
 
 
-type alias ParentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| The parents of a commit.
 
   - first - Returns the first _n_ elements from the list.
@@ -419,6 +469,14 @@ parents fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias ParentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The datetime when this commit was pushed.

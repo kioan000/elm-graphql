@@ -3,14 +3,34 @@
 
 
 module Github.Object.ReviewDismissedEvent exposing
-    ( actor, createdAt, databaseId, id, message, messageHtml
-    , previousReviewState, pullRequest, pullRequestCommit, resourcePath, review, url
+    ( actor
+    , createdAt
+    , databaseId
+    , id
+    , message
+    , messageHtml
+    , previousReviewState
+    , pullRequest
+    , pullRequestCommit
+    , resourcePath
+    , review
+    , url
     )
 
-{-|
+{-| The fields of the object `ReviewDismissedEvent`.
 
-@docs actor, createdAt, databaseId, id, message, messageHtml
-@docs previousReviewState, pullRequest, pullRequestCommit, resourcePath, review, url
+@docs actor
+@docs createdAt
+@docs databaseId
+@docs id
+@docs message
+@docs messageHtml
+@docs previousReviewState
+@docs pullRequest
+@docs pullRequestCommit
+@docs resourcePath
+@docs review
+@docs url
 
 -}
 

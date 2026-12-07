@@ -2,16 +2,28 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.InputObject exposing (buildShapeInput, ShapeInputOptionalFields, ShapeInput, encodeShapeInput)
+module EdgeCases.InputObject exposing (ShapeInput, buildShapeInput, ShapeInputOptionalFields, encodeShapeInput)
 
 {-|
 
-@docs buildShapeInput, ShapeInputOptionalFields, ShapeInput, encodeShapeInput
+
+# ShapeInput
+
+@docs ShapeInput, buildShapeInput, ShapeInputOptionalFields, encodeShapeInput
 
 -}
 
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
+
+
+{-| Type for the ShapeInput input object.
+-}
+type alias ShapeInput =
+    { kind : OptionalArgument String
+    , geometry :
+        OptionalArgument (List (Maybe (List (Maybe Float))))
+    }
 
 
 buildShapeInput : (ShapeInputOptionalFields -> ShapeInputOptionalFields) -> ShapeInput
@@ -27,15 +39,6 @@ buildShapeInput fillOptionals____ =
 
 
 type alias ShapeInputOptionalFields =
-    { kind : OptionalArgument String
-    , geometry :
-        OptionalArgument (List (Maybe (List (Maybe Float))))
-    }
-
-
-{-| Type for the ShapeInput input object.
--}
-type alias ShapeInput =
     { kind : OptionalArgument String
     , geometry :
         OptionalArgument (List (Maybe (List (Maybe Float))))

@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Object.ChatMessage exposing (character, phrase)
+module Swapi.Object.ChatMessage exposing
+    ( character
+    , phrase
+    )
 
-{-|
+{-| The fields of the object `ChatMessage`.
 
-@docs character, phrase
+@docs character
+@docs phrase
 
 -}
 

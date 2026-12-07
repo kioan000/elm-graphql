@@ -3,6 +3,8 @@
 module GithubNoFormat.Union.ReviewDismissalAllowanceActor exposing ( Fragments, fragments, maybeFragments )
 
 {-|
+The fragments of the union `ReviewDismissalAllowanceActor`.
+
 @docs Fragments, fragments, maybeFragments
 -}
 

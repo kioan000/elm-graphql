@@ -3,14 +3,30 @@
 
 
 module Github.Object.Blob exposing
-    ( abbreviatedOid, byteSize, commitResourcePath, commitUrl, id, isBinary
-    , isTruncated, oid, repository, text
+    ( abbreviatedOid
+    , byteSize
+    , commitResourcePath
+    , commitUrl
+    , id
+    , isBinary
+    , isTruncated
+    , oid
+    , repository
+    , text
     )
 
-{-|
+{-| The fields of the object `Blob`.
 
-@docs abbreviatedOid, byteSize, commitResourcePath, commitUrl, id, isBinary
-@docs isTruncated, oid, repository, text
+@docs abbreviatedOid
+@docs byteSize
+@docs commitResourcePath
+@docs commitUrl
+@docs id
+@docs isBinary
+@docs isTruncated
+@docs oid
+@docs repository
+@docs text
 
 -}
 

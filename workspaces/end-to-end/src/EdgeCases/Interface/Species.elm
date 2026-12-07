@@ -2,11 +2,24 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Interface.Species exposing (Fragments, fragments, maybeFragments, name, numberOfHearts)
+module EdgeCases.Interface.Species exposing
+    ( Fragments, fragments, maybeFragments
+    , name
+    , numberOfHearts
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Species`.
 
-@docs Fragments, fragments, maybeFragments, name, numberOfHearts
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs name
+@docs numberOfHearts
 
 -}
 

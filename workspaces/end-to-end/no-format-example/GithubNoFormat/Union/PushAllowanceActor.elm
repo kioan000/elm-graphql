@@ -3,6 +3,8 @@
 module GithubNoFormat.Union.PushAllowanceActor exposing ( Fragments, fragments, maybeFragments )
 
 {-|
+The fragments of the union `PushAllowanceActor`.
+
 @docs Fragments, fragments, maybeFragments
 -}
 

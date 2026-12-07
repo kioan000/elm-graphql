@@ -3,35 +3,133 @@
 
 
 module Github.Object.PullRequest exposing
-    ( activeLockReason, additions, AssigneesOptionalArguments, assignees, author, authorAssociation
-    , baseRef, baseRefName, baseRefOid, body, bodyHTML, bodyText
-    , changedFiles, closed, closedAt, CommentsOptionalArguments, comments, CommitsOptionalArguments
-    , commits, createdAt, createdViaEmail, databaseId, deletions, editor
-    , headRef, headRefName, headRefOid, headRepository, headRepositoryOwner, id
-    , isCrossRepository, LabelsOptionalArguments, labels, lastEditedAt, locked, mergeCommit
-    , mergeable, merged, mergedAt, milestone, number, ParticipantsOptionalArguments
-    , participants, potentialMergeCommit, ProjectCardsOptionalArguments, projectCards, publishedAt, reactionGroups
-    , ReactionsOptionalArguments, reactions, repository, resourcePath, revertResourcePath, revertUrl
-    , ReviewRequestsOptionalArguments, reviewRequests, ReviewsOptionalArguments, reviews, state, suggestedReviewers
-    , TimelineOptionalArguments, timeline, title, updatedAt, url, UserContentEditsOptionalArguments
-    , userContentEdits, viewerCanReact, viewerCanSubscribe, viewerCanUpdate, viewerCannotUpdateReasons, viewerDidAuthor
+    ( activeLockReason
+    , additions
+    , assignees, AssigneesOptionalArguments
+    , author
+    , authorAssociation
+    , baseRef
+    , baseRefName
+    , baseRefOid
+    , body
+    , bodyHTML
+    , bodyText
+    , changedFiles
+    , closed
+    , closedAt
+    , comments, CommentsOptionalArguments
+    , commits, CommitsOptionalArguments
+    , createdAt
+    , createdViaEmail
+    , databaseId
+    , deletions
+    , editor
+    , headRef
+    , headRefName
+    , headRefOid
+    , headRepository
+    , headRepositoryOwner
+    , id
+    , isCrossRepository
+    , labels, LabelsOptionalArguments
+    , lastEditedAt
+    , locked
+    , mergeCommit
+    , mergeable
+    , merged
+    , mergedAt
+    , milestone
+    , number
+    , participants, ParticipantsOptionalArguments
+    , potentialMergeCommit
+    , projectCards, ProjectCardsOptionalArguments
+    , publishedAt
+    , reactionGroups
+    , reactions, ReactionsOptionalArguments
+    , repository
+    , resourcePath
+    , revertResourcePath
+    , revertUrl
+    , reviewRequests, ReviewRequestsOptionalArguments
+    , reviews, ReviewsOptionalArguments
+    , state
+    , suggestedReviewers
+    , timeline, TimelineOptionalArguments
+    , title
+    , updatedAt
+    , url
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerCanReact
+    , viewerCanSubscribe
+    , viewerCanUpdate
+    , viewerCannotUpdateReasons
+    , viewerDidAuthor
     , viewerSubscription
     )
 
-{-|
+{-| The fields of the object `PullRequest`.
 
-@docs activeLockReason, additions, AssigneesOptionalArguments, assignees, author, authorAssociation
-@docs baseRef, baseRefName, baseRefOid, body, bodyHTML, bodyText
-@docs changedFiles, closed, closedAt, CommentsOptionalArguments, comments, CommitsOptionalArguments
-@docs commits, createdAt, createdViaEmail, databaseId, deletions, editor
-@docs headRef, headRefName, headRefOid, headRepository, headRepositoryOwner, id
-@docs isCrossRepository, LabelsOptionalArguments, labels, lastEditedAt, locked, mergeCommit
-@docs mergeable, merged, mergedAt, milestone, number, ParticipantsOptionalArguments
-@docs participants, potentialMergeCommit, ProjectCardsOptionalArguments, projectCards, publishedAt, reactionGroups
-@docs ReactionsOptionalArguments, reactions, repository, resourcePath, revertResourcePath, revertUrl
-@docs ReviewRequestsOptionalArguments, reviewRequests, ReviewsOptionalArguments, reviews, state, suggestedReviewers
-@docs TimelineOptionalArguments, timeline, title, updatedAt, url, UserContentEditsOptionalArguments
-@docs userContentEdits, viewerCanReact, viewerCanSubscribe, viewerCanUpdate, viewerCannotUpdateReasons, viewerDidAuthor
+@docs activeLockReason
+@docs additions
+@docs assignees, AssigneesOptionalArguments
+@docs author
+@docs authorAssociation
+@docs baseRef
+@docs baseRefName
+@docs baseRefOid
+@docs body
+@docs bodyHTML
+@docs bodyText
+@docs changedFiles
+@docs closed
+@docs closedAt
+@docs comments, CommentsOptionalArguments
+@docs commits, CommitsOptionalArguments
+@docs createdAt
+@docs createdViaEmail
+@docs databaseId
+@docs deletions
+@docs editor
+@docs headRef
+@docs headRefName
+@docs headRefOid
+@docs headRepository
+@docs headRepositoryOwner
+@docs id
+@docs isCrossRepository
+@docs labels, LabelsOptionalArguments
+@docs lastEditedAt
+@docs locked
+@docs mergeCommit
+@docs mergeable
+@docs merged
+@docs mergedAt
+@docs milestone
+@docs number
+@docs participants, ParticipantsOptionalArguments
+@docs potentialMergeCommit
+@docs projectCards, ProjectCardsOptionalArguments
+@docs publishedAt
+@docs reactionGroups
+@docs reactions, ReactionsOptionalArguments
+@docs repository
+@docs resourcePath
+@docs revertResourcePath
+@docs revertUrl
+@docs reviewRequests, ReviewRequestsOptionalArguments
+@docs reviews, ReviewsOptionalArguments
+@docs state
+@docs suggestedReviewers
+@docs timeline, TimelineOptionalArguments
+@docs title
+@docs updatedAt
+@docs url
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerCanReact
+@docs viewerCanSubscribe
+@docs viewerCanUpdate
+@docs viewerCannotUpdateReasons
+@docs viewerDidAuthor
 @docs viewerSubscription
 
 -}
@@ -75,14 +173,6 @@ additions =
     Object.selectionForField "Int" "additions" [] Decode.int
 
 
-type alias AssigneesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of Users assigned to this object.
 
   - first - Returns the first _n_ elements from the list.
@@ -124,6 +214,14 @@ assignees fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias AssigneesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The actor who authored the comment.
@@ -233,14 +331,6 @@ closedAt =
         )
 
 
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of comments associated with the pull request.
 
   - first - Returns the first _n_ elements from the list.
@@ -284,7 +374,7 @@ comments fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias CommitsOptionalArguments =
+type alias CommentsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
@@ -333,6 +423,14 @@ commits fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias CommitsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies the date and time when the object was created.
@@ -458,14 +556,6 @@ isCrossRepository =
     Object.selectionForField "Bool" "isCrossRepository" [] Decode.bool
 
 
-type alias LabelsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of labels associated with the object.
 
   - first - Returns the first _n_ elements from the list.
@@ -507,6 +597,14 @@ labels fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias LabelsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The moment the editor made the last edit
@@ -593,14 +691,6 @@ number =
     Object.selectionForField "Int" "number" [] Decode.int
 
 
-type alias ParticipantsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of Users that are participating in the Pull Request conversation.
 
   - first - Returns the first _n_ elements from the list.
@@ -644,6 +734,14 @@ participants fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ParticipantsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
+
+
 {-| The commit that GitHub automatically generated to test if this pull request could be merged. This field will not return a value if the pull request is merged, or if the test merge commit is still being generated. See the `mergeable` field for more details on the mergeability of the pull request.
 -}
 potentialMergeCommit :
@@ -655,14 +753,6 @@ potentialMergeCommit object____ =
         []
         object____
         (\decoder -> decoder |> Decode.nullable)
-
-
-type alias ProjectCardsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| List of project cards associated with this pull request.
@@ -708,6 +798,14 @@ projectCards fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ProjectCardsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
+
+
 {-| Identifies when the comment was published at.
 -}
 publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
@@ -732,18 +830,6 @@ reactionGroups object____ =
         []
         object____
         (\decoder -> decoder |> Decode.list |> Decode.nullable)
-
-
-type alias ReactionsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , content :
-        OptionalArgument Github.Enum.ReactionContent.ReactionContent
-    , orderBy :
-        OptionalArgument Github.InputObject.ReactionOrder
-    }
 
 
 {-| A list of Reactions left on the Issue.
@@ -801,6 +887,18 @@ reactions fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ReactionsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , content :
+        OptionalArgument Github.Enum.ReactionContent.ReactionContent
+    , orderBy :
+        OptionalArgument Github.InputObject.ReactionOrder
+    }
+
+
 {-| The repository associated with this node.
 -}
 repository :
@@ -841,14 +939,6 @@ revertUrl =
         "revertUrl"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
-
-
-type alias ReviewRequestsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of review requests associated with the pull request.
@@ -894,14 +984,11 @@ reviewRequests fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ReviewsOptionalArguments =
+type alias ReviewRequestsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.PullRequestReviewState.PullRequestReviewState)
-    , author : OptionalArgument String
     }
 
 
@@ -962,6 +1049,17 @@ reviews fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias ReviewsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.PullRequestReviewState.PullRequestReviewState)
+    , author : OptionalArgument String
+    }
+
+
 {-| Identifies the state of the pull request.
 -}
 state : SelectionSet Github.Enum.PullRequestState.PullRequestState Github.Object.PullRequest
@@ -984,16 +1082,6 @@ suggestedReviewers object____ =
         []
         object____
         (\decoder -> decoder |> Decode.nullable |> Decode.list)
-
-
-type alias TimelineOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , since :
-        OptionalArgument Github.ScalarCodecs.DateTime
-    }
 
 
 {-| A list of events, comments, commits, etc. associated with the pull request.
@@ -1048,6 +1136,16 @@ timeline fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias TimelineOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , since :
+        OptionalArgument Github.ScalarCodecs.DateTime
+    }
+
+
 {-| Identifies the pull request title.
 -}
 title : SelectionSet String Github.Object.PullRequest
@@ -1076,14 +1174,6 @@ url =
         "url"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
-
-
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of edits to this content.
@@ -1127,6 +1217,14 @@ userContentEdits fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Can user react to this subject

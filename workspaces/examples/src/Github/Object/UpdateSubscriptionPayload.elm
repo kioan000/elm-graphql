@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UpdateSubscriptionPayload exposing (clientMutationId, subscribable)
+module Github.Object.UpdateSubscriptionPayload exposing
+    ( clientMutationId
+    , subscribable
+    )
 
-{-|
+{-| The fields of the object `UpdateSubscriptionPayload`.
 
-@docs clientMutationId, subscribable
+@docs clientMutationId
+@docs subscribable
 
 -}
 

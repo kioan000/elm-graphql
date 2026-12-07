@@ -2,11 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Deletable exposing (Fragments, fragments, maybeFragments, viewerCanDelete)
+module Github.Interface.Deletable exposing
+    ( Fragments, fragments, maybeFragments
+    , viewerCanDelete
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Deletable`.
 
-@docs Fragments, fragments, maybeFragments, viewerCanDelete
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs viewerCanDelete
 
 -}
 

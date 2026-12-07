@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PageInfo exposing (endCursor, hasNextPage, hasPreviousPage, startCursor)
+module Github.Object.PageInfo exposing
+    ( endCursor
+    , hasNextPage
+    , hasPreviousPage
+    , startCursor
+    )
 
-{-|
+{-| The fields of the object `PageInfo`.
 
-@docs endCursor, hasNextPage, hasPreviousPage, startCursor
+@docs endCursor
+@docs hasNextPage
+@docs hasPreviousPage
+@docs startCursor
 
 -}
 

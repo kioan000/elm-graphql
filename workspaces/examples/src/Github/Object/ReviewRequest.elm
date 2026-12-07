@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReviewRequest exposing (databaseId, id, pullRequest, requestedReviewer, reviewer)
+module Github.Object.ReviewRequest exposing
+    ( databaseId
+    , id
+    , pullRequest
+    , requestedReviewer
+    , reviewer
+    )
 
-{-|
+{-| The fields of the object `ReviewRequest`.
 
-@docs databaseId, id, pullRequest, requestedReviewer, reviewer
+@docs databaseId
+@docs id
+@docs pullRequest
+@docs requestedReviewer
+@docs reviewer
 
 -}
 
