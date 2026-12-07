@@ -21,8 +21,10 @@ import Elm.Syntax.Exposing exposing (Exposing(..), TopLevelExpose(..))
 import Elm.Syntax.File exposing (File)
 import Elm.Syntax.Module as Module
 import Elm.Syntax.ModuleName exposing (ModuleName)
-import Elm.Syntax.Node as Node exposing (Node)
-import Elm.Syntax.Type exposing (ValueConstructor)
+import Elm.Syntax.Node as Node exposing (Node(..))
+import Elm.Syntax.Signature exposing (Signature)
+import Elm.Syntax.Type exposing (Type, ValueConstructor)
+import Elm.Syntax.TypeAlias exposing (TypeAlias)
 import ElmApi.Print as Print exposing (CanonicalType)
 import ElmApi.Resolve as Resolve
 
@@ -110,153 +112,184 @@ exposed exposing_ name =
             WithConstructors
 
         Explicit items ->
-            List.foldl
-                (\item found ->
-                    case Node.value item of
-                        FunctionExpose exposedName ->
-                            if exposedName == name then
-                                Exposed
-
-                            else
-                                found
-
-                        TypeOrAliasExpose exposedName ->
-                            if exposedName == name then
-                                Exposed
-
-                            else
-                                found
-
-                        TypeExpose exposedType ->
-                            if exposedType.name /= name then
-                                found
-
-                            else if exposedType.open == Nothing then
-                                Exposed
-
-                            else
-                                WithConstructors
-
-                        InfixExpose _ ->
-                            found
-                )
-                Hidden
-                items
+            -- When a name is exposed twice, the last one counts.
+            items
+                |> List.filterMap (Node.value >> exposedAs name)
+                |> List.reverse
+                |> List.head
+                |> Maybe.withDefault Hidden
 
 
+{-| How one item of an `exposing` list exposes a name, if it is about that name.
+-}
+exposedAs : String -> TopLevelExpose -> Maybe Exposed
+exposedAs name item =
+    case item of
+        FunctionExpose exposedName ->
+            when (exposedName == name) Exposed
+
+        TypeOrAliasExpose exposedName ->
+            when (exposedName == name) Exposed
+
+        TypeExpose exposedType ->
+            when (exposedType.name == name) (typeExposure exposedType.open)
+
+        InfixExpose _ ->
+            Nothing
+
+
+{-| `Type(..)` exposes the constructors, `Type` alone does not.
+-}
+typeExposure : Maybe open -> Exposed
+typeExposure open =
+    case open of
+        Just _ ->
+            WithConstructors
+
+        Nothing ->
+            Exposed
+
+
+when : Bool -> a -> Maybe a
+when condition value =
+    if condition then
+        Just value
+
+    else
+        Nothing
+
+
+{-| What a module exposes of a declaration: the API lines of it, if any.
+-}
 declarationApi : Resolve.Context -> ModuleName -> Exposing -> Node Declaration -> Result String (List String)
 declarationApi context moduleName exposing_ declaration =
-    let
-        qualified : String -> String
-        qualified name =
-            String.join "." (moduleName ++ [ name ])
+    case declarationName (Node.value declaration) of
+        Nothing ->
+            Ok []
 
-        whenExposed : String -> (Exposed -> Result String (List String)) -> Result String (List String)
-        whenExposed name toLines =
+        Just name ->
+            let
+                qualified : String
+                qualified =
+                    String.join "." (moduleName ++ [ name ])
+            in
             case exposed exposing_ name of
                 Hidden ->
                     Ok []
 
                 visibility ->
-                    toLines visibility
-                        |> Result.mapError (\error -> qualified name ++ ": " ++ error)
-    in
-    case Node.value declaration of
-        FunctionDeclaration function ->
-            let
-                name : String
-                name =
-                    Node.value (Node.value function.declaration).name
-            in
-            whenExposed name
-                (\_ ->
-                    case function.signature of
-                        Nothing ->
-                            Err "it has no type annotation, so its type is not part of the text."
+                    declarationLines context qualified visibility (Node.value declaration)
+                        |> Result.mapError (\error -> qualified ++ ": " ++ error)
 
-                        Just signature ->
-                            Print.canonical context (Node.value signature).typeAnnotation
-                                |> Result.map
-                                    (\type_ ->
-                                        [ qualified name ++ " : " ++ printTypes [] [ type_ ] ]
-                                    )
-                )
+
+declarationName : Declaration -> Maybe String
+declarationName declaration =
+    case declaration of
+        FunctionDeclaration function ->
+            Just (Node.value (Node.value function.declaration).name)
 
         AliasDeclaration alias ->
-            let
-                name : String
-                name =
-                    Node.value alias.name
-            in
-            whenExposed name
-                (\_ ->
-                    Print.canonical context alias.typeAnnotation
-                        |> Result.map
-                            (\type_ ->
-                                let
-                                    ( generics, types ) =
-                                        Print.variableNames (List.map Node.value alias.generics) [ type_ ]
-                                in
-                                [ "type alias " ++ String.join " " (qualified name :: generics) ++ " = " ++ String.join "" (List.map Print.print types) ]
-                            )
-                )
+            Just (Node.value alias.name)
 
         CustomTypeDeclaration custom ->
-            let
-                name : String
-                name =
-                    Node.value custom.name
-            in
-            whenExposed name
-                (\visibility ->
-                    let
-                        constructors : Result String (List ( String, List CanonicalType ))
-                        constructors =
-                            if visibility == WithConstructors then
-                                custom.constructors
-                                    |> List.map (Node.value >> canonicalConstructor context)
-                                    |> List.foldr (Result.map2 (::)) (Ok [])
-
-                            else
-                                Ok []
-                    in
-                    Result.map
-                        (\list ->
-                            let
-                                ( generics, _ ) =
-                                    Print.variableNames (List.map Node.value custom.generics) (List.concatMap Tuple.second list)
-
-                                head : String
-                                head =
-                                    "type " ++ String.join " " (qualified name :: generics)
-                            in
-                            case list of
-                                [] ->
-                                    [ head ]
-
-                                _ ->
-                                    [ head ++ " = " ++ String.join " | " (List.map (printConstructor (List.map Node.value custom.generics)) list) ]
-                        )
-                        constructors
-                )
+            Just (Node.value custom.name)
 
         PortDeclaration signature ->
-            let
-                name : String
-                name =
-                    Node.value signature.name
-            in
-            whenExposed name
-                (\_ ->
-                    Print.canonical context signature.typeAnnotation
-                        |> Result.map (\type_ -> [ "port " ++ qualified name ++ " : " ++ printTypes [] [ type_ ] ])
-                )
+            Just (Node.value signature.name)
+
+        InfixDeclaration _ ->
+            Nothing
+
+        Destructuring _ _ ->
+            Nothing
+
+
+{-| The API lines of an exposed declaration, with its qualified name.
+-}
+declarationLines : Resolve.Context -> String -> Exposed -> Declaration -> Result String (List String)
+declarationLines context qualified visibility declaration =
+    case declaration of
+        FunctionDeclaration function ->
+            valueLines context qualified function.signature
+
+        AliasDeclaration alias ->
+            aliasLines context qualified alias
+
+        CustomTypeDeclaration custom ->
+            customTypeLines context qualified visibility custom
+
+        PortDeclaration signature ->
+            Print.canonical context signature.typeAnnotation
+                |> Result.map (\type_ -> [ "port " ++ qualified ++ " : " ++ printTypes [] [ type_ ] ])
 
         InfixDeclaration _ ->
             Ok []
 
         Destructuring _ _ ->
             Ok []
+
+
+valueLines : Resolve.Context -> String -> Maybe (Node Signature) -> Result String (List String)
+valueLines context qualified signature =
+    case signature of
+        Nothing ->
+            Err "it has no type annotation, so its type is not part of the text."
+
+        Just (Node _ { typeAnnotation }) ->
+            Print.canonical context typeAnnotation
+                |> Result.map (\type_ -> [ qualified ++ " : " ++ printTypes [] [ type_ ] ])
+
+
+aliasLines : Resolve.Context -> String -> TypeAlias -> Result String (List String)
+aliasLines context qualified alias =
+    Print.canonical context alias.typeAnnotation
+        |> Result.map
+            (\type_ ->
+                let
+                    ( generics, types ) =
+                        Print.variableNames (List.map Node.value alias.generics) [ type_ ]
+                in
+                [ "type alias " ++ String.join " " (qualified :: generics) ++ " = " ++ String.join "" (List.map Print.print types) ]
+            )
+
+
+{-| A custom type, with its constructors when the module exposes them.
+-}
+customTypeLines : Resolve.Context -> String -> Exposed -> Type -> Result String (List String)
+customTypeLines context qualified visibility custom =
+    let
+        declared : List String
+        declared =
+            List.map Node.value custom.generics
+    in
+    exposedConstructors context visibility custom
+        |> Result.map
+            (\constructors ->
+                let
+                    ( generics, _ ) =
+                        Print.variableNames declared (List.concatMap Tuple.second constructors)
+
+                    head : String
+                    head =
+                        "type " ++ String.join " " (qualified :: generics)
+                in
+                if List.isEmpty constructors then
+                    [ head ]
+
+                else
+                    [ head ++ " = " ++ String.join " | " (List.map (printConstructor declared) constructors) ]
+            )
+
+
+exposedConstructors : Resolve.Context -> Exposed -> Type -> Result String (List ( String, List CanonicalType ))
+exposedConstructors context visibility custom =
+    if visibility == WithConstructors then
+        custom.constructors
+            |> List.map (Node.value >> canonicalConstructor context)
+            |> List.foldr (Result.map2 (::)) (Ok [])
+
+    else
+        Ok []
 
 
 canonicalConstructor : Resolve.Context -> ValueConstructor -> Result String ( String, List CanonicalType )
