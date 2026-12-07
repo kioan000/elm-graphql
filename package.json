@@ -41,12 +41,12 @@
     "ts-loader": "^9",
     "typescript": "^6.0.3",
     "webpack": "^5",
-    "webpack-cli": "^7",
-    "webpack-dev-server": "^6"
+    "webpack-cli": "^7.3.1",
+    "webpack-dev-server": "^6.1.0"
   },
   "dependencies": {
     "commander": "^15.1.0",
-    "graphql": "^16.10.0"
+    "graphql": "^17.1.0"
   },
   "bin": "dist/cli.js",
   "packageManager": "yarn@4.19.0",
