@@ -1,0 +1,19 @@
+{
+  "name": "elm-api",
+  "private": true,
+  "type": "module",
+  "description": "Reads the public API of Elm modules, to check that a change to the generator keeps the API of the generated code",
+  "scripts": {
+    "test": "elm-test",
+    "typecheck": "tsc -p tsconfig.json",
+    "elm-review": "elm-review --config ../../review",
+    "format:check": "elm-format --validate src tests"
+  },
+  "devDependencies": {
+    "@elm-toolkit/cli-lib": "catalog:",
+    "@elm-toolkit/node-elm-compiler": "catalog:",
+    "elm": "catalog:",
+    "elm-test": "catalog:",
+    "typescript": "catalog:"
+  }
+}

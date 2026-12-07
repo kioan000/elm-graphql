@@ -1757,6 +1757,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"elm-api@workspace:workspaces/elm-api":
+  version: 0.0.0-use.local
+  resolution: "elm-api@workspace:workspaces/elm-api"
+  dependencies:
+    "@elm-toolkit/cli-lib": "catalog:"
+    "@elm-toolkit/node-elm-compiler": "catalog:"
+    elm: "catalog:"
+    elm-test: "catalog:"
+    typescript: "catalog:"
+  languageName: unknown
+  linkType: soft
+
 "elm-format@npm:^0.8.8":
   version: 0.8.8
   resolution: "elm-format@npm:0.8.8"

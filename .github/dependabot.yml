@@ -45,6 +45,7 @@ updates:
       - /workspaces/examples
       - /workspaces/examples/complex
       - /workspaces/end-to-end
+      - /workspaces/elm-api
     schedule:
       interval: weekly
     groups:

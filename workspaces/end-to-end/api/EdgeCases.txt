@@ -1,0 +1,28 @@
+EdgeCases.InputObject.buildShapeInput : (EdgeCases.InputObject.ShapeInputOptionalFields -> EdgeCases.InputObject.ShapeInputOptionalFields) -> EdgeCases.InputObject.ShapeInput
+EdgeCases.InputObject.encodeShapeInput : EdgeCases.InputObject.ShapeInput -> Graphql.Internal.Encode.Value
+EdgeCases.Interface.Character.fragments : EdgeCases.Interface.Character.Fragments a -> Graphql.SelectionSet.SelectionSet a EdgeCases.Interface.Character
+EdgeCases.Interface.Character.maybeFragments : EdgeCases.Interface.Character.Fragments (Maybe a)
+EdgeCases.Interface.Character.name : Graphql.SelectionSet.SelectionSet String EdgeCases.Interface.Character
+EdgeCases.Interface.Species.fragments : EdgeCases.Interface.Species.Fragments a -> Graphql.SelectionSet.SelectionSet a EdgeCases.Interface.Species
+EdgeCases.Interface.Species.maybeFragments : EdgeCases.Interface.Species.Fragments (Maybe a)
+EdgeCases.Interface.Species.name : Graphql.SelectionSet.SelectionSet String EdgeCases.Interface.Species
+EdgeCases.Interface.Species.numberOfHearts : Graphql.SelectionSet.SelectionSet Int EdgeCases.Interface.Species
+EdgeCases.Mutation.createPunchListItem : (EdgeCases.Mutation.CreatePunchListItemOptionalArguments -> EdgeCases.Mutation.CreatePunchListItemOptionalArguments) -> Graphql.SelectionSet.SelectionSet String Graphql.Operation.RootMutation
+EdgeCases.Object.Human.name : Graphql.SelectionSet.SelectionSet String EdgeCases.Object.Human
+EdgeCases.Object.Human.numberOfHearts : Graphql.SelectionSet.SelectionSet Int EdgeCases.Object.Human
+EdgeCases.Object.Human.ogTerrain : Graphql.SelectionSet.SelectionSet Bool EdgeCases.Object.Human
+EdgeCases.Query.characters : Graphql.SelectionSet.SelectionSet a EdgeCases.Interface.Character -> Graphql.SelectionSet.SelectionSet (List a) Graphql.Operation.RootQuery
+EdgeCases.Query.hello : EdgeCases.Query.HelloRequiredArguments -> Graphql.SelectionSet.SelectionSet String Graphql.Operation.RootQuery
+EdgeCases.Scalar.placeholder : String
+EdgeCases.ScalarCodecs.placeholder : String
+EdgeCases.Union.placeholder : String
+EdgeCases.VerifyScalarCodecs.placeholder : String
+type EdgeCases.Interface.Character = Character
+type EdgeCases.Interface.Species = Species
+type EdgeCases.Object.Human = Human
+type alias EdgeCases.InputObject.ShapeInput = { geometry : Graphql.OptionalArgument.OptionalArgument (List (Maybe (List (Maybe Float)))), kind : Graphql.OptionalArgument.OptionalArgument String }
+type alias EdgeCases.InputObject.ShapeInputOptionalFields = { geometry : Graphql.OptionalArgument.OptionalArgument (List (Maybe (List (Maybe Float)))), kind : Graphql.OptionalArgument.OptionalArgument String }
+type alias EdgeCases.Interface.Character.Fragments a = { onHuman : Graphql.SelectionSet.SelectionSet a EdgeCases.Object.Human, onSpecies : Graphql.SelectionSet.SelectionSet a EdgeCases.Interface.Species }
+type alias EdgeCases.Interface.Species.Fragments a = { onHuman : Graphql.SelectionSet.SelectionSet a EdgeCases.Object.Human }
+type alias EdgeCases.Mutation.CreatePunchListItemOptionalArguments = { shapes : Graphql.OptionalArgument.OptionalArgument (List (Maybe EdgeCases.InputObject.ShapeInput)) }
+type alias EdgeCases.Query.HelloRequiredArguments = { name : String }
