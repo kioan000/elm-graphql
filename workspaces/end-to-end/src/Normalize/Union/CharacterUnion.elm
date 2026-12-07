@@ -2,26 +2,25 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Union.CharacterUnion exposing (..)
+module Normalize.Union.CharacterUnion exposing (Fragments, fragments, maybeFragments)
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-|
+
+@docs Fragments, fragments, maybeFragments
+
+-}
+
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
-import Json.Decode as Decode
-import Normalize.InputObject
-import Normalize.Interface
+import Graphql.SelectionSet exposing (SelectionSet)
 import Normalize.Object
-import Normalize.Scalar
-import Normalize.ScalarCodecs
 import Normalize.Union
 
 
 type alias Fragments decodesTo =
-    { onHuman_ : SelectionSet decodesTo Normalize.Object.Human_
-    , onDroid : SelectionSet decodesTo Normalize.Object.Droid
+    { onHuman_ :
+        SelectionSet decodesTo Normalize.Object.Human_
+    , onDroid :
+        SelectionSet decodesTo Normalize.Object.Droid
     }
 
 
@@ -42,6 +41,8 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onHuman_ = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onDroid = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onHuman_ =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onDroid =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
