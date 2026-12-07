@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Reads the public API of Elm modules, to check that a change to the generator keeps the API of the generated code",
   "scripts": {
-    "test": "elm-test",
+    "test": "elm-test && node --test \"test/*.test.ts\"",
     "typecheck": "tsc -p tsconfig.json",
     "elm-review": "elm-review --config ../../review",
     "format:check": "elm-format --validate src tests"

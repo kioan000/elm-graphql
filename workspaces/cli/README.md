@@ -49,6 +49,10 @@ The command has two parts:
 ## Tests
 
 - [`tests/`](tests): the Elm tests of the generator, run by `elm-test`.
+- [`tests/Migration/`](tests/Migration): tests for the move of the generator
+  to elm-codegen. For random input, the old and the new generator must write
+  the same program, as `ElmApi.Compare` of [`../elm-api`](../elm-api) sees it.
+  The fuzzers of the input are in [`tests/GraphqlFuzz.elm`](tests/GraphqlFuzz.elm).
 - [`cli-tests/`](cli-tests): tests that run the built command from the
   outside. They check which options it accepts, the files it writes, and that it
   fails with exit code 1 on wrong arguments, naming the problem.

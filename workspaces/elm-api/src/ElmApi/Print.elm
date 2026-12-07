@@ -44,20 +44,21 @@ canonical context annotation =
 
         Typed name arguments ->
             Result.map2 Named
-                (Resolve.typeName context (Node.value name))
-                (combine (List.map (canonical context) arguments))
+                (Node.value name |> Resolve.typeName context)
+                (arguments |> List.map (canonical context) |> combine)
 
         Elm.Syntax.TypeAnnotation.Unit ->
             Ok Unit
 
         Tupled items ->
-            Result.map Tuple (combine (List.map (canonical context) items))
+            items |> List.map (canonical context) |> combine |> Result.map Tuple
 
         Elm.Syntax.TypeAnnotation.Record fields ->
             Result.map (Record Nothing) (canonicalFields context fields)
 
         GenericRecord extended fields ->
-            Result.map (Record (Just (Node.value extended))) (canonicalFields context (Node.value fields))
+            canonicalFields context (Node.value fields)
+                |> Result.map (Node.value extended |> Just |> Record)
 
         FunctionTypeAnnotation from to ->
             Result.map2 Function (canonical context from) (canonical context to)
@@ -72,7 +73,8 @@ canonicalFields context fields =
                     ( name, type_ ) =
                         Node.value field
                 in
-                Result.map (Tuple.pair (Node.value name)) (canonical context type_)
+                canonical context type_
+                    |> Result.map (Node.value name |> Tuple.pair)
             )
         |> combine
         |> Result.map (List.sortBy Tuple.first)
@@ -134,16 +136,18 @@ mapVariables f type_ =
             Variable (f name)
 
         Named name arguments ->
-            Named name (List.map (mapVariables f) arguments)
+            List.map (mapVariables f) arguments |> Named name
 
         Unit ->
             Unit
 
         Tuple items ->
-            Tuple (List.map (mapVariables f) items)
+            List.map (mapVariables f) items |> Tuple
 
         Record extended fields ->
-            Record (Maybe.map f extended) (List.map (Tuple.mapSecond (mapVariables f)) fields)
+            fields
+                |> List.map (Tuple.mapSecond (mapVariables f))
+                |> Record (Maybe.map f extended)
 
         Function from to ->
             Function (mapVariables f from) (mapVariables f to)
@@ -166,13 +170,20 @@ unique =
 -}
 letters : Int -> String
 letters index =
-    String.fromChar (Char.fromCode (Char.toCode 'a' + modBy 26 index))
-        ++ (if index < 26 then
+    let
+        letter : Char
+        letter =
+            Char.toCode 'a' + modBy 26 index |> Char.fromCode
+
+        cycle : String
+        cycle =
+            if index < 26 then
                 ""
 
             else
                 String.fromInt (index // 26)
-           )
+    in
+    String.cons letter cycle
 
 
 {-| The text of a type.
