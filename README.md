@@ -197,7 +197,8 @@ repository: elm 0.19.3, elm-format, elm-test and elm-review.
 
 | Command               | What it does                                                                                                |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `yarn test`           | Checks the TypeScript, runs the Elm tests of the package and of the generator, then `check-generated` (below) |
+| `yarn test`           | Checks the TypeScript, runs the Elm tests of the package and of the generator, `check-generated` (below), then the tests of the command |
+| `yarn test:cli`       | Builds the command and runs its tests, in [`generator/cli-tests`](generator/cli-tests)                      |
 | `yarn build`          | Builds the command into `dist/`                                                                             |
 | `yarn examples`       | Serves the examples on http://localhost:8090, with hot reloading                                            |
 | `yarn examples:build` | Builds the examples into `examples/dist/`                                                                   |
@@ -211,6 +212,11 @@ keeps it in Git, in `examples/src` and `ete_tests`.
 generates all of that code again, compiles it, and fails when it differs from
 Git. When a change to the generator changes that code on purpose, commit the new
 generated code with it.
+
+The tests of the command check its options from the outside: which ones it
+accepts, the files it writes, and that it fails with exit code 1, naming the
+problem, on wrong arguments. They do not compare the wording of `--help` or of
+the errors.
 
 The repository holds:
 

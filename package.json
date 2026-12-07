@@ -6,8 +6,9 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "typecheck": "node scripts/build.ts --versions-only && tsc -p tsconfig.json && tsc -p examples/tsconfig.json",
-    "test": "yarn typecheck && yarn test:elm && node scripts/check-generated.ts",
+    "test": "yarn typecheck && yarn test:elm && node scripts/check-generated.ts && node --test \"generator/cli-tests/*.test.ts\"",
     "test:elm": "elm-test && cd generator && elm-test",
+    "test:cli": "node scripts/build.ts && node --test \"generator/cli-tests/*.test.ts\"",
     "test:watch": "elm-test --watch",
     "format:check": "elm-format --validate src generator",
     "elm-review": "elm-review && cd generator && elm-review",
