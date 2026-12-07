@@ -1,10 +1,21 @@
-import * as glob from "glob";
-import * as fs from "fs";
+import * as fs from "node:fs";
+import * as path from "node:path";
+import { buildSchema, introspectionFromSchema } from "graphql";
 import { prependBasePath } from "./path-helpers.ts";
-import { introspectionFromSchema, buildSchema } from "graphql";
 
-export function removeGenerated(path: string): void {
-  glob.sync(path + "/**/*.elm").forEach(fs.unlinkSync);
+/** Lists the Elm files in a folder and in its subfolders. A missing folder has none. */
+function elmFilesIn(folder: string): string[] {
+  if (!fs.existsSync(folder)) {
+    return [];
+  }
+  return fs
+    .readdirSync(folder, { recursive: true, encoding: "utf8" })
+    .filter((file) => file.endsWith(".elm"))
+    .map((file) => path.join(folder, file));
+}
+
+export function removeGenerated(folder: string): void {
+  elmFilesIn(folder).forEach((file) => fs.unlinkSync(file));
 }
 
 export function isGenerated(path: string): boolean {
@@ -22,9 +33,7 @@ export function warnAndExitIfContainsNonGenerated({
   baseModule: string[];
   outputPath: string;
 }): void {
-  const files: string[] = glob.sync(
-    prependBasePath("/", baseModule, outputPath) + "/**/*.elm"
-  );
+  const files: string[] = elmFilesIn(prependBasePath("/", baseModule, outputPath));
   const nonGenerated = files.filter(file => !isGenerated(file));
 
   if (nonGenerated.length > 0) {

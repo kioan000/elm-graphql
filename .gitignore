@@ -1,11 +1,10 @@
 # Distribution
-dist/bundle.js
+dist/
 build/
 documentation.json
 docs.json
 */elm.js
 *elm-graphql-metadata.json
-generator/.elm-pages/
 
 # elm-package generated files
 elm-stuff
@@ -21,7 +20,7 @@ node_modules
 .cache
 
 # Written by scripts/build.ts
-generator/src/versions.ts
+generator/node/versions.ts
 
 # Yarn
 .yarn/*

@@ -1,178 +1,166 @@
-module Main exposing (run)
+port module Main exposing (main)
 
-import BackendTask exposing (BackendTask, allowFatal)
-import BackendTask.Custom
+{-| The elm-graphql command. It parses the command line, asks Node for the
+schema, generates the Elm modules from it, and asks Node to write them.
+
+Node does the work that Elm cannot do: reading files, fetching the schema,
+writing and formatting the generated files. The two sides talk through ports.
+`generator/node/cli.ts` starts this program and answers its requests.
+
+-}
+
 import Cli.Option as Option
-import Cli.OptionsParser as OptionsParser exposing (OptionsParser, with)
+import Cli.OptionsParser as OptionsParser exposing (with)
 import Cli.Program as Program
 import Cli.Validate
 import Dict exposing (Dict)
-import FatalError exposing (FatalError)
 import Graphql.Parser
-import Json.Decode as Decode exposing (Decoder, Value)
+import Json.Decode as Decode exposing (Decoder)
 import Json.Encode
 import ModuleName exposing (ModuleName(..))
-import Pages.Script as Script exposing (Script)
 import Result.Extra
 import String.Interpolate exposing (interpolate)
 
 
-run : Script
-run =
-    Script.withCliOptions program (run2 >> BackendTask.quiet)
+
+-- PORTS
 
 
-introspectSchemaFromUrl :
-    { graphqlUrl : String
-    , excludeDeprecated : Bool
-    , outputPath : String
-    , baseModule : List String
-    , headers : Json.Encode.Value
-    , customDecodersModule : Maybe String
-    }
-    -> BackendTask FatalError Json.Encode.Value
-introspectSchemaFromUrl options =
-    BackendTask.Custom.run "introspectSchemaFromUrl"
-        (Json.Encode.object
-            [ ( "graphqlUrl", Json.Encode.string options.graphqlUrl )
-            , ( "excludeDeprecated", Json.Encode.bool options.excludeDeprecated )
-            , ( "outputPath", Json.Encode.string options.outputPath )
-            , ( "baseModule", options.baseModule |> Json.Encode.list Json.Encode.string )
-            , ( "headers", options.headers )
-            , ( "customDecodersModule", options.customDecodersModule |> Maybe.map Json.Encode.string |> Maybe.withDefault Json.Encode.null )
-            ]
-        )
-        Decode.value
-        |> allowFatal
+{-| Prints a message of the command line parser, such as the help, and exits with code 1.
+-}
+port printAndExitFailure : String -> Cmd msg
 
 
-introspectSchemaFromFile :
-    { introspectionFilePath : String
-    , outputPath : String
-    , baseModule : List String
-    , customDecodersModule : Maybe String
-    }
-    -> BackendTask FatalError Json.Encode.Value
-introspectSchemaFromFile options =
-    BackendTask.Custom.run "introspectSchemaFromFile"
-        (Json.Encode.object
-            [ ( "introspectionFilePath", Json.Encode.string options.introspectionFilePath )
-            , ( "outputPath", Json.Encode.string options.outputPath )
-            , ( "baseModule", options.baseModule |> Json.Encode.list Json.Encode.string )
-            , ( "customDecodersModule", options.customDecodersModule |> Maybe.map Json.Encode.string |> Maybe.withDefault Json.Encode.null )
-            ]
-        )
-        Decode.value
-        |> allowFatal
+{-| Prints a message of the command line parser, such as the version, and exits with code 0.
+-}
+port printAndExitSuccess : String -> Cmd msg
 
 
-schemaFromFile :
-    { schemaFilePath : String
-    , outputPath : String
-    , baseModule : List String
-    , customDecodersModule : Maybe String
-    }
-    -> BackendTask FatalError Json.Encode.Value
-schemaFromFile options =
-    BackendTask.Custom.run "schemaFromFile"
-        (Json.Encode.object
-            [ ( "schemaFilePath", Json.Encode.string options.schemaFilePath )
-            , ( "outputPath", Json.Encode.string options.outputPath )
-            , ( "baseModule", options.baseModule |> Json.Encode.list Json.Encode.string )
-            , ( "customDecodersModule", options.customDecodersModule |> Maybe.map Json.Encode.string |> Maybe.withDefault Json.Encode.null )
-            ]
-        )
-        Decode.value
-        |> allowFatal
+{-| Prints an error with a title and exits with code 1.
+-}
+port exitWithError : { title : String, body : String } -> Cmd msg
 
 
-generatedFiles : Json.Encode.Value -> BackendTask FatalError ()
-generatedFiles json =
-    BackendTask.Custom.run "generatedFiles"
-        json
-        (Decode.succeed ())
-        |> allowFatal
+{-| Asks Node for some work. Each request is an object with a `type_`:
+
+  - `IntrospectSchemaFromUrl`, `IntrospectSchemaFromFile` and `SchemaFromFile`
+    get the introspection JSON of the schema, which comes back through `gotSchema`;
+  - `WriteGeneratedFiles` writes the generated files and formats them.
+
+-}
+port request : Json.Encode.Value -> Cmd msg
 
 
-run2 : CliOptions -> BackendTask FatalError ()
-run2 msg =
-    (case msg of
+{-| The introspection JSON of the schema, after a request for it.
+-}
+port gotSchema : (Json.Encode.Value -> msg) -> Sub msg
+
+
+
+-- PROGRAM
+
+
+type Msg
+    = GotSchema Json.Encode.Value
+
+
+main : Program.StatefulProgram () Msg CliOptions {}
+main =
+    Program.stateful
+        { printAndExitFailure = printAndExitFailure
+        , printAndExitSuccess = printAndExitSuccess
+        , init = \_ options -> ( (), request (schemaRequest options) )
+        , update = \options (GotSchema introspectionJson) () -> ( (), generate (generateOptions options) introspectionJson )
+        , subscriptions = \() -> gotSchema GotSchema
+        , config = program
+        }
+
+
+{-| The request for the schema, from the options of the command line.
+-}
+schemaRequest : CliOptions -> Json.Encode.Value
+schemaRequest cliOptions =
+    case cliOptions of
         FromUrl options ->
-            introspectSchemaFromUrl
-                { graphqlUrl = options.url
-                , excludeDeprecated = options.excludeDeprecated
-                , outputPath = options.outputPath
-                , baseModule = options.base
-                , headers = options.headers |> Json.Encode.dict identity Json.Encode.string
-                , customDecodersModule =
-                    if options.skipValidation then
-                        Nothing
-
-                    else
-                        options.scalarCodecsModule |> Maybe.map ModuleName.toString
-                }
+            Json.Encode.object
+                [ ( "type_", Json.Encode.string "IntrospectSchemaFromUrl" )
+                , ( "graphqlUrl", Json.Encode.string options.url )
+                , ( "excludeDeprecated", Json.Encode.bool options.excludeDeprecated )
+                , ( "outputPath", Json.Encode.string options.outputPath )
+                , ( "baseModule", Json.Encode.list Json.Encode.string options.base )
+                , ( "headers", Json.Encode.dict identity Json.Encode.string options.headers )
+                , ( "customDecodersModule", encodeCustomDecodersModule options )
+                ]
 
         FromIntrospectionFile options ->
-            introspectSchemaFromFile
-                { introspectionFilePath = options.file
-                , outputPath = options.outputPath
-                , baseModule = options.base
-                , customDecodersModule =
-                    if options.skipValidation then
-                        Nothing
-
-                    else
-                        options.scalarCodecsModule |> Maybe.map ModuleName.toString
-                }
+            Json.Encode.object
+                [ ( "type_", Json.Encode.string "IntrospectSchemaFromFile" )
+                , ( "introspectionFilePath", Json.Encode.string options.file )
+                , ( "outputPath", Json.Encode.string options.outputPath )
+                , ( "baseModule", Json.Encode.list Json.Encode.string options.base )
+                , ( "customDecodersModule", encodeCustomDecodersModule options )
+                ]
 
         FromSchemaFile options ->
-            schemaFromFile
-                { schemaFilePath = options.file
-                , outputPath = options.outputPath
-                , baseModule = options.base
-                , customDecodersModule =
-                    if options.skipValidation then
-                        Nothing
-
-                    else
-                        options.scalarCodecsModule |> Maybe.map ModuleName.toString
-                }
-    )
-        |> BackendTask.andThen
-            (\introspectionJson ->
-                let
-                    record : { apiSubmodule : List String, scalarCodecsModule : Maybe ModuleName, skipElmFormat : Bool, outputPath : String }
-                    record =
-                        case msg of
-                            FromUrl options ->
-                                { apiSubmodule = options.base
-                                , scalarCodecsModule = options.scalarCodecsModule
-                                , skipElmFormat = options.skipElmFormat
-                                , outputPath = options.outputPath
-                                }
-
-                            FromIntrospectionFile options ->
-                                { apiSubmodule = options.base
-                                , scalarCodecsModule = options.scalarCodecsModule
-                                , skipElmFormat = options.skipElmFormat
-                                , outputPath = options.outputPath
-                                }
-
-                            FromSchemaFile options ->
-                                { apiSubmodule = options.base
-                                , scalarCodecsModule = options.scalarCodecsModule
-                                , skipElmFormat = options.skipElmFormat
-                                , outputPath = options.outputPath
-                                }
-                in
-                run3
-                    record
-                    introspectionJson
-            )
+            Json.Encode.object
+                [ ( "type_", Json.Encode.string "SchemaFromFile" )
+                , ( "schemaFilePath", Json.Encode.string options.file )
+                , ( "outputPath", Json.Encode.string options.outputPath )
+                , ( "baseModule", Json.Encode.list Json.Encode.string options.base )
+                , ( "customDecodersModule", encodeCustomDecodersModule options )
+                ]
 
 
-run3 : { apiSubmodule : List String, scalarCodecsModule : Maybe ModuleName, skipElmFormat : Bool, outputPath : String } -> Json.Encode.Value -> BackendTask FatalError ()
-run3 { apiSubmodule, scalarCodecsModule, skipElmFormat, outputPath } introspectionQueryJson =
+{-| The scalar codecs module to check after the generation, unless `--skip-validation`.
+-}
+encodeCustomDecodersModule : { options | skipValidation : Bool, scalarCodecsModule : Maybe ModuleName } -> Json.Encode.Value
+encodeCustomDecodersModule options =
+    if options.skipValidation then
+        Json.Encode.null
+
+    else
+        options.scalarCodecsModule
+            |> Maybe.map (ModuleName.toString >> Json.Encode.string)
+            |> Maybe.withDefault Json.Encode.null
+
+
+type alias GenerateOptions =
+    { apiSubmodule : List String
+    , scalarCodecsModule : Maybe ModuleName
+    , skipElmFormat : Bool
+    , outputPath : String
+    }
+
+
+generateOptions : CliOptions -> GenerateOptions
+generateOptions cliOptions =
+    case cliOptions of
+        FromUrl options ->
+            { apiSubmodule = options.base
+            , scalarCodecsModule = options.scalarCodecsModule
+            , skipElmFormat = options.skipElmFormat
+            , outputPath = options.outputPath
+            }
+
+        FromIntrospectionFile options ->
+            { apiSubmodule = options.base
+            , scalarCodecsModule = options.scalarCodecsModule
+            , skipElmFormat = options.skipElmFormat
+            , outputPath = options.outputPath
+            }
+
+        FromSchemaFile options ->
+            { apiSubmodule = options.base
+            , scalarCodecsModule = options.scalarCodecsModule
+            , skipElmFormat = options.skipElmFormat
+            , outputPath = options.outputPath
+            }
+
+
+{-| Generates the modules from the introspection JSON and asks Node to write them.
+-}
+generate : GenerateOptions -> Json.Encode.Value -> Cmd msg
+generate { apiSubmodule, scalarCodecsModule, skipElmFormat, outputPath } introspectionQueryJson =
     let
         decoder : Decoder (Dict String String)
         decoder =
@@ -183,24 +171,21 @@ run3 { apiSubmodule, scalarCodecsModule, skipElmFormat, outputPath } introspecti
     in
     case Decode.decodeValue decoder introspectionQueryJson of
         Ok fields ->
-            {-
-               outputPath: string,
-               baseModule: string[],
-               customDecodersModule: string | null
-            -}
             Json.Encode.object
-                [ ( "generatedFile", Json.Encode.dict identity Json.Encode.string fields )
+                [ ( "type_", Json.Encode.string "WriteGeneratedFiles" )
+                , ( "generatedFile", Json.Encode.dict identity Json.Encode.string fields )
                 , ( "skipElmFormat", Json.Encode.bool skipElmFormat )
                 , ( "baseModule", Json.Encode.list Json.Encode.string apiSubmodule )
                 , ( "outputPath", Json.Encode.string outputPath )
                 , ( "customDecodersModule", scalarCodecsModule |> Maybe.map ModuleName.toString |> Maybe.withDefault "" |> Json.Encode.string )
                 ]
-                |> generatedFiles
+                |> request
 
         Err error ->
-            { title = "Invalid introspection schema"
-            , body =
-                """I couldn't understand the JSON for this schema. Here are some reasons this could fail:
+            exitWithError
+                { title = "Invalid introspection schema"
+                , body =
+                    """I couldn't understand the JSON for this schema. Here are some reasons this could fail:
 
 - You may have provided a part of the introspection schema that is incomplete or invalid. Be sure you got it using the correct introspection query, or consider using another option like `elm-graphql --schema-file` if you want to use SDL syntax instead of JSON.
 - Perhaps the schema is invalid (even well-established tools sometimes generate incorrect values)
@@ -209,15 +194,11 @@ run3 { apiSubmodule, scalarCodecsModule, skipElmFormat, outputPath } introspecti
 
 
             """ ++ Decode.errorToString error
-            }
-                |> printAndExitFailure
+                }
 
 
-printAndExitFailure :
-    { title : String, body : String }
-    -> BackendTask FatalError ()
-printAndExitFailure error =
-    BackendTask.fail (FatalError.build error)
+
+-- COMMAND LINE
 
 
 type CliOptions

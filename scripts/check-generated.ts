@@ -13,7 +13,7 @@ import { readdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { root, run } from "./tools.ts";
 
-const generator = resolve(root, "dist/bundle.js");
+const generator = resolve(root, "dist/cli.js");
 
 /** The folders that the generator writes, compared with Git at the end. */
 const generatedFolders = [
