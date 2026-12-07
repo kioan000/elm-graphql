@@ -2,7 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Union exposing (..)
+module Github.Union exposing
+    ( Closer(..), CollectionItemContent(..), IssueOrPullRequest(..), IssueTimelineItem(..), MilestoneItem(..), ProjectCardItem(..)
+    , PullRequestTimelineItem(..), PushAllowanceActor(..), ReferencedSubject(..), RenamedTitleSubject(..), RequestedReviewer(..), ReviewDismissalAllowanceActor(..)
+    , SearchResultItem(..)
+    )
+
+{-|
+
+@docs Closer, CollectionItemContent, IssueOrPullRequest, IssueTimelineItem, MilestoneItem, ProjectCardItem
+@docs PullRequestTimelineItem, PushAllowanceActor, ReferencedSubject, RenamedTitleSubject, RequestedReviewer, ReviewDismissalAllowanceActor
+@docs SearchResultItem
+
+-}
 
 
 type Closer

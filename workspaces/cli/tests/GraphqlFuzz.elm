@@ -1,4 +1,4 @@
-module GraphqlFuzz exposing (descriptionFuzzer, enumValueFuzzer, graphqlNameFuzzer)
+module GraphqlFuzz exposing (descriptionFuzzer, enumValueFuzzer, graphqlNameFuzzer, typeDefinitionFuzzer)
 
 {-| Fuzzers of the pieces of a GraphQL schema, for the tests of the generator.
 Each one is small on purpose: few letters, short lists. A fuzzer finds more
@@ -7,7 +7,7 @@ when the same characters and names come back often.
 
 import Fuzz exposing (Fuzzer)
 import Graphql.Parser.ClassCaseName as ClassCaseName
-import Graphql.Parser.Type exposing (EnumValue)
+import Graphql.Parser.Type as Type exposing (EnumValue, TypeDefinition(..))
 
 
 {-| A GraphQL name: a first character, then up to six more.
@@ -63,3 +63,28 @@ enumValueFuzzer =
     Fuzz.map2 (\name valueDescription -> { name = ClassCaseName.build name, description = valueDescription })
         graphqlNameFuzzer
         descriptionFuzzer
+
+
+{-| A type of a schema: a name, a kind and a description. Its fields, values
+and members are empty: the fuzzers of the tests that need them add them.
+-}
+typeDefinitionFuzzer : Fuzzer TypeDefinition
+typeDefinitionFuzzer =
+    Fuzz.map3 TypeDefinition
+        (Fuzz.map ClassCaseName.build graphqlNameFuzzer)
+        definableTypeFuzzer
+        descriptionFuzzer
+
+
+{-| A kind of type, with nothing in it.
+-}
+definableTypeFuzzer : Fuzzer Type.DefinableType
+definableTypeFuzzer =
+    Fuzz.oneOfValues
+        [ Type.ScalarType
+        , Type.ObjectType [] []
+        , Type.InterfaceType [] []
+        , Type.UnionType []
+        , Type.EnumType []
+        , Type.InputObjectType []
+        ]

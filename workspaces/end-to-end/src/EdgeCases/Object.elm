@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Object exposing (..)
+module EdgeCases.Object exposing (Human(..), Underscore_(..))
+
+{-|
+
+@docs Human, Underscore_
+
+-}
 
 
 type Human

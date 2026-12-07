@@ -1,4 +1,4 @@
-module Migration exposing (expectSameProgram)
+module Migration exposing (expectSameFiles, expectSameProgram)
 
 {-| What the tests of the move to elm-codegen check: the old and the new
 generator write the same program for the same input. `ElmApi.Compare` says what
@@ -27,6 +27,41 @@ expectSameProgram old new =
 
         Err difference ->
             Expect.fail difference
+
+
+{-| Passes when the two sets of generated files are the same programs, module by
+module. Otherwise the failure lists every difference.
+-}
+expectSameFiles : List ( List String, String ) -> List ( List String, String ) -> Expectation
+expectSameFiles old new =
+    case Compare.sameFiles options (List.map Tuple.second old) (List.map Tuple.second new) ++ importDifferences old new of
+        [] ->
+            Expect.pass
+
+        differences ->
+            Expect.fail (String.join "\n\n" differences)
+
+
+{-| The differences in the imports of the files of the same module.
+-}
+importDifferences : List ( List String, String ) -> List ( List String, String ) -> List String
+importDifferences old new =
+    new
+        |> List.filterMap
+            (\( moduleName, newText ) ->
+                old
+                    |> List.filter (Tuple.first >> (==) moduleName)
+                    |> List.head
+                    |> Maybe.andThen
+                        (\( _, oldText ) ->
+                            case sameImports oldText newText of
+                                Ok () ->
+                                    Nothing
+
+                                Err difference ->
+                                    Just (String.join "." moduleName ++ ": " ++ difference)
+                        )
+            )
 
 
 {-| An import, as a line of the text writes it.
