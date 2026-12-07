@@ -2,26 +2,34 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Actor exposing (..)
+module Github.Interface.Actor exposing
+    ( Fragments, fragments, maybeFragments, AvatarUrlOptionalArguments, avatarUrl, login
+    , resourcePath, url
+    )
 
-import Github.InputObject
+{-|
+
+@docs Fragments, fragments, maybeFragments, AvatarUrlOptionalArguments, avatarUrl, login
+@docs resourcePath, url
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
     { onBot : SelectionSet decodesTo Github.Object.Bot
-    , onOrganization : SelectionSet decodesTo Github.Object.Organization
+    , onOrganization :
+        SelectionSet decodesTo Github.Object.Organization
     , onUser : SelectionSet decodesTo Github.Object.User
     }
 
@@ -44,9 +52,12 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onBot = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onOrganization = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onUser = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onBot =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onOrganization =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onUser =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -71,7 +82,11 @@ avatarUrl fillInOptionals____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForField "ScalarCodecs.Uri" "avatarUrl" optionalArgs____ (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "avatarUrl"
+        optionalArgs____
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The username of the actor.
@@ -85,11 +100,19 @@ login =
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Interface.Actor
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL for this actor.
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Interface.Actor
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

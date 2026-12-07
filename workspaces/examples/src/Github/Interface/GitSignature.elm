@@ -2,28 +2,34 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.GitSignature exposing (..)
+module Github.Interface.GitSignature exposing
+    ( Fragments, fragments, maybeFragments, email, isValid, payload
+    , signature, signer, state
+    )
+
+{-|
+
+@docs Fragments, fragments, maybeFragments, email, isValid, payload
+@docs signature, signer, state
+
+-}
 
 import Github.Enum.GitSignatureState
-import Github.InputObject
 import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
-    { onGpgSignature : SelectionSet decodesTo Github.Object.GpgSignature
-    , onSmimeSignature : SelectionSet decodesTo Github.Object.SmimeSignature
-    , onUnknownSignature : SelectionSet decodesTo Github.Object.UnknownSignature
+    { onGpgSignature :
+        SelectionSet decodesTo Github.Object.GpgSignature
+    , onSmimeSignature :
+        SelectionSet decodesTo Github.Object.SmimeSignature
+    , onUnknownSignature :
+        SelectionSet decodesTo Github.Object.UnknownSignature
     }
 
 
@@ -36,7 +42,9 @@ fragments selections____ =
     Object.exhaustiveFragmentSelection
         [ Object.buildFragment "GpgSignature" selections____.onGpgSignature
         , Object.buildFragment "SmimeSignature" selections____.onSmimeSignature
-        , Object.buildFragment "UnknownSignature" selections____.onUnknownSignature
+        , Object.buildFragment
+            "UnknownSignature"
+            selections____.onUnknownSignature
         ]
 
 
@@ -45,9 +53,12 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onGpgSignature = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onSmimeSignature = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onUnknownSignature = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onGpgSignature =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onSmimeSignature =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onUnknownSignature =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -85,11 +96,19 @@ signer :
     SelectionSet decodesTo Github.Object.User
     -> SelectionSet (Maybe decodesTo) Github.Interface.GitSignature
 signer object____ =
-    Object.selectionForCompositeField "signer" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "signer"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The state of this signature. `VALID` if signature is valid and verified by GitHub, otherwise represents reason why signature is considered invalid.
 -}
 state : SelectionSet Github.Enum.GitSignatureState.GitSignatureState Github.Interface.GitSignature
 state =
-    Object.selectionForField "Enum.GitSignatureState.GitSignatureState" "state" [] Github.Enum.GitSignatureState.decoder
+    Object.selectionForField
+        "Enum.GitSignatureState.GitSignatureState"
+        "state"
+        []
+        Github.Enum.GitSignatureState.decoder

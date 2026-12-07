@@ -2,27 +2,42 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.RepositoryInfo exposing (..)
+module Github.Interface.RepositoryInfo exposing
+    ( Fragments, fragments, maybeFragments, createdAt, description, descriptionHTML
+    , forkCount, hasIssuesEnabled, hasWikiEnabled, homepageUrl, isArchived, isFork
+    , isLocked, isMirror, isPrivate, license, licenseInfo, lockReason
+    , mirrorUrl, name, nameWithOwner, owner, pushedAt, resourcePath
+    , ShortDescriptionHTMLOptionalArguments, shortDescriptionHTML, updatedAt, url
+    )
+
+{-|
+
+@docs Fragments, fragments, maybeFragments, createdAt, description, descriptionHTML
+@docs forkCount, hasIssuesEnabled, hasWikiEnabled, homepageUrl, isArchived, isFork
+@docs isLocked, isMirror, isPrivate, license, licenseInfo, lockReason
+@docs mirrorUrl, name, nameWithOwner, owner, pushedAt, resourcePath
+@docs ShortDescriptionHTMLOptionalArguments, shortDescriptionHTML, updatedAt, url
+
+-}
 
 import Github.Enum.RepositoryLockReason
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
-    { onRepository : SelectionSet decodesTo Github.Object.Repository
-    , onRepositoryInvitationRepository : SelectionSet decodesTo Github.Object.RepositoryInvitationRepository
+    { onRepository :
+        SelectionSet decodesTo Github.Object.Repository
+    , onRepositoryInvitationRepository :
+        SelectionSet decodesTo Github.Object.RepositoryInvitationRepository
     }
 
 
@@ -34,7 +49,9 @@ fragments :
 fragments selections____ =
     Object.exhaustiveFragmentSelection
         [ Object.buildFragment "Repository" selections____.onRepository
-        , Object.buildFragment "RepositoryInvitationRepository" selections____.onRepositoryInvitationRepository
+        , Object.buildFragment
+            "RepositoryInvitationRepository"
+            selections____.onRepositoryInvitationRepository
         ]
 
 
@@ -43,8 +60,10 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onRepository = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onRepositoryInvitationRepository = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onRepository =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onRepositoryInvitationRepository =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -52,21 +71,33 @@ maybeFragments =
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Interface.RepositoryInfo
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The description of the repository.
 -}
 description : SelectionSet (Maybe String) Github.Interface.RepositoryInfo
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The description of the repository rendered to HTML.
 -}
 descriptionHTML : SelectionSet Github.ScalarCodecs.Html Github.Interface.RepositoryInfo
 descriptionHTML =
-    Object.selectionForField "ScalarCodecs.Html" "descriptionHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "descriptionHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| Returns how many forks there are of this repository in the whole network.
@@ -94,7 +125,13 @@ hasWikiEnabled =
 -}
 homepageUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Interface.RepositoryInfo
 homepageUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "homepageUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "homepageUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Indicates if the repository is unmaintained.
@@ -137,7 +174,11 @@ isPrivate =
 -}
 license : SelectionSet (Maybe String) Github.Interface.RepositoryInfo
 license =
-    Object.selectionForField "(Maybe String)" "license" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "license"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The license associated with the repository
@@ -146,21 +187,35 @@ licenseInfo :
     SelectionSet decodesTo Github.Object.License
     -> SelectionSet (Maybe decodesTo) Github.Interface.RepositoryInfo
 licenseInfo object____ =
-    Object.selectionForCompositeField "licenseInfo" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "licenseInfo"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The reason the repository has been locked.
 -}
 lockReason : SelectionSet (Maybe Github.Enum.RepositoryLockReason.RepositoryLockReason) Github.Interface.RepositoryInfo
 lockReason =
-    Object.selectionForField "(Maybe Enum.RepositoryLockReason.RepositoryLockReason)" "lockReason" [] (Github.Enum.RepositoryLockReason.decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Enum.RepositoryLockReason.RepositoryLockReason)"
+        "lockReason"
+        []
+        (Github.Enum.RepositoryLockReason.decoder |> Decode.nullable)
 
 
 {-| The repository's original mirror URL.
 -}
 mirrorUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Interface.RepositoryInfo
 mirrorUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "mirrorUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "mirrorUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The name of the repository.
@@ -190,14 +245,24 @@ owner object____ =
 -}
 pushedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Interface.RepositoryInfo
 pushedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "pushedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "pushedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The HTTP path for this repository
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Interface.RepositoryInfo
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 type alias ShortDescriptionHTMLOptionalArguments =
@@ -210,7 +275,9 @@ type alias ShortDescriptionHTMLOptionalArguments =
 
 -}
 shortDescriptionHTML :
-    (ShortDescriptionHTMLOptionalArguments -> ShortDescriptionHTMLOptionalArguments)
+    (ShortDescriptionHTMLOptionalArguments
+     -> ShortDescriptionHTMLOptionalArguments
+    )
     -> SelectionSet Github.ScalarCodecs.Html Github.Interface.RepositoryInfo
 shortDescriptionHTML fillInOptionals____ =
     let
@@ -221,7 +288,11 @@ shortDescriptionHTML fillInOptionals____ =
             [ Argument.optional "limit" filledInOptionals____.limit Encode.int ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForField "ScalarCodecs.Html" "shortDescriptionHTML" optionalArgs____ (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "shortDescriptionHTML"
+        optionalArgs____
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| Identifies the date and time when the object was last updated.
@@ -229,11 +300,19 @@ shortDescriptionHTML fillInOptionals____ =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Interface.RepositoryInfo
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The HTTP URL for this repository
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Interface.RepositoryInfo
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

@@ -2,32 +2,47 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Comment exposing (..)
+module Github.Interface.Comment exposing
+    ( Fragments, fragments, maybeFragments, author, authorAssociation, body
+    , bodyHTML, createdAt, createdViaEmail, editor, id, lastEditedAt
+    , publishedAt, updatedAt, UserContentEditsOptionalArguments, userContentEdits, viewerDidAuthor
+    )
+
+{-|
+
+@docs Fragments, fragments, maybeFragments, author, authorAssociation, body
+@docs bodyHTML, createdAt, createdViaEmail, editor, id, lastEditedAt
+@docs publishedAt, updatedAt, UserContentEditsOptionalArguments, userContentEdits, viewerDidAuthor
+
+-}
 
 import Github.Enum.CommentAuthorAssociation
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
-    { onCommitComment : SelectionSet decodesTo Github.Object.CommitComment
-    , onGistComment : SelectionSet decodesTo Github.Object.GistComment
+    { onCommitComment :
+        SelectionSet decodesTo Github.Object.CommitComment
+    , onGistComment :
+        SelectionSet decodesTo Github.Object.GistComment
     , onIssue : SelectionSet decodesTo Github.Object.Issue
-    , onIssueComment : SelectionSet decodesTo Github.Object.IssueComment
-    , onPullRequest : SelectionSet decodesTo Github.Object.PullRequest
-    , onPullRequestReview : SelectionSet decodesTo Github.Object.PullRequestReview
-    , onPullRequestReviewComment : SelectionSet decodesTo Github.Object.PullRequestReviewComment
+    , onIssueComment :
+        SelectionSet decodesTo Github.Object.IssueComment
+    , onPullRequest :
+        SelectionSet decodesTo Github.Object.PullRequest
+    , onPullRequestReview :
+        SelectionSet decodesTo Github.Object.PullRequestReview
+    , onPullRequestReviewComment :
+        SelectionSet decodesTo Github.Object.PullRequestReviewComment
     }
 
 
@@ -43,8 +58,12 @@ fragments selections____ =
         , Object.buildFragment "Issue" selections____.onIssue
         , Object.buildFragment "IssueComment" selections____.onIssueComment
         , Object.buildFragment "PullRequest" selections____.onPullRequest
-        , Object.buildFragment "PullRequestReview" selections____.onPullRequestReview
-        , Object.buildFragment "PullRequestReviewComment" selections____.onPullRequestReviewComment
+        , Object.buildFragment
+            "PullRequestReview"
+            selections____.onPullRequestReview
+        , Object.buildFragment
+            "PullRequestReviewComment"
+            selections____.onPullRequestReviewComment
         ]
 
 
@@ -53,13 +72,20 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onCommitComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onGistComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onIssue = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onIssueComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequest = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequestReview = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequestReviewComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onCommitComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onGistComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onIssue =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onIssueComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequest =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequestReview =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequestReviewComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -69,14 +95,22 @@ author :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Interface.Comment
 author object____ =
-    Object.selectionForCompositeField "author" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "author"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Author's association with the subject of the comment.
 -}
 authorAssociation : SelectionSet Github.Enum.CommentAuthorAssociation.CommentAuthorAssociation Github.Interface.Comment
 authorAssociation =
-    Object.selectionForField "Enum.CommentAuthorAssociation.CommentAuthorAssociation" "authorAssociation" [] Github.Enum.CommentAuthorAssociation.decoder
+    Object.selectionForField
+        "Enum.CommentAuthorAssociation.CommentAuthorAssociation"
+        "authorAssociation"
+        []
+        Github.Enum.CommentAuthorAssociation.decoder
 
 
 {-| The comment body as Markdown.
@@ -90,14 +124,22 @@ body =
 -}
 bodyHTML : SelectionSet Github.ScalarCodecs.Html Github.Interface.Comment
 bodyHTML =
-    Object.selectionForField "ScalarCodecs.Html" "bodyHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "bodyHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Interface.Comment
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Check if this comment was created via an email reply.
@@ -113,26 +155,46 @@ editor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Interface.Comment
 editor object____ =
-    Object.selectionForCompositeField "editor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "editor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Interface.Comment
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The moment the editor made the last edit
 -}
 lastEditedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Interface.Comment
 lastEditedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "lastEditedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "lastEditedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies when the comment was published at.
 -}
 publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Interface.Comment
 publishedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "publishedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "publishedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies the date and time when the object was last updated.
@@ -140,7 +202,11 @@ publishedAt =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Interface.Comment
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 type alias UserContentEditsOptionalArguments =
@@ -166,13 +232,32 @@ userContentEdits :
 userContentEdits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "userContentEdits" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "userContentEdits"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Did the viewer author this comment.

@@ -2,22 +2,27 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Interface.Character exposing (..)
+module Swapi.Interface.Character exposing
+    ( Fragments, fragments, maybeFragments, id, name, appearsIn
+    , friends, avatarUrl
+    )
+
+{-|
+
+@docs Fragments, fragments, maybeFragments, id, name, appearsIn
+@docs friends, avatarUrl
+
+-}
 
 import CustomScalarCodecs
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Swapi.Enum.Episode
-import Swapi.InputObject
 import Swapi.Interface
 import Swapi.Object
 import Swapi.Scalar
-import Swapi.Union
 
 
 type alias Fragments decodesTo =
@@ -43,8 +48,10 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onDroid = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onHuman = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onDroid =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onHuman =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -52,7 +59,11 @@ maybeFragments =
 -}
 id : SelectionSet CustomScalarCodecs.Id Swapi.Interface.Character
 id =
-    Object.selectionForField "CustomScalarCodecs.Id" "id" [] (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "CustomScalarCodecs.Id"
+        "id"
+        []
+        (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The name of the character.
@@ -66,7 +77,11 @@ name =
 -}
 appearsIn : SelectionSet (List Swapi.Enum.Episode.Episode) Swapi.Interface.Character
 appearsIn =
-    Object.selectionForField "(List Enum.Episode.Episode)" "appearsIn" [] (Swapi.Enum.Episode.decoder |> Decode.list)
+    Object.selectionForField
+        "(List Enum.Episode.Episode)"
+        "appearsIn"
+        []
+        (Swapi.Enum.Episode.decoder |> Decode.list)
 
 
 {-| The friends of the character, or an empty list if they have none.
@@ -75,7 +90,11 @@ friends :
     SelectionSet decodesTo Swapi.Interface.Character
     -> SelectionSet (List decodesTo) Swapi.Interface.Character
 friends object____ =
-    Object.selectionForCompositeField "friends" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "friends"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)
 
 
 {-| Url to a profile picture for the character.

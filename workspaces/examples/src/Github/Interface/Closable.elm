@@ -2,28 +2,32 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Closable exposing (..)
+module Github.Interface.Closable exposing (Fragments, fragments, maybeFragments, closed, closedAt)
 
-import Github.InputObject
+{-|
+
+@docs Fragments, fragments, maybeFragments, closed, closedAt
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
     { onIssue : SelectionSet decodesTo Github.Object.Issue
-    , onMilestone : SelectionSet decodesTo Github.Object.Milestone
-    , onProject : SelectionSet decodesTo Github.Object.Project
-    , onPullRequest : SelectionSet decodesTo Github.Object.PullRequest
+    , onMilestone :
+        SelectionSet decodesTo Github.Object.Milestone
+    , onProject :
+        SelectionSet decodesTo Github.Object.Project
+    , onPullRequest :
+        SelectionSet decodesTo Github.Object.PullRequest
     }
 
 
@@ -46,10 +50,14 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onIssue = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onMilestone = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onProject = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequest = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onIssue =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onMilestone =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onProject =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequest =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -64,4 +72,10 @@ closed =
 -}
 closedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Interface.Closable
 closedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "closedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "closedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )

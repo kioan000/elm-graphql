@@ -2,27 +2,34 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Interface.Character exposing (..)
+module Normalize.Interface.Character exposing
+    ( Fragments, fragments, maybeFragments, id, name, appearsIn
+    , friends
+    )
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-|
+
+@docs Fragments, fragments, maybeFragments, id, name, appearsIn
+@docs friends
+
+-}
+
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Normalize.Enum.Episode_
-import Normalize.InputObject
 import Normalize.Interface
 import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
-import Normalize.Union
 
 
 type alias Fragments decodesTo =
-    { onDroid : SelectionSet decodesTo Normalize.Object.Droid
-    , onHuman_ : SelectionSet decodesTo Normalize.Object.Human_
+    { onDroid :
+        SelectionSet decodesTo Normalize.Object.Droid
+    , onHuman_ :
+        SelectionSet decodesTo Normalize.Object.Human_
     }
 
 
@@ -43,8 +50,10 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onDroid = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onHuman_ = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onDroid =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onHuman_ =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -52,7 +61,11 @@ maybeFragments =
 -}
 id : SelectionSet Normalize.ScalarCodecs.Id Normalize.Interface.Character
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The name of the character.
@@ -66,7 +79,11 @@ name =
 -}
 appearsIn : SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Interface.Character
 appearsIn =
-    Object.selectionForField "(List Enum.Episode_.Episode_)" "appearsIn" [] (Normalize.Enum.Episode_.decoder |> Decode.list)
+    Object.selectionForField
+        "(List Enum.Episode_.Episode_)"
+        "appearsIn"
+        []
+        (Normalize.Enum.Episode_.decoder |> Decode.list)
 
 
 {-| The friends of the character, or an empty list if they have none.
@@ -75,4 +92,8 @@ friends :
     SelectionSet decodesTo Normalize.Interface.Character
     -> SelectionSet (List decodesTo) Normalize.Interface.Character
 friends object____ =
-    Object.selectionForCompositeField "friends" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "friends"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)

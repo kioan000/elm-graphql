@@ -33,8 +33,8 @@ import MyDebug
 import String.Extra
 
 
-{-| The declarations of a field of the object with the given scope type, such
-as `Api.Object.Human`.
+{-| The declarations of a field of the object or the interface with the given
+scope type, such as `Api.Object.Human`.
 -}
 forObject : Context -> ( List String, String ) -> Type.Field -> List Elm.Declaration
 forObject context scope field =
