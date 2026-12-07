@@ -39,10 +39,9 @@ updates:
   # change the generated code.
   - package-ecosystem: elm
     directories:
+      - /review
       - /workspaces/elm-library
-      - /workspaces/elm-library/review
       - /workspaces/cli
-      - /workspaces/cli/review
       - /workspaces/examples
       - /workspaces/examples/complex
       - /workspaces/end-to-end

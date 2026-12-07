@@ -27,11 +27,12 @@ The repository is a Yarn workspace. Each folder in `workspaces/` has its own
 
 | Folder                                             | What it is                                                                                                                                                                                           |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`workspaces/elm-library`](workspaces/elm-library) | The Elm package `dillonkearns/elm-graphql`: the modules that the generated code and your program use. `src/` holds the package, `tests/` its tests and `review/` its elm-review configuration.       |
+| [`workspaces/elm-library`](workspaces/elm-library) | The Elm package `dillonkearns/elm-graphql`: the modules that the generated code and your program use. `src/` holds the package and `tests/` its tests.                                               |
 | [`workspaces/cli`](workspaces/cli)                 | The `elm-graphql` command, the npm package `@dillonkearns/elm-graphql`. It reads a GraphQL schema and writes the Elm code for it. See below.                                                         |
 | [`workspaces/examples`](workspaces/examples)       | Programs that use the generated code, served with webpack, and a Star Wars server that runs in the browser. See [its README](workspaces/examples/README.md).                                         |
 | [`workspaces/end-to-end`](workspaces/end-to-end)   | Code generated from schemas with unusual names and edge cases, and the programs that compile it. They check that the generated code compiles and normalizes the names as expected.                   |
 | [`scripts`](scripts)                               | Scripts for the whole repository, in TypeScript, which Node runs directly. `check-generated.ts` compares the generated code with Git; `tools.ts` gives every script the Elm tools of the repository. |
+| [`review`](review)                                 | The elm-review configuration, the same for the library and for the generator.                                                                                                                        |
 | [`docs`](docs)                                     | The FAQ, the introspection query, and the guides to report a problem with the generated code.                                                                                                        |
 
 The command, in `workspaces/cli`, holds:

@@ -17,8 +17,8 @@
     "typecheck": "node build.ts --versions-only && tsc -p tsconfig.json",
     "test": "elm-test && node build.ts && node --test \"cli-tests/*.test.ts\"",
     "test:cli": "node build.ts && node --test \"cli-tests/*.test.ts\"",
-    "elm-review": "elm-review",
-    "format:check": "elm-format --validate src tests review"
+    "elm-review": "elm-review --config ../../review",
+    "format:check": "elm-format --validate src tests"
   },
   "dependencies": {
     "commander": "^15.1.0",

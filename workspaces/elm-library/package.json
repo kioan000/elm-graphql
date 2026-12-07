@@ -5,7 +5,7 @@
   "scripts": {
     "test": "elm-test",
     "test:watch": "elm-test --watch",
-    "elm-review": "elm-review",
+    "elm-review": "elm-review --config ../../review",
     "format:check": "elm-format --validate src"
   },
   "devDependencies": {
