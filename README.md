@@ -28,7 +28,9 @@ generator writes the same code, byte for byte, for every example.
 
 The tooling follows [elm-toolkit](https://github.com/kioan000/elm-toolkit):
 Yarn 4, Node 24, TypeScript, and a generator without elm-pages. The fork is not
-published, so the instructions below install the original packages.
+published, so the instructions below install the original packages. The code
+that comes from the original keeps the notice of its author, in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Overview
 

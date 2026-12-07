@@ -21,8 +21,8 @@
     "elm",
     "graphql"
   ],
-  "repository": "https://github.com/dillonkearns/elm-graphql",
-  "author": "Dillon Kearns",
+  "repository": "https://github.com/kioan000/elm-graphql",
+  "author": "kioan000",
   "license": "BSD-3-Clause",
   "devDependencies": {
     "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
