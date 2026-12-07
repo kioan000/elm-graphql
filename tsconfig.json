@@ -1,11 +1,12 @@
 {
+  "extends": "@tsconfig/node24/tsconfig.json",
   "compilerOptions": {
-    "types": ["node"],
-    "module": "commonjs",
-    "target": "es5",
-    "strict": true,
-    "sourceMap": false,
-    "lib": ["es2015", "es2017.object"]
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "types": ["node"]
   },
-  "exclude": ["node_modules", "generated"]
+  "include": ["generator/**/*.ts", "scripts/**/*.ts"],
+  "exclude": ["node_modules", "dist", "**/elm-stuff", "generator/.elm-pages"]
 }

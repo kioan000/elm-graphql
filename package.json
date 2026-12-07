@@ -3,21 +3,21 @@
   "version": "4.3.2",
   "type": "module",
   "files": [
-    "dist/bundle.js",
-    "bin/elm-graphql"
+    "dist/bundle.js"
   ],
   "scripts": {
-    "build": "node generator/src/build.js",
-    "elm-nuke": "rm -rf elm-stuff && elm package install -y && cd tests && rm -rf elm-stuff && elm package install -y && cd ..",
-    "start": "cd examples && elm-live src/Starwars.elm --open -- --output=elm.js",
-    "test": "elm-test-rs && (cd generator && elm-test-rs) && ./bin/check-generated",
-    "test:watch": "elm-test-rs --watch",
-    "elm-review": "elm-review && echo 'in repo root\n' && cd generator && elm-review && echo 'in generator folder' && cd ..",
-    "gen:starwars": "npm run build && cd examples && ../bin/elm-graphql --scalar-codecs CustomScalarCodecs https://elm-graphql.onrender.com --base Swapi --output src",
-    "gen:normalize_test": "npm run build && cd ete_tests && ../bin/elm-graphql http://localhost:4000 --base Normalize && cd -",
-    "gen:github": "npm run build && cd examples && ../bin/elm-graphql --introspection-file examples/github-schema.json --base Github --output src",
-    "reproduce-error": "node reproducing-issues/sdl-to-json.js > reproducing-issues/schema.json && npm run build && cd reproducing-issues && ../bin/elm-graphql --introspection-file schema.json --output gen",
-    "prepare": "elm-tooling install"
+    "build": "node scripts/build.ts",
+    "tools": "elm-tooling install",
+    "typecheck": "node scripts/build.ts --versions-only && tsc -p tsconfig.json",
+    "test": "yarn tools && yarn typecheck && yarn test:elm && node scripts/check-generated.ts",
+    "test:elm": "node scripts/with-tools.ts elm-test-rs && cd generator && node ../scripts/with-tools.ts elm-test-rs",
+    "test:watch": "node scripts/with-tools.ts elm-test-rs --watch",
+    "format:check": "node scripts/with-tools.ts elm-format --validate src generator",
+    "elm-review": "node scripts/with-tools.ts elm-review && cd generator && node ../scripts/with-tools.ts elm-review",
+    "gen:starwars": "yarn build && cd examples && node ../scripts/with-tools.ts node ../dist/bundle.js --scalar-codecs CustomScalarCodecs https://elm-graphql.onrender.com --base Swapi --output src",
+    "gen:normalize_test": "yarn build && cd ete_tests && node ../scripts/with-tools.ts node ../dist/bundle.js http://localhost:4000 --base Normalize",
+    "gen:github": "yarn build && cd examples && node ../scripts/with-tools.ts node ../dist/bundle.js --introspection-file github-schema.json --base Github --output src",
+    "reproduce-error": "yarn build && cd reproducing-issues && node ../scripts/with-tools.ts node ../dist/bundle.js --schema-file schema.graphql --output gen"
   },
   "keywords": [
     "elm",
@@ -27,27 +27,24 @@
   "author": "Dillon Kearns",
   "license": "BSD-3-Clause",
   "devDependencies": {
+    "@tsconfig/node24": "^24.0.6",
     "@types/cross-spawn": "^6.0.6",
-    "@types/glob": "^8.1.0",
-    "@types/node": "^22.14.1",
-    "elm-hot": "^1.1.6",
-    "elm-hot-loader": "0.5.4",
-    "elm-live": "4.0.2",
-    "elm-optimize-level-2": "^0.3.5",
-    "elm-pages": "^3.0.23",
+    "@types/node": "^24",
+    "elm-optimize-level-2": "0.3.5",
+    "elm-pages": "3.0.23",
     "elm-review": "^2.13.2",
-    "elm-test": "^0.19.1-revision6",
     "elm-tooling": "^1.15.1",
     "graphql": "^16.10.0",
-    "node-elm-compiler": "^5.0.6",
-    "typescript": "^5.8.3"
+    "typescript": "^6.0.3"
   },
   "dependencies": {
     "cross-spawn": "^7.0.6",
     "glob": "^11.0.1",
     "graphql-request": "^7.1.2"
   },
-  "bin": {
-    "elm-graphql": "bin/elm-graphql"
+  "bin": "dist/bundle.js",
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">= 24.15.0 < 25"
   }
 }

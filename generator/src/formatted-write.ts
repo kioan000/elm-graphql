@@ -4,7 +4,7 @@ export const applyElmFormat = (fileOrFolderToFormat: string): void => {
   try {
     const result = spawn.sync(`elm-format`, ['--elm-version', '0.19', '--yes', fileOrFolderToFormat]);
     if (result.status !== 0) {
-      if (result?.error?.code === "ENOENT") {
+      if (result.error && "code" in result.error && result.error.code === "ENOENT") {
         console.error("Unable to run elm-format. Please ensure that elm-format is available on your PATH and try again. Or re-run using --skip-elm-format.");
         process.exit(1);
       } else {

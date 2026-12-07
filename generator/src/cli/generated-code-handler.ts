@@ -1,6 +1,6 @@
 import * as glob from "glob";
 import * as fs from "fs";
-import { prependBasePath } from "./path-helpers";
+import { prependBasePath } from "./path-helpers.ts";
 import { introspectionFromSchema, buildSchema } from "graphql";
 
 export function removeGenerated(path: string): void {

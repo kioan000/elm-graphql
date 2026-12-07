@@ -19,3 +19,13 @@ node_modules
 # Desktop Services Store on macOS
 .DS_Store
 .cache
+
+# Written by scripts/build.ts
+generator/src/versions.ts
+
+# Yarn
+.yarn/*
+!.yarn/releases
+
+# Output of yarn reproduce-error
+reproducing-issues/gen/
