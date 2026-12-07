@@ -75,11 +75,6 @@ jobs:
       - name: Build the command
         run: yarn build
 
-      - name: Show the elm-format that the command finds
-        shell: bash
-        run: |
-          yarn exec 'where elm-format; elm-format --help | head -1'
-
       # On Windows the command runs elm-format.cmd through a shell, with the
       # arguments in quotes. The output folder has a space to check the quotes.
       # `yarn node` puts the binaries of the dependencies, elm-format among them,
