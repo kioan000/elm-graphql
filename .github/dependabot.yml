@@ -7,7 +7,7 @@ updates:
       interval: weekly
     groups:
       dev-tooling:
-        patterns: ["*"]
+        patterns: ['*']
 
   # The package, the generator, the elm-review configurations, the examples and
   # the end-to-end tests. CI checks that an update in the generator does not
