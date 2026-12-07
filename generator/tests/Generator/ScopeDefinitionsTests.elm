@@ -2,7 +2,7 @@ module Generator.ScopeDefinitionsTests exposing (all)
 
 import Expect
 import Graphql.Generator.ScopeDefinitions as ScopeDefinitions
-import Graphql.Parser.Type as Type exposing (..)
+import Graphql.Parser.Type exposing (..)
 import Test exposing (..)
 
 

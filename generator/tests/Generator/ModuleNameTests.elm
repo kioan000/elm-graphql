@@ -1,10 +1,9 @@
 module Generator.ModuleNameTests exposing (all)
 
-import Dict
 import Expect
-import Graphql.Generator.Context as Context exposing (stub)
+import Graphql.Generator.Context exposing (stub)
 import Graphql.Generator.ModuleName as ModuleName
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
+import Graphql.Parser.ClassCaseName as ClassCaseName
 import Test exposing (..)
 
 

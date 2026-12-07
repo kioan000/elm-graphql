@@ -1,7 +1,7 @@
 module Graphql.Generator.InputObjectLoops exposing (any, hasLoop)
 
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
-import Graphql.Parser.Type as Type exposing (DefinableType(..), Field, IsNullable(..), ReferrableType(..), TypeDefinition(..), TypeReference(..))
+import Graphql.Parser.Type as Type exposing (DefinableType(..), Field, ReferrableType(..), TypeDefinition(..), TypeReference(..))
 import List.Extra
 
 

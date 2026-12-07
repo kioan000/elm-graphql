@@ -3,8 +3,8 @@ module Generator.DocCommentTests exposing (all)
 import Expect
 import Graphql.Generator.DocComment as DocComment
 import Graphql.Parser.CamelCaseName as CamelCaseName
-import Graphql.Parser.Scalar as Scalar exposing (Scalar)
-import Graphql.Parser.Type as Type exposing (TypeDefinition, TypeReference)
+import Graphql.Parser.Scalar as Scalar
+import Graphql.Parser.Type as Type
 import Test exposing (Test, describe, test)
 
 

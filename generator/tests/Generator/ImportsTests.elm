@@ -3,8 +3,8 @@ module Generator.ImportsTests exposing (all)
 import Expect
 import Graphql.Generator.Imports as Imports
 import Graphql.Parser.ClassCaseName as ClassCaseName
-import Graphql.Parser.Scalar as Scalar exposing (Scalar)
-import Graphql.Parser.Type as Type exposing (TypeDefinition, TypeReference)
+import Graphql.Parser.Scalar as Scalar
+import Graphql.Parser.Type as Type exposing (TypeReference)
 import Test exposing (..)
 
 

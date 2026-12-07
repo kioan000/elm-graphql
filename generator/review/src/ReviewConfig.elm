@@ -35,8 +35,8 @@ config =
     , NoUnused.Exports.rule
     , NoUnused.Dependencies.rule
     , NoUnused.CustomTypeConstructorArgs.rule
+    , NoUnused.Variables.rule
 
-    --, NoUnused.Variables.rule
     -- , NoUnused.CustomTypeConstructors.rule []
     --, NoUnused.Parameters.rule
     --, NoUnused.Patterns.rule

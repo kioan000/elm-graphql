@@ -6,9 +6,9 @@ import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.Decoder as Decoder
 import Graphql.Generator.InputObjectFile.Details exposing (InputObjectDetails)
 import Graphql.Generator.Let as Let
-import Graphql.Parser.CamelCaseName as CamelCaseName exposing (CamelCaseName)
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
-import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
+import Graphql.Parser.CamelCaseName as CamelCaseName
+import Graphql.Parser.ClassCaseName as ClassCaseName
+import Graphql.Parser.Type as Type
 import String.Interpolate exposing (interpolate)
 
 

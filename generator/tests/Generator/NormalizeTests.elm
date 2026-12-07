@@ -2,7 +2,7 @@ module Generator.NormalizeTests exposing (all)
 
 import Expect
 import Graphql.Generator.Normalize as Normalize
-import Test exposing (Test, describe, only, test)
+import Test exposing (Test, describe, test)
 
 
 all : Test

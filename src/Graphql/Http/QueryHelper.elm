@@ -3,7 +3,7 @@ module Graphql.Http.QueryHelper exposing (HttpMethod(..), build)
 import Graphql.Document as Document
 import Graphql.Http.QueryParams as QueryParams
 import Graphql.Operation exposing (RootQuery)
-import Graphql.SelectionSet as SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet exposing (SelectionSet)
 import Http
 import Json.Encode
 

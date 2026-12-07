@@ -28,13 +28,6 @@ generateDecoder context (Type.TypeReference referrableType isNullable) =
                     [ "Decode.float" ]
 
                 Scalar.Custom customScalarName ->
-                    let
-                        constructor =
-                            context.apiSubmodule
-                                ++ [ "Scalar" ]
-                                ++ [ ClassCaseName.normalized customScalarName ]
-                                |> String.join "."
-                    in
                     [ (context.scalarCodecsModule |> Maybe.withDefault (ModuleName.fromList (context.apiSubmodule ++ [ "ScalarCodecs" ])))
                         |> ModuleName.append "codecs"
                     , context.apiSubmodule

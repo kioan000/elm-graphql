@@ -4,9 +4,9 @@ import Expect
 import Graphql.Document as Document
 import Graphql.Http.QueryHelper as QueryHelper
 import Graphql.Internal.Builder.Argument exposing (Argument)
-import Graphql.Operation exposing (RootMutation, RootQuery)
+import Graphql.Operation exposing (RootQuery)
 import Graphql.RawField exposing (RawField(..))
-import Graphql.SelectionSet as SelectionSet exposing (SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet(..))
 import Http
 import Json.Decode as Decode
 import Json.Encode

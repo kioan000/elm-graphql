@@ -17,7 +17,7 @@ import Dict exposing (Dict)
 import Graphql.Parser
 import Json.Decode as Decode exposing (Decoder)
 import Json.Encode
-import ModuleName exposing (ModuleName(..))
+import ModuleName exposing (ModuleName)
 import Result.Extra
 import String.Interpolate exposing (interpolate)
 

@@ -2,7 +2,7 @@ module TypeKindTests exposing (all)
 
 import Expect
 import Graphql.Parser.TypeKind as TypeKind exposing (TypeKind(..))
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 import Test exposing (..)
 
 

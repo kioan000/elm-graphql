@@ -1,6 +1,6 @@
 module Graphql.RawField exposing (RawField(..), name, typename)
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument exposing (Argument)
 
 
 type RawField

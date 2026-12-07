@@ -7,8 +7,8 @@ import Graphql.Generator.Imports as Imports
 import Graphql.Generator.InputObjectFile.Constructor as Constructor
 import Graphql.Generator.InputObjectFile.Details exposing (InputObjectDetails)
 import Graphql.Generator.InputObjectLoops as InputObjectLoops
-import Graphql.Parser.CamelCaseName as CamelCaseName exposing (CamelCaseName)
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
+import Graphql.Parser.CamelCaseName as CamelCaseName
+import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
 import ModuleName
 import String.Interpolate exposing (interpolate)

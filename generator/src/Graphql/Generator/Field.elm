@@ -10,7 +10,6 @@ import Graphql.Generator.ReferenceLeaf as ReferenceLeaf
 import Graphql.Generator.RequiredArgs
 import Graphql.Parser.CamelCaseName as CamelCaseName exposing (CamelCaseName)
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
-import Graphql.Parser.Scalar as Scalar exposing (Scalar)
 import Graphql.Parser.Type as Type exposing (TypeReference)
 import MyDebug
 import String.Extra
