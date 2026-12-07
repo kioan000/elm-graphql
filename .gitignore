@@ -31,3 +31,6 @@ reproducing-issues/gen/
 
 # Output of yarn examples:build
 examples/dist/
+
+# Editors
+.idea/
