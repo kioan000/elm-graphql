@@ -44,8 +44,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@dillonkearns/elm-graphql@workspace:workspaces/cli"
   dependencies:
-    "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz"
-    "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz"
+    "@elm-toolkit/cli-lib": "catalog:"
+    "@elm-toolkit/node-elm-compiler": "catalog:"
     commander: "npm:^15.1.0"
     elm: "catalog:"
     elm-test: "catalog:"
@@ -2002,7 +2002,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "examples@workspace:workspaces/examples"
   dependencies:
-    "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz"
+    "@elm-toolkit/webpack-elm-loader": "catalog:"
     "@types/elm": "npm:^0.19.6"
     elm: "catalog:"
     graphql: "npm:^17.1.0"

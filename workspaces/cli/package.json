@@ -25,8 +25,8 @@
     "graphql": "^17.1.0"
   },
   "devDependencies": {
-    "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
-    "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz",
+    "@elm-toolkit/cli-lib": "catalog:",
+    "@elm-toolkit/node-elm-compiler": "catalog:",
     "elm": "catalog:",
     "elm-test": "catalog:",
     "typescript": "catalog:"

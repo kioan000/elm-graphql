@@ -8,7 +8,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
-    "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz",
+    "@elm-toolkit/webpack-elm-loader": "catalog:",
     "@types/elm": "^0.19.6",
     "elm": "catalog:",
     "graphql": "^17.1.0",
