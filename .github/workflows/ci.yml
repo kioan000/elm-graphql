@@ -51,3 +51,36 @@ jobs:
 
       - name: elm-review
         run: yarn elm-review
+
+  windows:
+    name: Command on Windows
+    runs-on: windows-latest
+    steps:
+      # Keep the line endings of the repository, so the generated code compares as is.
+      - name: Keep LF line endings
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Enable Yarn
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Build the command
+        run: yarn build
+
+      # On Windows the command runs elm-format.cmd through a shell, with the
+      # arguments in quotes. The output folder has a space to check the quotes.
+      # `yarn node` puts the binaries of the dependencies, elm-format among them,
+      # on the PATH.
+      - name: Generate the end-to-end code and compare it with Git
+        shell: bash
+        run: |
+          yarn node dist/cli.js --schema-file schemas/end-to-end-schema.json --base Normalize --output "generated code"
+          diff -r -x elm-graphql-metadata.json "generated code/Normalize" ete_tests/src/Normalize
