@@ -17,7 +17,6 @@
     "examples": "webpack serve --config examples/webpack.config.ts --mode development",
     "examples:build": "webpack --config examples/webpack.config.ts --mode production",
     "gen:starwars": "yarn build && cd examples && node ../dist/cli.js --schema-file ../schemas/starwars-schema.json --base Swapi --scalar-codecs CustomScalarCodecs --output src",
-    "gen:normalize_test": "yarn build && cd ete_tests && node ../dist/cli.js http://localhost:4000 --base Normalize",
     "gen:github": "yarn build && cd examples && node ../dist/cli.js --introspection-file github-schema.json --base Github --output src",
     "reproduce-error": "yarn build && cd reproducing-issues && node ../dist/cli.js --schema-file schema.graphql --output gen"
   },
