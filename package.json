@@ -38,7 +38,7 @@
     "elm-test": "0.19.3-0",
     "html-webpack-plugin": "^5",
     "prettier": "^3.10.1",
-    "ts-loader": "^9",
+    "ts-loader": "^9.6.2",
     "typescript": "^6.0.3",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.1",
