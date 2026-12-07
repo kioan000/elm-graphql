@@ -35,3 +35,17 @@ characters :
     -> SelectionSet (List decodesTo) RootQuery
 characters object____ =
     Object.selectionForCompositeField "characters" [] object____ (Basics.identity >> Decode.list)
+
+
+{-| A name that starts with a digit after its underscore.
+-}
+underscore1_ : SelectionSet (Maybe Int) RootQuery
+underscore1_ =
+    Object.selectionForField "(Maybe Int)" "_1" [] (Decode.int |> Decode.nullable)
+
+
+blank :
+    SelectionSet decodesTo EdgeCases.Object.Underscore_
+    -> SelectionSet (Maybe decodesTo) RootQuery
+blank object____ =
+    Object.selectionForCompositeField "blank" [] object____ (Basics.identity >> Decode.nullable)

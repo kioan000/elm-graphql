@@ -11,8 +11,11 @@ EdgeCases.Mutation.createPunchListItem : (EdgeCases.Mutation.CreatePunchListItem
 EdgeCases.Object.Human.name : Graphql.SelectionSet.SelectionSet String EdgeCases.Object.Human
 EdgeCases.Object.Human.numberOfHearts : Graphql.SelectionSet.SelectionSet Int EdgeCases.Object.Human
 EdgeCases.Object.Human.ogTerrain : Graphql.SelectionSet.SelectionSet Bool EdgeCases.Object.Human
+EdgeCases.Object.Underscore_.underscore2d_ : Graphql.SelectionSet.SelectionSet (Maybe String) EdgeCases.Object.Underscore_
+EdgeCases.Query.blank : Graphql.SelectionSet.SelectionSet a EdgeCases.Object.Underscore_ -> Graphql.SelectionSet.SelectionSet (Maybe a) Graphql.Operation.RootQuery
 EdgeCases.Query.characters : Graphql.SelectionSet.SelectionSet a EdgeCases.Interface.Character -> Graphql.SelectionSet.SelectionSet (List a) Graphql.Operation.RootQuery
 EdgeCases.Query.hello : EdgeCases.Query.HelloRequiredArguments -> Graphql.SelectionSet.SelectionSet String Graphql.Operation.RootQuery
+EdgeCases.Query.underscore1_ : Graphql.SelectionSet.SelectionSet (Maybe Int) Graphql.Operation.RootQuery
 EdgeCases.Scalar.placeholder : String
 EdgeCases.ScalarCodecs.placeholder : String
 EdgeCases.Union.placeholder : String
@@ -20,6 +23,7 @@ EdgeCases.VerifyScalarCodecs.placeholder : String
 type EdgeCases.Interface.Character = Character
 type EdgeCases.Interface.Species = Species
 type EdgeCases.Object.Human = Human
+type EdgeCases.Object.Underscore_ = Underscore_
 type alias EdgeCases.InputObject.ShapeInput = { geometry : Graphql.OptionalArgument.OptionalArgument (List (Maybe (List (Maybe Float)))), kind : Graphql.OptionalArgument.OptionalArgument String }
 type alias EdgeCases.InputObject.ShapeInputOptionalFields = { geometry : Graphql.OptionalArgument.OptionalArgument (List (Maybe (List (Maybe Float)))), kind : Graphql.OptionalArgument.OptionalArgument String }
 type alias EdgeCases.Interface.Character.Fragments a = { onHuman : Graphql.SelectionSet.SelectionSet a EdgeCases.Object.Human, onSpecies : Graphql.SelectionSet.SelectionSet a EdgeCases.Interface.Species }

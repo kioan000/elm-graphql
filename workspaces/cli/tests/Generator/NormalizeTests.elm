@@ -64,6 +64,14 @@ all =
             \() ->
                 Normalize.decapitalized "________x"
                     |> Expect.equal "x________"
+        , test "a type name made only of underscores starts with a capital" <|
+            \() ->
+                Normalize.capitalized "_"
+                    |> Expect.equal "Underscore_"
+        , test "a name with a digit after its leading underscores starts with the word underscore" <|
+            \() ->
+                ( Normalize.decapitalized "_1", Normalize.capitalized "__2d" )
+                    |> Expect.equal ( "underscore1_", "Underscore2d__" )
         , describe "reserved words"
             [ test "type" <|
                 \() ->

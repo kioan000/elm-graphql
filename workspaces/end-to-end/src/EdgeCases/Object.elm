@@ -7,3 +7,7 @@ module EdgeCases.Object exposing (..)
 
 type Human
     = Human
+
+
+type Underscore_
+    = Underscore_

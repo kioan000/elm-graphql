@@ -15,6 +15,14 @@ type RootMutationType {
 type RootQueryType {
   hello(name: String!): String!
   characters: [Character!]!
+  "A name that starts with a digit after its underscore."
+  _1: Int
+  blank: _
+}
+
+"A type whose name is only an underscore."
+type _ {
+  _2d: String
 }
 
 interface Character {
