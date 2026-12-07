@@ -58,7 +58,7 @@ capitalized name =
     in
     case group.remaining of
         Nothing ->
-            "underscore"
+            "Underscore"
                 ++ group.leading
                 ++ group.trailing
 
@@ -72,8 +72,21 @@ capitalized name =
                 remaining
                     |> capitilize
             )
-                ++ group.leading
-                ++ group.trailing
+                |> prefixIfDigit
+                |> (\normalized -> normalized ++ group.leading ++ group.trailing)
+
+
+{-| An Elm name cannot start with a digit, which a GraphQL name can do after its
+leading underscores, as in `_1`. Such a name starts with the word Underscore,
+like a name made only of underscores.
+-}
+prefixIfDigit : String -> String
+prefixIfDigit normalized =
+    if String.uncons normalized |> Maybe.map (Tuple.first >> Char.isDigit) |> Maybe.withDefault False then
+        "Underscore" ++ normalized
+
+    else
+        normalized
 
 
 decapitalized : String -> String
