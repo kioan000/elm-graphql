@@ -7,7 +7,7 @@ import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.Fragments as Fragments
 import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Generator.ModuleName as GeneratedModule
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
+import Graphql.Parser.ClassCaseName exposing (ClassCaseName)
 
 
 generate : Context -> List String -> List ClassCaseName -> String
