@@ -7,8 +7,11 @@
 // such as the generator, which runs elm-format.
 
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
-import { delimiter, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import { delimiter, join, resolve } from 'node:path'
 
 /** The root folder of the repository. */
 export const root: string = resolve(import.meta.dirname, '..')
@@ -39,3 +42,31 @@ export const toolsEnv: NodeJS.ProcessEnv = {
 export function run(command: string, args: string[], cwd: string = '.'): void {
   execFileSync(command, args, { cwd: resolve(root, cwd), env: toolsEnv, stdio: 'inherit' })
 }
+
+/**
+ * The documentation of the Elm package, workspaces/elm-library, as `elm make
+ * --docs` writes it: the exposed modules, with the type of each value. Fails
+ * when the package or its documentation does not compile. `use` gets the path
+ * of the file, which is removed afterwards.
+ */
+export function withLibraryDocumentation<T>(use: (docs: string) => T): T {
+  const folder = mkdtempSync(join(tmpdir(), 'elm-library-docs-'))
+  try {
+    const docs = join(folder, 'docs.json')
+    run(elmBinary, ['make', `--docs=${docs}`], 'workspaces/elm-library')
+    return use(docs)
+  } finally {
+    rmSync(folder, { recursive: true, force: true })
+  }
+}
+
+/** The SHA-256 of a file, in hexadecimal. */
+export function sha256(file: string): string {
+  return createHash('sha256').update(readFileSync(file)).digest('hex')
+}
+
+/**
+ * The file that holds the SHA-256 of the documentation of the Elm package that
+ * the elm-codegen helpers of workspaces/cli/codegen/Gen were written from.
+ */
+export const libraryHelpersHash: string = resolve(root, 'workspaces/cli/codegen/elm-library.sha256')

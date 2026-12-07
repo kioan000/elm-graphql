@@ -48,11 +48,15 @@ Done: enums, the modules of scopes (`Object`, `Union`, `Interface`),
 `VerifyScalarCodecs` and `ScalarCodecs`. The others still write text.
 
 [`codegen/Gen/`](codegen/Gen) holds what elm-codegen writes for the functions
-of the packages that the generated code calls, `elm/json` for now. It is
-committed: `yarn codegen:install` ([`codegen/install.ts`](codegen/install.ts))
-writes it again, only to change the version of elm-codegen or of a package.
-elm-codegen's command line tool runs through `yarn dlx` and is not a
-dependency, since it depends on old, deprecated packages.
+that the generated code calls: those of `elm/json`, and those of our Elm
+package, [`../elm-library`](../elm-library), written from the documentation of
+its current API (`elm make --docs`). It is committed: `yarn codegen:install`
+([`codegen/install.ts`](codegen/install.ts)) writes it again. Run it whenever
+the API of the Elm package changes: `check-generated` compares the documentation
+of the package with the one that the helpers were written from, kept as a
+SHA-256 in [`codegen/elm-library.sha256`](codegen/elm-library.sha256), and
+fails until then. elm-codegen's command line tool runs through `yarn dlx` and
+is not a dependency, since it depends on old, deprecated packages.
 
 [`build.ts`](build.ts) builds the command into `dist/`. It writes
 `node/versions.ts`, compiles the generator with `--optimize` into
