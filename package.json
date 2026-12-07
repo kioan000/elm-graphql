@@ -39,7 +39,7 @@
     "html-webpack-plugin": "^5",
     "prettier": "^3.10.1",
     "ts-loader": "^9",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "webpack": "^5",
     "webpack-cli": "^7",
     "webpack-dev-server": "^6"
