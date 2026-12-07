@@ -44,6 +44,7 @@
     "webpack-dev-server": "^6"
   },
   "dependencies": {
+    "commander": "^15.1.0",
     "graphql": "^16.10.0"
   },
   "bin": "dist/cli.js",

@@ -86,8 +86,9 @@ describe("information", { concurrency: true }, () => {
   test("--help lists every option and exits with 0", async () => {
     const result = await run(["--help"], folder());
     assertSuccess(result);
+    // The URL argument, written <url> or [url] depending on the parser.
+    assert.match(result.stdout, /[<[]url[>\]]/, show(result));
     for (const option of [
-      "<url>",
       "--introspection-file",
       "--schema-file",
       "--base",
@@ -246,22 +247,15 @@ describe("options", { concurrency: true }, () => {
     );
   });
 
-  test(
-    "--skip-validation skips the check of the --scalar-codecs module",
-    {
-      todo:
-        "Bug, also in dillonkearns/elm-graphql 4.3.2: Main.elm always passes the module " +
-        "to WriteGeneratedFiles, so the check runs anyway",
-    },
-    async () => {
-      assertSuccess(
-        await run(
-          ["--introspection-file", starWarsIntrospection, "--scalar-codecs", "MyCodecs", "--skip-validation"],
-          folder(),
-        ),
-      );
-    },
-  );
+  test("--skip-validation skips the check of the --scalar-codecs module", async () => {
+    // As in the test above, the module does not compile, but nothing checks it.
+    assertSuccess(
+      await run(
+        ["--introspection-file", starWarsIntrospection, "--scalar-codecs", "MyCodecs", "--skip-validation"],
+        folder(),
+      ),
+    );
+  });
 });
 
 describe("the output folder", { concurrency: true }, () => {
