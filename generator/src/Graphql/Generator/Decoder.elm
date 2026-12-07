@@ -145,7 +145,7 @@ generateEncoder_ context forInputObject (Type.TypeReference referrableType isNul
                 [ "encode" ++ ClassCaseName.normalized inputObjectName ]
 
               else
-                Graphql.Generator.ModuleName.inputObject { apiSubmodule = context.apiSubmodule } inputObjectName
+                Graphql.Generator.ModuleName.inputObject { apiSubmodule = context.apiSubmodule }
                     ++ [ "encode" ++ ClassCaseName.normalized inputObjectName ]
              )
                 |> String.join "."
@@ -212,7 +212,7 @@ generateTypeCommon fromInputObject nullableString context (Type.TypeReference re
                 [ ClassCaseName.normalized inputObjectName ]
 
              else
-                Graphql.Generator.ModuleName.inputObject { apiSubmodule = context.apiSubmodule } inputObjectName
+                Graphql.Generator.ModuleName.inputObject { apiSubmodule = context.apiSubmodule }
                     ++ [ ClassCaseName.normalized inputObjectName ]
             )
                 |> String.join "."

@@ -64,7 +64,7 @@ requiredArgsString context requiredArgs =
 
 
 requiredArgString : Context -> RequiredArg -> String
-requiredArgString context { name, referrableType, typeRef } =
+requiredArgString context { name, typeRef } =
     interpolate
         "Argument.required \"{0}\" requiredArgs____.{1} ({2})"
         [ name |> CamelCaseName.raw

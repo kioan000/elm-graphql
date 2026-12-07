@@ -11,7 +11,7 @@ any typeDefs =
 
 
 hasLoop : List TypeDefinition -> TypeDefinition -> Bool
-hasLoop typeDefs (TypeDefinition name definableType description) =
+hasLoop typeDefs (TypeDefinition name definableType _) =
     case definableType of
         InputObjectType fields ->
             fields
@@ -60,7 +60,7 @@ fieldIsCircular_ visitedNames typeDefs inputObjectName fieldTypeRef =
 lookupInputObject : List TypeDefinition -> ClassCaseName -> Maybe ( ClassCaseName, List Field )
 lookupInputObject typeDefs inputObjectName =
     List.filterMap
-        (\(TypeDefinition name definableType description) ->
+        (\(TypeDefinition name definableType _) ->
             case definableType of
                 InputObjectType fields ->
                     if name == inputObjectName then

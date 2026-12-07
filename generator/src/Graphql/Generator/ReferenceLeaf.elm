@@ -13,7 +13,7 @@ type ReferenceLeaf
 
 
 get : TypeReference -> ReferenceLeaf
-get (TypeReference referrableType isNullable) =
+get (TypeReference referrableType _) =
     case referrableType of
         Type.ObjectRef _ ->
             Object

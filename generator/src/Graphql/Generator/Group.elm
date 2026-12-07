@@ -191,7 +191,7 @@ toPair context ((TypeDefinition name definableType description) as definition) =
                 |> Just
 
         Type.UnionType possibleTypes ->
-            Graphql.Generator.Union.generate context name moduleName possibleTypes
+            Graphql.Generator.Union.generate context moduleName possibleTypes
                 |> Just
 
         Type.InputObjectType _ ->

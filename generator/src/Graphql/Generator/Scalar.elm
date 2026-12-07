@@ -11,7 +11,7 @@ generate apiSubmodule typeDefs =
 
 
 include : TypeDefinition -> Bool
-include (TypeDefinition name definableType description) =
+include (TypeDefinition name definableType _) =
     isScalar definableType
         && not (isBuiltIn name)
 
@@ -55,7 +55,7 @@ fileContents apiSubmodule typeDefinitions =
         typesToGenerate =
             typeDefinitions
                 |> List.filter include
-                |> List.map (\(TypeDefinition name definableType description) -> name)
+                |> List.map (\(TypeDefinition name _ _) -> name)
 
         moduleName =
             apiSubmodule ++ [ "Scalar" ] |> String.join "."

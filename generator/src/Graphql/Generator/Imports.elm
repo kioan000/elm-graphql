@@ -42,7 +42,7 @@ toImportString moduleName =
 
 
 imports : List String -> TypeReference -> Maybe (List String)
-imports apiSubmodule (Type.TypeReference referrableType isNullable) =
+imports apiSubmodule (Type.TypeReference referrableType _) =
     case referrableType of
         Type.Scalar _ ->
             Nothing

@@ -6,7 +6,7 @@ import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
 
 
 generate : Context -> TypeDefinition -> List String
-generate context (TypeDefinition name definableType description) =
+generate context (TypeDefinition name definableType _) =
     case definableType of
         Type.ObjectType _ _ ->
             if name == context.query then
@@ -34,7 +34,7 @@ generate context (TypeDefinition name definableType description) =
             union context name
 
         Type.InputObjectType _ ->
-            inputObject context name
+            inputObject context
 
 
 object : Context -> ClassCaseName -> List String
@@ -52,8 +52,8 @@ object context name =
         context.apiSubmodule ++ [ "Object", ClassCaseName.normalized name ]
 
 
-inputObject : { context | apiSubmodule : List String } -> ClassCaseName -> List String
-inputObject { apiSubmodule } name =
+inputObject : { context | apiSubmodule : List String } -> List String
+inputObject { apiSubmodule } =
     apiSubmodule ++ [ "InputObject" ]
 
 

@@ -185,7 +185,7 @@ import Graphql.Internal.Encode as Encode exposing (Value)
 
 
 isInputObject : List TypeDefinition -> TypeDefinition -> Maybe InputObjectDetails
-isInputObject typeDefs ((TypeDefinition name definableType description) as typeDef) =
+isInputObject typeDefs ((TypeDefinition name definableType _) as typeDef) =
     case definableType of
         Type.InputObjectType fields ->
             Just

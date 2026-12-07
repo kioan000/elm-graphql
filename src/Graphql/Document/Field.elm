@@ -250,7 +250,7 @@ findConflictingTypeFields rawFields =
         in
         fieldTypes
             |> UnorderedDict.filter
-                (\fieldType fields ->
+                (\_ fields ->
                     fields
                         |> Set.size
                         |> (\size -> size > 1)

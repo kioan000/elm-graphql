@@ -481,7 +481,7 @@ toHttpRequestRecord :
         , timeout : Maybe Float
         , tracker : Maybe String
         }
-toHttpRequestRecord resultToMessage ((Request request) as fullRequest) =
+toHttpRequestRecord resultToMessage ((Request _) as fullRequest) =
     fullRequest
         |> toReadyRequest
         |> (\readyRequest ->
@@ -688,8 +688,11 @@ errorDecoder decoder =
         ]
 
 
+{-| A function, not a constant: it calls itself when decoding fails, and a
+constant that refers to itself is a cyclic definition.
+-}
 nullJsonValue : () -> Json.Decode.Value
-nullJsonValue a =
+nullJsonValue () =
     case Json.Decode.decodeString Json.Decode.value "null" of
         Ok value ->
             value
