@@ -341,146 +341,93 @@ rawName (TypeDefinition n _ _) =
     ClassCaseName.raw n
 
 
-expectPresent : Maybe value -> Result String value
-expectPresent maybeString =
-    case maybeString of
-        Just string ->
-            Ok string
-
-        Nothing ->
-            Err "Expected string but got Nothing"
-
-
 parseRef : RawTypeRef -> Result String TypeReference
-parseRef (RawTypeRef rawTypeRef) =
+parseRef =
+    parseWith Nullable
+
+
+{-| A type reference, nullable unless it is inside a NON\_NULL reference.
+-}
+parseWith : IsNullable -> RawTypeRef -> Result String TypeReference
+parseWith nullability (RawTypeRef rawTypeRef) =
+    let
+        named : (String -> ReferrableType) -> String -> Result String TypeReference
+        named toReference missingName =
+            case rawTypeRef.name of
+                Just name ->
+                    Ok (TypeReference (toReference name) nullability)
+
+                Nothing ->
+                    Err (missingNameError nullability missingName)
+    in
     case rawTypeRef.kind of
+        TypeKind.NonNull ->
+            parseNonNull nullability rawTypeRef.ofType
+
         TypeKind.List ->
             case rawTypeRef.ofType of
                 Just nestedOfType ->
                     parseRef nestedOfType
-                        |> Result.map (\listRef -> TypeReference (List listRef) Nullable)
+                        |> Result.map (\listRef -> TypeReference (List listRef) nullability)
 
                 Nothing ->
-                    Err "Missing nested type for List reference"
+                    Err (missingListTypeError nullability)
 
         TypeKind.Scalar ->
-            case rawTypeRef.name of
-                Just scalarName ->
-                    TypeReference (Scalar (Scalar.parse scalarName)) Nullable
-                        |> Ok
-
-                Nothing ->
-                    Err "Should not get null names for scalar references"
+            named (Scalar.parse >> Scalar) "Should not get null names for scalar references"
 
         TypeKind.Interface ->
-            case rawTypeRef.name of
-                Just interfaceName ->
-                    TypeReference (InterfaceRef interfaceName) Nullable
-                        |> Ok
-
-                Nothing ->
-                    Err "Should not get null names for interface references"
+            named InterfaceRef "Should not get null names for interface references"
 
         TypeKind.Object ->
-            case rawTypeRef.name of
-                Just objectName ->
-                    TypeReference (ObjectRef objectName) Nullable
-                        |> Ok
-
-                Nothing ->
-                    Err "Should not get null names for object references"
-
-        TypeKind.NonNull ->
-            case rawTypeRef.ofType of
-                Just (RawTypeRef actualOfType) ->
-                    case ( actualOfType.kind, actualOfType.name ) of
-                        ( TypeKind.Scalar, scalarName ) ->
-                            scalarName
-                                |> expectPresent
-                                |> Result.map
-                                    (\presentScalarName ->
-                                        TypeReference
-                                            (Scalar (presentScalarName |> Scalar.parse))
-                                            NonNullable
-                                    )
-
-                        ( TypeKind.Object, objectName ) ->
-                            objectName
-                                |> expectPresent
-                                |> Result.map
-                                    (\presentObjectName ->
-                                        TypeReference (presentObjectName |> ObjectRef) NonNullable
-                                    )
-
-                        ( TypeKind.Interface, interfaceName ) ->
-                            interfaceName
-                                |> expectPresent
-                                |> Result.map
-                                    (\presentName ->
-                                        TypeReference (presentName |> InterfaceRef) NonNullable
-                                    )
-
-                        ( TypeKind.List, _ ) ->
-                            case actualOfType.ofType of
-                                Just nestedOfType ->
-                                    parseRef nestedOfType
-                                        |> Result.map (\listRef -> TypeReference (List listRef) NonNullable)
-
-                                Nothing ->
-                                    Err ""
-
-                        ( TypeKind.NonNull, _ ) ->
-                            Err "Can't have nested non-null types"
-
-                        ( TypeKind.Enum, enumName ) ->
-                            enumName
-                                |> expectPresent
-                                |> Result.map
-                                    (\presentName ->
-                                        TypeReference (presentName |> ClassCaseName.build |> EnumRef) NonNullable
-                                    )
-
-                        ( TypeKind.InputObject, inputObjectName ) ->
-                            inputObjectName
-                                |> expectPresent
-                                |> Result.map
-                                    (\presentName ->
-                                        TypeReference (presentName |> ClassCaseName.build |> InputObjectRef) NonNullable
-                                    )
-
-                        ( TypeKind.Union, _ ) ->
-                            actualOfType.name
-                                |> expectPresent
-                                |> Result.map
-                                    (\presentName ->
-                                        TypeReference (presentName |> UnionRef) NonNullable
-                                    )
-
-                Nothing ->
-                    Ok ignoreRef
+            named ObjectRef "Should not get null names for object references"
 
         TypeKind.Enum ->
-            case rawTypeRef.name of
-                Just objectName ->
-                    TypeReference (objectName |> ClassCaseName.build |> EnumRef) Nullable
-                        |> Ok
-
-                Nothing ->
-                    Err "Should not get null names for enum references"
+            named (ClassCaseName.build >> EnumRef) "Should not get null names for enum references"
 
         TypeKind.InputObject ->
-            case rawTypeRef.name of
-                Just inputObjectName ->
-                    TypeReference (inputObjectName |> ClassCaseName.build |> InputObjectRef) Nullable
-                        |> Ok
-
-                Nothing ->
-                    Err "Should not get null names for input object references"
+            named (ClassCaseName.build >> InputObjectRef) "Should not get null names for input object references"
 
         TypeKind.Union ->
-            rawTypeRef.name
-                |> expectPresent
-                |> Result.map (\typeRefName -> TypeReference (UnionRef typeRefName) Nullable)
+            named UnionRef "Expected string but got Nothing"
+
+
+{-| A NON\_NULL reference makes the type it wraps non-nullable. Without a wrapped
+type, it reads as a nullable String.
+-}
+parseNonNull : IsNullable -> Maybe RawTypeRef -> Result String TypeReference
+parseNonNull nullability ofType =
+    case ( nullability, ofType ) of
+        ( NonNullable, _ ) ->
+            Err "Can't have nested non-null types"
+
+        ( Nullable, Just wrapped ) ->
+            parseWith NonNullable wrapped
+
+        ( Nullable, Nothing ) ->
+            Ok ignoreRef
+
+
+{-| The error of a named reference without a name. A nullable one names its kind.
+-}
+missingNameError : IsNullable -> String -> String
+missingNameError nullability nullableError =
+    case nullability of
+        Nullable ->
+            nullableError
+
+        NonNullable ->
+            "Expected string but got Nothing"
+
+
+missingListTypeError : IsNullable -> String
+missingListTypeError nullability =
+    case nullability of
+        Nullable ->
+            "Missing nested type for List reference"
+
+        NonNullable ->
+            ""
 
 
 ignoreRef : TypeReference
