@@ -51,7 +51,6 @@ __metadata:
     commander: "npm:^15.1.0"
     elm: "npm:0.19.3-0"
     elm-format: "npm:^0.8.8"
-    elm-review: "npm:^2.13.5"
     elm-test: "npm:0.19.3-0"
     graphql: "npm:^17.1.0"
     prettier: "npm:^3.10.2"
@@ -1809,7 +1808,6 @@ __metadata:
   dependencies:
     elm: "npm:0.19.3-0"
     elm-format: "npm:^0.8.8"
-    elm-review: "npm:^2.13.5"
     elm-test: "npm:0.19.3-0"
   languageName: unknown
   linkType: soft
