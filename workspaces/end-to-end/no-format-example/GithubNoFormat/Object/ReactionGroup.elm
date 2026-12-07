@@ -17,14 +17,14 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the emoji reaction. -}
 content :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.ReactionContent.ReactionContent GithubNoFormat.Object.ReactionGroup
+    SelectionSet GithubNoFormat.Enum.ReactionContent.ReactionContent GithubNoFormat.Object.ReactionGroup
 content =
     Object.selectionForField
         "Enum.ReactionContent.ReactionContent"
@@ -35,7 +35,7 @@ content =
 
 {-| Identifies when the reaction was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.ReactionGroup
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.ReactionGroup
 createdAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -50,39 +50,39 @@ createdAt =
 
 {-| The subject that was reacted to. -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Reactable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReactionGroup
+    SelectionSet decodesTo GithubNoFormat.Interface.Reactable
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReactionGroup
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity
 
 
 type alias UsersOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| Users who have reacted to the reaction subject with the emotion represented by this reaction group
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 users :
     (UsersOptionalArguments -> UsersOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReactingUserConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReactionGroup
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReactingUserConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReactionGroup
 users fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -108,6 +108,6 @@ users fillInOptionals____ object____ =
 
 {-| Whether or not the authenticated user has left a reaction on the subject. -}
 viewerHasReacted :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ReactionGroup
+    SelectionSet Bool GithubNoFormat.Object.ReactionGroup
 viewerHasReacted =
     Object.selectionForField "Bool" "viewerHasReacted" [] Decode.bool

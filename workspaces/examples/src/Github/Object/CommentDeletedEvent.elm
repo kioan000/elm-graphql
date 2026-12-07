@@ -16,15 +16,15 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.CommentDeletedEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.CommentDeletedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -35,7 +35,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.CommentDeletedEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.CommentDeletedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -47,7 +47,7 @@ createdAt =
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.CommentDeletedEvent
+databaseId : SelectionSet (Maybe Int) Github.Object.CommentDeletedEvent
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -56,7 +56,7 @@ databaseId =
         (Decode.int |> Decode.nullable)
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.CommentDeletedEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.CommentDeletedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"

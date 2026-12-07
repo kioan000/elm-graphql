@@ -41,26 +41,26 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias AvatarUrlOptionalArguments =
-    { size : Graphql.OptionalArgument.OptionalArgument Int }
+    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the user's public avatar.
 
-  - size - The size of the resulting square image.
+- size - The size of the resulting square image.
 -}
 avatarUrl :
     (AvatarUrlOptionalArguments -> AvatarUrlOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.User
+    -> SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.User
 avatarUrl fillInOptionals____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { size = Graphql.OptionalArgument.Absent }
+            fillInOptionals____ { size = Absent }
         
         optionalArgs____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
@@ -77,7 +77,7 @@ avatarUrl fillInOptionals____ =
 
 {-| The user's public profile bio. -}
 bio :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.User
+    SelectionSet (Maybe String) GithubNoFormat.Object.User
 bio =
     Object.selectionForField
         "(Maybe String)"
@@ -88,7 +88,7 @@ bio =
 
 {-| The user's public profile bio as HTML. -}
 bioHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.User
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.User
 bioHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -100,32 +100,32 @@ bioHTML =
 
 
 type alias CommitCommentsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of commit comments made by this user.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 commitComments :
     (CommitCommentsOptionalArguments -> CommitCommentsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitCommentConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitCommentConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 commitComments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -151,7 +151,7 @@ commitComments fillInOptionals____ object____ =
 
 {-| The user's public profile company. -}
 company :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.User
+    SelectionSet (Maybe String) GithubNoFormat.Object.User
 company =
     Object.selectionForField
         "(Maybe String)"
@@ -162,7 +162,7 @@ company =
 
 {-| The user's public profile company as HTML. -}
 companyHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.User
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.User
 companyHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -174,49 +174,49 @@ companyHTML =
 
 
 type alias ContributedRepositoriesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , privacy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
+        OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
+        OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
     , affiliations :
-        Graphql.OptionalArgument.OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : Graphql.OptionalArgument.OptionalArgument Bool
+        OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
     }
 
 
 {-| A list of repositories that the user recently contributed to.
 @deprecated Arguments for connection `contributedRepositories` are getting redesigned. Use `User.repositoriesContributedTo` instead. Removal on 2018-07-01 UTC.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - privacy - If non-null, filters repositories according to privacy
-  - orderBy - Ordering options for repositories returned from the connection
-  - affiliations - Affiliation options for repositories returned from the connection
-  - isLocked - If non-null, filters repositories according to whether they have been locked
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- privacy - If non-null, filters repositories according to privacy
+- orderBy - Ordering options for repositories returned from the connection
+- affiliations - Affiliation options for repositories returned from the connection
+- isLocked - If non-null, filters repositories according to whether they have been locked
 -}
 contributedRepositories :
     (ContributedRepositoriesOptionalArguments
     -> ContributedRepositoriesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 contributedRepositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , privacy = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
-                , affiliations = Graphql.OptionalArgument.Absent
-                , isLocked = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , affiliations = Absent
+                , isLocked = Absent
                 }
         
         optionalArgs____ =
@@ -264,7 +264,7 @@ contributedRepositories fillInOptionals____ object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.User
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.User
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -279,7 +279,7 @@ createdAt =
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
 databaseId :
-    Graphql.SelectionSet.SelectionSet (Maybe Int) GithubNoFormat.Object.User
+    SelectionSet (Maybe Int) GithubNoFormat.Object.User
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -289,38 +289,38 @@ databaseId =
 
 
 {-| The user's publicly visible profile email. -}
-email : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.User
+email : SelectionSet String GithubNoFormat.Object.User
 email =
     Object.selectionForField "String" "email" [] Decode.string
 
 
 type alias FollowersOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of users the given user is followed by.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 followers :
     (FollowersOptionalArguments -> FollowersOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.FollowerConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.FollowerConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 followers fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -345,32 +345,32 @@ followers fillInOptionals____ object____ =
 
 
 type alias FollowingOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of users the given user is following.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 following :
     (FollowingOptionalArguments -> FollowingOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.FollowingConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.FollowingConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 following fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -400,12 +400,12 @@ type alias GistRequiredArguments =
 
 {-| Find gist by repo name.
 
-  - name - The gist name to find.
+- name - The gist name to find.
 -}
 gist :
     GistRequiredArguments
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Gist
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.Gist
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.User
 gist requiredArgs____ object____ =
     Object.selectionForCompositeField
         "gist"
@@ -415,32 +415,32 @@ gist requiredArgs____ object____ =
 
 
 type alias GistCommentsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of gist comments made by this user.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 gistComments :
     (GistCommentsOptionalArguments -> GistCommentsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.GistCommentConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.GistCommentConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 gistComments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -465,40 +465,40 @@ gistComments fillInOptionals____ object____ =
 
 
 type alias GistsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , privacy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.Enum.GistPrivacy.GistPrivacy
+        OptionalArgument GithubNoFormat.Enum.GistPrivacy.GistPrivacy
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.GistOrder
+        OptionalArgument GithubNoFormat.InputObject.GistOrder
     }
 
 
 {-| A list of the Gists the user has created.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - privacy - Filters Gists according to privacy.
-  - orderBy - Ordering options for gists returned from the connection
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- privacy - Filters Gists according to privacy.
+- orderBy - Ordering options for gists returned from the connection
 -}
 gists :
     (GistsOptionalArguments -> GistsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.GistConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.GistConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 gists fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , privacy = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
                 }
         
         optionalArgs____ =
@@ -531,7 +531,7 @@ gists fillInOptionals____ object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.User
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.User
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -544,76 +544,76 @@ id =
 
 {-| Whether or not this user is a participant in the GitHub Security Bug Bounty. -}
 isBountyHunter :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+    SelectionSet Bool GithubNoFormat.Object.User
 isBountyHunter =
     Object.selectionForField "Bool" "isBountyHunter" [] Decode.bool
 
 
 {-| Whether or not this user is a participant in the GitHub Campus Experts Program. -}
 isCampusExpert :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+    SelectionSet Bool GithubNoFormat.Object.User
 isCampusExpert =
     Object.selectionForField "Bool" "isCampusExpert" [] Decode.bool
 
 
 {-| Whether or not this user is a GitHub Developer Program member. -}
 isDeveloperProgramMember :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+    SelectionSet Bool GithubNoFormat.Object.User
 isDeveloperProgramMember =
     Object.selectionForField "Bool" "isDeveloperProgramMember" [] Decode.bool
 
 
 {-| Whether or not this user is a GitHub employee. -}
-isEmployee : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+isEmployee : SelectionSet Bool GithubNoFormat.Object.User
 isEmployee =
     Object.selectionForField "Bool" "isEmployee" [] Decode.bool
 
 
 {-| Whether or not the user has marked themselves as for hire. -}
-isHireable : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+isHireable : SelectionSet Bool GithubNoFormat.Object.User
 isHireable =
     Object.selectionForField "Bool" "isHireable" [] Decode.bool
 
 
 {-| Whether or not this user is a site administrator. -}
-isSiteAdmin : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+isSiteAdmin : SelectionSet Bool GithubNoFormat.Object.User
 isSiteAdmin =
     Object.selectionForField "Bool" "isSiteAdmin" [] Decode.bool
 
 
 {-| Whether or not this user is the viewing user. -}
-isViewer : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+isViewer : SelectionSet Bool GithubNoFormat.Object.User
 isViewer =
     Object.selectionForField "Bool" "isViewer" [] Decode.bool
 
 
 type alias IssueCommentsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of issue comments made by this user.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 issueComments :
     (IssueCommentsOptionalArguments -> IssueCommentsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.IssueCommentConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.IssueCommentConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 issueComments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -638,43 +638,43 @@ issueComments fillInOptionals____ object____ =
 
 
 type alias IssuesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
-    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , labels : OptionalArgument (List String)
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.IssueOrder
+        OptionalArgument GithubNoFormat.InputObject.IssueOrder
     , states :
-        Graphql.OptionalArgument.OptionalArgument (List GithubNoFormat.Enum.IssueState.IssueState)
+        OptionalArgument (List GithubNoFormat.Enum.IssueState.IssueState)
     }
 
 
 {-| A list of issues assocated with this user.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - labels - A list of label names to filter the pull requests by.
-  - orderBy - Ordering options for issues returned from the connection.
-  - states - A list of states to filter the issues by.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- labels - A list of label names to filter the pull requests by.
+- orderBy - Ordering options for issues returned from the connection.
+- states - A list of states to filter the issues by.
 -}
 issues :
     (IssuesOptionalArguments -> IssuesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.IssueConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.IssueConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 issues fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , labels = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
-                , states = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , labels = Absent
+                , orderBy = Absent
+                , states = Absent
                 }
         
         optionalArgs____ =
@@ -714,7 +714,7 @@ issues fillInOptionals____ object____ =
 
 {-| The user's public profile location. -}
 location :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.User
+    SelectionSet (Maybe String) GithubNoFormat.Object.User
 location =
     Object.selectionForField
         "(Maybe String)"
@@ -724,14 +724,14 @@ location =
 
 
 {-| The username used to login. -}
-login : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.User
+login : SelectionSet String GithubNoFormat.Object.User
 login =
     Object.selectionForField "String" "login" [] Decode.string
 
 
 {-| The user's public profile name. -}
 name :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.User
+    SelectionSet (Maybe String) GithubNoFormat.Object.User
 name =
     Object.selectionForField
         "(Maybe String)"
@@ -746,12 +746,12 @@ type alias OrganizationRequiredArguments =
 
 {-| Find an organization by its login that the user belongs to.
 
-  - login - The login of the organization to find.
+- login - The login of the organization to find.
 -}
 organization :
     OrganizationRequiredArguments
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Organization
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.Organization
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.User
 organization requiredArgs____ object____ =
     Object.selectionForCompositeField
         "organization"
@@ -761,32 +761,32 @@ organization requiredArgs____ object____ =
 
 
 type alias OrganizationsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of organizations the user belongs to.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 organizations :
     (OrganizationsOptionalArguments -> OrganizationsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.OrganizationConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 organizations fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -811,47 +811,47 @@ organizations fillInOptionals____ object____ =
 
 
 type alias PinnedRepositoriesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , privacy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
+        OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
+        OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
     , affiliations :
-        Graphql.OptionalArgument.OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : Graphql.OptionalArgument.OptionalArgument Bool
+        OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
     }
 
 
 {-| A list of repositories this user has pinned to their profile
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - privacy - If non-null, filters repositories according to privacy
-  - orderBy - Ordering options for repositories returned from the connection
-  - affiliations - Affiliation options for repositories returned from the connection
-  - isLocked - If non-null, filters repositories according to whether they have been locked
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- privacy - If non-null, filters repositories according to privacy
+- orderBy - Ordering options for repositories returned from the connection
+- affiliations - Affiliation options for repositories returned from the connection
+- isLocked - If non-null, filters repositories according to whether they have been locked
 -}
 pinnedRepositories :
     (PinnedRepositoriesOptionalArguments -> PinnedRepositoriesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 pinnedRepositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , privacy = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
-                , affiliations = Graphql.OptionalArgument.Absent
-                , isLocked = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , affiliations = Absent
+                , isLocked = Absent
                 }
         
         optionalArgs____ =
@@ -898,32 +898,32 @@ pinnedRepositories fillInOptionals____ object____ =
 
 
 type alias PublicKeysOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of public keys associated with this user.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 publicKeys :
     (PublicKeysOptionalArguments -> PublicKeysOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PublicKeyConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.PublicKeyConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 publicKeys fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -948,49 +948,49 @@ publicKeys fillInOptionals____ object____ =
 
 
 type alias PullRequestsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , states :
-        Graphql.OptionalArgument.OptionalArgument (List GithubNoFormat.Enum.PullRequestState.PullRequestState)
-    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
-    , headRefName : Graphql.OptionalArgument.OptionalArgument String
-    , baseRefName : Graphql.OptionalArgument.OptionalArgument String
+        OptionalArgument (List GithubNoFormat.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.IssueOrder
+        OptionalArgument GithubNoFormat.InputObject.IssueOrder
     }
 
 
 {-| A list of pull requests assocated with this user.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - states - A list of states to filter the pull requests by.
-  - labels - A list of label names to filter the pull requests by.
-  - headRefName - The head ref name to filter the pull requests by.
-  - baseRefName - The base ref name to filter the pull requests by.
-  - orderBy - Ordering options for pull requests returned from the connection.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- states - A list of states to filter the pull requests by.
+- labels - A list of label names to filter the pull requests by.
+- headRefName - The head ref name to filter the pull requests by.
+- baseRefName - The base ref name to filter the pull requests by.
+- orderBy - Ordering options for pull requests returned from the connection.
 -}
 pullRequests :
     (PullRequestsOptionalArguments -> PullRequestsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequestConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.PullRequestConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 pullRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , states = Graphql.OptionalArgument.Absent
-                , labels = Graphql.OptionalArgument.Absent
-                , headRefName = Graphql.OptionalArgument.Absent
-                , baseRefName = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , states = Absent
+                , labels = Absent
+                , headRefName = Absent
+                , baseRefName = Absent
+                , orderBy = Absent
                 }
         
         optionalArgs____ =
@@ -1037,50 +1037,50 @@ pullRequests fillInOptionals____ object____ =
 
 
 type alias RepositoriesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , privacy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
+        OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
+        OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
     , affiliations :
-        Graphql.OptionalArgument.OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : Graphql.OptionalArgument.OptionalArgument Bool
-    , isFork : Graphql.OptionalArgument.OptionalArgument Bool
+        OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    , isFork : OptionalArgument Bool
     }
 
 
 {-| A list of repositories that the user owns.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - privacy - If non-null, filters repositories according to privacy
-  - orderBy - Ordering options for repositories returned from the connection
-  - affiliations - Affiliation options for repositories returned from the connection
-  - isLocked - If non-null, filters repositories according to whether they have been locked
-  - isFork - If non-null, filters repositories according to whether they are forks of another repository
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- privacy - If non-null, filters repositories according to privacy
+- orderBy - Ordering options for repositories returned from the connection
+- affiliations - Affiliation options for repositories returned from the connection
+- isLocked - If non-null, filters repositories according to whether they have been locked
+- isFork - If non-null, filters repositories according to whether they are forks of another repository
 -}
 repositories :
     (RepositoriesOptionalArguments -> RepositoriesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 repositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , privacy = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
-                , affiliations = Graphql.OptionalArgument.Absent
-                , isLocked = Graphql.OptionalArgument.Absent
-                , isFork = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , affiliations = Absent
+                , isLocked = Absent
+                , isFork = Absent
                 }
         
         optionalArgs____ =
@@ -1131,51 +1131,51 @@ repositories fillInOptionals____ object____ =
 
 
 type alias RepositoriesContributedToOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , privacy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
+        OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
-    , isLocked : Graphql.OptionalArgument.OptionalArgument Bool
-    , includeUserRepositories : Graphql.OptionalArgument.OptionalArgument Bool
+        OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
+    , isLocked : OptionalArgument Bool
+    , includeUserRepositories : OptionalArgument Bool
     , contributionTypes :
-        Graphql.OptionalArgument.OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryContributionType.RepositoryContributionType))
+        OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryContributionType.RepositoryContributionType))
     }
 
 
 {-| A list of repositories that the user recently contributed to.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - privacy - If non-null, filters repositories according to privacy
-  - orderBy - Ordering options for repositories returned from the connection
-  - isLocked - If non-null, filters repositories according to whether they have been locked
-  - includeUserRepositories - If true, include user repositories
-  - contributionTypes - If non-null, include only the specified types of contributions. The GitHub.com UI uses [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- privacy - If non-null, filters repositories according to privacy
+- orderBy - Ordering options for repositories returned from the connection
+- isLocked - If non-null, filters repositories according to whether they have been locked
+- includeUserRepositories - If true, include user repositories
+- contributionTypes - If non-null, include only the specified types of contributions. The GitHub.com UI uses [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]
 -}
 repositoriesContributedTo :
     (RepositoriesContributedToOptionalArguments
     -> RepositoriesContributedToOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 repositoriesContributedTo fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , privacy = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
-                , isLocked = Graphql.OptionalArgument.Absent
-                , includeUserRepositories = Graphql.OptionalArgument.Absent
-                , contributionTypes = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , isLocked = Absent
+                , includeUserRepositories = Absent
+                , contributionTypes = Absent
                 }
         
         optionalArgs____ =
@@ -1231,12 +1231,12 @@ type alias RepositoryRequiredArguments =
 
 {-| Find Repository.
 
-  - name - Name of Repository to find.
+- name - Name of Repository to find.
 -}
 repository :
     RepositoryRequiredArguments
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.User
 repository requiredArgs____ object____ =
     Object.selectionForCompositeField
         "repository"
@@ -1247,7 +1247,7 @@ repository requiredArgs____ object____ =
 
 {-| The HTTP path for this user -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.User
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.User
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -1259,40 +1259,40 @@ resourcePath =
 
 
 type alias StarredRepositoriesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
-    , ownedByViewer : Graphql.OptionalArgument.OptionalArgument Bool
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , ownedByViewer : OptionalArgument Bool
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.StarOrder
+        OptionalArgument GithubNoFormat.InputObject.StarOrder
     }
 
 
 {-| Repositories the user has starred.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - ownedByViewer - Filters starred repositories to only return repositories owned by the viewer.
-  - orderBy - Order for connection
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- ownedByViewer - Filters starred repositories to only return repositories owned by the viewer.
+- orderBy - Order for connection
 -}
 starredRepositories :
     (StarredRepositoriesOptionalArguments
     -> StarredRepositoriesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.StarredRepositoryConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.StarredRepositoryConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 starredRepositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , ownedByViewer = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , ownedByViewer = Absent
+                , orderBy = Absent
                 }
         
         optionalArgs____ =
@@ -1328,7 +1328,7 @@ starredRepositories fillInOptionals____ object____ =
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
 updatedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.User
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.User
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -1341,7 +1341,7 @@ updatedAt =
 
 {-| The HTTP URL for this user -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.User
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.User
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -1354,60 +1354,60 @@ url =
 
 {-| Whether or not the viewer is able to follow the user. -}
 viewerCanFollow :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+    SelectionSet Bool GithubNoFormat.Object.User
 viewerCanFollow =
     Object.selectionForField "Bool" "viewerCanFollow" [] Decode.bool
 
 
 {-| Whether or not this user is followed by the viewer. -}
 viewerIsFollowing :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.User
+    SelectionSet Bool GithubNoFormat.Object.User
 viewerIsFollowing =
     Object.selectionForField "Bool" "viewerIsFollowing" [] Decode.bool
 
 
 type alias WatchingOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , privacy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
+        OptionalArgument GithubNoFormat.Enum.RepositoryPrivacy.RepositoryPrivacy
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
+        OptionalArgument GithubNoFormat.InputObject.RepositoryOrder
     , affiliations :
-        Graphql.OptionalArgument.OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : Graphql.OptionalArgument.OptionalArgument Bool
+        OptionalArgument (List (Maybe GithubNoFormat.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
     }
 
 
 {-| A list of repositories the given user is watching.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - privacy - If non-null, filters repositories according to privacy
-  - orderBy - Ordering options for repositories returned from the connection
-  - affiliations - Affiliation options for repositories returned from the connection
-  - isLocked - If non-null, filters repositories according to whether they have been locked
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- privacy - If non-null, filters repositories according to privacy
+- orderBy - Ordering options for repositories returned from the connection
+- affiliations - Affiliation options for repositories returned from the connection
+- isLocked - If non-null, filters repositories according to whether they have been locked
 -}
 watching :
     (WatchingOptionalArguments -> WatchingOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.User
 watching fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , privacy = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
-                , affiliations = Graphql.OptionalArgument.Absent
-                , isLocked = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , affiliations = Absent
+                , isLocked = Absent
                 }
         
         optionalArgs____ =
@@ -1455,7 +1455,7 @@ watching fillInOptionals____ object____ =
 
 {-| A URL pointing to the user's public website/blog. -}
 websiteUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.User
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.User
 websiteUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"

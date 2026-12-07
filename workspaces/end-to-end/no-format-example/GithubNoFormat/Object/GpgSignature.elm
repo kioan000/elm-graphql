@@ -15,27 +15,27 @@ import GithubNoFormat.Enum.GitSignatureState
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Email used to sign this object. -}
 email :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.GpgSignature
+    SelectionSet String GithubNoFormat.Object.GpgSignature
 email =
     Object.selectionForField "String" "email" [] Decode.string
 
 
 {-| True if the signature is valid and verified by GitHub. -}
 isValid :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.GpgSignature
+    SelectionSet Bool GithubNoFormat.Object.GpgSignature
 isValid =
     Object.selectionForField "Bool" "isValid" [] Decode.bool
 
 
 {-| Hex-encoded ID of the key that signed this object. -}
 keyId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.GpgSignature
+    SelectionSet (Maybe String) GithubNoFormat.Object.GpgSignature
 keyId =
     Object.selectionForField
         "(Maybe String)"
@@ -46,22 +46,22 @@ keyId =
 
 {-| Payload for GPG signing object. Raw ODB object without the signature header. -}
 payload :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.GpgSignature
+    SelectionSet String GithubNoFormat.Object.GpgSignature
 payload =
     Object.selectionForField "String" "payload" [] Decode.string
 
 
 {-| ASCII-armored signature header from object. -}
 signature :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.GpgSignature
+    SelectionSet String GithubNoFormat.Object.GpgSignature
 signature =
     Object.selectionForField "String" "signature" [] Decode.string
 
 
 {-| GitHub user corresponding to the email signing this commit. -}
 signer :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.GpgSignature
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.GpgSignature
 signer object____ =
     Object.selectionForCompositeField
         "signer"
@@ -72,7 +72,7 @@ signer object____ =
 
 {-| The state of this signature. `VALID` if signature is valid and verified by GitHub, otherwise represents reason why signature is considered invalid. -}
 state :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.GitSignatureState.GitSignatureState GithubNoFormat.Object.GpgSignature
+    SelectionSet GithubNoFormat.Enum.GitSignatureState.GitSignatureState GithubNoFormat.Object.GpgSignature
 state =
     Object.selectionForField
         "Enum.GitSignatureState.GitSignatureState"

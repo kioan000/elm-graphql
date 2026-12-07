@@ -20,15 +20,15 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.BaseRefForcePushedEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.BaseRefForcePushedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -40,8 +40,8 @@ actor object____ =
 {-| Identifies the after commit SHA for the 'base\_ref\_force\_pushed' event.
 -}
 afterCommit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.BaseRefForcePushedEvent
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet (Maybe decodesTo) Github.Object.BaseRefForcePushedEvent
 afterCommit object____ =
     Object.selectionForCompositeField
         "afterCommit"
@@ -53,8 +53,8 @@ afterCommit object____ =
 {-| Identifies the before commit SHA for the 'base\_ref\_force\_pushed' event.
 -}
 beforeCommit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.BaseRefForcePushedEvent
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet (Maybe decodesTo) Github.Object.BaseRefForcePushedEvent
 beforeCommit object____ =
     Object.selectionForCompositeField
         "beforeCommit"
@@ -65,7 +65,7 @@ beforeCommit object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.BaseRefForcePushedEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.BaseRefForcePushedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -74,7 +74,7 @@ createdAt =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.BaseRefForcePushedEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.BaseRefForcePushedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -86,8 +86,8 @@ id =
 {-| PullRequest referenced by event.
 -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.BaseRefForcePushedEvent
+    SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.BaseRefForcePushedEvent
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -99,8 +99,8 @@ pullRequest object____ =
 {-| Identifies the fully qualified ref name for the 'base\_ref\_force\_pushed' event.
 -}
 ref :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Ref
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.BaseRefForcePushedEvent
+    SelectionSet decodesTo Github.Object.Ref
+    -> SelectionSet (Maybe decodesTo) Github.Object.BaseRefForcePushedEvent
 ref object____ =
     Object.selectionForCompositeField
         "ref"

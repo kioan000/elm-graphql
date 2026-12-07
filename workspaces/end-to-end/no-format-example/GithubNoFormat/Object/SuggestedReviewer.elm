@@ -10,27 +10,27 @@ module GithubNoFormat.Object.SuggestedReviewer exposing ( isAuthor, isCommenter,
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Is this suggestion based on past commits? -}
 isAuthor :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.SuggestedReviewer
+    SelectionSet Bool GithubNoFormat.Object.SuggestedReviewer
 isAuthor =
     Object.selectionForField "Bool" "isAuthor" [] Decode.bool
 
 
 {-| Is this suggestion based on past review comments? -}
 isCommenter :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.SuggestedReviewer
+    SelectionSet Bool GithubNoFormat.Object.SuggestedReviewer
 isCommenter =
     Object.selectionForField "Bool" "isCommenter" [] Decode.bool
 
 
 {-| Identifies the user suggested to review the pull request. -}
 reviewer :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.SuggestedReviewer
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.SuggestedReviewer
 reviewer object____ =
     Object.selectionForCompositeField "reviewer" [] object____ Basics.identity

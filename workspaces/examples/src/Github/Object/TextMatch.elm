@@ -13,13 +13,13 @@ module Github.Object.TextMatch exposing (fragment, highlights, property)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The specific text fragment within the property matched on.
 -}
-fragment : Graphql.SelectionSet.SelectionSet String Github.Object.TextMatch
+fragment : SelectionSet String Github.Object.TextMatch
 fragment =
     Object.selectionForField "String" "fragment" [] Decode.string
 
@@ -27,8 +27,8 @@ fragment =
 {-| Highlights within the matched fragment.
 -}
 highlights :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TextMatchHighlight
-    -> Graphql.SelectionSet.SelectionSet (List (Maybe decodesTo)) Github.Object.TextMatch
+    SelectionSet decodesTo Github.Object.TextMatchHighlight
+    -> SelectionSet (List (Maybe decodesTo)) Github.Object.TextMatch
 highlights object____ =
     Object.selectionForCompositeField
         "highlights"
@@ -39,6 +39,6 @@ highlights object____ =
 
 {-| The property matched on.
 -}
-property : Graphql.SelectionSet.SelectionSet String Github.Object.TextMatch
+property : SelectionSet String Github.Object.TextMatch
 property =
     Object.selectionForField "String" "property" [] Decode.string

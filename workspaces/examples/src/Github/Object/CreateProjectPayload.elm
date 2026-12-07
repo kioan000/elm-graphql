@@ -13,13 +13,13 @@ module Github.Object.CreateProjectPayload exposing (clientMutationId, project)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.CreateProjectPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.CreateProjectPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -31,7 +31,7 @@ clientMutationId =
 {-| The new project.
 -}
 project :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Project
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.CreateProjectPayload
+    SelectionSet decodesTo Github.Object.Project
+    -> SelectionSet decodesTo Github.Object.CreateProjectPayload
 project object____ =
     Object.selectionForCompositeField "project" [] object____ Basics.identity

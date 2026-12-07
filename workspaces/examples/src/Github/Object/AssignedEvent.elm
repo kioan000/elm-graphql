@@ -16,15 +16,15 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.AssignedEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.AssignedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -36,15 +36,15 @@ actor object____ =
 {-| Identifies the assignable associated with the event.
 -}
 assignable :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Assignable
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AssignedEvent
+    SelectionSet decodesTo Github.Interface.Assignable
+    -> SelectionSet decodesTo Github.Object.AssignedEvent
 assignable object____ =
     Object.selectionForCompositeField "assignable" [] object____ Basics.identity
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.AssignedEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.AssignedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -53,7 +53,7 @@ createdAt =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.AssignedEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.AssignedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -65,8 +65,8 @@ id =
 {-| Identifies the user who was assigned.
 -}
 user :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.AssignedEvent
+    SelectionSet decodesTo Github.Object.User
+    -> SelectionSet (Maybe decodesTo) Github.Object.AssignedEvent
 user object____ =
     Object.selectionForCompositeField
         "user"

@@ -14,13 +14,13 @@ import Github.Interface
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.AddCommentPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.AddCommentPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -32,8 +32,8 @@ clientMutationId =
 {-| The edge from the subject's comment connection.
 -}
 commentEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.IssueCommentEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddCommentPayload
+    SelectionSet decodesTo Github.Object.IssueCommentEdge
+    -> SelectionSet decodesTo Github.Object.AddCommentPayload
 commentEdge object____ =
     Object.selectionForCompositeField
         "commentEdge"
@@ -45,8 +45,8 @@ commentEdge object____ =
 {-| The subject
 -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Node
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddCommentPayload
+    SelectionSet decodesTo Github.Interface.Node
+    -> SelectionSet decodesTo Github.Object.AddCommentPayload
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity
 
@@ -54,8 +54,8 @@ subject object____ =
 {-| The edge from the subject's timeline connection.
 -}
 timelineEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.IssueTimelineItemEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddCommentPayload
+    SelectionSet decodesTo Github.Object.IssueTimelineItemEdge
+    -> SelectionSet decodesTo Github.Object.AddCommentPayload
 timelineEdge object____ =
     Object.selectionForCompositeField
         "timelineEdge"

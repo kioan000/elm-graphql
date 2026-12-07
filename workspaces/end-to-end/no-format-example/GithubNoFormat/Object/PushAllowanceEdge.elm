@@ -10,21 +10,21 @@ module GithubNoFormat.Object.PushAllowanceEdge exposing ( cursor, node )
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A cursor for use in pagination. -}
 cursor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.PushAllowanceEdge
+    SelectionSet String GithubNoFormat.Object.PushAllowanceEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 {-| The item at the end of the edge. -}
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PushAllowance
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.PushAllowanceEdge
+    SelectionSet decodesTo GithubNoFormat.Object.PushAllowance
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.PushAllowanceEdge
 node object____ =
     Object.selectionForCompositeField
         "node"

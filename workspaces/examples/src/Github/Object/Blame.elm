@@ -12,15 +12,15 @@ module Github.Object.Blame exposing (ranges)
 
 import Github.Object
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The list of ranges from a Git blame.
 -}
 ranges :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.BlameRange
-    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Github.Object.Blame
+    SelectionSet decodesTo Github.Object.BlameRange
+    -> SelectionSet (List decodesTo) Github.Object.Blame
 ranges object____ =
     Object.selectionForCompositeField
         "ranges"

@@ -15,14 +15,14 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.HeadRefDeletedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.HeadRefDeletedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -33,7 +33,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.HeadRefDeletedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.HeadRefDeletedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -46,8 +46,8 @@ createdAt =
 
 {-| Identifies the Ref associated with the `head_ref_deleted` event. -}
 headRef :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Ref
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.HeadRefDeletedEvent
+    SelectionSet decodesTo GithubNoFormat.Object.Ref
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.HeadRefDeletedEvent
 headRef object____ =
     Object.selectionForCompositeField
         "headRef"
@@ -58,13 +58,13 @@ headRef object____ =
 
 {-| Identifies the name of the Ref associated with the `head_ref_deleted` event. -}
 headRefName :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.HeadRefDeletedEvent
+    SelectionSet String GithubNoFormat.Object.HeadRefDeletedEvent
 headRefName =
     Object.selectionForField "String" "headRefName" [] Decode.string
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.HeadRefDeletedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.HeadRefDeletedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -77,8 +77,8 @@ id =
 
 {-| PullRequest referenced by event. -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.HeadRefDeletedEvent
+    SelectionSet decodesTo GithubNoFormat.Object.PullRequest
+    -> SelectionSet decodesTo GithubNoFormat.Object.HeadRefDeletedEvent
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"

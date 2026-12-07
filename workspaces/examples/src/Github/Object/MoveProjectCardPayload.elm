@@ -13,22 +13,22 @@ module Github.Object.MoveProjectCardPayload exposing (cardEdge, clientMutationId
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The new edge of the moved card.
 -}
 cardEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectCardEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.MoveProjectCardPayload
+    SelectionSet decodesTo Github.Object.ProjectCardEdge
+    -> SelectionSet decodesTo Github.Object.MoveProjectCardPayload
 cardEdge object____ =
     Object.selectionForCompositeField "cardEdge" [] object____ Basics.identity
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.MoveProjectCardPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.MoveProjectCardPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"

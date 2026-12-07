@@ -13,13 +13,13 @@ module Github.Object.CommitHistoryConnection exposing (edges, nodes, pageInfo, t
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.CommitEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.CommitHistoryConnection
+    SelectionSet decodesTo Github.Object.CommitEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.CommitHistoryConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -33,8 +33,8 @@ edges object____ =
 {-| A list of nodes.
 -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.CommitHistoryConnection
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.CommitHistoryConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -48,14 +48,14 @@ nodes object____ =
 {-| Information to aid in pagination.
 -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.CommitHistoryConnection
+    SelectionSet decodesTo Github.Object.PageInfo
+    -> SelectionSet decodesTo Github.Object.CommitHistoryConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection.
 -}
-totalCount : Graphql.SelectionSet.SelectionSet Int Github.Object.CommitHistoryConnection
+totalCount : SelectionSet Int Github.Object.CommitHistoryConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

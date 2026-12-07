@@ -13,20 +13,20 @@ module Github.Object.GitHubMetadata exposing (gitHubServicesSha, gitIpAddresses,
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Returns a String that's a SHA of `github-services`
 -}
-gitHubServicesSha : Graphql.SelectionSet.SelectionSet String Github.Object.GitHubMetadata
+gitHubServicesSha : SelectionSet String Github.Object.GitHubMetadata
 gitHubServicesSha =
     Object.selectionForField "String" "gitHubServicesSha" [] Decode.string
 
 
 {-| IP addresses that users connect to for git operations
 -}
-gitIpAddresses : Graphql.SelectionSet.SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
+gitIpAddresses : SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
 gitIpAddresses =
     Object.selectionForField
         "(Maybe (List String))"
@@ -37,7 +37,7 @@ gitIpAddresses =
 
 {-| IP addresses that service hooks are sent from
 -}
-hookIpAddresses : Graphql.SelectionSet.SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
+hookIpAddresses : SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
 hookIpAddresses =
     Object.selectionForField
         "(Maybe (List String))"
@@ -48,7 +48,7 @@ hookIpAddresses =
 
 {-| IP addresses that the importer connects from
 -}
-importerIpAddresses : Graphql.SelectionSet.SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
+importerIpAddresses : SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
 importerIpAddresses =
     Object.selectionForField
         "(Maybe (List String))"
@@ -59,7 +59,7 @@ importerIpAddresses =
 
 {-| Whether or not users are verified
 -}
-isPasswordAuthenticationVerifiable : Graphql.SelectionSet.SelectionSet Bool Github.Object.GitHubMetadata
+isPasswordAuthenticationVerifiable : SelectionSet Bool Github.Object.GitHubMetadata
 isPasswordAuthenticationVerifiable =
     Object.selectionForField
         "Bool"
@@ -70,7 +70,7 @@ isPasswordAuthenticationVerifiable =
 
 {-| IP addresses for GitHub Pages' A records
 -}
-pagesIpAddresses : Graphql.SelectionSet.SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
+pagesIpAddresses : SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
 pagesIpAddresses =
     Object.selectionForField
         "(Maybe (List String))"

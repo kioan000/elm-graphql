@@ -17,14 +17,14 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The digest algorithm used to sign SAML requests for the Identity Provider. -}
 digestMethod :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.OrganizationIdentityProvider
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.OrganizationIdentityProvider
 digestMethod =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -38,32 +38,32 @@ digestMethod =
 
 
 type alias ExternalIdentitiesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| External Identities provisioned by this Identity Provider
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 externalIdentities :
     (ExternalIdentitiesOptionalArguments -> ExternalIdentitiesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ExternalIdentityConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationIdentityProvider
+    -> SelectionSet decodesTo GithubNoFormat.Object.ExternalIdentityConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.OrganizationIdentityProvider
 externalIdentities fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -88,7 +88,7 @@ externalIdentities fillInOptionals____ object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.OrganizationIdentityProvider
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.OrganizationIdentityProvider
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -101,7 +101,7 @@ id =
 
 {-| The x509 certificate used by the Identity Provder to sign assertions and responses. -}
 idpCertificate :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.X509Certificate) GithubNoFormat.Object.OrganizationIdentityProvider
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.X509Certificate) GithubNoFormat.Object.OrganizationIdentityProvider
 idpCertificate =
     Object.selectionForField
         "(Maybe ScalarCodecs.X509Certificate)"
@@ -116,7 +116,7 @@ idpCertificate =
 
 {-| The Issuer Entity ID for the SAML Identity Provider -}
 issuer :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.OrganizationIdentityProvider
+    SelectionSet (Maybe String) GithubNoFormat.Object.OrganizationIdentityProvider
 issuer =
     Object.selectionForField
         "(Maybe String)"
@@ -127,8 +127,8 @@ issuer =
 
 {-| Organization this Identity Provider belongs to -}
 organization :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Organization
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.OrganizationIdentityProvider
+    SelectionSet decodesTo GithubNoFormat.Object.Organization
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.OrganizationIdentityProvider
 organization object____ =
     Object.selectionForCompositeField
         "organization"
@@ -139,7 +139,7 @@ organization object____ =
 
 {-| The signature algorithm used to sign SAML requests for the Identity Provider. -}
 signatureMethod :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.OrganizationIdentityProvider
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.OrganizationIdentityProvider
 signatureMethod =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -154,7 +154,7 @@ signatureMethod =
 
 {-| The URL endpoint for the Identity Provider's SAML SSO. -}
 ssoUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.OrganizationIdentityProvider
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.OrganizationIdentityProvider
 ssoUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"

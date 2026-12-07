@@ -19,15 +19,15 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the commit sha of the deployment. -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Deployment
+    SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Deployment
 commit object____ =
     Object.selectionForCompositeField
         "commit"
@@ -38,7 +38,7 @@ commit object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Deployment
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Deployment
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -51,8 +51,8 @@ createdAt =
 
 {-| Identifies the actor who triggered the deployment. -}
 creator :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Deployment
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Deployment
 creator object____ =
     Object.selectionForCompositeField
         "creator"
@@ -65,7 +65,7 @@ creator object____ =
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
 databaseId :
-    Graphql.SelectionSet.SelectionSet (Maybe Int) GithubNoFormat.Object.Deployment
+    SelectionSet (Maybe Int) GithubNoFormat.Object.Deployment
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -76,7 +76,7 @@ databaseId =
 
 {-| The environment to which this deployment was made. -}
 environment :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Deployment
+    SelectionSet (Maybe String) GithubNoFormat.Object.Deployment
 environment =
     Object.selectionForField
         "(Maybe String)"
@@ -86,7 +86,7 @@ environment =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Deployment
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Deployment
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -99,8 +99,8 @@ id =
 
 {-| The latest status of this deployment. -}
 latestStatus :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.DeploymentStatus
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Deployment
+    SelectionSet decodesTo GithubNoFormat.Object.DeploymentStatus
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Deployment
 latestStatus object____ =
     Object.selectionForCompositeField
         "latestStatus"
@@ -111,7 +111,7 @@ latestStatus object____ =
 
 {-| Extra information that a deployment system might need. -}
 payload :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Deployment
+    SelectionSet (Maybe String) GithubNoFormat.Object.Deployment
 payload =
     Object.selectionForField
         "(Maybe String)"
@@ -122,15 +122,15 @@ payload =
 
 {-| Identifies the repository associated with the deployment. -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Deployment
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.Deployment
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| The current state of the deployment. -}
 state :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.Enum.DeploymentState.DeploymentState) GithubNoFormat.Object.Deployment
+    SelectionSet (Maybe GithubNoFormat.Enum.DeploymentState.DeploymentState) GithubNoFormat.Object.Deployment
 state =
     Object.selectionForField
         "(Maybe Enum.DeploymentState.DeploymentState)"
@@ -140,32 +140,32 @@ state =
 
 
 type alias StatusesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of statuses associated with the deployment.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 statuses :
     (StatusesOptionalArguments -> StatusesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.DeploymentStatusConnection
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Deployment
+    -> SelectionSet decodesTo GithubNoFormat.Object.DeploymentStatusConnection
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Deployment
 statuses fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =

@@ -23,23 +23,23 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias AssociatedPullRequestsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , states :
-        Graphql.OptionalArgument.OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
-    , headRefName : Graphql.OptionalArgument.OptionalArgument String
-    , baseRefName : Graphql.OptionalArgument.OptionalArgument String
+        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument Github.InputObject.IssueOrder
+        OptionalArgument Github.InputObject.IssueOrder
     }
 
 
@@ -60,21 +60,21 @@ associatedPullRequests :
     (AssociatedPullRequestsOptionalArguments
      -> AssociatedPullRequestsOptionalArguments
     )
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Ref
+    -> SelectionSet decodesTo Github.Object.PullRequestConnection
+    -> SelectionSet decodesTo Github.Object.Ref
 associatedPullRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , states = Graphql.OptionalArgument.Absent
-                , labels = Graphql.OptionalArgument.Absent
-                , headRefName = Graphql.OptionalArgument.Absent
-                , baseRefName = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , states = Absent
+                , labels = Absent
+                , headRefName = Absent
+                , baseRefName = Absent
+                , orderBy = Absent
                 }
 
         optionalArgs____ =
@@ -118,7 +118,7 @@ associatedPullRequests fillInOptionals____ object____ =
         Basics.identity
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Ref
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.Ref
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -129,14 +129,14 @@ id =
 
 {-| The ref name.
 -}
-name : Graphql.SelectionSet.SelectionSet String Github.Object.Ref
+name : SelectionSet String Github.Object.Ref
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The ref's prefix, such as `refs/heads/` or `refs/tags/`.
 -}
-prefix : Graphql.SelectionSet.SelectionSet String Github.Object.Ref
+prefix : SelectionSet String Github.Object.Ref
 prefix =
     Object.selectionForField "String" "prefix" [] Decode.string
 
@@ -144,8 +144,8 @@ prefix =
 {-| The repository the ref belongs to.
 -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Ref
+    SelectionSet decodesTo Github.Object.Repository
+    -> SelectionSet decodesTo Github.Object.Ref
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
@@ -153,7 +153,7 @@ repository object____ =
 {-| The object the ref points to.
 -}
 target :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.GitObject
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Ref
+    SelectionSet decodesTo Github.Interface.GitObject
+    -> SelectionSet decodesTo Github.Object.Ref
 target object____ =
     Object.selectionForCompositeField "target" [] object____ Basics.identity

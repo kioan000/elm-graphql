@@ -10,21 +10,21 @@ module GithubNoFormat.Object.AddProjectCardPayload exposing ( cardEdge, clientMu
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The edge from the ProjectColumn's card connection. -}
 cardEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProjectCardEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AddProjectCardPayload
+    SelectionSet decodesTo GithubNoFormat.Object.ProjectCardEdge
+    -> SelectionSet decodesTo GithubNoFormat.Object.AddProjectCardPayload
 cardEdge object____ =
     Object.selectionForCompositeField "cardEdge" [] object____ Basics.identity
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.AddProjectCardPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.AddProjectCardPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -35,8 +35,8 @@ clientMutationId =
 
 {-| The ProjectColumn -}
 projectColumn :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Project
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AddProjectCardPayload
+    SelectionSet decodesTo GithubNoFormat.Object.Project
+    -> SelectionSet decodesTo GithubNoFormat.Object.AddProjectCardPayload
 projectColumn object____ =
     Object.selectionForCompositeField
         "projectColumn"

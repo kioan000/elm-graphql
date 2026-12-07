@@ -13,15 +13,15 @@ module Github.Object.IssueCommentConnection exposing (edges, nodes, pageInfo, to
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges.
 -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.IssueCommentEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.IssueCommentConnection
+    SelectionSet decodesTo Github.Object.IssueCommentEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.IssueCommentConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -35,8 +35,8 @@ edges object____ =
 {-| A list of nodes.
 -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.IssueComment
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.IssueCommentConnection
+    SelectionSet decodesTo Github.Object.IssueComment
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.IssueCommentConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -50,14 +50,14 @@ nodes object____ =
 {-| Information to aid in pagination.
 -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.IssueCommentConnection
+    SelectionSet decodesTo Github.Object.PageInfo
+    -> SelectionSet decodesTo Github.Object.IssueCommentConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection.
 -}
-totalCount : Graphql.SelectionSet.SelectionSet Int Github.Object.IssueCommentConnection
+totalCount : SelectionSet Int Github.Object.IssueCommentConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

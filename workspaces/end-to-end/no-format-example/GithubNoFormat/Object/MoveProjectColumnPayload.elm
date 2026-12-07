@@ -10,13 +10,13 @@ module GithubNoFormat.Object.MoveProjectColumnPayload exposing ( clientMutationI
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.MoveProjectColumnPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.MoveProjectColumnPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -27,7 +27,7 @@ clientMutationId =
 
 {-| The new edge of the moved column. -}
 columnEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProjectColumnEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.MoveProjectColumnPayload
+    SelectionSet decodesTo GithubNoFormat.Object.ProjectColumnEdge
+    -> SelectionSet decodesTo GithubNoFormat.Object.MoveProjectColumnPayload
 columnEdge object____ =
     Object.selectionForCompositeField "columnEdge" [] object____ Basics.identity

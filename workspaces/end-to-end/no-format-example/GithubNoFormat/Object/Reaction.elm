@@ -16,13 +16,13 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the emoji reaction. -}
 content :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.ReactionContent.ReactionContent GithubNoFormat.Object.Reaction
+    SelectionSet GithubNoFormat.Enum.ReactionContent.ReactionContent GithubNoFormat.Object.Reaction
 content =
     Object.selectionForField
         "Enum.ReactionContent.ReactionContent"
@@ -33,7 +33,7 @@ content =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Reaction
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Reaction
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -48,7 +48,7 @@ createdAt =
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
 databaseId :
-    Graphql.SelectionSet.SelectionSet (Maybe Int) GithubNoFormat.Object.Reaction
+    SelectionSet (Maybe Int) GithubNoFormat.Object.Reaction
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -58,7 +58,7 @@ databaseId =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Reaction
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Reaction
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -71,16 +71,16 @@ id =
 
 {-| The reactable piece of content -}
 reactable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Reactable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Reaction
+    SelectionSet decodesTo GithubNoFormat.Interface.Reactable
+    -> SelectionSet decodesTo GithubNoFormat.Object.Reaction
 reactable object____ =
     Object.selectionForCompositeField "reactable" [] object____ Basics.identity
 
 
 {-| Identifies the user who created this reaction. -}
 user :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Reaction
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Reaction
 user object____ =
     Object.selectionForCompositeField
         "user"

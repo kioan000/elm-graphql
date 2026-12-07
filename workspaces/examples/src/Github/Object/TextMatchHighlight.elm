@@ -13,26 +13,26 @@ module Github.Object.TextMatchHighlight exposing (beginIndice, endIndice, text)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The indice in the fragment where the matched text begins.
 -}
-beginIndice : Graphql.SelectionSet.SelectionSet Int Github.Object.TextMatchHighlight
+beginIndice : SelectionSet Int Github.Object.TextMatchHighlight
 beginIndice =
     Object.selectionForField "Int" "beginIndice" [] Decode.int
 
 
 {-| The indice in the fragment where the matched text ends.
 -}
-endIndice : Graphql.SelectionSet.SelectionSet Int Github.Object.TextMatchHighlight
+endIndice : SelectionSet Int Github.Object.TextMatchHighlight
 endIndice =
     Object.selectionForField "Int" "endIndice" [] Decode.int
 
 
 {-| The text matched.
 -}
-text : Graphql.SelectionSet.SelectionSet String Github.Object.TextMatchHighlight
+text : SelectionSet String Github.Object.TextMatchHighlight
 text =
     Object.selectionForField "String" "text" [] Decode.string

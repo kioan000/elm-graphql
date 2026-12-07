@@ -18,20 +18,20 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The full text of the license -}
-body : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.License
+body : SelectionSet String GithubNoFormat.Object.License
 body =
     Object.selectionForField "String" "body" [] Decode.string
 
 
 {-| The conditions set by the license -}
 conditions :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.LicenseRule
-    -> Graphql.SelectionSet.SelectionSet (List (Maybe decodesTo)) GithubNoFormat.Object.License
+    SelectionSet decodesTo GithubNoFormat.Object.LicenseRule
+    -> SelectionSet (List (Maybe decodesTo)) GithubNoFormat.Object.License
 conditions object____ =
     Object.selectionForCompositeField
         "conditions"
@@ -42,7 +42,7 @@ conditions object____ =
 
 {-| A human-readable description of the license -}
 description :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.License
+    SelectionSet (Maybe String) GithubNoFormat.Object.License
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -52,19 +52,19 @@ description =
 
 
 {-| Whether the license should be featured -}
-featured : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.License
+featured : SelectionSet Bool GithubNoFormat.Object.License
 featured =
     Object.selectionForField "Bool" "featured" [] Decode.bool
 
 
 {-| Whether the license should be displayed in license pickers -}
-hidden : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.License
+hidden : SelectionSet Bool GithubNoFormat.Object.License
 hidden =
     Object.selectionForField "Bool" "hidden" [] Decode.bool
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.License
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.License
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -77,7 +77,7 @@ id =
 
 {-| Instructions on how to implement the license -}
 implementation :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.License
+    SelectionSet (Maybe String) GithubNoFormat.Object.License
 implementation =
     Object.selectionForField
         "(Maybe String)"
@@ -87,15 +87,15 @@ implementation =
 
 
 {-| The lowercased SPDX ID of the license -}
-key : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.License
+key : SelectionSet String GithubNoFormat.Object.License
 key =
     Object.selectionForField "String" "key" [] Decode.string
 
 
 {-| The limitations set by the license -}
 limitations :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.LicenseRule
-    -> Graphql.SelectionSet.SelectionSet (List (Maybe decodesTo)) GithubNoFormat.Object.License
+    SelectionSet decodesTo GithubNoFormat.Object.LicenseRule
+    -> SelectionSet (List (Maybe decodesTo)) GithubNoFormat.Object.License
 limitations object____ =
     Object.selectionForCompositeField
         "limitations"
@@ -105,14 +105,14 @@ limitations object____ =
 
 
 {-| The license full name specified by <https://spdx.org/licenses> -}
-name : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.License
+name : SelectionSet String GithubNoFormat.Object.License
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Customary short name if applicable (e.g, GPLv3) -}
 nickname :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.License
+    SelectionSet (Maybe String) GithubNoFormat.Object.License
 nickname =
     Object.selectionForField
         "(Maybe String)"
@@ -123,8 +123,8 @@ nickname =
 
 {-| The permissions set by the license -}
 permissions :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.LicenseRule
-    -> Graphql.SelectionSet.SelectionSet (List (Maybe decodesTo)) GithubNoFormat.Object.License
+    SelectionSet decodesTo GithubNoFormat.Object.LicenseRule
+    -> SelectionSet (List (Maybe decodesTo)) GithubNoFormat.Object.License
 permissions object____ =
     Object.selectionForCompositeField
         "permissions"
@@ -135,7 +135,7 @@ permissions object____ =
 
 {-| Short identifier specified by <https://spdx.org/licenses> -}
 spdxId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.License
+    SelectionSet (Maybe String) GithubNoFormat.Object.License
 spdxId =
     Object.selectionForField
         "(Maybe String)"
@@ -146,7 +146,7 @@ spdxId =
 
 {-| URL to the license on <https://choosealicense.com> -}
 url :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.License
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.License
 url =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"

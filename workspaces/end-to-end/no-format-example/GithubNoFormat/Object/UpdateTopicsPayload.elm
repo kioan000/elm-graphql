@@ -10,13 +10,13 @@ module GithubNoFormat.Object.UpdateTopicsPayload exposing ( clientMutationId, in
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.UpdateTopicsPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.UpdateTopicsPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -27,7 +27,7 @@ clientMutationId =
 
 {-| Names of the provided topics that are not valid. -}
 invalidTopicNames :
-    Graphql.SelectionSet.SelectionSet (Maybe (List String)) GithubNoFormat.Object.UpdateTopicsPayload
+    SelectionSet (Maybe (List String)) GithubNoFormat.Object.UpdateTopicsPayload
 invalidTopicNames =
     Object.selectionForField
         "(Maybe (List String))"
@@ -38,7 +38,7 @@ invalidTopicNames =
 
 {-| The updated repository. -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.UpdateTopicsPayload
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.UpdateTopicsPayload
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity

@@ -15,7 +15,7 @@ import GithubNoFormat.ScalarCodecs
 import GithubNoFormat.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
@@ -23,7 +23,7 @@ import Json.Decode as Decode
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
 databaseId :
-    Graphql.SelectionSet.SelectionSet (Maybe Int) GithubNoFormat.Object.ReviewRequest
+    SelectionSet (Maybe Int) GithubNoFormat.Object.ReviewRequest
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -33,7 +33,7 @@ databaseId =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReviewRequest
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReviewRequest
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -46,8 +46,8 @@ id =
 
 {-| Identifies the pull request associated with this review request. -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReviewRequest
+    SelectionSet decodesTo GithubNoFormat.Object.PullRequest
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReviewRequest
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -58,8 +58,8 @@ pullRequest object____ =
 
 {-| The reviewer that is requested. -}
 requestedReviewer :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Union.RequestedReviewer
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequest
+    SelectionSet decodesTo GithubNoFormat.Union.RequestedReviewer
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequest
 requestedReviewer object____ =
     Object.selectionForCompositeField
         "requestedReviewer"
@@ -72,8 +72,8 @@ requestedReviewer object____ =
 @deprecated Field `reviewer` will be changed in favor of returning a union type. Use `ReviewRequest.requestedReviewer` instead. Removal on 2018-07-01 UTC.
 -}
 reviewer :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequest
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequest
 reviewer object____ =
     Object.selectionForCompositeField
         "reviewer"

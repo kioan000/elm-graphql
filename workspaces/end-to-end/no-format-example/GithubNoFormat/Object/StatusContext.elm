@@ -18,14 +18,14 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| This commit this status context is attached to. -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.StatusContext
+    SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.StatusContext
 commit object____ =
     Object.selectionForCompositeField
         "commit"
@@ -36,14 +36,14 @@ commit object____ =
 
 {-| The name of this status context. -}
 context :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.StatusContext
+    SelectionSet String GithubNoFormat.Object.StatusContext
 context =
     Object.selectionForField "String" "context" [] Decode.string
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.StatusContext
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.StatusContext
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -56,8 +56,8 @@ createdAt =
 
 {-| The actor who created this status context. -}
 creator :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.StatusContext
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.StatusContext
 creator object____ =
     Object.selectionForCompositeField
         "creator"
@@ -68,7 +68,7 @@ creator object____ =
 
 {-| The description for this status context. -}
 description :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.StatusContext
+    SelectionSet (Maybe String) GithubNoFormat.Object.StatusContext
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -78,7 +78,7 @@ description =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.StatusContext
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.StatusContext
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -91,7 +91,7 @@ id =
 
 {-| The state of this status context. -}
 state :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.StatusState.StatusState GithubNoFormat.Object.StatusContext
+    SelectionSet GithubNoFormat.Enum.StatusState.StatusState GithubNoFormat.Object.StatusContext
 state =
     Object.selectionForField
         "Enum.StatusState.StatusState"
@@ -102,7 +102,7 @@ state =
 
 {-| The URL for this status context. -}
 targetUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.StatusContext
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.StatusContext
 targetUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"

@@ -10,21 +10,21 @@ module GithubNoFormat.Object.ProjectEdge exposing ( cursor, node )
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A cursor for use in pagination. -}
 cursor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.ProjectEdge
+    SelectionSet String GithubNoFormat.Object.ProjectEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 {-| The item at the end of the edge. -}
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Project
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ProjectEdge
+    SelectionSet decodesTo GithubNoFormat.Object.Project
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ProjectEdge
 node object____ =
     Object.selectionForCompositeField
         "node"

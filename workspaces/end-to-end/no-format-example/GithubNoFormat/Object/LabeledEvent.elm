@@ -15,14 +15,14 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.LabeledEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.LabeledEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -33,7 +33,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.LabeledEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.LabeledEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -45,7 +45,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.LabeledEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.LabeledEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -58,15 +58,15 @@ id =
 
 {-| Identifies the label associated with the 'labeled' event. -}
 label :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Label
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.LabeledEvent
+    SelectionSet decodesTo GithubNoFormat.Object.Label
+    -> SelectionSet decodesTo GithubNoFormat.Object.LabeledEvent
 label object____ =
     Object.selectionForCompositeField "label" [] object____ Basics.identity
 
 
 {-| Identifies the `Labelable` associated with the event. -}
 labelable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Labelable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.LabeledEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Labelable
+    -> SelectionSet decodesTo GithubNoFormat.Object.LabeledEvent
 labelable object____ =
     Object.selectionForCompositeField "labelable" [] object____ Basics.identity

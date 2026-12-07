@@ -15,41 +15,41 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The point cost for the current query counting against the rate limit.
 -}
-cost : Graphql.SelectionSet.SelectionSet Int Github.Object.RateLimit
+cost : SelectionSet Int Github.Object.RateLimit
 cost =
     Object.selectionForField "Int" "cost" [] Decode.int
 
 
 {-| The maximum number of points the client is permitted to consume in a 60 minute window.
 -}
-limit : Graphql.SelectionSet.SelectionSet Int Github.Object.RateLimit
+limit : SelectionSet Int Github.Object.RateLimit
 limit =
     Object.selectionForField "Int" "limit" [] Decode.int
 
 
 {-| The maximum number of nodes this query may return
 -}
-nodeCount : Graphql.SelectionSet.SelectionSet Int Github.Object.RateLimit
+nodeCount : SelectionSet Int Github.Object.RateLimit
 nodeCount =
     Object.selectionForField "Int" "nodeCount" [] Decode.int
 
 
 {-| The number of points remaining in the current rate limit window.
 -}
-remaining : Graphql.SelectionSet.SelectionSet Int Github.Object.RateLimit
+remaining : SelectionSet Int Github.Object.RateLimit
 remaining =
     Object.selectionForField "Int" "remaining" [] Decode.int
 
 
 {-| The time at which the current rate limit window resets in UTC epoch seconds.
 -}
-resetAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.RateLimit
+resetAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.RateLimit
 resetAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"

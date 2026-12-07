@@ -13,13 +13,13 @@ module Github.Object.TopicEdge exposing (cursor, node)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A cursor for use in pagination.
 -}
-cursor : Graphql.SelectionSet.SelectionSet String Github.Object.TopicEdge
+cursor : SelectionSet String Github.Object.TopicEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
@@ -27,8 +27,8 @@ cursor =
 {-| The item at the end of the edge.
 -}
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Topic
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.TopicEdge
+    SelectionSet decodesTo Github.Object.Topic
+    -> SelectionSet (Maybe decodesTo) Github.Object.TopicEdge
 node object____ =
     Object.selectionForCompositeField
         "node"

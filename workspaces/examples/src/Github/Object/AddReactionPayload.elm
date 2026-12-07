@@ -14,13 +14,13 @@ import Github.Interface
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.AddReactionPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.AddReactionPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -32,8 +32,8 @@ clientMutationId =
 {-| The reaction object.
 -}
 reaction :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Reaction
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddReactionPayload
+    SelectionSet decodesTo Github.Object.Reaction
+    -> SelectionSet decodesTo Github.Object.AddReactionPayload
 reaction object____ =
     Object.selectionForCompositeField "reaction" [] object____ Basics.identity
 
@@ -41,7 +41,7 @@ reaction object____ =
 {-| The reactable subject.
 -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Reactable
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddReactionPayload
+    SelectionSet decodesTo Github.Interface.Reactable
+    -> SelectionSet decodesTo Github.Object.AddReactionPayload
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity

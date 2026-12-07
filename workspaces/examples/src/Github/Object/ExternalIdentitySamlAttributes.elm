@@ -13,13 +13,13 @@ module Github.Object.ExternalIdentitySamlAttributes exposing (nameId)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The NameID of the SAML identity
 -}
-nameId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.ExternalIdentitySamlAttributes
+nameId : SelectionSet (Maybe String) Github.Object.ExternalIdentitySamlAttributes
 nameId =
     Object.selectionForField
         "(Maybe String)"

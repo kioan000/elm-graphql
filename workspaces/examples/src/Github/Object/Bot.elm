@@ -20,13 +20,13 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias AvatarUrlOptionalArguments =
-    { size : Graphql.OptionalArgument.OptionalArgument Int }
+    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the GitHub App's public avatar.
@@ -36,11 +36,11 @@ type alias AvatarUrlOptionalArguments =
 -}
 avatarUrl :
     (AvatarUrlOptionalArguments -> AvatarUrlOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Bot
+    -> SelectionSet Github.ScalarCodecs.Uri Github.Object.Bot
 avatarUrl fillInOptionals____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { size = Graphql.OptionalArgument.Absent }
+            fillInOptionals____ { size = Absent }
 
         optionalArgs____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
@@ -55,7 +55,7 @@ avatarUrl fillInOptionals____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Bot
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Bot
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -67,7 +67,7 @@ createdAt =
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.Bot
+databaseId : SelectionSet (Maybe Int) Github.Object.Bot
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -76,7 +76,7 @@ databaseId =
         (Decode.int |> Decode.nullable)
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Bot
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.Bot
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -87,14 +87,14 @@ id =
 
 {-| The username of the actor.
 -}
-login : Graphql.SelectionSet.SelectionSet String Github.Object.Bot
+login : SelectionSet String Github.Object.Bot
 login =
     Object.selectionForField "String" "login" [] Decode.string
 
 
 {-| The HTTP path for this bot
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Bot
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Bot
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -106,7 +106,7 @@ resourcePath =
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
-updatedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Bot
+updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Bot
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -117,7 +117,7 @@ updatedAt =
 
 {-| The HTTP URL for this bot
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Bot
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.Bot
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

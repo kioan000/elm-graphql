@@ -12,14 +12,14 @@ module GithubNoFormat.Object.ReactionConnection exposing
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges. -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReactionEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.ReactionConnection
+    SelectionSet decodesTo GithubNoFormat.Object.ReactionEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.ReactionConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -32,8 +32,8 @@ edges object____ =
 
 {-| A list of nodes. -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Reaction
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.ReactionConnection
+    SelectionSet decodesTo GithubNoFormat.Object.Reaction
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.ReactionConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -46,21 +46,21 @@ nodes object____ =
 
 {-| Information to aid in pagination. -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReactionConnection
+    SelectionSet decodesTo GithubNoFormat.Object.PageInfo
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReactionConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection. -}
 totalCount :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.ReactionConnection
+    SelectionSet Int GithubNoFormat.Object.ReactionConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int
 
 
 {-| Whether or not the authenticated user has left a reaction on the subject. -}
 viewerHasReacted :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ReactionConnection
+    SelectionSet Bool GithubNoFormat.Object.ReactionConnection
 viewerHasReacted =
     Object.selectionForField "Bool" "viewerHasReacted" [] Decode.bool

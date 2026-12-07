@@ -20,56 +20,56 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias AssociatedPullRequestsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , states :
-        Graphql.OptionalArgument.OptionalArgument (List GithubNoFormat.Enum.PullRequestState.PullRequestState)
-    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
-    , headRefName : Graphql.OptionalArgument.OptionalArgument String
-    , baseRefName : Graphql.OptionalArgument.OptionalArgument String
+        OptionalArgument (List GithubNoFormat.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.IssueOrder
+        OptionalArgument GithubNoFormat.InputObject.IssueOrder
     }
 
 
 {-| A list of pull requests with this ref as the head ref.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - states - A list of states to filter the pull requests by.
-  - labels - A list of label names to filter the pull requests by.
-  - headRefName - The head ref name to filter the pull requests by.
-  - baseRefName - The base ref name to filter the pull requests by.
-  - orderBy - Ordering options for pull requests returned from the connection.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- states - A list of states to filter the pull requests by.
+- labels - A list of label names to filter the pull requests by.
+- headRefName - The head ref name to filter the pull requests by.
+- baseRefName - The base ref name to filter the pull requests by.
+- orderBy - Ordering options for pull requests returned from the connection.
 -}
 associatedPullRequests :
     (AssociatedPullRequestsOptionalArguments
     -> AssociatedPullRequestsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequestConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Ref
+    -> SelectionSet decodesTo GithubNoFormat.Object.PullRequestConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Ref
 associatedPullRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , states = Graphql.OptionalArgument.Absent
-                , labels = Graphql.OptionalArgument.Absent
-                , headRefName = Graphql.OptionalArgument.Absent
-                , baseRefName = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , states = Absent
+                , labels = Absent
+                , headRefName = Absent
+                , baseRefName = Absent
+                , orderBy = Absent
                 }
         
         optionalArgs____ =
@@ -116,7 +116,7 @@ associatedPullRequests fillInOptionals____ object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Ref
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Ref
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -128,28 +128,28 @@ id =
 
 
 {-| The ref name. -}
-name : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Ref
+name : SelectionSet String GithubNoFormat.Object.Ref
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The ref's prefix, such as `refs/heads/` or `refs/tags/`. -}
-prefix : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Ref
+prefix : SelectionSet String GithubNoFormat.Object.Ref
 prefix =
     Object.selectionForField "String" "prefix" [] Decode.string
 
 
 {-| The repository the ref belongs to. -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Ref
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.Ref
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| The object the ref points to. -}
 target :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.GitObject
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Ref
+    SelectionSet decodesTo GithubNoFormat.Interface.GitObject
+    -> SelectionSet decodesTo GithubNoFormat.Object.Ref
 target object____ =
     Object.selectionForCompositeField "target" [] object____ Basics.identity

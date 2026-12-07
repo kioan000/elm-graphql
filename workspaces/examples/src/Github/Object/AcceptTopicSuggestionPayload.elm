@@ -13,13 +13,13 @@ module Github.Object.AcceptTopicSuggestionPayload exposing (clientMutationId, to
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.AcceptTopicSuggestionPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.AcceptTopicSuggestionPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -31,7 +31,7 @@ clientMutationId =
 {-| The accepted topic.
 -}
 topic :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Topic
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AcceptTopicSuggestionPayload
+    SelectionSet decodesTo Github.Object.Topic
+    -> SelectionSet decodesTo Github.Object.AcceptTopicSuggestionPayload
 topic object____ =
     Object.selectionForCompositeField "topic" [] object____ Basics.identity

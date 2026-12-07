@@ -15,12 +15,12 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.RepositoryInvitation
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.RepositoryInvitation
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -33,23 +33,23 @@ id =
 
 {-| The user who received the invitation. -}
 invitee :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryInvitation
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryInvitation
 invitee object____ =
     Object.selectionForCompositeField "invitee" [] object____ Basics.identity
 
 
 {-| The user who created the invitation. -}
 inviter :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryInvitation
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryInvitation
 inviter object____ =
     Object.selectionForCompositeField "inviter" [] object____ Basics.identity
 
 
 {-| The permission granted on this repository by this invitation. -}
 permission :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.RepositoryPermission.RepositoryPermission GithubNoFormat.Object.RepositoryInvitation
+    SelectionSet GithubNoFormat.Enum.RepositoryPermission.RepositoryPermission GithubNoFormat.Object.RepositoryInvitation
 permission =
     Object.selectionForField
         "Enum.RepositoryPermission.RepositoryPermission"
@@ -60,8 +60,8 @@ permission =
 
 {-| The Repository the user is invited to. -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryInvitationRepository
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.RepositoryInvitation
+    SelectionSet decodesTo GithubNoFormat.Object.RepositoryInvitationRepository
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.RepositoryInvitation
 repository object____ =
     Object.selectionForCompositeField
         "repository"

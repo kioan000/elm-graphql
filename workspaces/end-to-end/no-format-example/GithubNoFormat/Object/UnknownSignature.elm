@@ -13,42 +13,42 @@ import GithubNoFormat.Enum.GitSignatureState
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Email used to sign this object. -}
 email :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.UnknownSignature
+    SelectionSet String GithubNoFormat.Object.UnknownSignature
 email =
     Object.selectionForField "String" "email" [] Decode.string
 
 
 {-| True if the signature is valid and verified by GitHub. -}
 isValid :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.UnknownSignature
+    SelectionSet Bool GithubNoFormat.Object.UnknownSignature
 isValid =
     Object.selectionForField "Bool" "isValid" [] Decode.bool
 
 
 {-| Payload for GPG signing object. Raw ODB object without the signature header. -}
 payload :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.UnknownSignature
+    SelectionSet String GithubNoFormat.Object.UnknownSignature
 payload =
     Object.selectionForField "String" "payload" [] Decode.string
 
 
 {-| ASCII-armored signature header from object. -}
 signature :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.UnknownSignature
+    SelectionSet String GithubNoFormat.Object.UnknownSignature
 signature =
     Object.selectionForField "String" "signature" [] Decode.string
 
 
 {-| GitHub user corresponding to the email signing this commit. -}
 signer :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.UnknownSignature
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.UnknownSignature
 signer object____ =
     Object.selectionForCompositeField
         "signer"
@@ -59,7 +59,7 @@ signer object____ =
 
 {-| The state of this signature. `VALID` if signature is valid and verified by GitHub, otherwise represents reason why signature is considered invalid. -}
 state :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.GitSignatureState.GitSignatureState GithubNoFormat.Object.UnknownSignature
+    SelectionSet GithubNoFormat.Enum.GitSignatureState.GitSignatureState GithubNoFormat.Object.UnknownSignature
 state =
     Object.selectionForField
         "Enum.GitSignatureState.GitSignatureState"

@@ -21,15 +21,15 @@ import Github.ScalarCodecs
 import Github.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.CrossReferencedEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.CrossReferencedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -40,7 +40,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.CrossReferencedEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.CrossReferencedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -49,7 +49,7 @@ createdAt =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.CrossReferencedEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.CrossReferencedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -60,14 +60,14 @@ id =
 
 {-| Reference originated in a different repository.
 -}
-isCrossRepository : Graphql.SelectionSet.SelectionSet Bool Github.Object.CrossReferencedEvent
+isCrossRepository : SelectionSet Bool Github.Object.CrossReferencedEvent
 isCrossRepository =
     Object.selectionForField "Bool" "isCrossRepository" [] Decode.bool
 
 
 {-| Identifies when the reference was made.
 -}
-referencedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.CrossReferencedEvent
+referencedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.CrossReferencedEvent
 referencedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -78,7 +78,7 @@ referencedAt =
 
 {-| The HTTP path for this pull request.
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.CrossReferencedEvent
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.CrossReferencedEvent
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -90,8 +90,8 @@ resourcePath =
 {-| Issue or pull request that made the reference.
 -}
 source :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.ReferencedSubject
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.CrossReferencedEvent
+    SelectionSet decodesTo Github.Union.ReferencedSubject
+    -> SelectionSet decodesTo Github.Object.CrossReferencedEvent
 source object____ =
     Object.selectionForCompositeField "source" [] object____ Basics.identity
 
@@ -99,15 +99,15 @@ source object____ =
 {-| Issue or pull request to which the reference was made.
 -}
 target :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.ReferencedSubject
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.CrossReferencedEvent
+    SelectionSet decodesTo Github.Union.ReferencedSubject
+    -> SelectionSet decodesTo Github.Object.CrossReferencedEvent
 target object____ =
     Object.selectionForCompositeField "target" [] object____ Basics.identity
 
 
 {-| The HTTP URL for this pull request.
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.CrossReferencedEvent
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.CrossReferencedEvent
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -118,6 +118,6 @@ url =
 
 {-| Checks if the target will be closed when the source is merged.
 -}
-willCloseTarget : Graphql.SelectionSet.SelectionSet Bool Github.Object.CrossReferencedEvent
+willCloseTarget : SelectionSet Bool Github.Object.CrossReferencedEvent
 willCloseTarget =
     Object.selectionForField "Bool" "willCloseTarget" [] Decode.bool

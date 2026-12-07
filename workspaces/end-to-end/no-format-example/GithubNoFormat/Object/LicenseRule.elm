@@ -10,25 +10,25 @@ module GithubNoFormat.Object.LicenseRule exposing ( description, key, label )
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A description of the rule -}
 description :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.LicenseRule
+    SelectionSet String GithubNoFormat.Object.LicenseRule
 description =
     Object.selectionForField "String" "description" [] Decode.string
 
 
 {-| The machine-readable rule key -}
-key : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.LicenseRule
+key : SelectionSet String GithubNoFormat.Object.LicenseRule
 key =
     Object.selectionForField "String" "key" [] Decode.string
 
 
 {-| The human-readable rule label -}
 label :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.LicenseRule
+    SelectionSet String GithubNoFormat.Object.LicenseRule
 label =
     Object.selectionForField "String" "label" [] Decode.string

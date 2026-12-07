@@ -14,20 +14,20 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The Git commit object -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequestCommit
+    SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet decodesTo GithubNoFormat.Object.PullRequestCommit
 commit object____ =
     Object.selectionForCompositeField "commit" [] object____ Basics.identity
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.PullRequestCommit
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.PullRequestCommit
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -40,8 +40,8 @@ id =
 
 {-| The pull request this commit belongs to -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequestCommit
+    SelectionSet decodesTo GithubNoFormat.Object.PullRequest
+    -> SelectionSet decodesTo GithubNoFormat.Object.PullRequestCommit
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -52,7 +52,7 @@ pullRequest object____ =
 
 {-| The HTTP path for this pull request commit -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.PullRequestCommit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.PullRequestCommit
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -65,7 +65,7 @@ resourcePath =
 
 {-| The HTTP URL for this pull request commit -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.PullRequestCommit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.PullRequestCommit
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

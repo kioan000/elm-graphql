@@ -13,14 +13,14 @@ import GithubNoFormat.ScalarCodecs
 import GithubNoFormat.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The actor that can dismiss. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Union.ReviewDismissalAllowanceActor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewDismissalAllowance
+    SelectionSet decodesTo GithubNoFormat.Union.ReviewDismissalAllowanceActor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewDismissalAllowance
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -30,7 +30,7 @@ actor object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReviewDismissalAllowance
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReviewDismissalAllowance
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -43,8 +43,8 @@ id =
 
 {-| Identifies the protected branch associated with the allowed user or team. -}
 protectedBranch :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReviewDismissalAllowance
+    SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReviewDismissalAllowance
 protectedBranch object____ =
     Object.selectionForCompositeField
         "protectedBranch"

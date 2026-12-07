@@ -13,14 +13,14 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReopenedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReopenedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -31,15 +31,15 @@ actor object____ =
 
 {-| Object that was reopened. -}
 closable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Closable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReopenedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Closable
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReopenedEvent
 closable object____ =
     Object.selectionForCompositeField "closable" [] object____ Basics.identity
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReopenedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReopenedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -51,7 +51,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReopenedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReopenedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"

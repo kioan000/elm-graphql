@@ -10,14 +10,14 @@ module GithubNoFormat.Object.OrganizationConnection exposing ( edges, nodes, pag
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges. -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.OrganizationConnection
+    SelectionSet decodesTo GithubNoFormat.Object.OrganizationEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.OrganizationConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -30,8 +30,8 @@ edges object____ =
 
 {-| A list of nodes. -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Organization
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.OrganizationConnection
+    SelectionSet decodesTo GithubNoFormat.Object.Organization
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.OrganizationConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -44,14 +44,14 @@ nodes object____ =
 
 {-| Information to aid in pagination. -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationConnection
+    SelectionSet decodesTo GithubNoFormat.Object.PageInfo
+    -> SelectionSet decodesTo GithubNoFormat.Object.OrganizationConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection. -}
 totalCount :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.OrganizationConnection
+    SelectionSet Int GithubNoFormat.Object.OrganizationConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

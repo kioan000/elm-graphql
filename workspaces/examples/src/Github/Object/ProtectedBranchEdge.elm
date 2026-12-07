@@ -13,13 +13,13 @@ module Github.Object.ProtectedBranchEdge exposing (cursor, node)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A cursor for use in pagination.
 -}
-cursor : Graphql.SelectionSet.SelectionSet String Github.Object.ProtectedBranchEdge
+cursor : SelectionSet String Github.Object.ProtectedBranchEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
@@ -27,8 +27,8 @@ cursor =
 {-| The item at the end of the edge.
 -}
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProtectedBranch
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ProtectedBranchEdge
+    SelectionSet decodesTo Github.Object.ProtectedBranch
+    -> SelectionSet (Maybe decodesTo) Github.Object.ProtectedBranchEdge
 node object____ =
     Object.selectionForCompositeField
         "node"

@@ -14,19 +14,19 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The GUID for this identity -}
 guid :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.ExternalIdentity
+    SelectionSet String GithubNoFormat.Object.ExternalIdentity
 guid =
     Object.selectionForField "String" "guid" [] Decode.string
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ExternalIdentity
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ExternalIdentity
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -39,8 +39,8 @@ id =
 
 {-| Organization invitation for this SCIM-provisioned external identity -}
 organizationInvitation :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitation
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ExternalIdentity
+    SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitation
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ExternalIdentity
 organizationInvitation object____ =
     Object.selectionForCompositeField
         "organizationInvitation"
@@ -51,8 +51,8 @@ organizationInvitation object____ =
 
 {-| SAML Identity attributes -}
 samlIdentity :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ExternalIdentitySamlAttributes
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ExternalIdentity
+    SelectionSet decodesTo GithubNoFormat.Object.ExternalIdentitySamlAttributes
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ExternalIdentity
 samlIdentity object____ =
     Object.selectionForCompositeField
         "samlIdentity"
@@ -63,8 +63,8 @@ samlIdentity object____ =
 
 {-| SCIM Identity attributes -}
 scimIdentity :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ExternalIdentityScimAttributes
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ExternalIdentity
+    SelectionSet decodesTo GithubNoFormat.Object.ExternalIdentityScimAttributes
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ExternalIdentity
 scimIdentity object____ =
     Object.selectionForCompositeField
         "scimIdentity"
@@ -75,8 +75,8 @@ scimIdentity object____ =
 
 {-| User linked to this external identity -}
 user :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ExternalIdentity
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ExternalIdentity
 user object____ =
     Object.selectionForCompositeField
         "user"

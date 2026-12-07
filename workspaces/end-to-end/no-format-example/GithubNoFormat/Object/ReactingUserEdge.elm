@@ -12,26 +12,26 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 cursor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.ReactingUserEdge
+    SelectionSet String GithubNoFormat.Object.ReactingUserEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReactingUserEdge
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReactingUserEdge
 node object____ =
     Object.selectionForCompositeField "node" [] object____ Basics.identity
 
 
 {-| The moment when the user made the reaction. -}
 reactedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReactingUserEdge
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReactingUserEdge
 reactedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"

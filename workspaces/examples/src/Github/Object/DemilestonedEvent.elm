@@ -17,15 +17,15 @@ import Github.ScalarCodecs
 import Github.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.DemilestonedEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.DemilestonedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -36,7 +36,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.DemilestonedEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.DemilestonedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -45,7 +45,7 @@ createdAt =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.DemilestonedEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.DemilestonedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -56,7 +56,7 @@ id =
 
 {-| Identifies the milestone title associated with the 'demilestoned' event.
 -}
-milestoneTitle : Graphql.SelectionSet.SelectionSet String Github.Object.DemilestonedEvent
+milestoneTitle : SelectionSet String Github.Object.DemilestonedEvent
 milestoneTitle =
     Object.selectionForField "String" "milestoneTitle" [] Decode.string
 
@@ -64,7 +64,7 @@ milestoneTitle =
 {-| Object referenced by event.
 -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.MilestoneItem
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.DemilestonedEvent
+    SelectionSet decodesTo Github.Union.MilestoneItem
+    -> SelectionSet decodesTo Github.Object.DemilestonedEvent
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity

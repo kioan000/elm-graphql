@@ -10,13 +10,13 @@ module GithubNoFormat.Object.DeclineTopicSuggestionPayload exposing ( clientMuta
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.DeclineTopicSuggestionPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.DeclineTopicSuggestionPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -27,7 +27,7 @@ clientMutationId =
 
 {-| The declined topic. -}
 topic :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Topic
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.DeclineTopicSuggestionPayload
+    SelectionSet decodesTo GithubNoFormat.Object.Topic
+    -> SelectionSet decodesTo GithubNoFormat.Object.DeclineTopicSuggestionPayload
 topic object____ =
     Object.selectionForCompositeField "topic" [] object____ Basics.identity

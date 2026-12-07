@@ -52,14 +52,14 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Reason that the conversation was locked.
 -}
-activeLockReason : Graphql.SelectionSet.SelectionSet (Maybe Github.Enum.LockReason.LockReason) Github.Object.PullRequest
+activeLockReason : SelectionSet (Maybe Github.Enum.LockReason.LockReason) Github.Object.PullRequest
 activeLockReason =
     Object.selectionForField
         "(Maybe Enum.LockReason.LockReason)"
@@ -70,16 +70,16 @@ activeLockReason =
 
 {-| The number of additions in this pull request.
 -}
-additions : Graphql.SelectionSet.SelectionSet Int Github.Object.PullRequest
+additions : SelectionSet Int Github.Object.PullRequest
 additions =
     Object.selectionForField "Int" "additions" [] Decode.int
 
 
 type alias AssigneesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -93,16 +93,16 @@ type alias AssigneesOptionalArguments =
 -}
 assignees :
     (AssigneesOptionalArguments -> AssigneesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.UserConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.UserConnection
+    -> SelectionSet decodesTo Github.Object.PullRequest
 assignees fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -129,8 +129,8 @@ assignees fillInOptionals____ object____ =
 {-| The actor who authored the comment.
 -}
 author :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 author object____ =
     Object.selectionForCompositeField
         "author"
@@ -141,7 +141,7 @@ author object____ =
 
 {-| Author's association with the subject of the comment.
 -}
-authorAssociation : Graphql.SelectionSet.SelectionSet Github.Enum.CommentAuthorAssociation.CommentAuthorAssociation Github.Object.PullRequest
+authorAssociation : SelectionSet Github.Enum.CommentAuthorAssociation.CommentAuthorAssociation Github.Object.PullRequest
 authorAssociation =
     Object.selectionForField
         "Enum.CommentAuthorAssociation.CommentAuthorAssociation"
@@ -153,8 +153,8 @@ authorAssociation =
 {-| Identifies the base Ref associated with the pull request.
 -}
 baseRef :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Ref
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.Ref
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 baseRef object____ =
     Object.selectionForCompositeField
         "baseRef"
@@ -165,14 +165,14 @@ baseRef object____ =
 
 {-| Identifies the name of the base Ref associated with the pull request, even if the ref has been deleted.
 -}
-baseRefName : Graphql.SelectionSet.SelectionSet String Github.Object.PullRequest
+baseRefName : SelectionSet String Github.Object.PullRequest
 baseRefName =
     Object.selectionForField "String" "baseRefName" [] Decode.string
 
 
 {-| Identifies the oid of the base ref associated with the pull request, even if the ref has been deleted.
 -}
-baseRefOid : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.PullRequest
+baseRefOid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.PullRequest
 baseRefOid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -183,14 +183,14 @@ baseRefOid =
 
 {-| Identifies the body of the pull request.
 -}
-body : Graphql.SelectionSet.SelectionSet String Github.Object.PullRequest
+body : SelectionSet String Github.Object.PullRequest
 body =
     Object.selectionForField "String" "body" [] Decode.string
 
 
 {-| Identifies the body of the pull request rendered to HTML.
 -}
-bodyHTML : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Html Github.Object.PullRequest
+bodyHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.PullRequest
 bodyHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -201,28 +201,28 @@ bodyHTML =
 
 {-| Identifies the body of the pull request rendered to text.
 -}
-bodyText : Graphql.SelectionSet.SelectionSet String Github.Object.PullRequest
+bodyText : SelectionSet String Github.Object.PullRequest
 bodyText =
     Object.selectionForField "String" "bodyText" [] Decode.string
 
 
 {-| The number of changed files in this pull request.
 -}
-changedFiles : Graphql.SelectionSet.SelectionSet Int Github.Object.PullRequest
+changedFiles : SelectionSet Int Github.Object.PullRequest
 changedFiles =
     Object.selectionForField "Int" "changedFiles" [] Decode.int
 
 
 {-| `true` if the pull request is closed
 -}
-closed : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+closed : SelectionSet Bool Github.Object.PullRequest
 closed =
     Object.selectionForField "Bool" "closed" [] Decode.bool
 
 
 {-| Identifies the date and time when the object was closed.
 -}
-closedAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
+closedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
 closedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -234,10 +234,10 @@ closedAt =
 
 
 type alias CommentsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -251,16 +251,16 @@ type alias CommentsOptionalArguments =
 -}
 comments :
     (CommentsOptionalArguments -> CommentsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.IssueCommentConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.IssueCommentConnection
+    -> SelectionSet decodesTo Github.Object.PullRequest
 comments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -285,10 +285,10 @@ comments fillInOptionals____ object____ =
 
 
 type alias CommitsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -302,16 +302,16 @@ type alias CommitsOptionalArguments =
 -}
 commits :
     (CommitsOptionalArguments -> CommitsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestCommitConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.PullRequestCommitConnection
+    -> SelectionSet decodesTo Github.Object.PullRequest
 commits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -337,7 +337,7 @@ commits fillInOptionals____ object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.PullRequest
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.PullRequest
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -348,7 +348,7 @@ createdAt =
 
 {-| Check if this comment was created via an email reply.
 -}
-createdViaEmail : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+createdViaEmail : SelectionSet Bool Github.Object.PullRequest
 createdViaEmail =
     Object.selectionForField "Bool" "createdViaEmail" [] Decode.bool
 
@@ -356,7 +356,7 @@ createdViaEmail =
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.PullRequest
+databaseId : SelectionSet (Maybe Int) Github.Object.PullRequest
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -367,7 +367,7 @@ databaseId =
 
 {-| The number of deletions in this pull request.
 -}
-deletions : Graphql.SelectionSet.SelectionSet Int Github.Object.PullRequest
+deletions : SelectionSet Int Github.Object.PullRequest
 deletions =
     Object.selectionForField "Int" "deletions" [] Decode.int
 
@@ -375,8 +375,8 @@ deletions =
 {-| The actor who edited this pull request's body.
 -}
 editor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 editor object____ =
     Object.selectionForCompositeField
         "editor"
@@ -388,8 +388,8 @@ editor object____ =
 {-| Identifies the head Ref associated with the pull request.
 -}
 headRef :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Ref
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.Ref
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 headRef object____ =
     Object.selectionForCompositeField
         "headRef"
@@ -400,14 +400,14 @@ headRef object____ =
 
 {-| Identifies the name of the head Ref associated with the pull request, even if the ref has been deleted.
 -}
-headRefName : Graphql.SelectionSet.SelectionSet String Github.Object.PullRequest
+headRefName : SelectionSet String Github.Object.PullRequest
 headRefName =
     Object.selectionForField "String" "headRefName" [] Decode.string
 
 
 {-| Identifies the oid of the head ref associated with the pull request, even if the ref has been deleted.
 -}
-headRefOid : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.PullRequest
+headRefOid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.PullRequest
 headRefOid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -419,8 +419,8 @@ headRefOid =
 {-| The repository associated with this pull request's head Ref.
 -}
 headRepository :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.Repository
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 headRepository object____ =
     Object.selectionForCompositeField
         "headRepository"
@@ -432,8 +432,8 @@ headRepository object____ =
 {-| The owner of the repository associated with this pull request's head Ref.
 -}
 headRepositoryOwner :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.RepositoryOwner
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Interface.RepositoryOwner
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 headRepositoryOwner object____ =
     Object.selectionForCompositeField
         "headRepositoryOwner"
@@ -442,7 +442,7 @@ headRepositoryOwner object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequest
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequest
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -453,16 +453,16 @@ id =
 
 {-| The head and base repositories are different.
 -}
-isCrossRepository : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+isCrossRepository : SelectionSet Bool Github.Object.PullRequest
 isCrossRepository =
     Object.selectionForField "Bool" "isCrossRepository" [] Decode.bool
 
 
 type alias LabelsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -476,16 +476,16 @@ type alias LabelsOptionalArguments =
 -}
 labels :
     (LabelsOptionalArguments -> LabelsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.LabelConnection
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.LabelConnection
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 labels fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -511,7 +511,7 @@ labels fillInOptionals____ object____ =
 
 {-| The moment the editor made the last edit
 -}
-lastEditedAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
+lastEditedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
 lastEditedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -524,7 +524,7 @@ lastEditedAt =
 
 {-| `true` if the pull request is locked
 -}
-locked : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+locked : SelectionSet Bool Github.Object.PullRequest
 locked =
     Object.selectionForField "Bool" "locked" [] Decode.bool
 
@@ -532,8 +532,8 @@ locked =
 {-| The commit that was created when this pull request was merged.
 -}
 mergeCommit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 mergeCommit object____ =
     Object.selectionForCompositeField
         "mergeCommit"
@@ -544,7 +544,7 @@ mergeCommit object____ =
 
 {-| Whether or not the pull request can be merged based on the existence of merge conflicts.
 -}
-mergeable : Graphql.SelectionSet.SelectionSet Github.Enum.MergeableState.MergeableState Github.Object.PullRequest
+mergeable : SelectionSet Github.Enum.MergeableState.MergeableState Github.Object.PullRequest
 mergeable =
     Object.selectionForField
         "Enum.MergeableState.MergeableState"
@@ -555,14 +555,14 @@ mergeable =
 
 {-| Whether or not the pull request was merged.
 -}
-merged : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+merged : SelectionSet Bool Github.Object.PullRequest
 merged =
     Object.selectionForField "Bool" "merged" [] Decode.bool
 
 
 {-| The date and time that the pull request was merged.
 -}
-mergedAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
+mergedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
 mergedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -576,8 +576,8 @@ mergedAt =
 {-| Identifies the milestone associated with the pull request.
 -}
 milestone :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Milestone
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.Milestone
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 milestone object____ =
     Object.selectionForCompositeField
         "milestone"
@@ -588,16 +588,16 @@ milestone object____ =
 
 {-| Identifies the pull request number.
 -}
-number : Graphql.SelectionSet.SelectionSet Int Github.Object.PullRequest
+number : SelectionSet Int Github.Object.PullRequest
 number =
     Object.selectionForField "Int" "number" [] Decode.int
 
 
 type alias ParticipantsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -611,16 +611,16 @@ type alias ParticipantsOptionalArguments =
 -}
 participants :
     (ParticipantsOptionalArguments -> ParticipantsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.UserConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.UserConnection
+    -> SelectionSet decodesTo Github.Object.PullRequest
 participants fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -647,8 +647,8 @@ participants fillInOptionals____ object____ =
 {-| The commit that GitHub automatically generated to test if this pull request could be merged. This field will not return a value if the pull request is merged, or if the test merge commit is still being generated. See the `mergeable` field for more details on the mergeability of the pull request.
 -}
 potentialMergeCommit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 potentialMergeCommit object____ =
     Object.selectionForCompositeField
         "potentialMergeCommit"
@@ -658,10 +658,10 @@ potentialMergeCommit object____ =
 
 
 type alias ProjectCardsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -675,16 +675,16 @@ type alias ProjectCardsOptionalArguments =
 -}
 projectCards :
     (ProjectCardsOptionalArguments -> ProjectCardsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectCardConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.ProjectCardConnection
+    -> SelectionSet decodesTo Github.Object.PullRequest
 projectCards fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -710,7 +710,7 @@ projectCards fillInOptionals____ object____ =
 
 {-| Identifies when the comment was published at.
 -}
-publishedAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
+publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
 publishedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -724,8 +724,8 @@ publishedAt =
 {-| A list of reactions grouped by content left on the subject.
 -}
 reactionGroups :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReactionGroup
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List decodesTo)) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.ReactionGroup
+    -> SelectionSet (Maybe (List decodesTo)) Github.Object.PullRequest
 reactionGroups object____ =
     Object.selectionForCompositeField
         "reactionGroups"
@@ -735,14 +735,14 @@ reactionGroups object____ =
 
 
 type alias ReactionsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , content :
-        Graphql.OptionalArgument.OptionalArgument Github.Enum.ReactionContent.ReactionContent
+        OptionalArgument Github.Enum.ReactionContent.ReactionContent
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument Github.InputObject.ReactionOrder
+        OptionalArgument Github.InputObject.ReactionOrder
     }
 
 
@@ -758,18 +758,18 @@ type alias ReactionsOptionalArguments =
 -}
 reactions :
     (ReactionsOptionalArguments -> ReactionsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReactionConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.ReactionConnection
+    -> SelectionSet decodesTo Github.Object.PullRequest
 reactions fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , content = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , content = Absent
+                , orderBy = Absent
                 }
 
         optionalArgs____ =
@@ -804,15 +804,15 @@ reactions fillInOptionals____ object____ =
 {-| The repository associated with this node.
 -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.Repository
+    -> SelectionSet decodesTo Github.Object.PullRequest
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| The HTTP path for this pull request.
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -823,7 +823,7 @@ resourcePath =
 
 {-| The HTTP path for reverting this pull request.
 -}
-revertResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
+revertResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
 revertResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -834,7 +834,7 @@ revertResourcePath =
 
 {-| The HTTP URL for reverting this pull request.
 -}
-revertUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
+revertUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
 revertUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -844,10 +844,10 @@ revertUrl =
 
 
 type alias ReviewRequestsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -861,16 +861,16 @@ type alias ReviewRequestsOptionalArguments =
 -}
 reviewRequests :
     (ReviewRequestsOptionalArguments -> ReviewRequestsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReviewRequestConnection
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.ReviewRequestConnection
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 reviewRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -895,13 +895,13 @@ reviewRequests fillInOptionals____ object____ =
 
 
 type alias ReviewsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , states :
-        Graphql.OptionalArgument.OptionalArgument (List Github.Enum.PullRequestReviewState.PullRequestReviewState)
-    , author : Graphql.OptionalArgument.OptionalArgument String
+        OptionalArgument (List Github.Enum.PullRequestReviewState.PullRequestReviewState)
+    , author : OptionalArgument String
     }
 
 
@@ -917,18 +917,18 @@ type alias ReviewsOptionalArguments =
 -}
 reviews :
     (ReviewsOptionalArguments -> ReviewsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewConnection
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.PullRequestReviewConnection
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 reviews fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , states = Graphql.OptionalArgument.Absent
-                , author = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , states = Absent
+                , author = Absent
                 }
 
         optionalArgs____ =
@@ -964,7 +964,7 @@ reviews fillInOptionals____ object____ =
 
 {-| Identifies the state of the pull request.
 -}
-state : Graphql.SelectionSet.SelectionSet Github.Enum.PullRequestState.PullRequestState Github.Object.PullRequest
+state : SelectionSet Github.Enum.PullRequestState.PullRequestState Github.Object.PullRequest
 state =
     Object.selectionForField
         "Enum.PullRequestState.PullRequestState"
@@ -976,8 +976,8 @@ state =
 {-| A list of reviewer suggestions based on commit history and past review comments.
 -}
 suggestedReviewers :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.SuggestedReviewer
-    -> Graphql.SelectionSet.SelectionSet (List (Maybe decodesTo)) Github.Object.PullRequest
+    SelectionSet decodesTo Github.Object.SuggestedReviewer
+    -> SelectionSet (List (Maybe decodesTo)) Github.Object.PullRequest
 suggestedReviewers object____ =
     Object.selectionForCompositeField
         "suggestedReviewers"
@@ -987,12 +987,12 @@ suggestedReviewers object____ =
 
 
 type alias TimelineOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , since :
-        Graphql.OptionalArgument.OptionalArgument Github.ScalarCodecs.DateTime
+        OptionalArgument Github.ScalarCodecs.DateTime
     }
 
 
@@ -1007,17 +1007,17 @@ type alias TimelineOptionalArguments =
 -}
 timeline :
     (TimelineOptionalArguments -> TimelineOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestTimelineConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.PullRequestTimelineConnection
+    -> SelectionSet decodesTo Github.Object.PullRequest
 timeline fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , since = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , since = Absent
                 }
 
         optionalArgs____ =
@@ -1050,7 +1050,7 @@ timeline fillInOptionals____ object____ =
 
 {-| Identifies the pull request title.
 -}
-title : Graphql.SelectionSet.SelectionSet String Github.Object.PullRequest
+title : SelectionSet String Github.Object.PullRequest
 title =
     Object.selectionForField "String" "title" [] Decode.string
 
@@ -1058,7 +1058,7 @@ title =
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
-updatedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.PullRequest
+updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.PullRequest
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -1069,7 +1069,7 @@ updatedAt =
 
 {-| The HTTP URL for this pull request.
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -1079,10 +1079,10 @@ url =
 
 
 type alias UserContentEditsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -1096,16 +1096,16 @@ type alias UserContentEditsOptionalArguments =
 -}
 userContentEdits :
     (UserContentEditsOptionalArguments -> UserContentEditsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.UserContentEditConnection
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.UserContentEditConnection
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 userContentEdits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -1131,28 +1131,28 @@ userContentEdits fillInOptionals____ object____ =
 
 {-| Can user react to this subject
 -}
-viewerCanReact : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+viewerCanReact : SelectionSet Bool Github.Object.PullRequest
 viewerCanReact =
     Object.selectionForField "Bool" "viewerCanReact" [] Decode.bool
 
 
 {-| Check if the viewer is able to change their subscription status for the repository.
 -}
-viewerCanSubscribe : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+viewerCanSubscribe : SelectionSet Bool Github.Object.PullRequest
 viewerCanSubscribe =
     Object.selectionForField "Bool" "viewerCanSubscribe" [] Decode.bool
 
 
 {-| Check if the current viewer can update this object.
 -}
-viewerCanUpdate : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+viewerCanUpdate : SelectionSet Bool Github.Object.PullRequest
 viewerCanUpdate =
     Object.selectionForField "Bool" "viewerCanUpdate" [] Decode.bool
 
 
 {-| Reasons why the current viewer can not update this comment.
 -}
-viewerCannotUpdateReasons : Graphql.SelectionSet.SelectionSet (List Github.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) Github.Object.PullRequest
+viewerCannotUpdateReasons : SelectionSet (List Github.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) Github.Object.PullRequest
 viewerCannotUpdateReasons =
     Object.selectionForField
         "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)"
@@ -1163,14 +1163,14 @@ viewerCannotUpdateReasons =
 
 {-| Did the viewer author this comment.
 -}
-viewerDidAuthor : Graphql.SelectionSet.SelectionSet Bool Github.Object.PullRequest
+viewerDidAuthor : SelectionSet Bool Github.Object.PullRequest
 viewerDidAuthor =
     Object.selectionForField "Bool" "viewerDidAuthor" [] Decode.bool
 
 
 {-| Identifies if the viewer is watching, not watching, or ignoring the subscribable entity.
 -}
-viewerSubscription : Graphql.SelectionSet.SelectionSet Github.Enum.SubscriptionState.SubscriptionState Github.Object.PullRequest
+viewerSubscription : SelectionSet Github.Enum.SubscriptionState.SubscriptionState Github.Object.PullRequest
 viewerSubscription =
     Object.selectionForField
         "Enum.SubscriptionState.SubscriptionState"

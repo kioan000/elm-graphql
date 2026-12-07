@@ -13,13 +13,13 @@ module Github.Object.AddPullRequestReviewCommentPayload exposing (clientMutation
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.AddPullRequestReviewCommentPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.AddPullRequestReviewCommentPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -31,8 +31,8 @@ clientMutationId =
 {-| The newly created comment.
 -}
 comment :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewComment
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
+    SelectionSet decodesTo Github.Object.PullRequestReviewComment
+    -> SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
 comment object____ =
     Object.selectionForCompositeField "comment" [] object____ Basics.identity
 
@@ -40,8 +40,8 @@ comment object____ =
 {-| The edge from the review's comment connection.
 -}
 commentEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewCommentEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
+    SelectionSet decodesTo Github.Object.PullRequestReviewCommentEdge
+    -> SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
 commentEdge object____ =
     Object.selectionForCompositeField
         "commentEdge"

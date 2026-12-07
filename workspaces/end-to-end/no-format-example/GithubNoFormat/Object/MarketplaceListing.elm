@@ -30,14 +30,14 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| URL to the listing owner's company site. -}
 companyUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
 companyUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -52,7 +52,7 @@ companyUrl =
 
 {-| The HTTP path for configuring access to the listing's integration or OAuth app -}
 configurationResourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
 configurationResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -65,7 +65,7 @@ configurationResourcePath =
 
 {-| The HTTP URL for configuring access to the listing's integration or OAuth app -}
 configurationUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
 configurationUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -78,7 +78,7 @@ configurationUrl =
 
 {-| URL to the listing's documentation. -}
 documentationUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
 documentationUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -93,7 +93,7 @@ documentationUrl =
 
 {-| The listing's detailed description. -}
 extendedDescription :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe String) GithubNoFormat.Object.MarketplaceListing
 extendedDescription =
     Object.selectionForField
         "(Maybe String)"
@@ -104,7 +104,7 @@ extendedDescription =
 
 {-| The listing's detailed description rendered to HTML. -}
 extendedDescriptionHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.MarketplaceListing
 extendedDescriptionHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -117,14 +117,14 @@ extendedDescriptionHTML =
 
 {-| The listing's introductory description. -}
 fullDescription :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.MarketplaceListing
+    SelectionSet String GithubNoFormat.Object.MarketplaceListing
 fullDescription =
     Object.selectionForField "String" "fullDescription" [] Decode.string
 
 
 {-| The listing's introductory description rendered to HTML. -}
 fullDescriptionHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.MarketplaceListing
 fullDescriptionHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -137,28 +137,28 @@ fullDescriptionHTML =
 
 {-| Whether this listing has been submitted for review from GitHub for approval to be displayed in the Marketplace. -}
 hasApprovalBeenRequested :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 hasApprovalBeenRequested =
     Object.selectionForField "Bool" "hasApprovalBeenRequested" [] Decode.bool
 
 
 {-| Does this listing have any plans with a free trial? -}
 hasPublishedFreeTrialPlans :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 hasPublishedFreeTrialPlans =
     Object.selectionForField "Bool" "hasPublishedFreeTrialPlans" [] Decode.bool
 
 
 {-| Does this listing have a terms of service link? -}
 hasTermsOfService :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 hasTermsOfService =
     Object.selectionForField "Bool" "hasTermsOfService" [] Decode.bool
 
 
 {-| A technical description of how this app works with GitHub. -}
 howItWorks :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe String) GithubNoFormat.Object.MarketplaceListing
 howItWorks =
     Object.selectionForField
         "(Maybe String)"
@@ -169,7 +169,7 @@ howItWorks =
 
 {-| The listing's technical description rendered to HTML. -}
 howItWorksHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.MarketplaceListing
 howItWorksHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -181,7 +181,7 @@ howItWorksHTML =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.MarketplaceListing
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -194,7 +194,7 @@ id =
 
 {-| URL to install the product to the viewer's account or organization. -}
 installationUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
 installationUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -209,68 +209,68 @@ installationUrl =
 
 {-| Whether this listing's app has been installed for the current viewer -}
 installedForViewer :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 installedForViewer =
     Object.selectionForField "Bool" "installedForViewer" [] Decode.bool
 
 
 {-| Whether this listing has been approved for display in the Marketplace. -}
 isApproved :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 isApproved =
     Object.selectionForField "Bool" "isApproved" [] Decode.bool
 
 
 {-| Whether this listing has been removed from the Marketplace. -}
 isDelisted :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 isDelisted =
     Object.selectionForField "Bool" "isDelisted" [] Decode.bool
 
 
 {-| Whether this listing is still an editable draft that has not been submitted for review and is not publicly visible in the Marketplace. -}
 isDraft :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 isDraft =
     Object.selectionForField "Bool" "isDraft" [] Decode.bool
 
 
 {-| Whether the product this listing represents is available as part of a paid plan. -}
 isPaid :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 isPaid =
     Object.selectionForField "Bool" "isPaid" [] Decode.bool
 
 
 {-| Whether this listing has been rejected by GitHub for display in the Marketplace. -}
 isRejected :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 isRejected =
     Object.selectionForField "Bool" "isRejected" [] Decode.bool
 
 
 {-| The hex color code, without the leading '#', for the logo background. -}
 logoBackgroundColor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.MarketplaceListing
+    SelectionSet String GithubNoFormat.Object.MarketplaceListing
 logoBackgroundColor =
     Object.selectionForField "String" "logoBackgroundColor" [] Decode.string
 
 
 type alias LogoUrlOptionalArguments =
-    { size : Graphql.OptionalArgument.OptionalArgument Int }
+    { size : OptionalArgument Int }
 
 
 {-| URL for the listing's logo image.
 
-  - size - The size in pixels of the resulting square image.
+- size - The size in pixels of the resulting square image.
 -}
 logoUrl :
     (LogoUrlOptionalArguments -> LogoUrlOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
+    -> SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
 logoUrl fillInOptionals____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { size = Graphql.OptionalArgument.Absent }
+            fillInOptionals____ { size = Absent }
         
         optionalArgs____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
@@ -289,14 +289,14 @@ logoUrl fillInOptionals____ =
 
 {-| The listing's full name. -}
 name :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.MarketplaceListing
+    SelectionSet String GithubNoFormat.Object.MarketplaceListing
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The listing's very short description without a trailing period or ampersands. -}
 normalizedShortDescription :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.MarketplaceListing
+    SelectionSet String GithubNoFormat.Object.MarketplaceListing
 normalizedShortDescription =
     Object.selectionForField
         "String"
@@ -307,7 +307,7 @@ normalizedShortDescription =
 
 {-| URL to the listing's detailed pricing. -}
 pricingUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
 pricingUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -322,8 +322,8 @@ pricingUrl =
 
 {-| The category that best describes the listing. -}
 primaryCategory :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.MarketplaceCategory
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.MarketplaceListing
+    SelectionSet decodesTo GithubNoFormat.Object.MarketplaceCategory
+    -> SelectionSet decodesTo GithubNoFormat.Object.MarketplaceListing
 primaryCategory object____ =
     Object.selectionForCompositeField
         "primaryCategory"
@@ -334,7 +334,7 @@ primaryCategory object____ =
 
 {-| URL to the listing's privacy policy. -}
 privacyPolicyUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
 privacyPolicyUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -347,7 +347,7 @@ privacyPolicyUrl =
 
 {-| The HTTP path for the Marketplace listing. -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -360,7 +360,7 @@ resourcePath =
 
 {-| The URLs for the listing's screenshots. -}
 screenshotUrls :
-    Graphql.SelectionSet.SelectionSet (List (Maybe String)) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (List (Maybe String)) GithubNoFormat.Object.MarketplaceListing
 screenshotUrls =
     Object.selectionForField
         "(List (Maybe String))"
@@ -371,8 +371,8 @@ screenshotUrls =
 
 {-| An alternate category that describes the listing. -}
 secondaryCategory :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.MarketplaceCategory
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet decodesTo GithubNoFormat.Object.MarketplaceCategory
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.MarketplaceListing
 secondaryCategory object____ =
     Object.selectionForCompositeField
         "secondaryCategory"
@@ -383,21 +383,21 @@ secondaryCategory object____ =
 
 {-| The listing's very short description. -}
 shortDescription :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.MarketplaceListing
+    SelectionSet String GithubNoFormat.Object.MarketplaceListing
 shortDescription =
     Object.selectionForField "String" "shortDescription" [] Decode.string
 
 
 {-| The short name of the listing used in its URL. -}
 slug :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.MarketplaceListing
+    SelectionSet String GithubNoFormat.Object.MarketplaceListing
 slug =
     Object.selectionForField "String" "slug" [] Decode.string
 
 
 {-| URL to the listing's status page. -}
 statusUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
 statusUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -412,7 +412,7 @@ statusUrl =
 
 {-| An email address for support for this listing's app. -}
 supportEmail :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe String) GithubNoFormat.Object.MarketplaceListing
 supportEmail =
     Object.selectionForField
         "(Maybe String)"
@@ -423,7 +423,7 @@ supportEmail =
 
 {-| Either a URL or an email address for support for this listing's app. -}
 supportUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
 supportUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -436,7 +436,7 @@ supportUrl =
 
 {-| URL to the listing's terms of service. -}
 termsOfServiceUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.MarketplaceListing
 termsOfServiceUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -451,7 +451,7 @@ termsOfServiceUrl =
 
 {-| The HTTP URL for the Marketplace listing. -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.MarketplaceListing
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -464,28 +464,28 @@ url =
 
 {-| Can the current viewer add plans for this Marketplace listing. -}
 viewerCanAddPlans :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanAddPlans =
     Object.selectionForField "Bool" "viewerCanAddPlans" [] Decode.bool
 
 
 {-| Can the current viewer approve this Marketplace listing. -}
 viewerCanApprove :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanApprove =
     Object.selectionForField "Bool" "viewerCanApprove" [] Decode.bool
 
 
 {-| Can the current viewer delist this Marketplace listing. -}
 viewerCanDelist :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanDelist =
     Object.selectionForField "Bool" "viewerCanDelist" [] Decode.bool
 
 
 {-| Can the current viewer edit this Marketplace listing. -}
 viewerCanEdit :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanEdit =
     Object.selectionForField "Bool" "viewerCanEdit" [] Decode.bool
 
@@ -494,14 +494,14 @@ viewerCanEdit =
 Marketplace listing.
 -}
 viewerCanEditCategories :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanEditCategories =
     Object.selectionForField "Bool" "viewerCanEditCategories" [] Decode.bool
 
 
 {-| Can the current viewer edit the plans for this Marketplace listing. -}
 viewerCanEditPlans :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanEditPlans =
     Object.selectionForField "Bool" "viewerCanEditPlans" [] Decode.bool
 
@@ -510,7 +510,7 @@ viewerCanEditPlans =
 so it becomes editable again.
 -}
 viewerCanRedraft :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanRedraft =
     Object.selectionForField "Bool" "viewerCanRedraft" [] Decode.bool
 
@@ -519,7 +519,7 @@ viewerCanRedraft =
 an editable draft state or rejecting it entirely.
 -}
 viewerCanReject :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanReject =
     Object.selectionForField "Bool" "viewerCanReject" [] Decode.bool
 
@@ -528,14 +528,14 @@ viewerCanReject =
 the Marketplace.
 -}
 viewerCanRequestApproval :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerCanRequestApproval =
     Object.selectionForField "Bool" "viewerCanRequestApproval" [] Decode.bool
 
 
 {-| Indicates whether the current user has an active subscription to this Marketplace listing. -}
 viewerHasPurchased :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerHasPurchased =
     Object.selectionForField "Bool" "viewerHasPurchased" [] Decode.bool
 
@@ -544,7 +544,7 @@ viewerHasPurchased =
 for all of the organizations the user owns.
 -}
 viewerHasPurchasedForAllOrganizations :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerHasPurchasedForAllOrganizations =
     Object.selectionForField
         "Bool"
@@ -555,6 +555,6 @@ viewerHasPurchasedForAllOrganizations =
 
 {-| Does the current viewer role allow them to administer this Marketplace listing. -}
 viewerIsListingAdmin :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
+    SelectionSet Bool GithubNoFormat.Object.MarketplaceListing
 viewerIsListingAdmin =
     Object.selectionForField "Bool" "viewerIsListingAdmin" [] Decode.bool

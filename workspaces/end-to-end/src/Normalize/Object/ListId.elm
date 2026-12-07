@@ -12,14 +12,14 @@ module Normalize.Object.ListId exposing (id)
 
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
 
 
-id : Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe Normalize.ScalarCodecs.DogId))) Normalize.Object.ListId
+id : SelectionSet (Maybe (List (Maybe Normalize.ScalarCodecs.DogId))) Normalize.Object.ListId
 id =
     Object.selectionForField
         "(Maybe (List (Maybe ScalarCodecs.DogId)))"

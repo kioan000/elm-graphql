@@ -17,38 +17,38 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias CommentsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| The comments that exist in this thread.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 comments :
     (CommentsOptionalArguments -> CommentsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitCommentConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitCommentThread
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitCommentConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitCommentThread
 comments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -74,14 +74,14 @@ comments fillInOptionals____ object____ =
 
 {-| The commit the comments were made on. -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitCommentThread
+    SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitCommentThread
 commit object____ =
     Object.selectionForCompositeField "commit" [] object____ Basics.identity
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.CommitCommentThread
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.CommitCommentThread
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -94,7 +94,7 @@ id =
 
 {-| The file the comments were made on. -}
 path :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.CommitCommentThread
+    SelectionSet (Maybe String) GithubNoFormat.Object.CommitCommentThread
 path =
     Object.selectionForField
         "(Maybe String)"
@@ -105,7 +105,7 @@ path =
 
 {-| The position in the diff for the commit that the comment was made on. -}
 position :
-    Graphql.SelectionSet.SelectionSet (Maybe Int) GithubNoFormat.Object.CommitCommentThread
+    SelectionSet (Maybe Int) GithubNoFormat.Object.CommitCommentThread
 position =
     Object.selectionForField
         "(Maybe Int)"
@@ -116,7 +116,7 @@ position =
 
 {-| The repository associated with this node. -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitCommentThread
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitCommentThread
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity

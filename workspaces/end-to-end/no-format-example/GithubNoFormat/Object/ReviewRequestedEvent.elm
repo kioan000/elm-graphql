@@ -16,14 +16,14 @@ import GithubNoFormat.ScalarCodecs
 import GithubNoFormat.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequestedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequestedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -34,7 +34,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReviewRequestedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReviewRequestedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -46,7 +46,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReviewRequestedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReviewRequestedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -59,8 +59,8 @@ id =
 
 {-| PullRequest referenced by event. -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReviewRequestedEvent
+    SelectionSet decodesTo GithubNoFormat.Object.PullRequest
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReviewRequestedEvent
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -71,8 +71,8 @@ pullRequest object____ =
 
 {-| Identifies the reviewer whose review was requested. -}
 requestedReviewer :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Union.RequestedReviewer
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequestedEvent
+    SelectionSet decodesTo GithubNoFormat.Union.RequestedReviewer
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequestedEvent
 requestedReviewer object____ =
     Object.selectionForCompositeField
         "requestedReviewer"
@@ -85,8 +85,8 @@ requestedReviewer object____ =
 @deprecated `subject` will be renamed. Use `ReviewRequestedEvent.requestedReviewer` instead. Removal on 2018-07-01 UTC.
 -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequestedEvent
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReviewRequestedEvent
 subject object____ =
     Object.selectionForCompositeField
         "subject"

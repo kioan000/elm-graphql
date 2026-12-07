@@ -10,14 +10,14 @@ module GithubNoFormat.Object.OrganizationInvitationConnection exposing ( edges, 
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges. -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitationEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.OrganizationInvitationConnection
+    SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitationEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.OrganizationInvitationConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -30,8 +30,8 @@ edges object____ =
 
 {-| A list of nodes. -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitation
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.OrganizationInvitationConnection
+    SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitation
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.OrganizationInvitationConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -44,14 +44,14 @@ nodes object____ =
 
 {-| Information to aid in pagination. -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitationConnection
+    SelectionSet decodesTo GithubNoFormat.Object.PageInfo
+    -> SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitationConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection. -}
 totalCount :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.OrganizationInvitationConnection
+    SelectionSet Int GithubNoFormat.Object.OrganizationInvitationConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

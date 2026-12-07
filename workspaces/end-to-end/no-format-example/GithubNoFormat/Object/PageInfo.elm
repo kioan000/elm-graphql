@@ -10,13 +10,13 @@ module GithubNoFormat.Object.PageInfo exposing ( endCursor, hasNextPage, hasPrev
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| When paginating forwards, the cursor to continue. -}
 endCursor :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.PageInfo
+    SelectionSet (Maybe String) GithubNoFormat.Object.PageInfo
 endCursor =
     Object.selectionForField
         "(Maybe String)"
@@ -27,21 +27,21 @@ endCursor =
 
 {-| When paginating forwards, are there more items? -}
 hasNextPage :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.PageInfo
+    SelectionSet Bool GithubNoFormat.Object.PageInfo
 hasNextPage =
     Object.selectionForField "Bool" "hasNextPage" [] Decode.bool
 
 
 {-| When paginating backwards, are there more items? -}
 hasPreviousPage :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.PageInfo
+    SelectionSet Bool GithubNoFormat.Object.PageInfo
 hasPreviousPage =
     Object.selectionForField "Bool" "hasPreviousPage" [] Decode.bool
 
 
 {-| When paginating backwards, the cursor to continue. -}
 startCursor :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.PageInfo
+    SelectionSet (Maybe String) GithubNoFormat.Object.PageInfo
 startCursor =
     Object.selectionForField
         "(Maybe String)"

@@ -29,28 +29,28 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| An abbreviated version of the Git object ID -}
 abbreviatedOid :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Commit
+    SelectionSet String GithubNoFormat.Object.Commit
 abbreviatedOid =
     Object.selectionForField "String" "abbreviatedOid" [] Decode.string
 
 
 {-| The number of additions in this commit. -}
-additions : Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.Commit
+additions : SelectionSet Int GithubNoFormat.Object.Commit
 additions =
     Object.selectionForField "Int" "additions" [] Decode.int
 
 
 {-| Authorship details of the commit. -}
 author :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.GitActor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Commit
+    SelectionSet decodesTo GithubNoFormat.Object.GitActor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Commit
 author object____ =
     Object.selectionForCompositeField
         "author"
@@ -61,14 +61,14 @@ author object____ =
 
 {-| Check if the committer and the author match. -}
 authoredByCommitter :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Commit
+    SelectionSet Bool GithubNoFormat.Object.Commit
 authoredByCommitter =
     Object.selectionForField "Bool" "authoredByCommitter" [] Decode.bool
 
 
 {-| The datetime when this commit was authored. -}
 authoredDate :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Commit
 authoredDate =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -85,12 +85,12 @@ type alias BlameRequiredArguments =
 
 {-| Fetches `git blame` information.
 
-  - path - The file whose Git blame information you want.
+- path - The file whose Git blame information you want.
 -}
 blame :
     BlameRequiredArguments
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Blame
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet decodesTo GithubNoFormat.Object.Blame
+    -> SelectionSet decodesTo GithubNoFormat.Object.Commit
 blame requiredArgs____ object____ =
     Object.selectionForCompositeField
         "blame"
@@ -101,38 +101,38 @@ blame requiredArgs____ object____ =
 
 {-| The number of changed files in this commit. -}
 changedFiles :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.Commit
+    SelectionSet Int GithubNoFormat.Object.Commit
 changedFiles =
     Object.selectionForField "Int" "changedFiles" [] Decode.int
 
 
 type alias CommentsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| Comments made on the commit.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 comments :
     (CommentsOptionalArguments -> CommentsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitCommentConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitCommentConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Commit
 comments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -158,7 +158,7 @@ comments fillInOptionals____ object____ =
 
 {-| The HTTP path for this Git object -}
 commitResourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
 commitResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -171,7 +171,7 @@ commitResourcePath =
 
 {-| The HTTP URL for this Git object -}
 commitUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
 commitUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -184,7 +184,7 @@ commitUrl =
 
 {-| The datetime when this commit was committed. -}
 committedDate :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Commit
 committedDate =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -197,15 +197,15 @@ committedDate =
 
 {-| Check if commited via GitHub web UI. -}
 committedViaWeb :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Commit
+    SelectionSet Bool GithubNoFormat.Object.Commit
 committedViaWeb =
     Object.selectionForField "Bool" "committedViaWeb" [] Decode.bool
 
 
 {-| Committership details of the commit. -}
 committer :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.GitActor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Commit
+    SelectionSet decodesTo GithubNoFormat.Object.GitActor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Commit
 committer object____ =
     Object.selectionForCompositeField
         "committer"
@@ -215,53 +215,53 @@ committer object____ =
 
 
 {-| The number of deletions in this commit. -}
-deletions : Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.Commit
+deletions : SelectionSet Int GithubNoFormat.Object.Commit
 deletions =
     Object.selectionForField "Int" "deletions" [] Decode.int
 
 
 type alias HistoryOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
-    , path : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , path : OptionalArgument String
     , author :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.CommitAuthor
+        OptionalArgument GithubNoFormat.InputObject.CommitAuthor
     , since :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.ScalarCodecs.GitTimestamp
+        OptionalArgument GithubNoFormat.ScalarCodecs.GitTimestamp
     , until :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.ScalarCodecs.GitTimestamp
+        OptionalArgument GithubNoFormat.ScalarCodecs.GitTimestamp
     }
 
 
 {-| The linear commit history starting from (and including) this commit, in the same order as `git log`.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - path - If non-null, filters history to only show commits touching files under this path.
-  - author - If non-null, filters history to only show commits with matching authorship.
-  - since - Allows specifying a beginning time or date for fetching commits.
-  - until - Allows specifying an ending time or date for fetching commits.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- path - If non-null, filters history to only show commits touching files under this path.
+- author - If non-null, filters history to only show commits with matching authorship.
+- since - Allows specifying a beginning time or date for fetching commits.
+- until - Allows specifying an ending time or date for fetching commits.
 -}
 history :
     (HistoryOptionalArguments -> HistoryOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitHistoryConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitHistoryConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Commit
 history fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , path = Graphql.OptionalArgument.Absent
-                , author = Graphql.OptionalArgument.Absent
-                , since = Graphql.OptionalArgument.Absent
-                , until = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , path = Absent
+                , author = Absent
+                , since = Absent
+                , until = Absent
                 }
         
         optionalArgs____ =
@@ -305,7 +305,7 @@ history fillInOptionals____ object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Commit
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -317,21 +317,21 @@ id =
 
 
 {-| The Git commit message -}
-message : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Commit
+message : SelectionSet String GithubNoFormat.Object.Commit
 message =
     Object.selectionForField "String" "message" [] Decode.string
 
 
 {-| The Git commit message body -}
 messageBody :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Commit
+    SelectionSet String GithubNoFormat.Object.Commit
 messageBody =
     Object.selectionForField "String" "messageBody" [] Decode.string
 
 
 {-| The commit message body rendered to HTML. -}
 messageBodyHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.Commit
 messageBodyHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -344,14 +344,14 @@ messageBodyHTML =
 
 {-| The Git commit message headline -}
 messageHeadline :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Commit
+    SelectionSet String GithubNoFormat.Object.Commit
 messageHeadline =
     Object.selectionForField "String" "messageHeadline" [] Decode.string
 
 
 {-| The commit message headline rendered to HTML. -}
 messageHeadlineHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.Commit
 messageHeadlineHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -364,7 +364,7 @@ messageHeadlineHTML =
 
 {-| The Git object ID -}
 oid :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.Commit
 oid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -376,32 +376,32 @@ oid =
 
 
 type alias ParentsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| The parents of a commit.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 parents :
     (ParentsOptionalArguments -> ParentsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Commit
 parents fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -427,7 +427,7 @@ parents fillInOptionals____ object____ =
 
 {-| The datetime when this commit was pushed. -}
 pushedDate :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Commit
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Commit
 pushedDate =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -442,15 +442,15 @@ pushedDate =
 
 {-| The Repository this commit belongs to -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.Commit
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| The HTTP path for this commit -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -463,8 +463,8 @@ resourcePath =
 
 {-| Commit signing information, if present. -}
 signature :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.GitSignature
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Commit
+    SelectionSet decodesTo GithubNoFormat.Interface.GitSignature
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Commit
 signature object____ =
     Object.selectionForCompositeField
         "signature"
@@ -475,8 +475,8 @@ signature object____ =
 
 {-| Status information for this commit -}
 status :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Status
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Commit
+    SelectionSet decodesTo GithubNoFormat.Object.Status
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Commit
 status object____ =
     Object.selectionForCompositeField
         "status"
@@ -487,7 +487,7 @@ status object____ =
 
 {-| Returns a URL to download a tarball archive for a repository.                      Note: For private repositories, these links are temporary and expire after five minutes. -}
 tarballUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
 tarballUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -500,15 +500,15 @@ tarballUrl =
 
 {-| Commit's root Tree -}
 tree :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Tree
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
+    SelectionSet decodesTo GithubNoFormat.Object.Tree
+    -> SelectionSet decodesTo GithubNoFormat.Object.Commit
 tree object____ =
     Object.selectionForCompositeField "tree" [] object____ Basics.identity
 
 
 {-| The HTTP path for the tree of this commit -}
 treeResourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
 treeResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -521,7 +521,7 @@ treeResourcePath =
 
 {-| The HTTP URL for the tree of this commit -}
 treeUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
 treeUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -534,7 +534,7 @@ treeUrl =
 
 {-| The HTTP URL for this commit -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -547,14 +547,14 @@ url =
 
 {-| Check if the viewer is able to change their subscription status for the repository. -}
 viewerCanSubscribe :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Commit
+    SelectionSet Bool GithubNoFormat.Object.Commit
 viewerCanSubscribe =
     Object.selectionForField "Bool" "viewerCanSubscribe" [] Decode.bool
 
 
 {-| Identifies if the viewer is watching, not watching, or ignoring the subscribable entity. -}
 viewerSubscription :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.SubscriptionState.SubscriptionState GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.Enum.SubscriptionState.SubscriptionState GithubNoFormat.Object.Commit
 viewerSubscription =
     Object.selectionForField
         "Enum.SubscriptionState.SubscriptionState"
@@ -565,7 +565,7 @@ viewerSubscription =
 
 {-| Returns a URL to download a zipball archive for a repository.                      Note: For private repositories, these links are temporary and expire after five minutes. -}
 zipballUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Commit
 zipballUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"

@@ -17,15 +17,15 @@ import Github.ScalarCodecs
 import Github.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.RenamedTitleEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.RenamedTitleEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -36,7 +36,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.RenamedTitleEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.RenamedTitleEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -47,12 +47,12 @@ createdAt =
 
 {-| Identifies the current title of the issue or pull request.
 -}
-currentTitle : Graphql.SelectionSet.SelectionSet String Github.Object.RenamedTitleEvent
+currentTitle : SelectionSet String Github.Object.RenamedTitleEvent
 currentTitle =
     Object.selectionForField "String" "currentTitle" [] Decode.string
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.RenamedTitleEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.RenamedTitleEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -63,7 +63,7 @@ id =
 
 {-| Identifies the previous title of the issue or pull request.
 -}
-previousTitle : Graphql.SelectionSet.SelectionSet String Github.Object.RenamedTitleEvent
+previousTitle : SelectionSet String Github.Object.RenamedTitleEvent
 previousTitle =
     Object.selectionForField "String" "previousTitle" [] Decode.string
 
@@ -71,7 +71,7 @@ previousTitle =
 {-| Subject that was renamed.
 -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.RenamedTitleSubject
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.RenamedTitleEvent
+    SelectionSet decodesTo Github.Union.RenamedTitleSubject
+    -> SelectionSet decodesTo Github.Object.RenamedTitleEvent
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity

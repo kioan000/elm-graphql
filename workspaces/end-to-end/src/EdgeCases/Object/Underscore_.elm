@@ -13,11 +13,11 @@ module EdgeCases.Object.Underscore_ exposing (underscore2d_)
 import EdgeCases.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
-underscore2d_ : Graphql.SelectionSet.SelectionSet (Maybe String) EdgeCases.Object.Underscore_
+underscore2d_ : SelectionSet (Maybe String) EdgeCases.Object.Underscore_
 underscore2d_ =
     Object.selectionForField
         "(Maybe String)"

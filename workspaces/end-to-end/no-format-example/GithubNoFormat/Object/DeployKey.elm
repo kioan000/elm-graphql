@@ -14,13 +14,13 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.DeployKey
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.DeployKey
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -32,7 +32,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.DeployKey
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.DeployKey
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -44,26 +44,26 @@ id =
 
 
 {-| The deploy key. -}
-key : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.DeployKey
+key : SelectionSet String GithubNoFormat.Object.DeployKey
 key =
     Object.selectionForField "String" "key" [] Decode.string
 
 
 {-| Whether or not the deploy key is read only. -}
 readOnly :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.DeployKey
+    SelectionSet Bool GithubNoFormat.Object.DeployKey
 readOnly =
     Object.selectionForField "Bool" "readOnly" [] Decode.bool
 
 
 {-| The deploy key title. -}
-title : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.DeployKey
+title : SelectionSet String GithubNoFormat.Object.DeployKey
 title =
     Object.selectionForField "String" "title" [] Decode.string
 
 
 {-| Whether or not the deploy key has been verified. -}
 verified :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.DeployKey
+    SelectionSet Bool GithubNoFormat.Object.DeployKey
 verified =
     Object.selectionForField "Bool" "verified" [] Decode.bool

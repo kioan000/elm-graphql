@@ -15,26 +15,26 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Entry file mode. -}
-mode : Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.TreeEntry
+mode : SelectionSet Int GithubNoFormat.Object.TreeEntry
 mode =
     Object.selectionForField "Int" "mode" [] Decode.int
 
 
 {-| Entry file name. -}
-name : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.TreeEntry
+name : SelectionSet String GithubNoFormat.Object.TreeEntry
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Entry file object. -}
 object :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.GitObject
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.TreeEntry
+    SelectionSet decodesTo GithubNoFormat.Interface.GitObject
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.TreeEntry
 object object____ =
     Object.selectionForCompositeField
         "object"
@@ -45,7 +45,7 @@ object object____ =
 
 {-| Entry file Git object ID. -}
 oid :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.TreeEntry
+    SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.TreeEntry
 oid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -58,13 +58,13 @@ oid =
 
 {-| The Repository the tree entry belongs to -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.TreeEntry
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.TreeEntry
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| Entry file type. -}
-type_ : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.TreeEntry
+type_ : SelectionSet String GithubNoFormat.Object.TreeEntry
 type_ =
     Object.selectionForField "String" "type" [] Decode.string

@@ -15,13 +15,13 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The body of the CoC
 -}
-body : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.CodeOfConduct
+body : SelectionSet (Maybe String) Github.Object.CodeOfConduct
 body =
     Object.selectionForField
         "(Maybe String)"
@@ -32,21 +32,21 @@ body =
 
 {-| The key for the CoC
 -}
-key : Graphql.SelectionSet.SelectionSet String Github.Object.CodeOfConduct
+key : SelectionSet String Github.Object.CodeOfConduct
 key =
     Object.selectionForField "String" "key" [] Decode.string
 
 
 {-| The formal name of the CoC
 -}
-name : Graphql.SelectionSet.SelectionSet String Github.Object.CodeOfConduct
+name : SelectionSet String Github.Object.CodeOfConduct
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The path to the CoC
 -}
-url : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.CodeOfConduct
+url : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.CodeOfConduct
 url =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"

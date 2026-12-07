@@ -13,13 +13,13 @@ module Github.Object.ExternalIdentityScimAttributes exposing (username)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The userName of the SCIM identity
 -}
-username : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.ExternalIdentityScimAttributes
+username : SelectionSet (Maybe String) Github.Object.ExternalIdentityScimAttributes
 username =
     Object.selectionForField
         "(Maybe String)"

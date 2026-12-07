@@ -24,16 +24,16 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias CommentsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -47,16 +47,16 @@ type alias CommentsOptionalArguments =
 -}
 comments :
     (CommentsOptionalArguments -> CommentsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.GistCommentConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Gist
+    -> SelectionSet decodesTo Github.Object.GistCommentConnection
+    -> SelectionSet decodesTo Github.Object.Gist
 comments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -82,7 +82,7 @@ comments fillInOptionals____ object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Gist
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Gist
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -93,7 +93,7 @@ createdAt =
 
 {-| The gist description.
 -}
-description : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Gist
+description : SelectionSet (Maybe String) Github.Object.Gist
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -102,7 +102,7 @@ description =
         (Decode.string |> Decode.nullable)
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Gist
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.Gist
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -113,14 +113,14 @@ id =
 
 {-| Whether the gist is public or not.
 -}
-isPublic : Graphql.SelectionSet.SelectionSet Bool Github.Object.Gist
+isPublic : SelectionSet Bool Github.Object.Gist
 isPublic =
     Object.selectionForField "Bool" "isPublic" [] Decode.bool
 
 
 {-| The gist name.
 -}
-name : Graphql.SelectionSet.SelectionSet String Github.Object.Gist
+name : SelectionSet String Github.Object.Gist
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
@@ -128,8 +128,8 @@ name =
 {-| The gist owner.
 -}
 owner :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.RepositoryOwner
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Gist
+    SelectionSet decodesTo Github.Interface.RepositoryOwner
+    -> SelectionSet (Maybe decodesTo) Github.Object.Gist
 owner object____ =
     Object.selectionForCompositeField
         "owner"
@@ -140,7 +140,7 @@ owner object____ =
 
 {-| Identifies when the gist was last pushed to.
 -}
-pushedAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Gist
+pushedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Gist
 pushedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -152,12 +152,12 @@ pushedAt =
 
 
 type alias StargazersOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument Github.InputObject.StarOrder
+        OptionalArgument Github.InputObject.StarOrder
     }
 
 
@@ -172,17 +172,17 @@ type alias StargazersOptionalArguments =
 -}
 stargazers :
     (StargazersOptionalArguments -> StargazersOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.StargazerConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Gist
+    -> SelectionSet decodesTo Github.Object.StargazerConnection
+    -> SelectionSet decodesTo Github.Object.Gist
 stargazers fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , orderBy = Absent
                 }
 
         optionalArgs____ =
@@ -213,7 +213,7 @@ stargazers fillInOptionals____ object____ =
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
-updatedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Gist
+updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Gist
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -224,6 +224,6 @@ updatedAt =
 
 {-| Returns a boolean indicating whether the viewing user has starred this starrable.
 -}
-viewerHasStarred : Graphql.SelectionSet.SelectionSet Bool Github.Object.Gist
+viewerHasStarred : SelectionSet Bool Github.Object.Gist
 viewerHasStarred =
     Object.selectionForField "Bool" "viewerHasStarred" [] Decode.bool

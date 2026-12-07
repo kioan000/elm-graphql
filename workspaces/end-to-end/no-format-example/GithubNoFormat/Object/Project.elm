@@ -22,14 +22,14 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The project's description body. -}
 body :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Project
+    SelectionSet (Maybe String) GithubNoFormat.Object.Project
 body =
     Object.selectionForField
         "(Maybe String)"
@@ -40,7 +40,7 @@ body =
 
 {-| The projects description body rendered to HTML. -}
 bodyHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.Project
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.Project
 bodyHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -52,14 +52,14 @@ bodyHTML =
 
 
 {-| `true` if the object is closed (definition of closed may depend on type) -}
-closed : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Project
+closed : SelectionSet Bool GithubNoFormat.Object.Project
 closed =
     Object.selectionForField "Bool" "closed" [] Decode.bool
 
 
 {-| Identifies the date and time when the object was closed. -}
 closedAt :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Project
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Project
 closedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -73,32 +73,32 @@ closedAt =
 
 
 type alias ColumnsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| List of columns in the project
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 columns :
     (ColumnsOptionalArguments -> ColumnsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProjectColumnConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Project
+    -> SelectionSet decodesTo GithubNoFormat.Object.ProjectColumnConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Project
 columns fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -124,7 +124,7 @@ columns fillInOptionals____ object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Project
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Project
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -137,8 +137,8 @@ createdAt =
 
 {-| The actor who originally created the project. -}
 creator :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Project
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Project
 creator object____ =
     Object.selectionForCompositeField
         "creator"
@@ -151,7 +151,7 @@ creator object____ =
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
 databaseId :
-    Graphql.SelectionSet.SelectionSet (Maybe Int) GithubNoFormat.Object.Project
+    SelectionSet (Maybe Int) GithubNoFormat.Object.Project
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -161,7 +161,7 @@ databaseId =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Project
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Project
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -173,52 +173,52 @@ id =
 
 
 {-| The project's name. -}
-name : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Project
+name : SelectionSet String GithubNoFormat.Object.Project
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The project's number. -}
-number : Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.Project
+number : SelectionSet Int GithubNoFormat.Object.Project
 number =
     Object.selectionForField "Int" "number" [] Decode.int
 
 
 {-| The project's owner. Currently limited to repositories and organizations. -}
 owner :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.ProjectOwner
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Project
+    SelectionSet decodesTo GithubNoFormat.Interface.ProjectOwner
+    -> SelectionSet decodesTo GithubNoFormat.Object.Project
 owner object____ =
     Object.selectionForCompositeField "owner" [] object____ Basics.identity
 
 
 type alias PendingCardsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| List of pending cards in this project
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 pendingCards :
     (PendingCardsOptionalArguments -> PendingCardsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProjectCardConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Project
+    -> SelectionSet decodesTo GithubNoFormat.Object.ProjectCardConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Project
 pendingCards fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -244,7 +244,7 @@ pendingCards fillInOptionals____ object____ =
 
 {-| The HTTP path for this project -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Project
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Project
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -257,7 +257,7 @@ resourcePath =
 
 {-| Whether the project is open or closed. -}
 state :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.ProjectState.ProjectState GithubNoFormat.Object.Project
+    SelectionSet GithubNoFormat.Enum.ProjectState.ProjectState GithubNoFormat.Object.Project
 state =
     Object.selectionForField
         "Enum.ProjectState.ProjectState"
@@ -270,7 +270,7 @@ state =
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
 updatedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Project
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Project
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -283,7 +283,7 @@ updatedAt =
 
 {-| The HTTP URL for this project -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Project
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Project
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -296,6 +296,6 @@ url =
 
 {-| Check if the current viewer can update this object. -}
 viewerCanUpdate :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Project
+    SelectionSet Bool GithubNoFormat.Object.Project
 viewerCanUpdate =
     Object.selectionForField "Bool" "viewerCanUpdate" [] Decode.bool

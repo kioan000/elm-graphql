@@ -24,20 +24,20 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| `true` if the object is closed (definition of closed may depend on type) -}
-closed : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Milestone
+closed : SelectionSet Bool GithubNoFormat.Object.Milestone
 closed =
     Object.selectionForField "Bool" "closed" [] Decode.bool
 
 
 {-| Identifies the date and time when the object was closed. -}
 closedAt :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Milestone
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Milestone
 closedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -52,7 +52,7 @@ closedAt =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Milestone
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Milestone
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -65,8 +65,8 @@ createdAt =
 
 {-| Identifies the actor who created the milestone. -}
 creator :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Milestone
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Milestone
 creator object____ =
     Object.selectionForCompositeField
         "creator"
@@ -77,7 +77,7 @@ creator object____ =
 
 {-| Identifies the description of the milestone. -}
 description :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Milestone
+    SelectionSet (Maybe String) GithubNoFormat.Object.Milestone
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -88,7 +88,7 @@ description =
 
 {-| Identifies the due date of the milestone. -}
 dueOn :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Milestone
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Milestone
 dueOn =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -102,7 +102,7 @@ dueOn =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Milestone
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Milestone
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -114,43 +114,43 @@ id =
 
 
 type alias IssuesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
-    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , labels : OptionalArgument (List String)
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.IssueOrder
+        OptionalArgument GithubNoFormat.InputObject.IssueOrder
     , states :
-        Graphql.OptionalArgument.OptionalArgument (List GithubNoFormat.Enum.IssueState.IssueState)
+        OptionalArgument (List GithubNoFormat.Enum.IssueState.IssueState)
     }
 
 
 {-| A list of issues associated with the milestone.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - labels - A list of label names to filter the pull requests by.
-  - orderBy - Ordering options for issues returned from the connection.
-  - states - A list of states to filter the issues by.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- labels - A list of label names to filter the pull requests by.
+- orderBy - Ordering options for issues returned from the connection.
+- states - A list of states to filter the issues by.
 -}
 issues :
     (IssuesOptionalArguments -> IssuesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.IssueConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Milestone
+    -> SelectionSet decodesTo GithubNoFormat.Object.IssueConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Milestone
 issues fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , labels = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
-                , states = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , labels = Absent
+                , orderBy = Absent
+                , states = Absent
                 }
         
         optionalArgs____ =
@@ -189,55 +189,55 @@ issues fillInOptionals____ object____ =
 
 
 {-| Identifies the number of the milestone. -}
-number : Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.Milestone
+number : SelectionSet Int GithubNoFormat.Object.Milestone
 number =
     Object.selectionForField "Int" "number" [] Decode.int
 
 
 type alias PullRequestsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , states :
-        Graphql.OptionalArgument.OptionalArgument (List GithubNoFormat.Enum.PullRequestState.PullRequestState)
-    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
-    , headRefName : Graphql.OptionalArgument.OptionalArgument String
-    , baseRefName : Graphql.OptionalArgument.OptionalArgument String
+        OptionalArgument (List GithubNoFormat.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.IssueOrder
+        OptionalArgument GithubNoFormat.InputObject.IssueOrder
     }
 
 
 {-| A list of pull requests associated with the milestone.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - states - A list of states to filter the pull requests by.
-  - labels - A list of label names to filter the pull requests by.
-  - headRefName - The head ref name to filter the pull requests by.
-  - baseRefName - The base ref name to filter the pull requests by.
-  - orderBy - Ordering options for pull requests returned from the connection.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- states - A list of states to filter the pull requests by.
+- labels - A list of label names to filter the pull requests by.
+- headRefName - The head ref name to filter the pull requests by.
+- baseRefName - The base ref name to filter the pull requests by.
+- orderBy - Ordering options for pull requests returned from the connection.
 -}
 pullRequests :
     (PullRequestsOptionalArguments -> PullRequestsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequestConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Milestone
+    -> SelectionSet decodesTo GithubNoFormat.Object.PullRequestConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Milestone
 pullRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , states = Graphql.OptionalArgument.Absent
-                , labels = Graphql.OptionalArgument.Absent
-                , headRefName = Graphql.OptionalArgument.Absent
-                , baseRefName = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , states = Absent
+                , labels = Absent
+                , headRefName = Absent
+                , baseRefName = Absent
+                , orderBy = Absent
                 }
         
         optionalArgs____ =
@@ -285,15 +285,15 @@ pullRequests fillInOptionals____ object____ =
 
 {-| The repository associated with this milestone. -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Milestone
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.Milestone
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| The HTTP path for this milestone -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Milestone
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Milestone
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -306,7 +306,7 @@ resourcePath =
 
 {-| Identifies the state of the milestone. -}
 state :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.MilestoneState.MilestoneState GithubNoFormat.Object.Milestone
+    SelectionSet GithubNoFormat.Enum.MilestoneState.MilestoneState GithubNoFormat.Object.Milestone
 state =
     Object.selectionForField
         "Enum.MilestoneState.MilestoneState"
@@ -316,7 +316,7 @@ state =
 
 
 {-| Identifies the title of the milestone. -}
-title : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Milestone
+title : SelectionSet String GithubNoFormat.Object.Milestone
 title =
     Object.selectionForField "String" "title" [] Decode.string
 
@@ -325,7 +325,7 @@ title =
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
 updatedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Milestone
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Milestone
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -338,7 +338,7 @@ updatedAt =
 
 {-| The HTTP URL for this milestone -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Milestone
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Milestone
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

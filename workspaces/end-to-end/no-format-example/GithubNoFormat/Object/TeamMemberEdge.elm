@@ -15,19 +15,19 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 cursor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.TeamMemberEdge
+    SelectionSet String GithubNoFormat.Object.TeamMemberEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 {-| The HTTP path to the organization's member access page. -}
 memberAccessResourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.TeamMemberEdge
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.TeamMemberEdge
 memberAccessResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -40,7 +40,7 @@ memberAccessResourcePath =
 
 {-| The HTTP URL to the organization's member access page. -}
 memberAccessUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.TeamMemberEdge
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.TeamMemberEdge
 memberAccessUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -52,15 +52,15 @@ memberAccessUrl =
 
 
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.TeamMemberEdge
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.TeamMemberEdge
 node object____ =
     Object.selectionForCompositeField "node" [] object____ Basics.identity
 
 
 {-| The role the member has on the team. -}
 role :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.TeamMemberRole.TeamMemberRole GithubNoFormat.Object.TeamMemberEdge
+    SelectionSet GithubNoFormat.Enum.TeamMemberRole.TeamMemberRole GithubNoFormat.Object.TeamMemberEdge
 role =
     Object.selectionForField
         "Enum.TeamMemberRole.TeamMemberRole"

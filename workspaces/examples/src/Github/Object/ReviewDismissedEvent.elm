@@ -21,15 +21,15 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -40,7 +40,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.ReviewDismissedEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ReviewDismissedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -52,7 +52,7 @@ createdAt =
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.ReviewDismissedEvent
+databaseId : SelectionSet (Maybe Int) Github.Object.ReviewDismissedEvent
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -61,7 +61,7 @@ databaseId =
         (Decode.int |> Decode.nullable)
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.ReviewDismissedEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.ReviewDismissedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -72,14 +72,14 @@ id =
 
 {-| Identifies the message associated with the 'review\_dismissed' event.
 -}
-message : Graphql.SelectionSet.SelectionSet String Github.Object.ReviewDismissedEvent
+message : SelectionSet String Github.Object.ReviewDismissedEvent
 message =
     Object.selectionForField "String" "message" [] Decode.string
 
 
 {-| The message associated with the event, rendered to HTML.
 -}
-messageHtml : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Html Github.Object.ReviewDismissedEvent
+messageHtml : SelectionSet Github.ScalarCodecs.Html Github.Object.ReviewDismissedEvent
 messageHtml =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -90,7 +90,7 @@ messageHtml =
 
 {-| Identifies the previous state of the review with the 'review\_dismissed' event.
 -}
-previousReviewState : Graphql.SelectionSet.SelectionSet Github.Enum.PullRequestReviewState.PullRequestReviewState Github.Object.ReviewDismissedEvent
+previousReviewState : SelectionSet Github.Enum.PullRequestReviewState.PullRequestReviewState Github.Object.ReviewDismissedEvent
 previousReviewState =
     Object.selectionForField
         "Enum.PullRequestReviewState.PullRequestReviewState"
@@ -102,8 +102,8 @@ previousReviewState =
 {-| PullRequest referenced by event.
 -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReviewDismissedEvent
+    SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.ReviewDismissedEvent
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -115,8 +115,8 @@ pullRequest object____ =
 {-| Identifies the commit which caused the review to become stale.
 -}
 pullRequestCommit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestCommit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
+    SelectionSet decodesTo Github.Object.PullRequestCommit
+    -> SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
 pullRequestCommit object____ =
     Object.selectionForCompositeField
         "pullRequestCommit"
@@ -127,7 +127,7 @@ pullRequestCommit object____ =
 
 {-| The HTTP path for this review dismissed event.
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.ReviewDismissedEvent
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.ReviewDismissedEvent
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -139,8 +139,8 @@ resourcePath =
 {-| Identifies the review associated with the 'review\_dismissed' event.
 -}
 review :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReview
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
+    SelectionSet decodesTo Github.Object.PullRequestReview
+    -> SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
 review object____ =
     Object.selectionForCompositeField
         "review"
@@ -151,7 +151,7 @@ review object____ =
 
 {-| The HTTP URL for this review dismissed event.
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.ReviewDismissedEvent
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.ReviewDismissedEvent
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

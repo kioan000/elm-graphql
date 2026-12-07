@@ -24,14 +24,14 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.RepositoryInvitationRepository
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -44,7 +44,7 @@ createdAt =
 
 {-| The description of the repository. -}
 description :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet (Maybe String) GithubNoFormat.Object.RepositoryInvitationRepository
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -55,7 +55,7 @@ description =
 
 {-| The description of the repository rendered to HTML. -}
 descriptionHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.RepositoryInvitationRepository
 descriptionHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -68,28 +68,28 @@ descriptionHTML =
 
 {-| Returns how many forks there are of this repository in the whole network. -}
 forkCount :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet Int GithubNoFormat.Object.RepositoryInvitationRepository
 forkCount =
     Object.selectionForField "Int" "forkCount" [] Decode.int
 
 
 {-| Indicates if the repository has issues feature enabled. -}
 hasIssuesEnabled :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
 hasIssuesEnabled =
     Object.selectionForField "Bool" "hasIssuesEnabled" [] Decode.bool
 
 
 {-| Indicates if the repository has wiki feature enabled. -}
 hasWikiEnabled :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
 hasWikiEnabled =
     Object.selectionForField "Bool" "hasWikiEnabled" [] Decode.bool
 
 
 {-| The repository's URL. -}
 homepageUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.RepositoryInvitationRepository
 homepageUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -104,35 +104,35 @@ homepageUrl =
 
 {-| Indicates if the repository is unmaintained. -}
 isArchived :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
 isArchived =
     Object.selectionForField "Bool" "isArchived" [] Decode.bool
 
 
 {-| Identifies if the repository is a fork. -}
 isFork :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
 isFork =
     Object.selectionForField "Bool" "isFork" [] Decode.bool
 
 
 {-| Indicates if the repository has been locked or not. -}
 isLocked :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
 isLocked =
     Object.selectionForField "Bool" "isLocked" [] Decode.bool
 
 
 {-| Identifies if the repository is a mirror. -}
 isMirror :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
 isMirror =
     Object.selectionForField "Bool" "isMirror" [] Decode.bool
 
 
 {-| Identifies if the repository is private. -}
 isPrivate :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet Bool GithubNoFormat.Object.RepositoryInvitationRepository
 isPrivate =
     Object.selectionForField "Bool" "isPrivate" [] Decode.bool
 
@@ -141,7 +141,7 @@ isPrivate =
 @deprecated Field `license` will be replaced by a more detailed license object. Use `Repository.licenseInfo` instead. Removal on 2018-07-01 UTC.
 -}
 license :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet (Maybe String) GithubNoFormat.Object.RepositoryInvitationRepository
 license =
     Object.selectionForField
         "(Maybe String)"
@@ -152,8 +152,8 @@ license =
 
 {-| The license associated with the repository -}
 licenseInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.License
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet decodesTo GithubNoFormat.Object.License
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.RepositoryInvitationRepository
 licenseInfo object____ =
     Object.selectionForCompositeField
         "licenseInfo"
@@ -164,7 +164,7 @@ licenseInfo object____ =
 
 {-| The reason the repository has been locked. -}
 lockReason :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.Enum.RepositoryLockReason.RepositoryLockReason) GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet (Maybe GithubNoFormat.Enum.RepositoryLockReason.RepositoryLockReason) GithubNoFormat.Object.RepositoryInvitationRepository
 lockReason =
     Object.selectionForField
         "(Maybe Enum.RepositoryLockReason.RepositoryLockReason)"
@@ -175,7 +175,7 @@ lockReason =
 
 {-| The repository's original mirror URL. -}
 mirrorUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.RepositoryInvitationRepository
 mirrorUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -190,29 +190,29 @@ mirrorUrl =
 
 {-| The name of the repository. -}
 name :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet String GithubNoFormat.Object.RepositoryInvitationRepository
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The repository's name with owner. -}
 nameWithOwner :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet String GithubNoFormat.Object.RepositoryInvitationRepository
 nameWithOwner =
     Object.selectionForField "String" "nameWithOwner" [] Decode.string
 
 
 {-| The owner of the repository associated with this invitation repository. -}
 owner :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.RepositoryOwner
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet decodesTo GithubNoFormat.Interface.RepositoryOwner
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryInvitationRepository
 owner object____ =
     Object.selectionForCompositeField "owner" [] object____ Basics.identity
 
 
 {-| Identifies when the repository was last pushed to. -}
 pushedAt :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.RepositoryInvitationRepository
 pushedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -227,7 +227,7 @@ pushedAt =
 
 {-| The HTTP path for this repository -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.RepositoryInvitationRepository
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -239,21 +239,21 @@ resourcePath =
 
 
 type alias ShortDescriptionHTMLOptionalArguments =
-    { limit : Graphql.OptionalArgument.OptionalArgument Int }
+    { limit : OptionalArgument Int }
 
 
 {-| A description of the repository, rendered to HTML without any links in it.
 
-  - limit - How many characters to return.
+- limit - How many characters to return.
 -}
 shortDescriptionHTML :
     (ShortDescriptionHTMLOptionalArguments
     -> ShortDescriptionHTMLOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.RepositoryInvitationRepository
+    -> SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.RepositoryInvitationRepository
 shortDescriptionHTML fillInOptionals____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { limit = Graphql.OptionalArgument.Absent }
+            fillInOptionals____ { limit = Absent }
         
         optionalArgs____ =
             [ Argument.optional "limit" filledInOptionals____.limit Encode.int ]
@@ -272,7 +272,7 @@ shortDescriptionHTML fillInOptionals____ =
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
 updatedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.RepositoryInvitationRepository
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -285,7 +285,7 @@ updatedAt =
 
 {-| The HTTP URL for this repository -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.RepositoryInvitationRepository
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.RepositoryInvitationRepository
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

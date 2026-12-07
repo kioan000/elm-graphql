@@ -20,15 +20,15 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.MergedEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.MergedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -40,8 +40,8 @@ actor object____ =
 {-| Identifies the commit associated with the `merge` event.
 -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.MergedEvent
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet (Maybe decodesTo) Github.Object.MergedEvent
 commit object____ =
     Object.selectionForCompositeField
         "commit"
@@ -52,7 +52,7 @@ commit object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.MergedEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.MergedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -61,7 +61,7 @@ createdAt =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.MergedEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.MergedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -73,8 +73,8 @@ id =
 {-| Identifies the Ref associated with the `merge` event.
 -}
 mergeRef :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Ref
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.MergedEvent
+    SelectionSet decodesTo Github.Object.Ref
+    -> SelectionSet (Maybe decodesTo) Github.Object.MergedEvent
 mergeRef object____ =
     Object.selectionForCompositeField
         "mergeRef"
@@ -85,7 +85,7 @@ mergeRef object____ =
 
 {-| Identifies the name of the Ref associated with the `merge` event.
 -}
-mergeRefName : Graphql.SelectionSet.SelectionSet String Github.Object.MergedEvent
+mergeRefName : SelectionSet String Github.Object.MergedEvent
 mergeRefName =
     Object.selectionForField "String" "mergeRefName" [] Decode.string
 
@@ -93,8 +93,8 @@ mergeRefName =
 {-| PullRequest referenced by event.
 -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.MergedEvent
+    SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.MergedEvent
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -105,7 +105,7 @@ pullRequest object____ =
 
 {-| The HTTP path for this merged event.
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.MergedEvent
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.MergedEvent
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -116,7 +116,7 @@ resourcePath =
 
 {-| The HTTP URL for this merged event.
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.MergedEvent
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.MergedEvent
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

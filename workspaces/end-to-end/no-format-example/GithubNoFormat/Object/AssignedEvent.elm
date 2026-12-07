@@ -15,14 +15,14 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.AssignedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.AssignedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -33,15 +33,15 @@ actor object____ =
 
 {-| Identifies the assignable associated with the event. -}
 assignable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Assignable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AssignedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Assignable
+    -> SelectionSet decodesTo GithubNoFormat.Object.AssignedEvent
 assignable object____ =
     Object.selectionForCompositeField "assignable" [] object____ Basics.identity
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.AssignedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.AssignedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -53,7 +53,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.AssignedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.AssignedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -66,8 +66,8 @@ id =
 
 {-| Identifies the user who was assigned. -}
 user :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.AssignedEvent
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.AssignedEvent
 user object____ =
     Object.selectionForCompositeField
         "user"

@@ -13,13 +13,13 @@ module Github.Object.SubmitPullRequestReviewPayload exposing (clientMutationId, 
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.SubmitPullRequestReviewPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.SubmitPullRequestReviewPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -31,8 +31,8 @@ clientMutationId =
 {-| The submitted pull request review.
 -}
 pullRequestReview :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReview
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.SubmitPullRequestReviewPayload
+    SelectionSet decodesTo Github.Object.PullRequestReview
+    -> SelectionSet decodesTo Github.Object.SubmitPullRequestReviewPayload
 pullRequestReview object____ =
     Object.selectionForCompositeField
         "pullRequestReview"

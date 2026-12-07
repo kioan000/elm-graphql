@@ -35,16 +35,16 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias AncestorsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -58,16 +58,16 @@ type alias AncestorsOptionalArguments =
 -}
 ancestors :
     (AncestorsOptionalArguments -> AncestorsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TeamConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Team
+    -> SelectionSet decodesTo Github.Object.TeamConnection
+    -> SelectionSet decodesTo Github.Object.Team
 ancestors fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -92,7 +92,7 @@ ancestors fillInOptionals____ object____ =
 
 
 type alias AvatarUrlOptionalArguments =
-    { size : Graphql.OptionalArgument.OptionalArgument Int }
+    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the team's avatar.
@@ -102,11 +102,11 @@ type alias AvatarUrlOptionalArguments =
 -}
 avatarUrl :
     (AvatarUrlOptionalArguments -> AvatarUrlOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.Team
+    -> SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.Team
 avatarUrl fillInOptionals____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { size = Graphql.OptionalArgument.Absent }
+            fillInOptionals____ { size = Absent }
 
         optionalArgs____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
@@ -122,14 +122,14 @@ avatarUrl fillInOptionals____ =
 
 
 type alias ChildTeamsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument Github.InputObject.TeamOrder
-    , userLogins : Graphql.OptionalArgument.OptionalArgument (List String)
-    , immediateOnly : Graphql.OptionalArgument.OptionalArgument Bool
+        OptionalArgument Github.InputObject.TeamOrder
+    , userLogins : OptionalArgument (List String)
+    , immediateOnly : OptionalArgument Bool
     }
 
 
@@ -146,19 +146,19 @@ type alias ChildTeamsOptionalArguments =
 -}
 childTeams :
     (ChildTeamsOptionalArguments -> ChildTeamsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TeamConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Team
+    -> SelectionSet decodesTo Github.Object.TeamConnection
+    -> SelectionSet decodesTo Github.Object.Team
 childTeams fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
-                , userLogins = Graphql.OptionalArgument.Absent
-                , immediateOnly = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , orderBy = Absent
+                , userLogins = Absent
+                , immediateOnly = Absent
                 }
 
         optionalArgs____ =
@@ -196,14 +196,14 @@ childTeams fillInOptionals____ object____ =
 
 {-| The slug corresponding to the organization and team.
 -}
-combinedSlug : Graphql.SelectionSet.SelectionSet String Github.Object.Team
+combinedSlug : SelectionSet String Github.Object.Team
 combinedSlug =
     Object.selectionForField "String" "combinedSlug" [] Decode.string
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Team
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Team
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -214,7 +214,7 @@ createdAt =
 
 {-| The description of the team.
 -}
-description : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Team
+description : SelectionSet (Maybe String) Github.Object.Team
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -225,7 +225,7 @@ description =
 
 {-| The HTTP path for editing this team
 -}
-editTeamResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+editTeamResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 editTeamResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -236,7 +236,7 @@ editTeamResourcePath =
 
 {-| The HTTP URL for editing this team
 -}
-editTeamUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+editTeamUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 editTeamUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -245,7 +245,7 @@ editTeamUrl =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Team
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.Team
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -255,10 +255,10 @@ id =
 
 
 type alias InvitationsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -272,16 +272,16 @@ type alias InvitationsOptionalArguments =
 -}
 invitations :
     (InvitationsOptionalArguments -> InvitationsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.OrganizationInvitationConnection
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Team
+    -> SelectionSet decodesTo Github.Object.OrganizationInvitationConnection
+    -> SelectionSet (Maybe decodesTo) Github.Object.Team
 invitations fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -306,15 +306,15 @@ invitations fillInOptionals____ object____ =
 
 
 type alias MembersOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
-    , query : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , query : OptionalArgument String
     , membership :
-        Graphql.OptionalArgument.OptionalArgument Github.Enum.TeamMembershipType.TeamMembershipType
+        OptionalArgument Github.Enum.TeamMembershipType.TeamMembershipType
     , role :
-        Graphql.OptionalArgument.OptionalArgument Github.Enum.TeamMemberRole.TeamMemberRole
+        OptionalArgument Github.Enum.TeamMemberRole.TeamMemberRole
     }
 
 
@@ -331,19 +331,19 @@ type alias MembersOptionalArguments =
 -}
 members :
     (MembersOptionalArguments -> MembersOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TeamMemberConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Team
+    -> SelectionSet decodesTo Github.Object.TeamMemberConnection
+    -> SelectionSet decodesTo Github.Object.Team
 members fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , query = Graphql.OptionalArgument.Absent
-                , membership = Graphql.OptionalArgument.Absent
-                , role = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , query = Absent
+                , membership = Absent
+                , role = Absent
                 }
 
         optionalArgs____ =
@@ -381,7 +381,7 @@ members fillInOptionals____ object____ =
 
 {-| The HTTP path for the team' members
 -}
-membersResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+membersResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 membersResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -392,7 +392,7 @@ membersResourcePath =
 
 {-| The HTTP URL for the team' members
 -}
-membersUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+membersUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 membersUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -403,14 +403,14 @@ membersUrl =
 
 {-| The name of the team.
 -}
-name : Graphql.SelectionSet.SelectionSet String Github.Object.Team
+name : SelectionSet String Github.Object.Team
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The HTTP path creating a new team
 -}
-newTeamResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+newTeamResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 newTeamResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -421,7 +421,7 @@ newTeamResourcePath =
 
 {-| The HTTP URL creating a new team
 -}
-newTeamUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+newTeamUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 newTeamUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -433,8 +433,8 @@ newTeamUrl =
 {-| The organization that owns this team.
 -}
 organization :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Organization
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Team
+    SelectionSet decodesTo Github.Object.Organization
+    -> SelectionSet decodesTo Github.Object.Team
 organization object____ =
     Object.selectionForCompositeField
         "organization"
@@ -446,8 +446,8 @@ organization object____ =
 {-| The parent team of the team.
 -}
 parentTeam :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Team
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Team
+    SelectionSet decodesTo Github.Object.Team
+    -> SelectionSet (Maybe decodesTo) Github.Object.Team
 parentTeam object____ =
     Object.selectionForCompositeField
         "parentTeam"
@@ -458,7 +458,7 @@ parentTeam object____ =
 
 {-| The level of privacy the team has.
 -}
-privacy : Graphql.SelectionSet.SelectionSet Github.Enum.TeamPrivacy.TeamPrivacy Github.Object.Team
+privacy : SelectionSet Github.Enum.TeamPrivacy.TeamPrivacy Github.Object.Team
 privacy =
     Object.selectionForField
         "Enum.TeamPrivacy.TeamPrivacy"
@@ -468,13 +468,13 @@ privacy =
 
 
 type alias RepositoriesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
-    , query : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , query : OptionalArgument String
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument Github.InputObject.TeamRepositoryOrder
+        OptionalArgument Github.InputObject.TeamRepositoryOrder
     }
 
 
@@ -490,18 +490,18 @@ type alias RepositoriesOptionalArguments =
 -}
 repositories :
     (RepositoriesOptionalArguments -> RepositoriesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TeamRepositoryConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Team
+    -> SelectionSet decodesTo Github.Object.TeamRepositoryConnection
+    -> SelectionSet decodesTo Github.Object.Team
 repositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , query = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , query = Absent
+                , orderBy = Absent
                 }
 
         optionalArgs____ =
@@ -535,7 +535,7 @@ repositories fillInOptionals____ object____ =
 
 {-| The HTTP path for this team's repositories
 -}
-repositoriesResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+repositoriesResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 repositoriesResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -546,7 +546,7 @@ repositoriesResourcePath =
 
 {-| The HTTP URL for this team's repositories
 -}
-repositoriesUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+repositoriesUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 repositoriesUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -557,7 +557,7 @@ repositoriesUrl =
 
 {-| The HTTP path for this team
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -568,14 +568,14 @@ resourcePath =
 
 {-| The slug corresponding to the team.
 -}
-slug : Graphql.SelectionSet.SelectionSet String Github.Object.Team
+slug : SelectionSet String Github.Object.Team
 slug =
     Object.selectionForField "String" "slug" [] Decode.string
 
 
 {-| The HTTP path for this team's teams
 -}
-teamsResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+teamsResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 teamsResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -586,7 +586,7 @@ teamsResourcePath =
 
 {-| The HTTP URL for this team's teams
 -}
-teamsUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+teamsUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 teamsUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -598,7 +598,7 @@ teamsUrl =
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
-updatedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Team
+updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Team
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -609,7 +609,7 @@ updatedAt =
 
 {-| The HTTP URL for this team
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.Team
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -620,21 +620,21 @@ url =
 
 {-| Team is adminable by the viewer.
 -}
-viewerCanAdminister : Graphql.SelectionSet.SelectionSet Bool Github.Object.Team
+viewerCanAdminister : SelectionSet Bool Github.Object.Team
 viewerCanAdminister =
     Object.selectionForField "Bool" "viewerCanAdminister" [] Decode.bool
 
 
 {-| Check if the viewer is able to change their subscription status for the repository.
 -}
-viewerCanSubscribe : Graphql.SelectionSet.SelectionSet Bool Github.Object.Team
+viewerCanSubscribe : SelectionSet Bool Github.Object.Team
 viewerCanSubscribe =
     Object.selectionForField "Bool" "viewerCanSubscribe" [] Decode.bool
 
 
 {-| Identifies if the viewer is watching, not watching, or ignoring the subscribable entity.
 -}
-viewerSubscription : Graphql.SelectionSet.SelectionSet Github.Enum.SubscriptionState.SubscriptionState Github.Object.Team
+viewerSubscription : SelectionSet Github.Enum.SubscriptionState.SubscriptionState Github.Object.Team
 viewerSubscription =
     Object.selectionForField
         "Enum.SubscriptionState.SubscriptionState"

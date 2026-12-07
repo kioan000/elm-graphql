@@ -13,13 +13,13 @@ module Github.Object.BlameRange exposing (age, commit, endingLine, startingLine)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the recency of the change, from 1 (new) to 10 (old). This is calculated as a 2-quantile and determines the length of distance between the median age of all the changes in the file and the recency of the current range's change.
 -}
-age : Graphql.SelectionSet.SelectionSet Int Github.Object.BlameRange
+age : SelectionSet Int Github.Object.BlameRange
 age =
     Object.selectionForField "Int" "age" [] Decode.int
 
@@ -27,21 +27,21 @@ age =
 {-| Identifies the line author
 -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.BlameRange
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet decodesTo Github.Object.BlameRange
 commit object____ =
     Object.selectionForCompositeField "commit" [] object____ Basics.identity
 
 
 {-| The ending line for the range
 -}
-endingLine : Graphql.SelectionSet.SelectionSet Int Github.Object.BlameRange
+endingLine : SelectionSet Int Github.Object.BlameRange
 endingLine =
     Object.selectionForField "Int" "endingLine" [] Decode.int
 
 
 {-| The starting line for the range
 -}
-startingLine : Graphql.SelectionSet.SelectionSet Int Github.Object.BlameRange
+startingLine : SelectionSet Int Github.Object.BlameRange
 startingLine =
     Object.selectionForField "Int" "startingLine" [] Decode.int

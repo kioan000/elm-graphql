@@ -12,14 +12,14 @@ module Normalize.Object.Cat exposing (id)
 
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
 
 
-id : Graphql.SelectionSet.SelectionSet Normalize.ScalarCodecs.CatId Normalize.Object.Cat
+id : SelectionSet Normalize.ScalarCodecs.CatId Normalize.Object.Cat
 id =
     Object.selectionForField
         "ScalarCodecs.CatId"

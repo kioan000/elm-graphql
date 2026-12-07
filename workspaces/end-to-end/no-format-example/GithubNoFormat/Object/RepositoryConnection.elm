@@ -12,14 +12,14 @@ module GithubNoFormat.Object.RepositoryConnection exposing
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges. -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.RepositoryConnection
+    SelectionSet decodesTo GithubNoFormat.Object.RepositoryEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.RepositoryConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -32,8 +32,8 @@ edges object____ =
 
 {-| A list of nodes. -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.RepositoryConnection
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.RepositoryConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -46,21 +46,21 @@ nodes object____ =
 
 {-| Information to aid in pagination. -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
+    SelectionSet decodesTo GithubNoFormat.Object.PageInfo
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection. -}
 totalCount :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.RepositoryConnection
+    SelectionSet Int GithubNoFormat.Object.RepositoryConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int
 
 
 {-| The total size in kilobytes of all repositories in the connection. -}
 totalDiskUsage :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.RepositoryConnection
+    SelectionSet Int GithubNoFormat.Object.RepositoryConnection
 totalDiskUsage =
     Object.selectionForField "Int" "totalDiskUsage" [] Decode.int

@@ -12,26 +12,26 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 cursor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.StargazerEdge
+    SelectionSet String GithubNoFormat.Object.StargazerEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.StargazerEdge
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.StargazerEdge
 node object____ =
     Object.selectionForCompositeField "node" [] object____ Basics.identity
 
 
 {-| Identifies when the item was starred. -}
 starredAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.StargazerEdge
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.StargazerEdge
 starredAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"

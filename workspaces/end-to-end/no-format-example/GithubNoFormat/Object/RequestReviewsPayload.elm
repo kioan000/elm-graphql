@@ -10,13 +10,13 @@ module GithubNoFormat.Object.RequestReviewsPayload exposing ( clientMutationId, 
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.RequestReviewsPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.RequestReviewsPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -27,8 +27,8 @@ clientMutationId =
 
 {-| The pull request that is getting requests. -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RequestReviewsPayload
+    SelectionSet decodesTo GithubNoFormat.Object.PullRequest
+    -> SelectionSet decodesTo GithubNoFormat.Object.RequestReviewsPayload
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -39,8 +39,8 @@ pullRequest object____ =
 
 {-| The edge from the pull request to the requested reviewers. -}
 requestedReviewersEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.UserEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RequestReviewsPayload
+    SelectionSet decodesTo GithubNoFormat.Object.UserEdge
+    -> SelectionSet decodesTo GithubNoFormat.Object.RequestReviewsPayload
 requestedReviewersEdge object____ =
     Object.selectionForCompositeField
         "requestedReviewersEdge"

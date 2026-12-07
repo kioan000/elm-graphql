@@ -13,7 +13,7 @@ module Swapi.Object.Droid exposing (id, name, appearsIn, friends, avatarUrl, pri
 import CustomScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Swapi.Enum.Episode
 import Swapi.Interface
@@ -23,7 +23,7 @@ import Swapi.Scalar
 
 {-| The ID of the droid.
 -}
-id : Graphql.SelectionSet.SelectionSet CustomScalarCodecs.Id Swapi.Object.Droid
+id : SelectionSet CustomScalarCodecs.Id Swapi.Object.Droid
 id =
     Object.selectionForField
         "CustomScalarCodecs.Id"
@@ -34,14 +34,14 @@ id =
 
 {-| The name of the droid.
 -}
-name : Graphql.SelectionSet.SelectionSet String Swapi.Object.Droid
+name : SelectionSet String Swapi.Object.Droid
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Which movies they appear in.
 -}
-appearsIn : Graphql.SelectionSet.SelectionSet (List Swapi.Enum.Episode.Episode) Swapi.Object.Droid
+appearsIn : SelectionSet (List Swapi.Enum.Episode.Episode) Swapi.Object.Droid
 appearsIn =
     Object.selectionForField
         "(List Enum.Episode.Episode)"
@@ -53,8 +53,8 @@ appearsIn =
 {-| The friends of the droid, or an empty list if they have none.
 -}
 friends :
-    Graphql.SelectionSet.SelectionSet decodesTo Swapi.Interface.Character
-    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Swapi.Object.Droid
+    SelectionSet decodesTo Swapi.Interface.Character
+    -> SelectionSet (List decodesTo) Swapi.Object.Droid
 friends object____ =
     Object.selectionForCompositeField
         "friends"
@@ -65,14 +65,14 @@ friends object____ =
 
 {-| Url to a profile picture for the character.
 -}
-avatarUrl : Graphql.SelectionSet.SelectionSet String Swapi.Object.Droid
+avatarUrl : SelectionSet String Swapi.Object.Droid
 avatarUrl =
     Object.selectionForField "String" "avatarUrl" [] Decode.string
 
 
 {-| The primary function of the droid.
 -}
-primaryFunction : Graphql.SelectionSet.SelectionSet (Maybe String) Swapi.Object.Droid
+primaryFunction : SelectionSet (Maybe String) Swapi.Object.Droid
 primaryFunction =
     Object.selectionForField
         "(Maybe String)"

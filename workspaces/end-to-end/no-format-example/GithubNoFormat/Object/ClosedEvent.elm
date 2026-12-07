@@ -16,14 +16,14 @@ import GithubNoFormat.ScalarCodecs
 import GithubNoFormat.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ClosedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ClosedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -34,16 +34,16 @@ actor object____ =
 
 {-| Object that was closed. -}
 closable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Closable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ClosedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Closable
+    -> SelectionSet decodesTo GithubNoFormat.Object.ClosedEvent
 closable object____ =
     Object.selectionForCompositeField "closable" [] object____ Basics.identity
 
 
 {-| Object which triggered the creation of this event. -}
 closer :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Union.Closer
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ClosedEvent
+    SelectionSet decodesTo GithubNoFormat.Union.Closer
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ClosedEvent
 closer object____ =
     Object.selectionForCompositeField
         "closer"
@@ -56,8 +56,8 @@ closer object____ =
 @deprecated `ClosedEvent` may be associated with other objects than a commit. Use ClosedEvent.closer instead. Removal on 2018-07-01 UTC.
 -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ClosedEvent
+    SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ClosedEvent
 commit object____ =
     Object.selectionForCompositeField
         "commit"
@@ -68,7 +68,7 @@ commit object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ClosedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ClosedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -80,7 +80,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ClosedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ClosedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"

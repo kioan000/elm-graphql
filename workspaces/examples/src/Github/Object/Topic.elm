@@ -15,11 +15,11 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Topic
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.Topic
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -30,7 +30,7 @@ id =
 
 {-| The topic's name.
 -}
-name : Graphql.SelectionSet.SelectionSet String Github.Object.Topic
+name : SelectionSet String Github.Object.Topic
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
@@ -39,8 +39,8 @@ name =
 first.
 -}
 relatedTopics :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Topic
-    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Github.Object.Topic
+    SelectionSet decodesTo Github.Object.Topic
+    -> SelectionSet (List decodesTo) Github.Object.Topic
 relatedTopics object____ =
     Object.selectionForCompositeField
         "relatedTopics"

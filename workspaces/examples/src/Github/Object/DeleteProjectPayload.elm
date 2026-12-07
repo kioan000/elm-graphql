@@ -14,13 +14,13 @@ import Github.Interface
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.DeleteProjectPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.DeleteProjectPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -32,7 +32,7 @@ clientMutationId =
 {-| The repository or organization the project was removed from.
 -}
 owner :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.ProjectOwner
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.DeleteProjectPayload
+    SelectionSet decodesTo Github.Interface.ProjectOwner
+    -> SelectionSet decodesTo Github.Object.DeleteProjectPayload
 owner object____ =
     Object.selectionForCompositeField "owner" [] object____ Basics.identity

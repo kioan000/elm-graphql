@@ -16,18 +16,18 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
-cursor : Graphql.SelectionSet.SelectionSet String Github.Object.TeamMemberEdge
+cursor : SelectionSet String Github.Object.TeamMemberEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 {-| The HTTP path to the organization's member access page.
 -}
-memberAccessResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.TeamMemberEdge
+memberAccessResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.TeamMemberEdge
 memberAccessResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -38,7 +38,7 @@ memberAccessResourcePath =
 
 {-| The HTTP URL to the organization's member access page.
 -}
-memberAccessUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.TeamMemberEdge
+memberAccessUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.TeamMemberEdge
 memberAccessUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -48,15 +48,15 @@ memberAccessUrl =
 
 
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TeamMemberEdge
+    SelectionSet decodesTo Github.Object.User
+    -> SelectionSet decodesTo Github.Object.TeamMemberEdge
 node object____ =
     Object.selectionForCompositeField "node" [] object____ Basics.identity
 
 
 {-| The role the member has on the team.
 -}
-role : Graphql.SelectionSet.SelectionSet Github.Enum.TeamMemberRole.TeamMemberRole Github.Object.TeamMemberEdge
+role : SelectionSet Github.Enum.TeamMemberRole.TeamMemberRole Github.Object.TeamMemberEdge
 role =
     Object.selectionForField
         "Enum.TeamMemberRole.TeamMemberRole"

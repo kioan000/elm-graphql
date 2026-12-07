@@ -18,14 +18,14 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the emoji reaction.
 -}
-content : Graphql.SelectionSet.SelectionSet Github.Enum.ReactionContent.ReactionContent Github.Object.ReactionGroup
+content : SelectionSet Github.Enum.ReactionContent.ReactionContent Github.Object.ReactionGroup
 content =
     Object.selectionForField
         "Enum.ReactionContent.ReactionContent"
@@ -36,7 +36,7 @@ content =
 
 {-| Identifies when the reaction was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.ReactionGroup
+createdAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.ReactionGroup
 createdAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -50,17 +50,17 @@ createdAt =
 {-| The subject that was reacted to.
 -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Reactable
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReactionGroup
+    SelectionSet decodesTo Github.Interface.Reactable
+    -> SelectionSet decodesTo Github.Object.ReactionGroup
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity
 
 
 type alias UsersOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -74,16 +74,16 @@ type alias UsersOptionalArguments =
 -}
 users :
     (UsersOptionalArguments -> UsersOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReactingUserConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReactionGroup
+    -> SelectionSet decodesTo Github.Object.ReactingUserConnection
+    -> SelectionSet decodesTo Github.Object.ReactionGroup
 users fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -109,6 +109,6 @@ users fillInOptionals____ object____ =
 
 {-| Whether or not the authenticated user has left a reaction on the subject.
 -}
-viewerHasReacted : Graphql.SelectionSet.SelectionSet Bool Github.Object.ReactionGroup
+viewerHasReacted : SelectionSet Bool Github.Object.ReactionGroup
 viewerHasReacted =
     Object.selectionForField "Bool" "viewerHasReacted" [] Decode.bool

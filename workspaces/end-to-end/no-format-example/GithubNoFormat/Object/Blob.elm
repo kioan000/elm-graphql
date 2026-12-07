@@ -16,26 +16,26 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| An abbreviated version of the Git object ID -}
 abbreviatedOid :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Blob
+    SelectionSet String GithubNoFormat.Object.Blob
 abbreviatedOid =
     Object.selectionForField "String" "abbreviatedOid" [] Decode.string
 
 
 {-| Byte size of Blob object -}
-byteSize : Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.Blob
+byteSize : SelectionSet Int GithubNoFormat.Object.Blob
 byteSize =
     Object.selectionForField "Int" "byteSize" [] Decode.int
 
 
 {-| The HTTP path for this Git object -}
 commitResourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Blob
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Blob
 commitResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -48,7 +48,7 @@ commitResourcePath =
 
 {-| The HTTP URL for this Git object -}
 commitUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Blob
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Blob
 commitUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -60,7 +60,7 @@ commitUrl =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Blob
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Blob
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -72,20 +72,20 @@ id =
 
 
 {-| Indicates whether the Blob is binary or text -}
-isBinary : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Blob
+isBinary : SelectionSet Bool GithubNoFormat.Object.Blob
 isBinary =
     Object.selectionForField "Bool" "isBinary" [] Decode.bool
 
 
 {-| Indicates whether the contents is truncated -}
-isTruncated : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Blob
+isTruncated : SelectionSet Bool GithubNoFormat.Object.Blob
 isTruncated =
     Object.selectionForField "Bool" "isTruncated" [] Decode.bool
 
 
 {-| The Git object ID -}
 oid :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.Blob
+    SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.Blob
 oid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -98,15 +98,15 @@ oid =
 
 {-| The Repository the Git object belongs to -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Blob
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.Blob
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| UTF8 text data or null if the Blob is binary -}
 text :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Blob
+    SelectionSet (Maybe String) GithubNoFormat.Object.Blob
 text =
     Object.selectionForField
         "(Maybe String)"

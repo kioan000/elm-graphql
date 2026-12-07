@@ -13,14 +13,14 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.UnlockedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.UnlockedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -31,7 +31,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.UnlockedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.UnlockedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -43,7 +43,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.UnlockedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.UnlockedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -56,7 +56,7 @@ id =
 
 {-| Object that was unlocked. -}
 lockable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Lockable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.UnlockedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Lockable
+    -> SelectionSet decodesTo GithubNoFormat.Object.UnlockedEvent
 lockable object____ =
     Object.selectionForCompositeField "lockable" [] object____ Basics.identity

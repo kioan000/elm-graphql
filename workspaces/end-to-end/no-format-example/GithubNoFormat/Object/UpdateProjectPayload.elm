@@ -10,13 +10,13 @@ module GithubNoFormat.Object.UpdateProjectPayload exposing ( clientMutationId, p
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.UpdateProjectPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.UpdateProjectPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -27,7 +27,7 @@ clientMutationId =
 
 {-| The updated project. -}
 project :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Project
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.UpdateProjectPayload
+    SelectionSet decodesTo GithubNoFormat.Object.Project
+    -> SelectionSet decodesTo GithubNoFormat.Object.UpdateProjectPayload
 project object____ =
     Object.selectionForCompositeField "project" [] object____ Basics.identity

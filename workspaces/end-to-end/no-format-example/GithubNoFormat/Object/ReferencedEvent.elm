@@ -18,14 +18,14 @@ import GithubNoFormat.ScalarCodecs
 import GithubNoFormat.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReferencedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReferencedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -36,8 +36,8 @@ actor object____ =
 
 {-| Identifies the commit associated with the 'referenced' event. -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReferencedEvent
+    SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReferencedEvent
 commit object____ =
     Object.selectionForCompositeField
         "commit"
@@ -48,8 +48,8 @@ commit object____ =
 
 {-| Identifies the repository associated with the 'referenced' event. -}
 commitRepository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReferencedEvent
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReferencedEvent
 commitRepository object____ =
     Object.selectionForCompositeField
         "commitRepository"
@@ -60,7 +60,7 @@ commitRepository object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReferencedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReferencedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -72,7 +72,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReferencedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReferencedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -87,28 +87,28 @@ id =
 @deprecated `isCrossReference` will be renamed. Use `ReferencedEvent.isCrossRepository` instead. Removal on 2018-07-01 UTC.
 -}
 isCrossReference :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ReferencedEvent
+    SelectionSet Bool GithubNoFormat.Object.ReferencedEvent
 isCrossReference =
     Object.selectionForField "Bool" "isCrossReference" [] Decode.bool
 
 
 {-| Reference originated in a different repository. -}
 isCrossRepository :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ReferencedEvent
+    SelectionSet Bool GithubNoFormat.Object.ReferencedEvent
 isCrossRepository =
     Object.selectionForField "Bool" "isCrossRepository" [] Decode.bool
 
 
 {-| Checks if the commit message itself references the subject. Can be false in the case of a commit comment reference. -}
 isDirectReference :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ReferencedEvent
+    SelectionSet Bool GithubNoFormat.Object.ReferencedEvent
 isDirectReference =
     Object.selectionForField "Bool" "isDirectReference" [] Decode.bool
 
 
 {-| Object referenced by event. -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Union.ReferencedSubject
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReferencedEvent
+    SelectionSet decodesTo GithubNoFormat.Union.ReferencedSubject
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReferencedEvent
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity

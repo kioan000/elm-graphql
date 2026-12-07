@@ -28,15 +28,15 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The actor who authored the comment. -}
 author :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.IssueComment
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.IssueComment
 author object____ =
     Object.selectionForCompositeField
         "author"
@@ -47,7 +47,7 @@ author object____ =
 
 {-| Author's association with the subject of the comment. -}
 authorAssociation :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.CommentAuthorAssociation.CommentAuthorAssociation GithubNoFormat.Object.IssueComment
+    SelectionSet GithubNoFormat.Enum.CommentAuthorAssociation.CommentAuthorAssociation GithubNoFormat.Object.IssueComment
 authorAssociation =
     Object.selectionForField
         "Enum.CommentAuthorAssociation.CommentAuthorAssociation"
@@ -58,14 +58,14 @@ authorAssociation =
 
 {-| Identifies the comment body. -}
 body :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.IssueComment
+    SelectionSet String GithubNoFormat.Object.IssueComment
 body =
     Object.selectionForField "String" "body" [] Decode.string
 
 
 {-| The comment body rendered to HTML. -}
 bodyHTML :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.IssueComment
+    SelectionSet GithubNoFormat.ScalarCodecs.Html GithubNoFormat.Object.IssueComment
 bodyHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -78,14 +78,14 @@ bodyHTML =
 
 {-| Identifies the body of the issue rendered to text. -}
 bodyText :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.IssueComment
+    SelectionSet String GithubNoFormat.Object.IssueComment
 bodyText =
     Object.selectionForField "String" "bodyText" [] Decode.string
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.IssueComment
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.IssueComment
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -98,7 +98,7 @@ createdAt =
 
 {-| Check if this comment was created via an email reply. -}
 createdViaEmail :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.IssueComment
+    SelectionSet Bool GithubNoFormat.Object.IssueComment
 createdViaEmail =
     Object.selectionForField "Bool" "createdViaEmail" [] Decode.bool
 
@@ -107,7 +107,7 @@ createdViaEmail =
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
 databaseId :
-    Graphql.SelectionSet.SelectionSet (Maybe Int) GithubNoFormat.Object.IssueComment
+    SelectionSet (Maybe Int) GithubNoFormat.Object.IssueComment
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -118,8 +118,8 @@ databaseId =
 
 {-| The actor who edited the comment. -}
 editor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.IssueComment
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.IssueComment
 editor object____ =
     Object.selectionForCompositeField
         "editor"
@@ -129,7 +129,7 @@ editor object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.IssueComment
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.IssueComment
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -142,15 +142,15 @@ id =
 
 {-| Identifies the issue associated with the comment. -}
 issue :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Issue
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.IssueComment
+    SelectionSet decodesTo GithubNoFormat.Object.Issue
+    -> SelectionSet decodesTo GithubNoFormat.Object.IssueComment
 issue object____ =
     Object.selectionForCompositeField "issue" [] object____ Basics.identity
 
 
 {-| The moment the editor made the last edit -}
 lastEditedAt :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.IssueComment
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.IssueComment
 lastEditedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -165,7 +165,7 @@ lastEditedAt =
 
 {-| Identifies when the comment was published at. -}
 publishedAt :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.IssueComment
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.IssueComment
 publishedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -182,8 +182,8 @@ publishedAt =
 pull request.
 -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.IssueComment
+    SelectionSet decodesTo GithubNoFormat.Object.PullRequest
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.IssueComment
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -194,8 +194,8 @@ pullRequest object____ =
 
 {-| A list of reactions grouped by content left on the subject. -}
 reactionGroups :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReactionGroup
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List decodesTo)) GithubNoFormat.Object.IssueComment
+    SelectionSet decodesTo GithubNoFormat.Object.ReactionGroup
+    -> SelectionSet (Maybe (List decodesTo)) GithubNoFormat.Object.IssueComment
 reactionGroups object____ =
     Object.selectionForCompositeField
         "reactionGroups"
@@ -205,40 +205,40 @@ reactionGroups object____ =
 
 
 type alias ReactionsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     , content :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.Enum.ReactionContent.ReactionContent
+        OptionalArgument GithubNoFormat.Enum.ReactionContent.ReactionContent
     , orderBy :
-        Graphql.OptionalArgument.OptionalArgument GithubNoFormat.InputObject.ReactionOrder
+        OptionalArgument GithubNoFormat.InputObject.ReactionOrder
     }
 
 
 {-| A list of Reactions left on the Issue.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - content - Allows filtering Reactions by emoji.
-  - orderBy - Allows specifying the order in which reactions are returned.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- content - Allows filtering Reactions by emoji.
+- orderBy - Allows specifying the order in which reactions are returned.
 -}
 reactions :
     (ReactionsOptionalArguments -> ReactionsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReactionConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.IssueComment
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReactionConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.IssueComment
 reactions fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , content = Graphql.OptionalArgument.Absent
-                , orderBy = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , content = Absent
+                , orderBy = Absent
                 }
         
         optionalArgs____ =
@@ -272,15 +272,15 @@ reactions fillInOptionals____ object____ =
 
 {-| The repository associated with this node. -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.IssueComment
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.IssueComment
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| The HTTP path for this issue comment -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.IssueComment
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.IssueComment
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -295,7 +295,7 @@ resourcePath =
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
 updatedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.IssueComment
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.IssueComment
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -308,7 +308,7 @@ updatedAt =
 
 {-| The HTTP URL for this issue comment -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.IssueComment
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.IssueComment
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -320,32 +320,32 @@ url =
 
 
 type alias UserContentEditsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list of edits to this content.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 userContentEdits :
     (UserContentEditsOptionalArguments -> UserContentEditsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.UserContentEditConnection
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.IssueComment
+    -> SelectionSet decodesTo GithubNoFormat.Object.UserContentEditConnection
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.IssueComment
 userContentEdits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -371,28 +371,28 @@ userContentEdits fillInOptionals____ object____ =
 
 {-| Check if the current viewer can delete this object. -}
 viewerCanDelete :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.IssueComment
+    SelectionSet Bool GithubNoFormat.Object.IssueComment
 viewerCanDelete =
     Object.selectionForField "Bool" "viewerCanDelete" [] Decode.bool
 
 
 {-| Can user react to this subject -}
 viewerCanReact :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.IssueComment
+    SelectionSet Bool GithubNoFormat.Object.IssueComment
 viewerCanReact =
     Object.selectionForField "Bool" "viewerCanReact" [] Decode.bool
 
 
 {-| Check if the current viewer can update this object. -}
 viewerCanUpdate :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.IssueComment
+    SelectionSet Bool GithubNoFormat.Object.IssueComment
 viewerCanUpdate =
     Object.selectionForField "Bool" "viewerCanUpdate" [] Decode.bool
 
 
 {-| Reasons why the current viewer can not update this comment. -}
 viewerCannotUpdateReasons :
-    Graphql.SelectionSet.SelectionSet (List GithubNoFormat.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) GithubNoFormat.Object.IssueComment
+    SelectionSet (List GithubNoFormat.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) GithubNoFormat.Object.IssueComment
 viewerCannotUpdateReasons =
     Object.selectionForField
         "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)"
@@ -403,6 +403,6 @@ viewerCannotUpdateReasons =
 
 {-| Did the viewer author this comment. -}
 viewerDidAuthor :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.IssueComment
+    SelectionSet Bool GithubNoFormat.Object.IssueComment
 viewerDidAuthor =
     Object.selectionForField "Bool" "viewerDidAuthor" [] Decode.bool

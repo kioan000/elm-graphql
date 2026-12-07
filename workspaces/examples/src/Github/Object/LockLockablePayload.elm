@@ -14,13 +14,13 @@ import Github.Interface
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.LockLockablePayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.LockLockablePayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -32,8 +32,8 @@ clientMutationId =
 {-| The item that was locked.
 -}
 lockedRecord :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Lockable
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.LockLockablePayload
+    SelectionSet decodesTo Github.Interface.Lockable
+    -> SelectionSet (Maybe decodesTo) Github.Object.LockLockablePayload
 lockedRecord object____ =
     Object.selectionForCompositeField
         "lockedRecord"

@@ -16,14 +16,14 @@ import GithubNoFormat.ScalarCodecs
 import GithubNoFormat.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.RenamedTitleEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.RenamedTitleEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -34,7 +34,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.RenamedTitleEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.RenamedTitleEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -47,13 +47,13 @@ createdAt =
 
 {-| Identifies the current title of the issue or pull request. -}
 currentTitle :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.RenamedTitleEvent
+    SelectionSet String GithubNoFormat.Object.RenamedTitleEvent
 currentTitle =
     Object.selectionForField "String" "currentTitle" [] Decode.string
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.RenamedTitleEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.RenamedTitleEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -66,14 +66,14 @@ id =
 
 {-| Identifies the previous title of the issue or pull request. -}
 previousTitle :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.RenamedTitleEvent
+    SelectionSet String GithubNoFormat.Object.RenamedTitleEvent
 previousTitle =
     Object.selectionForField "String" "previousTitle" [] Decode.string
 
 
 {-| Subject that was renamed. -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Union.RenamedTitleSubject
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RenamedTitleEvent
+    SelectionSet decodesTo GithubNoFormat.Union.RenamedTitleSubject
+    -> SelectionSet decodesTo GithubNoFormat.Object.RenamedTitleEvent
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity

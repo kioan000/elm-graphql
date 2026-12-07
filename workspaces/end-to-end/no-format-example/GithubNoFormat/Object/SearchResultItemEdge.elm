@@ -11,21 +11,21 @@ import GithubNoFormat.Object
 import GithubNoFormat.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A cursor for use in pagination. -}
 cursor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.SearchResultItemEdge
+    SelectionSet String GithubNoFormat.Object.SearchResultItemEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 {-| The item at the end of the edge. -}
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Union.SearchResultItem
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.SearchResultItemEdge
+    SelectionSet decodesTo GithubNoFormat.Union.SearchResultItem
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.SearchResultItemEdge
 node object____ =
     Object.selectionForCompositeField
         "node"
@@ -36,8 +36,8 @@ node object____ =
 
 {-| Text matches on the result found. -}
 textMatches :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.TextMatch
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.SearchResultItemEdge
+    SelectionSet decodesTo GithubNoFormat.Object.TextMatch
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.SearchResultItemEdge
 textMatches object____ =
     Object.selectionForCompositeField
         "textMatches"

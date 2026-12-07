@@ -12,7 +12,7 @@ module Normalize.Object.Droid exposing (id, name, appearsIn, friends, primaryFun
 
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Normalize.Enum.Episode_
 import Normalize.Interface
@@ -23,7 +23,7 @@ import Normalize.ScalarCodecs
 
 {-| The ID of the droid.
 -}
-id : Graphql.SelectionSet.SelectionSet Normalize.ScalarCodecs.Id Normalize.Object.Droid
+id : SelectionSet Normalize.ScalarCodecs.Id Normalize.Object.Droid
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -34,14 +34,14 @@ id =
 
 {-| The name of the droid.
 -}
-name : Graphql.SelectionSet.SelectionSet String Normalize.Object.Droid
+name : SelectionSet String Normalize.Object.Droid
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Which movies they appear in.
 -}
-appearsIn : Graphql.SelectionSet.SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Object.Droid
+appearsIn : SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Object.Droid
 appearsIn =
     Object.selectionForField
         "(List Enum.Episode_.Episode_)"
@@ -53,8 +53,8 @@ appearsIn =
 {-| The friends of the droid, or an empty list if they have none.
 -}
 friends :
-    Graphql.SelectionSet.SelectionSet decodesTo Normalize.Interface.Character
-    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Normalize.Object.Droid
+    SelectionSet decodesTo Normalize.Interface.Character
+    -> SelectionSet (List decodesTo) Normalize.Object.Droid
 friends object____ =
     Object.selectionForCompositeField
         "friends"
@@ -65,7 +65,7 @@ friends object____ =
 
 {-| The primary function of the droid.
 -}
-primaryFunction : Graphql.SelectionSet.SelectionSet (Maybe String) Normalize.Object.Droid
+primaryFunction : SelectionSet (Maybe String) Normalize.Object.Droid
 primaryFunction =
     Object.selectionForField
         "(Maybe String)"

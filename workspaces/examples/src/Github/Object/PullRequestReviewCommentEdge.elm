@@ -13,13 +13,13 @@ module Github.Object.PullRequestReviewCommentEdge exposing (cursor, node)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A cursor for use in pagination.
 -}
-cursor : Graphql.SelectionSet.SelectionSet String Github.Object.PullRequestReviewCommentEdge
+cursor : SelectionSet String Github.Object.PullRequestReviewCommentEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
@@ -27,8 +27,8 @@ cursor =
 {-| The item at the end of the edge.
 -}
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewComment
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PullRequestReviewCommentEdge
+    SelectionSet decodesTo Github.Object.PullRequestReviewComment
+    -> SelectionSet (Maybe decodesTo) Github.Object.PullRequestReviewCommentEdge
 node object____ =
     Object.selectionForCompositeField
         "node"

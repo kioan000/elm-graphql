@@ -10,21 +10,21 @@ module GithubNoFormat.Object.MarketplaceListingEdge exposing ( cursor, node )
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A cursor for use in pagination. -}
 cursor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.MarketplaceListingEdge
+    SelectionSet String GithubNoFormat.Object.MarketplaceListingEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 {-| The item at the end of the edge. -}
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.MarketplaceListing
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.MarketplaceListingEdge
+    SelectionSet decodesTo GithubNoFormat.Object.MarketplaceListing
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.MarketplaceListingEdge
 node object____ =
     Object.selectionForCompositeField
         "node"

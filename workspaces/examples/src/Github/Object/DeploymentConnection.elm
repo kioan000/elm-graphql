@@ -13,15 +13,15 @@ module Github.Object.DeploymentConnection exposing (edges, nodes, pageInfo, tota
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges.
 -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.DeploymentEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.DeploymentConnection
+    SelectionSet decodesTo Github.Object.DeploymentEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.DeploymentConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -35,8 +35,8 @@ edges object____ =
 {-| A list of nodes.
 -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Deployment
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.DeploymentConnection
+    SelectionSet decodesTo Github.Object.Deployment
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.DeploymentConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -50,14 +50,14 @@ nodes object____ =
 {-| Information to aid in pagination.
 -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.DeploymentConnection
+    SelectionSet decodesTo Github.Object.PageInfo
+    -> SelectionSet decodesTo Github.Object.DeploymentConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection.
 -}
-totalCount : Graphql.SelectionSet.SelectionSet Int Github.Object.DeploymentConnection
+totalCount : SelectionSet Int Github.Object.DeploymentConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

@@ -20,20 +20,20 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| An abbreviated version of the Git object ID
 -}
-abbreviatedOid : Graphql.SelectionSet.SelectionSet String Github.Object.Tag
+abbreviatedOid : SelectionSet String Github.Object.Tag
 abbreviatedOid =
     Object.selectionForField "String" "abbreviatedOid" [] Decode.string
 
 
 {-| The HTTP path for this Git object
 -}
-commitResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Tag
+commitResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Tag
 commitResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -44,7 +44,7 @@ commitResourcePath =
 
 {-| The HTTP URL for this Git object
 -}
-commitUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Tag
+commitUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Tag
 commitUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -53,7 +53,7 @@ commitUrl =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Tag
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.Tag
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -64,7 +64,7 @@ id =
 
 {-| The Git tag message.
 -}
-message : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Tag
+message : SelectionSet (Maybe String) Github.Object.Tag
 message =
     Object.selectionForField
         "(Maybe String)"
@@ -75,14 +75,14 @@ message =
 
 {-| The Git tag name.
 -}
-name : Graphql.SelectionSet.SelectionSet String Github.Object.Tag
+name : SelectionSet String Github.Object.Tag
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The Git object ID
 -}
-oid : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.Tag
+oid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.Tag
 oid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -94,8 +94,8 @@ oid =
 {-| The Repository the Git object belongs to
 -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Tag
+    SelectionSet decodesTo Github.Object.Repository
+    -> SelectionSet decodesTo Github.Object.Tag
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
@@ -103,8 +103,8 @@ repository object____ =
 {-| Details about the tag author.
 -}
 tagger :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.GitActor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Tag
+    SelectionSet decodesTo Github.Object.GitActor
+    -> SelectionSet (Maybe decodesTo) Github.Object.Tag
 tagger object____ =
     Object.selectionForCompositeField
         "tagger"
@@ -116,7 +116,7 @@ tagger object____ =
 {-| The Git object the tag points to.
 -}
 target :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.GitObject
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Tag
+    SelectionSet decodesTo Github.Interface.GitObject
+    -> SelectionSet decodesTo Github.Object.Tag
 target object____ =
     Object.selectionForCompositeField "target" [] object____ Basics.identity

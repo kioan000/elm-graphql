@@ -14,25 +14,25 @@ import Github.Enum.RepositoryPermission
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
-cursor : Graphql.SelectionSet.SelectionSet String Github.Object.TeamRepositoryEdge
+cursor : SelectionSet String Github.Object.TeamRepositoryEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TeamRepositoryEdge
+    SelectionSet decodesTo Github.Object.Repository
+    -> SelectionSet decodesTo Github.Object.TeamRepositoryEdge
 node object____ =
     Object.selectionForCompositeField "node" [] object____ Basics.identity
 
 
 {-| The permission level the team has on the repository
 -}
-permission : Graphql.SelectionSet.SelectionSet Github.Enum.RepositoryPermission.RepositoryPermission Github.Object.TeamRepositoryEdge
+permission : SelectionSet Github.Enum.RepositoryPermission.RepositoryPermission Github.Object.TeamRepositoryEdge
 permission =
     Object.selectionForField
         "Enum.RepositoryPermission.RepositoryPermission"

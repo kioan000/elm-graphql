@@ -13,14 +13,14 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.UnsubscribedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.UnsubscribedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -31,7 +31,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.UnsubscribedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.UnsubscribedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -43,7 +43,7 @@ createdAt =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.UnsubscribedEvent
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.UnsubscribedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -56,8 +56,8 @@ id =
 
 {-| Object referenced by event. -}
 subscribable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Subscribable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.UnsubscribedEvent
+    SelectionSet decodesTo GithubNoFormat.Interface.Subscribable
+    -> SelectionSet decodesTo GithubNoFormat.Object.UnsubscribedEvent
 subscribable object____ =
     Object.selectionForCompositeField
         "subscribable"

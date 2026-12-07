@@ -10,13 +10,13 @@ module GithubNoFormat.Object.CommitHistoryConnection exposing ( edges, nodes, pa
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.CommitHistoryConnection
+    SelectionSet decodesTo GithubNoFormat.Object.CommitEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.CommitHistoryConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -29,8 +29,8 @@ edges object____ =
 
 {-| A list of nodes. -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.CommitHistoryConnection
+    SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) GithubNoFormat.Object.CommitHistoryConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -43,14 +43,14 @@ nodes object____ =
 
 {-| Information to aid in pagination. -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.CommitHistoryConnection
+    SelectionSet decodesTo GithubNoFormat.Object.PageInfo
+    -> SelectionSet decodesTo GithubNoFormat.Object.CommitHistoryConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection. -}
 totalCount :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.CommitHistoryConnection
+    SelectionSet Int GithubNoFormat.Object.CommitHistoryConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

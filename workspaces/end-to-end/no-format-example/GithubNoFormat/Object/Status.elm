@@ -16,14 +16,14 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The commit this status is attached to. -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Status
+    SelectionSet decodesTo GithubNoFormat.Object.Commit
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Status
 commit object____ =
     Object.selectionForCompositeField
         "commit"
@@ -38,12 +38,12 @@ type alias ContextRequiredArguments =
 
 {-| Looks up an individual status context by context name.
 
-  - name - The context name.
+- name - The context name.
 -}
 context :
     ContextRequiredArguments
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.StatusContext
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Status
+    -> SelectionSet decodesTo GithubNoFormat.Object.StatusContext
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Status
 context requiredArgs____ object____ =
     Object.selectionForCompositeField
         "context"
@@ -54,8 +54,8 @@ context requiredArgs____ object____ =
 
 {-| The individual status contexts for this commit. -}
 contexts :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.StatusContext
-    -> Graphql.SelectionSet.SelectionSet (List decodesTo) GithubNoFormat.Object.Status
+    SelectionSet decodesTo GithubNoFormat.Object.StatusContext
+    -> SelectionSet (List decodesTo) GithubNoFormat.Object.Status
 contexts object____ =
     Object.selectionForCompositeField
         "contexts"
@@ -65,7 +65,7 @@ contexts object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Status
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Status
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -78,7 +78,7 @@ id =
 
 {-| The combined commit status. -}
 state :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.StatusState.StatusState GithubNoFormat.Object.Status
+    SelectionSet GithubNoFormat.Enum.StatusState.StatusState GithubNoFormat.Object.Status
 state =
     Object.selectionForField
         "Enum.StatusState.StatusState"

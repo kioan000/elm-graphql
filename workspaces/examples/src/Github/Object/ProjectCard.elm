@@ -24,7 +24,7 @@ import Github.ScalarCodecs
 import Github.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
@@ -34,8 +34,8 @@ in a pending state and has yet to be associated with a column. Once cards are
 associated with a column, they will not become pending in the future.
 -}
 column :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectColumn
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ProjectCard
+    SelectionSet decodesTo Github.Object.ProjectColumn
+    -> SelectionSet (Maybe decodesTo) Github.Object.ProjectCard
 column object____ =
     Object.selectionForCompositeField
         "column"
@@ -47,8 +47,8 @@ column object____ =
 {-| The card content item
 -}
 content :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.ProjectCardItem
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ProjectCard
+    SelectionSet decodesTo Github.Union.ProjectCardItem
+    -> SelectionSet (Maybe decodesTo) Github.Object.ProjectCard
 content object____ =
     Object.selectionForCompositeField
         "content"
@@ -59,7 +59,7 @@ content object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.ProjectCard
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ProjectCard
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -71,8 +71,8 @@ createdAt =
 {-| The actor who created this card
 -}
 creator :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ProjectCard
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.ProjectCard
 creator object____ =
     Object.selectionForCompositeField
         "creator"
@@ -84,7 +84,7 @@ creator object____ =
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.ProjectCard
+databaseId : SelectionSet (Maybe Int) Github.Object.ProjectCard
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -93,7 +93,7 @@ databaseId =
         (Decode.int |> Decode.nullable)
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.ProjectCard
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.ProjectCard
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -104,7 +104,7 @@ id =
 
 {-| The card note
 -}
-note : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.ProjectCard
+note : SelectionSet (Maybe String) Github.Object.ProjectCard
 note =
     Object.selectionForField
         "(Maybe String)"
@@ -116,8 +116,8 @@ note =
 {-| The project that contains this card.
 -}
 project :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Project
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectCard
+    SelectionSet decodesTo Github.Object.Project
+    -> SelectionSet decodesTo Github.Object.ProjectCard
 project object____ =
     Object.selectionForCompositeField "project" [] object____ Basics.identity
 
@@ -126,8 +126,8 @@ project object____ =
 @deprecated The associated column may be null if the card is in a pending state. Use `ProjectCard.column` instead. Removal on 2018-07-01 UTC.
 -}
 projectColumn :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectColumn
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectCard
+    SelectionSet decodesTo Github.Object.ProjectColumn
+    -> SelectionSet decodesTo Github.Object.ProjectCard
 projectColumn object____ =
     Object.selectionForCompositeField
         "projectColumn"
@@ -138,7 +138,7 @@ projectColumn object____ =
 
 {-| The HTTP path for this card
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.ProjectCard
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.ProjectCard
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -149,7 +149,7 @@ resourcePath =
 
 {-| The state of ProjectCard
 -}
-state : Graphql.SelectionSet.SelectionSet (Maybe Github.Enum.ProjectCardState.ProjectCardState) Github.Object.ProjectCard
+state : SelectionSet (Maybe Github.Enum.ProjectCardState.ProjectCardState) Github.Object.ProjectCard
 state =
     Object.selectionForField
         "(Maybe Enum.ProjectCardState.ProjectCardState)"
@@ -161,7 +161,7 @@ state =
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
-updatedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.ProjectCard
+updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ProjectCard
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -172,7 +172,7 @@ updatedAt =
 
 {-| The HTTP URL for this card
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.ProjectCard
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.ProjectCard
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

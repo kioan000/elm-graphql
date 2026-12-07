@@ -10,24 +10,24 @@ module GithubNoFormat.Object.LanguageEdge exposing ( cursor, node, size )
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 cursor :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.LanguageEdge
+    SelectionSet String GithubNoFormat.Object.LanguageEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Language
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.LanguageEdge
+    SelectionSet decodesTo GithubNoFormat.Object.Language
+    -> SelectionSet decodesTo GithubNoFormat.Object.LanguageEdge
 node object____ =
     Object.selectionForCompositeField "node" [] object____ Basics.identity
 
 
 {-| The number of bytes of code written in the language. -}
-size : Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.LanguageEdge
+size : SelectionSet Int GithubNoFormat.Object.LanguageEdge
 size =
     Object.selectionForField "Int" "size" [] Decode.int

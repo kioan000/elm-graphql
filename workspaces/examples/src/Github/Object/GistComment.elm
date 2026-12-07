@@ -27,16 +27,16 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The actor who authored the comment.
 -}
 author :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.GistComment
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.GistComment
 author object____ =
     Object.selectionForCompositeField
         "author"
@@ -47,7 +47,7 @@ author object____ =
 
 {-| Author's association with the gist.
 -}
-authorAssociation : Graphql.SelectionSet.SelectionSet Github.Enum.CommentAuthorAssociation.CommentAuthorAssociation Github.Object.GistComment
+authorAssociation : SelectionSet Github.Enum.CommentAuthorAssociation.CommentAuthorAssociation Github.Object.GistComment
 authorAssociation =
     Object.selectionForField
         "Enum.CommentAuthorAssociation.CommentAuthorAssociation"
@@ -58,14 +58,14 @@ authorAssociation =
 
 {-| Identifies the comment body.
 -}
-body : Graphql.SelectionSet.SelectionSet String Github.Object.GistComment
+body : SelectionSet String Github.Object.GistComment
 body =
     Object.selectionForField "String" "body" [] Decode.string
 
 
 {-| The comment body rendered to HTML.
 -}
-bodyHTML : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Html Github.Object.GistComment
+bodyHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.GistComment
 bodyHTML =
     Object.selectionForField
         "ScalarCodecs.Html"
@@ -76,7 +76,7 @@ bodyHTML =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.GistComment
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.GistComment
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -87,7 +87,7 @@ createdAt =
 
 {-| Check if this comment was created via an email reply.
 -}
-createdViaEmail : Graphql.SelectionSet.SelectionSet Bool Github.Object.GistComment
+createdViaEmail : SelectionSet Bool Github.Object.GistComment
 createdViaEmail =
     Object.selectionForField "Bool" "createdViaEmail" [] Decode.bool
 
@@ -95,7 +95,7 @@ createdViaEmail =
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.GistComment
+databaseId : SelectionSet (Maybe Int) Github.Object.GistComment
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -107,8 +107,8 @@ databaseId =
 {-| The actor who edited the comment.
 -}
 editor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.GistComment
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.GistComment
 editor object____ =
     Object.selectionForCompositeField
         "editor"
@@ -120,13 +120,13 @@ editor object____ =
 {-| The associated gist.
 -}
 gist :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Gist
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.GistComment
+    SelectionSet decodesTo Github.Object.Gist
+    -> SelectionSet decodesTo Github.Object.GistComment
 gist object____ =
     Object.selectionForCompositeField "gist" [] object____ Basics.identity
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.GistComment
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.GistComment
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -137,7 +137,7 @@ id =
 
 {-| The moment the editor made the last edit
 -}
-lastEditedAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.GistComment
+lastEditedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.GistComment
 lastEditedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -150,7 +150,7 @@ lastEditedAt =
 
 {-| Identifies when the comment was published at.
 -}
-publishedAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.GistComment
+publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.GistComment
 publishedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -164,7 +164,7 @@ publishedAt =
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
-updatedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.GistComment
+updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.GistComment
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -174,10 +174,10 @@ updatedAt =
 
 
 type alias UserContentEditsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
@@ -191,16 +191,16 @@ type alias UserContentEditsOptionalArguments =
 -}
 userContentEdits :
     (UserContentEditsOptionalArguments -> UserContentEditsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.UserContentEditConnection
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.GistComment
+    -> SelectionSet decodesTo Github.Object.UserContentEditConnection
+    -> SelectionSet (Maybe decodesTo) Github.Object.GistComment
 userContentEdits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
 
         optionalArgs____ =
@@ -226,21 +226,21 @@ userContentEdits fillInOptionals____ object____ =
 
 {-| Check if the current viewer can delete this object.
 -}
-viewerCanDelete : Graphql.SelectionSet.SelectionSet Bool Github.Object.GistComment
+viewerCanDelete : SelectionSet Bool Github.Object.GistComment
 viewerCanDelete =
     Object.selectionForField "Bool" "viewerCanDelete" [] Decode.bool
 
 
 {-| Check if the current viewer can update this object.
 -}
-viewerCanUpdate : Graphql.SelectionSet.SelectionSet Bool Github.Object.GistComment
+viewerCanUpdate : SelectionSet Bool Github.Object.GistComment
 viewerCanUpdate =
     Object.selectionForField "Bool" "viewerCanUpdate" [] Decode.bool
 
 
 {-| Reasons why the current viewer can not update this comment.
 -}
-viewerCannotUpdateReasons : Graphql.SelectionSet.SelectionSet (List Github.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) Github.Object.GistComment
+viewerCannotUpdateReasons : SelectionSet (List Github.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) Github.Object.GistComment
 viewerCannotUpdateReasons =
     Object.selectionForField
         "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)"
@@ -251,6 +251,6 @@ viewerCannotUpdateReasons =
 
 {-| Did the viewer author this comment.
 -}
-viewerDidAuthor : Graphql.SelectionSet.SelectionSet Bool Github.Object.GistComment
+viewerDidAuthor : SelectionSet Bool Github.Object.GistComment
 viewerDidAuthor =
     Object.selectionForField "Bool" "viewerDidAuthor" [] Decode.bool

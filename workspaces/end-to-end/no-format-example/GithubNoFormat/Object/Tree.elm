@@ -16,20 +16,20 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| An abbreviated version of the Git object ID -}
 abbreviatedOid :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Tree
+    SelectionSet String GithubNoFormat.Object.Tree
 abbreviatedOid =
     Object.selectionForField "String" "abbreviatedOid" [] Decode.string
 
 
 {-| The HTTP path for this Git object -}
 commitResourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Tree
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Tree
 commitResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -42,7 +42,7 @@ commitResourcePath =
 
 {-| The HTTP URL for this Git object -}
 commitUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Tree
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Tree
 commitUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -55,8 +55,8 @@ commitUrl =
 
 {-| A list of tree entries. -}
 entries :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.TreeEntry
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List decodesTo)) GithubNoFormat.Object.Tree
+    SelectionSet decodesTo GithubNoFormat.Object.TreeEntry
+    -> SelectionSet (Maybe (List decodesTo)) GithubNoFormat.Object.Tree
 entries object____ =
     Object.selectionForCompositeField
         "entries"
@@ -66,7 +66,7 @@ entries object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Tree
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Tree
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -79,7 +79,7 @@ id =
 
 {-| The Git object ID -}
 oid :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.Tree
+    SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.Tree
 oid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -92,7 +92,7 @@ oid =
 
 {-| The Repository the Git object belongs to -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Tree
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.Tree
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity

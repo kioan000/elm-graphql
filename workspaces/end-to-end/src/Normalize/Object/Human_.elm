@@ -12,7 +12,7 @@ module Normalize.Object.Human_ exposing (id, name, appearsIn, friends, homePlane
 
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Normalize.Enum.Episode_
 import Normalize.Interface
@@ -23,7 +23,7 @@ import Normalize.ScalarCodecs
 
 {-| The ID of the human.
 -}
-id : Graphql.SelectionSet.SelectionSet Normalize.ScalarCodecs.Id Normalize.Object.Human_
+id : SelectionSet Normalize.ScalarCodecs.Id Normalize.Object.Human_
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -34,14 +34,14 @@ id =
 
 {-| The name of the human.
 -}
-name : Graphql.SelectionSet.SelectionSet String Normalize.Object.Human_
+name : SelectionSet String Normalize.Object.Human_
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Which movies they appear in.
 -}
-appearsIn : Graphql.SelectionSet.SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Object.Human_
+appearsIn : SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Object.Human_
 appearsIn =
     Object.selectionForField
         "(List Enum.Episode_.Episode_)"
@@ -53,8 +53,8 @@ appearsIn =
 {-| The friends of the human, or an empty list if they have none.
 -}
 friends :
-    Graphql.SelectionSet.SelectionSet decodesTo Normalize.Interface.Character
-    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Normalize.Object.Human_
+    SelectionSet decodesTo Normalize.Interface.Character
+    -> SelectionSet (List decodesTo) Normalize.Object.Human_
 friends object____ =
     Object.selectionForCompositeField
         "friends"
@@ -65,7 +65,7 @@ friends object____ =
 
 {-| The home planet of the human, or null if unknown.
 -}
-homePlanet : Graphql.SelectionSet.SelectionSet (Maybe String) Normalize.Object.Human_
+homePlanet : SelectionSet (Maybe String) Normalize.Object.Human_
 homePlanet =
     Object.selectionForField
         "(Maybe String)"

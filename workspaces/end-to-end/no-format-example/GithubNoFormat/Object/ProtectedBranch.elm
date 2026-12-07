@@ -20,15 +20,15 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The actor who created this protected branch. -}
 creator :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ProtectedBranch
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ProtectedBranch
 creator object____ =
     Object.selectionForCompositeField
         "creator"
@@ -39,35 +39,35 @@ creator object____ =
 
 {-| Will new commits pushed to this branch dismiss pull request review approvals. -}
 hasDismissableStaleReviews :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
+    SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
 hasDismissableStaleReviews =
     Object.selectionForField "Bool" "hasDismissableStaleReviews" [] Decode.bool
 
 
 {-| Are reviews required to update this branch. -}
 hasRequiredReviews :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
+    SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
 hasRequiredReviews =
     Object.selectionForField "Bool" "hasRequiredReviews" [] Decode.bool
 
 
 {-| Are status checks required to update this branch. -}
 hasRequiredStatusChecks :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
+    SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
 hasRequiredStatusChecks =
     Object.selectionForField "Bool" "hasRequiredStatusChecks" [] Decode.bool
 
 
 {-| Is pushing to this branch restricted. -}
 hasRestrictedPushes :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
+    SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
 hasRestrictedPushes =
     Object.selectionForField "Bool" "hasRestrictedPushes" [] Decode.bool
 
 
 {-| Is dismissal of pull request reviews restricted. -}
 hasRestrictedReviewDismissals :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
+    SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
 hasRestrictedReviewDismissals =
     Object.selectionForField
         "Bool"
@@ -78,7 +78,7 @@ hasRestrictedReviewDismissals =
 
 {-| Are branches required to be up to date before merging. -}
 hasStrictRequiredStatusChecks :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
+    SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
 hasStrictRequiredStatusChecks =
     Object.selectionForField
         "Bool"
@@ -88,7 +88,7 @@ hasStrictRequiredStatusChecks =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ProtectedBranch
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ProtectedBranch
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -101,45 +101,45 @@ id =
 
 {-| Can admins overwrite branch protection. -}
 isAdminEnforced :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
+    SelectionSet Bool GithubNoFormat.Object.ProtectedBranch
 isAdminEnforced =
     Object.selectionForField "Bool" "isAdminEnforced" [] Decode.bool
 
 
 {-| Identifies the name of the protected branch. -}
 name :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.ProtectedBranch
+    SelectionSet String GithubNoFormat.Object.ProtectedBranch
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 type alias PushAllowancesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list push allowances for this protected branch.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 pushAllowances :
     (PushAllowancesOptionalArguments -> PushAllowancesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PushAllowanceConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
+    -> SelectionSet decodesTo GithubNoFormat.Object.PushAllowanceConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
 pushAllowances fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =
@@ -165,15 +165,15 @@ pushAllowances fillInOptionals____ object____ =
 
 {-| The repository associated with this protected branch. -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| List of required status check contexts that must pass for commits to be accepted to this branch. -}
 requiredStatusCheckContexts :
-    Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe String))) GithubNoFormat.Object.ProtectedBranch
+    SelectionSet (Maybe (List (Maybe String))) GithubNoFormat.Object.ProtectedBranch
 requiredStatusCheckContexts =
     Object.selectionForField
         "(Maybe (List (Maybe String)))"
@@ -183,33 +183,33 @@ requiredStatusCheckContexts =
 
 
 type alias ReviewDismissalAllowancesOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
     }
 
 
 {-| A list review dismissal allowances for this protected branch.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
 -}
 reviewDismissalAllowances :
     (ReviewDismissalAllowancesOptionalArguments
     -> ReviewDismissalAllowancesOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReviewDismissalAllowanceConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReviewDismissalAllowanceConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
 reviewDismissalAllowances fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
                 }
         
         optionalArgs____ =

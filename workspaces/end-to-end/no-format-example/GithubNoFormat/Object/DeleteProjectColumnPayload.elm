@@ -12,13 +12,13 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.DeleteProjectColumnPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.DeleteProjectColumnPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -29,7 +29,7 @@ clientMutationId =
 
 {-| The deleted column ID. -}
 deletedColumnId :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.DeleteProjectColumnPayload
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.DeleteProjectColumnPayload
 deletedColumnId =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -42,7 +42,7 @@ deletedColumnId =
 
 {-| The project the deleted column was in. -}
 project :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Project
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.DeleteProjectColumnPayload
+    SelectionSet decodesTo GithubNoFormat.Object.Project
+    -> SelectionSet decodesTo GithubNoFormat.Object.DeleteProjectColumnPayload
 project object____ =
     Object.selectionForCompositeField "project" [] object____ Basics.identity

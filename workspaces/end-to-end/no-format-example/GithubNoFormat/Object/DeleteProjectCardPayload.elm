@@ -12,13 +12,13 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.DeleteProjectCardPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.DeleteProjectCardPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -29,15 +29,15 @@ clientMutationId =
 
 {-| The column the deleted card was in. -}
 column :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProjectColumn
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.DeleteProjectCardPayload
+    SelectionSet decodesTo GithubNoFormat.Object.ProjectColumn
+    -> SelectionSet decodesTo GithubNoFormat.Object.DeleteProjectCardPayload
 column object____ =
     Object.selectionForCompositeField "column" [] object____ Basics.identity
 
 
 {-| The deleted card ID. -}
 deletedCardId :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.DeleteProjectCardPayload
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.DeleteProjectCardPayload
 deletedCardId =
     Object.selectionForField
         "ScalarCodecs.Id"

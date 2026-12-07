@@ -10,13 +10,13 @@ module GithubNoFormat.Object.UpdateProjectCardPayload exposing ( clientMutationI
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.UpdateProjectCardPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.UpdateProjectCardPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -27,8 +27,8 @@ clientMutationId =
 
 {-| The updated ProjectCard. -}
 projectCard :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProjectCard
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.UpdateProjectCardPayload
+    SelectionSet decodesTo GithubNoFormat.Object.ProjectCard
+    -> SelectionSet decodesTo GithubNoFormat.Object.UpdateProjectCardPayload
 projectCard object____ =
     Object.selectionForCompositeField
         "projectCard"

@@ -13,7 +13,7 @@ module Swapi.Object.Human exposing (id, name, appearsIn, friends, avatarUrl, hom
 import CustomScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Swapi.Enum.Episode
 import Swapi.Interface
@@ -23,7 +23,7 @@ import Swapi.Scalar
 
 {-| The ID of the human.
 -}
-id : Graphql.SelectionSet.SelectionSet CustomScalarCodecs.Id Swapi.Object.Human
+id : SelectionSet CustomScalarCodecs.Id Swapi.Object.Human
 id =
     Object.selectionForField
         "CustomScalarCodecs.Id"
@@ -34,14 +34,14 @@ id =
 
 {-| The name of the human.
 -}
-name : Graphql.SelectionSet.SelectionSet String Swapi.Object.Human
+name : SelectionSet String Swapi.Object.Human
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Which movies they appear in.
 -}
-appearsIn : Graphql.SelectionSet.SelectionSet (List Swapi.Enum.Episode.Episode) Swapi.Object.Human
+appearsIn : SelectionSet (List Swapi.Enum.Episode.Episode) Swapi.Object.Human
 appearsIn =
     Object.selectionForField
         "(List Enum.Episode.Episode)"
@@ -53,8 +53,8 @@ appearsIn =
 {-| The friends of the human, or an empty list if they have none.
 -}
 friends :
-    Graphql.SelectionSet.SelectionSet decodesTo Swapi.Interface.Character
-    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Swapi.Object.Human
+    SelectionSet decodesTo Swapi.Interface.Character
+    -> SelectionSet (List decodesTo) Swapi.Object.Human
 friends object____ =
     Object.selectionForCompositeField
         "friends"
@@ -65,14 +65,14 @@ friends object____ =
 
 {-| Url to a profile picture for the character.
 -}
-avatarUrl : Graphql.SelectionSet.SelectionSet String Swapi.Object.Human
+avatarUrl : SelectionSet String Swapi.Object.Human
 avatarUrl =
     Object.selectionForField "String" "avatarUrl" [] Decode.string
 
 
 {-| The home planet of the human, or null if unknown.
 -}
-homePlanet : Graphql.SelectionSet.SelectionSet (Maybe String) Swapi.Object.Human
+homePlanet : SelectionSet (Maybe String) Swapi.Object.Human
 homePlanet =
     Object.selectionForField
         "(Maybe String)"

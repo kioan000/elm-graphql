@@ -11,13 +11,13 @@ import GithubNoFormat.Interface
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.AddStarPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.AddStarPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -28,7 +28,7 @@ clientMutationId =
 
 {-| The starrable. -}
 starrable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Starrable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AddStarPayload
+    SelectionSet decodesTo GithubNoFormat.Interface.Starrable
+    -> SelectionSet decodesTo GithubNoFormat.Object.AddStarPayload
 starrable object____ =
     Object.selectionForCompositeField "starrable" [] object____ Basics.identity

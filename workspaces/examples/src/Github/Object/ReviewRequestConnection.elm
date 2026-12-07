@@ -13,15 +13,15 @@ module Github.Object.ReviewRequestConnection exposing (edges, nodes, pageInfo, t
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges.
 -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReviewRequestEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ReviewRequestConnection
+    SelectionSet decodesTo Github.Object.ReviewRequestEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ReviewRequestConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -35,8 +35,8 @@ edges object____ =
 {-| A list of nodes.
 -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReviewRequest
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ReviewRequestConnection
+    SelectionSet decodesTo Github.Object.ReviewRequest
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ReviewRequestConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -50,14 +50,14 @@ nodes object____ =
 {-| Information to aid in pagination.
 -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ReviewRequestConnection
+    SelectionSet decodesTo Github.Object.PageInfo
+    -> SelectionSet decodesTo Github.Object.ReviewRequestConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection.
 -}
-totalCount : Graphql.SelectionSet.SelectionSet Int Github.Object.ReviewRequestConnection
+totalCount : SelectionSet Int Github.Object.ReviewRequestConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

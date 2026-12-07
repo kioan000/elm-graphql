@@ -20,15 +20,15 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.DeployedEvent
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.DeployedEvent
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -39,7 +39,7 @@ actor object____ =
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.DeployedEvent
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.DeployedEvent
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -51,7 +51,7 @@ createdAt =
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.DeployedEvent
+databaseId : SelectionSet (Maybe Int) Github.Object.DeployedEvent
 databaseId =
     Object.selectionForField
         "(Maybe Int)"
@@ -63,13 +63,13 @@ databaseId =
 {-| The deployment associated with the 'deployed' event.
 -}
 deployment :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Deployment
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.DeployedEvent
+    SelectionSet decodesTo Github.Object.Deployment
+    -> SelectionSet decodesTo Github.Object.DeployedEvent
 deployment object____ =
     Object.selectionForCompositeField "deployment" [] object____ Basics.identity
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.DeployedEvent
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.DeployedEvent
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -81,8 +81,8 @@ id =
 {-| PullRequest referenced by event.
 -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.DeployedEvent
+    SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.DeployedEvent
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -94,8 +94,8 @@ pullRequest object____ =
 {-| The ref associated with the 'deployed' event.
 -}
 ref :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Ref
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.DeployedEvent
+    SelectionSet decodesTo Github.Object.Ref
+    -> SelectionSet (Maybe decodesTo) Github.Object.DeployedEvent
 ref object____ =
     Object.selectionForCompositeField
         "ref"

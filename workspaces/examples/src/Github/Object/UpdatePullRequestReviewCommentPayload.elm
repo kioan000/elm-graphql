@@ -13,13 +13,13 @@ module Github.Object.UpdatePullRequestReviewCommentPayload exposing (clientMutat
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.UpdatePullRequestReviewCommentPayload
+clientMutationId : SelectionSet (Maybe String) Github.Object.UpdatePullRequestReviewCommentPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -31,8 +31,8 @@ clientMutationId =
 {-| The updated comment.
 -}
 pullRequestReviewComment :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewComment
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.UpdatePullRequestReviewCommentPayload
+    SelectionSet decodesTo Github.Object.PullRequestReviewComment
+    -> SelectionSet decodesTo Github.Object.UpdatePullRequestReviewCommentPayload
 pullRequestReviewComment object____ =
     Object.selectionForCompositeField
         "pullRequestReviewComment"

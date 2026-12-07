@@ -11,13 +11,13 @@ import GithubNoFormat.Interface
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.AddCommentPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.AddCommentPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -28,8 +28,8 @@ clientMutationId =
 
 {-| The edge from the subject's comment connection. -}
 commentEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.IssueCommentEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AddCommentPayload
+    SelectionSet decodesTo GithubNoFormat.Object.IssueCommentEdge
+    -> SelectionSet decodesTo GithubNoFormat.Object.AddCommentPayload
 commentEdge object____ =
     Object.selectionForCompositeField
         "commentEdge"
@@ -40,16 +40,16 @@ commentEdge object____ =
 
 {-| The subject -}
 subject :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Node
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AddCommentPayload
+    SelectionSet decodesTo GithubNoFormat.Interface.Node
+    -> SelectionSet decodesTo GithubNoFormat.Object.AddCommentPayload
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity
 
 
 {-| The edge from the subject's timeline connection. -}
 timelineEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.IssueTimelineItemEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AddCommentPayload
+    SelectionSet decodesTo GithubNoFormat.Object.IssueTimelineItemEdge
+    -> SelectionSet decodesTo GithubNoFormat.Object.AddCommentPayload
 timelineEdge object____ =
     Object.selectionForCompositeField
         "timelineEdge"

@@ -12,12 +12,12 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.RepositoryTopic
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.RepositoryTopic
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -30,7 +30,7 @@ id =
 
 {-| The HTTP path for this repository-topic. -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.RepositoryTopic
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.RepositoryTopic
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -43,15 +43,15 @@ resourcePath =
 
 {-| The topic. -}
 topic :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Topic
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.RepositoryTopic
+    SelectionSet decodesTo GithubNoFormat.Object.Topic
+    -> SelectionSet decodesTo GithubNoFormat.Object.RepositoryTopic
 topic object____ =
     Object.selectionForCompositeField "topic" [] object____ Basics.identity
 
 
 {-| The HTTP URL for this repository-topic. -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.RepositoryTopic
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.RepositoryTopic
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

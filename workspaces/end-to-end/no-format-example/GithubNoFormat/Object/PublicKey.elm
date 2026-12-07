@@ -12,12 +12,12 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.PublicKey
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.PublicKey
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -29,6 +29,6 @@ id =
 
 
 {-| The public key string -}
-key : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.PublicKey
+key : SelectionSet String GithubNoFormat.Object.PublicKey
 key =
     Object.selectionForField "String" "key" [] Decode.string

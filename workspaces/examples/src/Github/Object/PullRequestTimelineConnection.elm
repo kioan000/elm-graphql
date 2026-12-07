@@ -14,15 +14,15 @@ import Github.Object
 import Github.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges.
 -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestTimelineItemEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.PullRequestTimelineConnection
+    SelectionSet decodesTo Github.Object.PullRequestTimelineItemEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.PullRequestTimelineConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -36,8 +36,8 @@ edges object____ =
 {-| A list of nodes.
 -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.PullRequestTimelineItem
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.PullRequestTimelineConnection
+    SelectionSet decodesTo Github.Union.PullRequestTimelineItem
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.PullRequestTimelineConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -51,14 +51,14 @@ nodes object____ =
 {-| Information to aid in pagination.
 -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestTimelineConnection
+    SelectionSet decodesTo Github.Object.PageInfo
+    -> SelectionSet decodesTo Github.Object.PullRequestTimelineConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection.
 -}
-totalCount : Graphql.SelectionSet.SelectionSet Int Github.Object.PullRequestTimelineConnection
+totalCount : SelectionSet Int Github.Object.PullRequestTimelineConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

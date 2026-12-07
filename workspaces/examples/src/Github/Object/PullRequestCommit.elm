@@ -15,20 +15,20 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The Git commit object
 -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestCommit
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet decodesTo Github.Object.PullRequestCommit
 commit object____ =
     Object.selectionForCompositeField "commit" [] object____ Basics.identity
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequestCommit
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequestCommit
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -40,8 +40,8 @@ id =
 {-| The pull request this commit belongs to
 -}
 pullRequest :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestCommit
+    SelectionSet decodesTo Github.Object.PullRequest
+    -> SelectionSet decodesTo Github.Object.PullRequestCommit
 pullRequest object____ =
     Object.selectionForCompositeField
         "pullRequest"
@@ -52,7 +52,7 @@ pullRequest object____ =
 
 {-| The HTTP path for this pull request commit
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestCommit
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestCommit
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -63,7 +63,7 @@ resourcePath =
 
 {-| The HTTP URL for this pull request commit
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestCommit
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestCommit
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

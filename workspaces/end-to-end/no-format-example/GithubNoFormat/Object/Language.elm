@@ -12,13 +12,13 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The color defined for the current language. -}
 color :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Language
+    SelectionSet (Maybe String) GithubNoFormat.Object.Language
 color =
     Object.selectionForField
         "(Maybe String)"
@@ -28,7 +28,7 @@ color =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Language
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Language
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -40,6 +40,6 @@ id =
 
 
 {-| The name of the current language. -}
-name : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Language
+name : SelectionSet String GithubNoFormat.Object.Language
 name =
     Object.selectionForField "String" "name" [] Decode.string

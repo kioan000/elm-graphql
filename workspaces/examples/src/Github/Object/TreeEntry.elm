@@ -16,20 +16,20 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Entry file mode.
 -}
-mode : Graphql.SelectionSet.SelectionSet Int Github.Object.TreeEntry
+mode : SelectionSet Int Github.Object.TreeEntry
 mode =
     Object.selectionForField "Int" "mode" [] Decode.int
 
 
 {-| Entry file name.
 -}
-name : Graphql.SelectionSet.SelectionSet String Github.Object.TreeEntry
+name : SelectionSet String Github.Object.TreeEntry
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
@@ -37,8 +37,8 @@ name =
 {-| Entry file object.
 -}
 object :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.GitObject
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.TreeEntry
+    SelectionSet decodesTo Github.Interface.GitObject
+    -> SelectionSet (Maybe decodesTo) Github.Object.TreeEntry
 object object____ =
     Object.selectionForCompositeField
         "object"
@@ -49,7 +49,7 @@ object object____ =
 
 {-| Entry file Git object ID.
 -}
-oid : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.TreeEntry
+oid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.TreeEntry
 oid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -61,14 +61,14 @@ oid =
 {-| The Repository the tree entry belongs to
 -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TreeEntry
+    SelectionSet decodesTo Github.Object.Repository
+    -> SelectionSet decodesTo Github.Object.TreeEntry
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| Entry file type.
 -}
-type_ : Graphql.SelectionSet.SelectionSet String Github.Object.TreeEntry
+type_ : SelectionSet String Github.Object.TreeEntry
 type_ =
     Object.selectionForField "String" "type" [] Decode.string

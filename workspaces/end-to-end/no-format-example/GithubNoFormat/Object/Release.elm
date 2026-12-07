@@ -19,15 +19,15 @@ import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The author of the release -}
 author :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Release
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Release
 author object____ =
     Object.selectionForCompositeField
         "author"
@@ -38,7 +38,7 @@ author object____ =
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Release
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Release
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -51,7 +51,7 @@ createdAt =
 
 {-| Identifies the description of the release. -}
 description :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Release
+    SelectionSet (Maybe String) GithubNoFormat.Object.Release
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -61,7 +61,7 @@ description =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Release
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Release
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -73,21 +73,21 @@ id =
 
 
 {-| Whether or not the release is a draft -}
-isDraft : Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Release
+isDraft : SelectionSet Bool GithubNoFormat.Object.Release
 isDraft =
     Object.selectionForField "Bool" "isDraft" [] Decode.bool
 
 
 {-| Whether or not the release is a prerelease -}
 isPrerelease :
-    Graphql.SelectionSet.SelectionSet Bool GithubNoFormat.Object.Release
+    SelectionSet Bool GithubNoFormat.Object.Release
 isPrerelease =
     Object.selectionForField "Bool" "isPrerelease" [] Decode.bool
 
 
 {-| Identifies the title of the release. -}
 name :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Release
+    SelectionSet (Maybe String) GithubNoFormat.Object.Release
 name =
     Object.selectionForField
         "(Maybe String)"
@@ -98,7 +98,7 @@ name =
 
 {-| Identifies the date and time when the release was created. -}
 publishedAt :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Release
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.DateTime) GithubNoFormat.Object.Release
 publishedAt =
     Object.selectionForField
         "(Maybe ScalarCodecs.DateTime)"
@@ -112,35 +112,35 @@ publishedAt =
 
 
 type alias ReleaseAssetsOptionalArguments =
-    { first : Graphql.OptionalArgument.OptionalArgument Int
-    , after : Graphql.OptionalArgument.OptionalArgument String
-    , last : Graphql.OptionalArgument.OptionalArgument Int
-    , before : Graphql.OptionalArgument.OptionalArgument String
-    , name : Graphql.OptionalArgument.OptionalArgument String
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , name : OptionalArgument String
     }
 
 
 {-| List of releases assets which are dependent on this release.
 
-  - first - Returns the first _n_ elements from the list.
-  - after - Returns the elements in the list that come after the specified global ID.
-  - last - Returns the last _n_ elements from the list.
-  - before - Returns the elements in the list that come before the specified global ID.
-  - name - A list of names to filter the assets by.
+- first - Returns the first _n_ elements from the list.
+- after - Returns the elements in the list that come after the specified global ID.
+- last - Returns the last _n_ elements from the list.
+- before - Returns the elements in the list that come before the specified global ID.
+- name - A list of names to filter the assets by.
 -}
 releaseAssets :
     (ReleaseAssetsOptionalArguments -> ReleaseAssetsOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReleaseAssetConnection
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Release
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReleaseAssetConnection
+    -> SelectionSet decodesTo GithubNoFormat.Object.Release
 releaseAssets fillInOptionals____ object____ =
     let
         filledInOptionals____ =
             fillInOptionals____
-                { first = Graphql.OptionalArgument.Absent
-                , after = Graphql.OptionalArgument.Absent
-                , last = Graphql.OptionalArgument.Absent
-                , before = Graphql.OptionalArgument.Absent
-                , name = Graphql.OptionalArgument.Absent
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , name = Absent
                 }
         
         optionalArgs____ =
@@ -167,7 +167,7 @@ releaseAssets fillInOptionals____ object____ =
 
 {-| The HTTP path for this issue -}
 resourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Release
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Release
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -180,8 +180,8 @@ resourcePath =
 
 {-| The Git tag the release points to -}
 tag :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Ref
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Release
+    SelectionSet decodesTo GithubNoFormat.Object.Ref
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Release
 tag object____ =
     Object.selectionForCompositeField
         "tag"
@@ -194,7 +194,7 @@ tag object____ =
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
 updatedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Release
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.Release
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -207,7 +207,7 @@ updatedAt =
 
 {-| The HTTP URL for this issue -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Release
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Release
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

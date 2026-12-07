@@ -13,20 +13,20 @@ module EdgeCases.Object.Human exposing (name, numberOfHearts, ogTerrain)
 import EdgeCases.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
-name : Graphql.SelectionSet.SelectionSet String EdgeCases.Object.Human
+name : SelectionSet String EdgeCases.Object.Human
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
-numberOfHearts : Graphql.SelectionSet.SelectionSet Int EdgeCases.Object.Human
+numberOfHearts : SelectionSet Int EdgeCases.Object.Human
 numberOfHearts =
     Object.selectionForField "Int" "numberOfHearts" [] Decode.int
 
 
-ogTerrain : Graphql.SelectionSet.SelectionSet Bool EdgeCases.Object.Human
+ogTerrain : SelectionSet Bool EdgeCases.Object.Human
 ogTerrain =
     Object.selectionForField "Bool" "ogTerrain" [] Decode.bool

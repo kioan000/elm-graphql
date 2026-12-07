@@ -13,13 +13,13 @@ module Github.Object.DeploymentStatusEdge exposing (cursor, node)
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A cursor for use in pagination.
 -}
-cursor : Graphql.SelectionSet.SelectionSet String Github.Object.DeploymentStatusEdge
+cursor : SelectionSet String Github.Object.DeploymentStatusEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
@@ -27,8 +27,8 @@ cursor =
 {-| The item at the end of the edge.
 -}
 node :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.DeploymentStatus
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.DeploymentStatusEdge
+    SelectionSet decodesTo Github.Object.DeploymentStatus
+    -> SelectionSet (Maybe decodesTo) Github.Object.DeploymentStatusEdge
 node object____ =
     Object.selectionForCompositeField
         "node"

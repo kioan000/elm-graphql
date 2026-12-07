@@ -11,13 +11,13 @@ import GithubNoFormat.Interface
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.UpdateSubscriptionPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.UpdateSubscriptionPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -28,8 +28,8 @@ clientMutationId =
 
 {-| The input subscribable entity. -}
 subscribable :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Subscribable
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.UpdateSubscriptionPayload
+    SelectionSet decodesTo GithubNoFormat.Interface.Subscribable
+    -> SelectionSet decodesTo GithubNoFormat.Object.UpdateSubscriptionPayload
 subscribable object____ =
     Object.selectionForCompositeField
         "subscribable"

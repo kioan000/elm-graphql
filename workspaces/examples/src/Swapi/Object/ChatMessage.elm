@@ -12,7 +12,7 @@ module Swapi.Object.ChatMessage exposing (character, phrase)
 
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 import Swapi.Enum.Phrase
 import Swapi.Interface
@@ -20,8 +20,8 @@ import Swapi.Object
 
 
 character :
-    Graphql.SelectionSet.SelectionSet decodesTo Swapi.Interface.Character
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Swapi.Object.ChatMessage
+    SelectionSet decodesTo Swapi.Interface.Character
+    -> SelectionSet (Maybe decodesTo) Swapi.Object.ChatMessage
 character object____ =
     Object.selectionForCompositeField
         "character"
@@ -30,7 +30,7 @@ character object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-phrase : Graphql.SelectionSet.SelectionSet Swapi.Enum.Phrase.Phrase Swapi.Object.ChatMessage
+phrase : SelectionSet Swapi.Enum.Phrase.Phrase Swapi.Object.ChatMessage
 phrase =
     Object.selectionForField
         "Enum.Phrase.Phrase"

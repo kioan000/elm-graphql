@@ -16,13 +16,13 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.OptionalArgument
-import Graphql.SelectionSet
+import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias AvatarUrlOptionalArguments =
-    { size : Graphql.OptionalArgument.OptionalArgument Int }
+    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the author's public avatar.
@@ -32,11 +32,11 @@ type alias AvatarUrlOptionalArguments =
 -}
 avatarUrl :
     (AvatarUrlOptionalArguments -> AvatarUrlOptionalArguments)
-    -> Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.GitActor
+    -> SelectionSet Github.ScalarCodecs.Uri Github.Object.GitActor
 avatarUrl fillInOptionals____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { size = Graphql.OptionalArgument.Absent }
+            fillInOptionals____ { size = Absent }
 
         optionalArgs____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
@@ -51,7 +51,7 @@ avatarUrl fillInOptionals____ =
 
 {-| The timestamp of the Git action (authoring or committing).
 -}
-date : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.GitTimestamp) Github.Object.GitActor
+date : SelectionSet (Maybe Github.ScalarCodecs.GitTimestamp) Github.Object.GitActor
 date =
     Object.selectionForField
         "(Maybe ScalarCodecs.GitTimestamp)"
@@ -64,7 +64,7 @@ date =
 
 {-| The email in the Git commit.
 -}
-email : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.GitActor
+email : SelectionSet (Maybe String) Github.Object.GitActor
 email =
     Object.selectionForField
         "(Maybe String)"
@@ -75,7 +75,7 @@ email =
 
 {-| The name in the Git commit.
 -}
-name : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.GitActor
+name : SelectionSet (Maybe String) Github.Object.GitActor
 name =
     Object.selectionForField
         "(Maybe String)"
@@ -87,8 +87,8 @@ name =
 {-| The GitHub user corresponding to the email field. Null if no such user exists.
 -}
 user :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.GitActor
+    SelectionSet decodesTo Github.Object.User
+    -> SelectionSet (Maybe decodesTo) Github.Object.GitActor
 user object____ =
     Object.selectionForCompositeField
         "user"

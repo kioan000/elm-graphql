@@ -16,20 +16,20 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The asset's content-type -}
 contentType :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.ReleaseAsset
+    SelectionSet String GithubNoFormat.Object.ReleaseAsset
 contentType =
     Object.selectionForField "String" "contentType" [] Decode.string
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReleaseAsset
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReleaseAsset
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -42,14 +42,14 @@ createdAt =
 
 {-| The number of times this asset was downloaded -}
 downloadCount :
-    Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.ReleaseAsset
+    SelectionSet Int GithubNoFormat.Object.ReleaseAsset
 downloadCount =
     Object.selectionForField "Int" "downloadCount" [] Decode.int
 
 
 {-| Identifies the URL where you can download the release asset via the browser. -}
 downloadUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.ReleaseAsset
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.ReleaseAsset
 downloadUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -61,7 +61,7 @@ downloadUrl =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReleaseAsset
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.ReleaseAsset
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -74,15 +74,15 @@ id =
 
 {-| Identifies the title of the release asset. -}
 name :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.ReleaseAsset
+    SelectionSet String GithubNoFormat.Object.ReleaseAsset
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Release that the asset is associated with -}
 release :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Release
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReleaseAsset
+    SelectionSet decodesTo GithubNoFormat.Object.Release
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.ReleaseAsset
 release object____ =
     Object.selectionForCompositeField
         "release"
@@ -92,7 +92,7 @@ release object____ =
 
 
 {-| The size (in bytes) of the asset -}
-size : Graphql.SelectionSet.SelectionSet Int GithubNoFormat.Object.ReleaseAsset
+size : SelectionSet Int GithubNoFormat.Object.ReleaseAsset
 size =
     Object.selectionForField "Int" "size" [] Decode.int
 
@@ -101,7 +101,7 @@ size =
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
 updatedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReleaseAsset
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.ReleaseAsset
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -114,15 +114,15 @@ updatedAt =
 
 {-| The user that performed the upload -}
 uploadedBy :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ReleaseAsset
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.ReleaseAsset
 uploadedBy object____ =
     Object.selectionForCompositeField "uploadedBy" [] object____ Basics.identity
 
 
 {-| Identifies the URL of the release asset. -}
 url :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.ReleaseAsset
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.ReleaseAsset
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

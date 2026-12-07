@@ -18,13 +18,13 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.DeploymentStatus
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.DeploymentStatus
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -37,8 +37,8 @@ createdAt =
 
 {-| Identifies the actor who triggered the deployment. -}
 creator :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.DeploymentStatus
+    SelectionSet decodesTo GithubNoFormat.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.DeploymentStatus
 creator object____ =
     Object.selectionForCompositeField
         "creator"
@@ -49,15 +49,15 @@ creator object____ =
 
 {-| Identifies the deployment associated with status. -}
 deployment :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Deployment
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.DeploymentStatus
+    SelectionSet decodesTo GithubNoFormat.Object.Deployment
+    -> SelectionSet decodesTo GithubNoFormat.Object.DeploymentStatus
 deployment object____ =
     Object.selectionForCompositeField "deployment" [] object____ Basics.identity
 
 
 {-| Identifies the description of the deployment. -}
 description :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.DeploymentStatus
+    SelectionSet (Maybe String) GithubNoFormat.Object.DeploymentStatus
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -68,7 +68,7 @@ description =
 
 {-| Identifies the environment URL of the deployment. -}
 environmentUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.DeploymentStatus
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.DeploymentStatus
 environmentUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -82,7 +82,7 @@ environmentUrl =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.DeploymentStatus
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.DeploymentStatus
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -95,7 +95,7 @@ id =
 
 {-| Identifies the log URL of the deployment. -}
 logUrl :
-    Graphql.SelectionSet.SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.DeploymentStatus
+    SelectionSet (Maybe GithubNoFormat.ScalarCodecs.Uri) GithubNoFormat.Object.DeploymentStatus
 logUrl =
     Object.selectionForField
         "(Maybe ScalarCodecs.Uri)"
@@ -110,7 +110,7 @@ logUrl =
 
 {-| Identifies the current state of the deployment. -}
 state :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.DeploymentStatusState.DeploymentStatusState GithubNoFormat.Object.DeploymentStatus
+    SelectionSet GithubNoFormat.Enum.DeploymentStatusState.DeploymentStatusState GithubNoFormat.Object.DeploymentStatus
 state =
     Object.selectionForField
         "Enum.DeploymentStatusState.DeploymentStatusState"
@@ -123,7 +123,7 @@ state =
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
 updatedAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.DeploymentStatus
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.DeploymentStatus
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"

@@ -10,13 +10,13 @@ module GithubNoFormat.Object.AddPullRequestReviewPayload exposing ( clientMutati
 import GithubNoFormat.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation. -}
 clientMutationId :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.AddPullRequestReviewPayload
+    SelectionSet (Maybe String) GithubNoFormat.Object.AddPullRequestReviewPayload
 clientMutationId =
     Object.selectionForField
         "(Maybe String)"
@@ -27,8 +27,8 @@ clientMutationId =
 
 {-| The newly created pull request review. -}
 pullRequestReview :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequestReview
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AddPullRequestReviewPayload
+    SelectionSet decodesTo GithubNoFormat.Object.PullRequestReview
+    -> SelectionSet decodesTo GithubNoFormat.Object.AddPullRequestReviewPayload
 pullRequestReview object____ =
     Object.selectionForCompositeField
         "pullRequestReview"
@@ -39,7 +39,7 @@ pullRequestReview object____ =
 
 {-| The edge from the pull request's review connection. -}
 reviewEdge :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PullRequestReviewEdge
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.AddPullRequestReviewPayload
+    SelectionSet decodesTo GithubNoFormat.Object.PullRequestReviewEdge
+    -> SelectionSet decodesTo GithubNoFormat.Object.AddPullRequestReviewPayload
 reviewEdge object____ =
     Object.selectionForCompositeField "reviewEdge" [] object____ Basics.identity

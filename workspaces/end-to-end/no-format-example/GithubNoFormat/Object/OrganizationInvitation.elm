@@ -18,13 +18,13 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the date and time when the object was created. -}
 createdAt :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.OrganizationInvitation
+    SelectionSet GithubNoFormat.ScalarCodecs.DateTime GithubNoFormat.Object.OrganizationInvitation
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -37,7 +37,7 @@ createdAt =
 
 {-| The email address of the user invited to the organization. -}
 email :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.OrganizationInvitation
+    SelectionSet (Maybe String) GithubNoFormat.Object.OrganizationInvitation
 email =
     Object.selectionForField
         "(Maybe String)"
@@ -47,7 +47,7 @@ email =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.OrganizationInvitation
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.OrganizationInvitation
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -60,7 +60,7 @@ id =
 
 {-| The type of invitation that was sent (e.g. email, user). -}
 invitationType :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.OrganizationInvitationType.OrganizationInvitationType GithubNoFormat.Object.OrganizationInvitation
+    SelectionSet GithubNoFormat.Enum.OrganizationInvitationType.OrganizationInvitationType GithubNoFormat.Object.OrganizationInvitation
 invitationType =
     Object.selectionForField
         "Enum.OrganizationInvitationType.OrganizationInvitationType"
@@ -71,8 +71,8 @@ invitationType =
 
 {-| The user who was invited to the organization. -}
 invitee :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.OrganizationInvitation
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.OrganizationInvitation
 invitee object____ =
     Object.selectionForCompositeField
         "invitee"
@@ -83,16 +83,16 @@ invitee object____ =
 
 {-| The user who created the invitation. -}
 inviter :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.User
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitation
+    SelectionSet decodesTo GithubNoFormat.Object.User
+    -> SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitation
 inviter object____ =
     Object.selectionForCompositeField "inviter" [] object____ Basics.identity
 
 
 {-| The organization the invite is for -}
 organization :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Organization
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitation
+    SelectionSet decodesTo GithubNoFormat.Object.Organization
+    -> SelectionSet decodesTo GithubNoFormat.Object.OrganizationInvitation
 organization object____ =
     Object.selectionForCompositeField
         "organization"
@@ -103,7 +103,7 @@ organization object____ =
 
 {-| The user's pending role in the organization (e.g. member, owner). -}
 role :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.Enum.OrganizationInvitationRole.OrganizationInvitationRole GithubNoFormat.Object.OrganizationInvitation
+    SelectionSet GithubNoFormat.Enum.OrganizationInvitationRole.OrganizationInvitationRole GithubNoFormat.Object.OrganizationInvitation
 role =
     Object.selectionForField
         "Enum.OrganizationInvitationRole.OrganizationInvitationRole"

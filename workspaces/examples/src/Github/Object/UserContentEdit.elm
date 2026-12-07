@@ -16,13 +16,13 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.UserContentEdit
+createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.UserContentEdit
 createdAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"
@@ -34,8 +34,8 @@ createdAt =
 {-| The actor who edited this content,
 -}
 editor :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.UserContentEdit
+    SelectionSet decodesTo Github.Interface.Actor
+    -> SelectionSet (Maybe decodesTo) Github.Object.UserContentEdit
 editor object____ =
     Object.selectionForCompositeField
         "editor"
@@ -44,7 +44,7 @@ editor object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.UserContentEdit
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.UserContentEdit
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -56,7 +56,7 @@ id =
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
-updatedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.UserContentEdit
+updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.UserContentEdit
 updatedAt =
     Object.selectionForField
         "ScalarCodecs.DateTime"

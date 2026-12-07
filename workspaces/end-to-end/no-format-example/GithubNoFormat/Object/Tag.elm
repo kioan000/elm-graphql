@@ -17,20 +17,20 @@ import GithubNoFormat.Scalar
 import GithubNoFormat.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| An abbreviated version of the Git object ID -}
 abbreviatedOid :
-    Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Tag
+    SelectionSet String GithubNoFormat.Object.Tag
 abbreviatedOid =
     Object.selectionForField "String" "abbreviatedOid" [] Decode.string
 
 
 {-| The HTTP path for this Git object -}
 commitResourcePath :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Tag
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Tag
 commitResourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -43,7 +43,7 @@ commitResourcePath =
 
 {-| The HTTP URL for this Git object -}
 commitUrl :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Tag
+    SelectionSet GithubNoFormat.ScalarCodecs.Uri GithubNoFormat.Object.Tag
 commitUrl =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -55,7 +55,7 @@ commitUrl =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Tag
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.Tag
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -68,7 +68,7 @@ id =
 
 {-| The Git tag message. -}
 message :
-    Graphql.SelectionSet.SelectionSet (Maybe String) GithubNoFormat.Object.Tag
+    SelectionSet (Maybe String) GithubNoFormat.Object.Tag
 message =
     Object.selectionForField
         "(Maybe String)"
@@ -78,14 +78,14 @@ message =
 
 
 {-| The Git tag name. -}
-name : Graphql.SelectionSet.SelectionSet String GithubNoFormat.Object.Tag
+name : SelectionSet String GithubNoFormat.Object.Tag
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| The Git object ID -}
 oid :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.Tag
+    SelectionSet GithubNoFormat.ScalarCodecs.GitObjectID GithubNoFormat.Object.Tag
 oid =
     Object.selectionForField
         "ScalarCodecs.GitObjectID"
@@ -98,16 +98,16 @@ oid =
 
 {-| The Repository the Git object belongs to -}
 repository :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Repository
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Tag
+    SelectionSet decodesTo GithubNoFormat.Object.Repository
+    -> SelectionSet decodesTo GithubNoFormat.Object.Tag
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| Details about the tag author. -}
 tagger :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.GitActor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Tag
+    SelectionSet decodesTo GithubNoFormat.Object.GitActor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.Tag
 tagger object____ =
     Object.selectionForCompositeField
         "tagger"
@@ -118,7 +118,7 @@ tagger object____ =
 
 {-| The Git object the tag points to. -}
 target :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Interface.GitObject
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.Tag
+    SelectionSet decodesTo GithubNoFormat.Interface.GitObject
+    -> SelectionSet decodesTo GithubNoFormat.Object.Tag
 target object____ =
     Object.selectionForCompositeField "target" [] object____ Basics.identity

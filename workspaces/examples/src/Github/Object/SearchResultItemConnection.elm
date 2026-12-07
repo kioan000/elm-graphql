@@ -18,13 +18,13 @@ import Github.Object
 import Github.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The number of pieces of code that matched the search query.
 -}
-codeCount : Graphql.SelectionSet.SelectionSet Int Github.Object.SearchResultItemConnection
+codeCount : SelectionSet Int Github.Object.SearchResultItemConnection
 codeCount =
     Object.selectionForField "Int" "codeCount" [] Decode.int
 
@@ -32,8 +32,8 @@ codeCount =
 {-| A list of edges.
 -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.SearchResultItemEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.SearchResultItemConnection
+    SelectionSet decodesTo Github.Object.SearchResultItemEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.SearchResultItemConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -46,7 +46,7 @@ edges object____ =
 
 {-| The number of issues that matched the search query.
 -}
-issueCount : Graphql.SelectionSet.SelectionSet Int Github.Object.SearchResultItemConnection
+issueCount : SelectionSet Int Github.Object.SearchResultItemConnection
 issueCount =
     Object.selectionForField "Int" "issueCount" [] Decode.int
 
@@ -54,8 +54,8 @@ issueCount =
 {-| A list of nodes.
 -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.SearchResultItem
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.SearchResultItemConnection
+    SelectionSet decodesTo Github.Union.SearchResultItem
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.SearchResultItemConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -69,28 +69,28 @@ nodes object____ =
 {-| Information to aid in pagination.
 -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.SearchResultItemConnection
+    SelectionSet decodesTo Github.Object.PageInfo
+    -> SelectionSet decodesTo Github.Object.SearchResultItemConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| The number of repositories that matched the search query.
 -}
-repositoryCount : Graphql.SelectionSet.SelectionSet Int Github.Object.SearchResultItemConnection
+repositoryCount : SelectionSet Int Github.Object.SearchResultItemConnection
 repositoryCount =
     Object.selectionForField "Int" "repositoryCount" [] Decode.int
 
 
 {-| The number of users that matched the search query.
 -}
-userCount : Graphql.SelectionSet.SelectionSet Int Github.Object.SearchResultItemConnection
+userCount : SelectionSet Int Github.Object.SearchResultItemConnection
 userCount =
     Object.selectionForField "Int" "userCount" [] Decode.int
 
 
 {-| The number of wiki pages that matched the search query.
 -}
-wikiCount : Graphql.SelectionSet.SelectionSet Int Github.Object.SearchResultItemConnection
+wikiCount : SelectionSet Int Github.Object.SearchResultItemConnection
 wikiCount =
     Object.selectionForField "Int" "wikiCount" [] Decode.int

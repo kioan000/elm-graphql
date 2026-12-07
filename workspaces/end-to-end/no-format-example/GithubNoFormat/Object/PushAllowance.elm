@@ -13,14 +13,14 @@ import GithubNoFormat.ScalarCodecs
 import GithubNoFormat.Union
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The actor that can push. -}
 actor :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Union.PushAllowanceActor
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) GithubNoFormat.Object.PushAllowance
+    SelectionSet decodesTo GithubNoFormat.Union.PushAllowanceActor
+    -> SelectionSet (Maybe decodesTo) GithubNoFormat.Object.PushAllowance
 actor object____ =
     Object.selectionForCompositeField
         "actor"
@@ -30,7 +30,7 @@ actor object____ =
 
 
 id :
-    Graphql.SelectionSet.SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.PushAllowance
+    SelectionSet GithubNoFormat.ScalarCodecs.Id GithubNoFormat.Object.PushAllowance
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -43,8 +43,8 @@ id =
 
 {-| Identifies the protected branch associated with the allowed user or team. -}
 protectedBranch :
-    Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
-    -> Graphql.SelectionSet.SelectionSet decodesTo GithubNoFormat.Object.PushAllowance
+    SelectionSet decodesTo GithubNoFormat.Object.ProtectedBranch
+    -> SelectionSet decodesTo GithubNoFormat.Object.PushAllowance
 protectedBranch object____ =
     Object.selectionForCompositeField
         "protectedBranch"

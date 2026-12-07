@@ -19,13 +19,13 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The category's description.
 -}
-description : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.MarketplaceCategory
+description : SelectionSet (Maybe String) Github.Object.MarketplaceCategory
 description =
     Object.selectionForField
         "(Maybe String)"
@@ -36,7 +36,7 @@ description =
 
 {-| The technical description of how apps listed in this category work with GitHub.
 -}
-howItWorks : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.MarketplaceCategory
+howItWorks : SelectionSet (Maybe String) Github.Object.MarketplaceCategory
 howItWorks =
     Object.selectionForField
         "(Maybe String)"
@@ -47,21 +47,21 @@ howItWorks =
 
 {-| The category's name.
 -}
-name : Graphql.SelectionSet.SelectionSet String Github.Object.MarketplaceCategory
+name : SelectionSet String Github.Object.MarketplaceCategory
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| How many Marketplace listings have this as their primary category.
 -}
-primaryListingCount : Graphql.SelectionSet.SelectionSet Int Github.Object.MarketplaceCategory
+primaryListingCount : SelectionSet Int Github.Object.MarketplaceCategory
 primaryListingCount =
     Object.selectionForField "Int" "primaryListingCount" [] Decode.int
 
 
 {-| The HTTP path for this Marketplace category.
 -}
-resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceCategory
+resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceCategory
 resourcePath =
     Object.selectionForField
         "ScalarCodecs.Uri"
@@ -72,21 +72,21 @@ resourcePath =
 
 {-| How many Marketplace listings have this as their secondary category.
 -}
-secondaryListingCount : Graphql.SelectionSet.SelectionSet Int Github.Object.MarketplaceCategory
+secondaryListingCount : SelectionSet Int Github.Object.MarketplaceCategory
 secondaryListingCount =
     Object.selectionForField "Int" "secondaryListingCount" [] Decode.int
 
 
 {-| The short name of the category used in its URL.
 -}
-slug : Graphql.SelectionSet.SelectionSet String Github.Object.MarketplaceCategory
+slug : SelectionSet String Github.Object.MarketplaceCategory
 slug =
     Object.selectionForField "String" "slug" [] Decode.string
 
 
 {-| The HTTP URL for this Marketplace category.
 -}
-url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceCategory
+url : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceCategory
 url =
     Object.selectionForField
         "ScalarCodecs.Uri"

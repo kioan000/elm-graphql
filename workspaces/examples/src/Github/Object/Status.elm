@@ -17,15 +17,15 @@ import Github.ScalarCodecs
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| The commit this status is attached to.
 -}
 commit :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Status
+    SelectionSet decodesTo Github.Object.Commit
+    -> SelectionSet (Maybe decodesTo) Github.Object.Status
 commit object____ =
     Object.selectionForCompositeField
         "commit"
@@ -45,8 +45,8 @@ type alias ContextRequiredArguments =
 -}
 context :
     ContextRequiredArguments
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.StatusContext
-    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Status
+    -> SelectionSet decodesTo Github.Object.StatusContext
+    -> SelectionSet (Maybe decodesTo) Github.Object.Status
 context requiredArgs____ object____ =
     Object.selectionForCompositeField
         "context"
@@ -58,8 +58,8 @@ context requiredArgs____ object____ =
 {-| The individual status contexts for this commit.
 -}
 contexts :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.StatusContext
-    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Github.Object.Status
+    SelectionSet decodesTo Github.Object.StatusContext
+    -> SelectionSet (List decodesTo) Github.Object.Status
 contexts object____ =
     Object.selectionForCompositeField
         "contexts"
@@ -68,7 +68,7 @@ contexts object____ =
         (\decoder -> decoder |> Decode.list)
 
 
-id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Status
+id : SelectionSet Github.ScalarCodecs.Id Github.Object.Status
 id =
     Object.selectionForField
         "ScalarCodecs.Id"
@@ -79,7 +79,7 @@ id =
 
 {-| The combined commit status.
 -}
-state : Graphql.SelectionSet.SelectionSet Github.Enum.StatusState.StatusState Github.Object.Status
+state : SelectionSet Github.Enum.StatusState.StatusState Github.Object.Status
 state =
     Object.selectionForField
         "Enum.StatusState.StatusState"

@@ -13,15 +13,15 @@ module Github.Object.LanguageConnection exposing (edges, nodes, pageInfo, totalC
 import Github.Object
 import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 {-| A list of edges.
 -}
 edges :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.LanguageEdge
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.LanguageConnection
+    SelectionSet decodesTo Github.Object.LanguageEdge
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.LanguageConnection
 edges object____ =
     Object.selectionForCompositeField
         "edges"
@@ -35,8 +35,8 @@ edges object____ =
 {-| A list of nodes.
 -}
 nodes :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Language
-    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.LanguageConnection
+    SelectionSet decodesTo Github.Object.Language
+    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.LanguageConnection
 nodes object____ =
     Object.selectionForCompositeField
         "nodes"
@@ -50,21 +50,21 @@ nodes object____ =
 {-| Information to aid in pagination.
 -}
 pageInfo :
-    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PageInfo
-    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.LanguageConnection
+    SelectionSet decodesTo Github.Object.PageInfo
+    -> SelectionSet decodesTo Github.Object.LanguageConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection.
 -}
-totalCount : Graphql.SelectionSet.SelectionSet Int Github.Object.LanguageConnection
+totalCount : SelectionSet Int Github.Object.LanguageConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int
 
 
 {-| The total size in bytes of files written in that language.
 -}
-totalSize : Graphql.SelectionSet.SelectionSet Int Github.Object.LanguageConnection
+totalSize : SelectionSet Int Github.Object.LanguageConnection
 totalSize =
     Object.selectionForField "Int" "totalSize" [] Decode.int
