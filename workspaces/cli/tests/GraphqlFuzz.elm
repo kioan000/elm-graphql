@@ -48,12 +48,12 @@ descriptionFuzzer =
 
 
 {-| A character of a description: letters, spaces, line breaks and the
-punctuation of Markdown. Not `{`, `-` and `}`: a description that contains
-`{-` or `-}` breaks the comment that holds it, in the code of today.
+punctuation of Markdown, with `{`, `-` and `}`, which can open or close a
+comment.
 -}
 descriptionCharFuzzer : Fuzzer Char
 descriptionCharFuzzer =
-    Fuzz.oneOfValues [ 'a', 'B', ' ', '\n', '.', ',', '_', '*', '`', '"', '\\', '<', '>', '[', ']' ]
+    Fuzz.oneOfValues [ '{', '-', '}', 'a', 'B', ' ', '\n', '.', ',', '_', '*', '`', '"', '\\', '<', '>', '[', ']' ]
 
 
 {-| A value of an enum: a name and a description.

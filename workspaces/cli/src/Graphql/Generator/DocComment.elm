@@ -33,7 +33,7 @@ generate_ mainDescription itemDescriptions =
         interpolate """{-|{0}{1}
 -}
 """
-            [ mainDescription |> Maybe.map (\description -> " " ++ description) |> Maybe.withDefault "", argsDoc itemDescriptions ]
+            [ mainDescription |> Maybe.map (\description -> " " ++ escape description) |> Maybe.withDefault "", argsDoc itemDescriptions ]
 
     else
         ""
@@ -58,6 +58,17 @@ argDoc : ItemDescription -> Maybe String
 argDoc { name, description } =
     Maybe.map
         (\aDescription ->
-            interpolate "  - {0} - {1}" [ name, aDescription ]
+            interpolate "  - {0} - {1}" [ name, escape aDescription ]
         )
         description
+
+
+{-| A description goes inside a documentation comment, where the two
+characters that open a comment would open a nested one, and the two that close
+a comment would close it. The brace of each pair becomes an HTML entity:
+Markdown shows it as a brace, and Elm does not see a comment. A Markdown
+backslash would not do, because elm-format removes it.
+-}
+escape : String -> String
+escape =
+    String.replace "{-" "&#123;-" >> String.replace "-}" "-&#125;"

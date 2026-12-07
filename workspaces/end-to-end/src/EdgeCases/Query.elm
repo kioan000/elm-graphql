@@ -23,6 +23,8 @@ type alias HelloRequiredArguments =
     { name : String }
 
 
+{-| A description that closes an Elm comment: -&#125; and opens one: &#123;-
+-}
 hello :
     HelloRequiredArguments
     -> SelectionSet String RootQuery
