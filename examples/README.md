@@ -43,5 +43,8 @@ server that runs in the browser and need no network:
 - `index.ts`, `index.html`, `webpack.config.ts`: the page that starts the examples.
 
 The GitHub examples (`Github`, `GithubPagination`, `MobsterQuery`,
-`Example08Foldr` and `complex`) call the real GitHub API with a token written in
-their code, which no longer works. Put a token of your own there to run them.
+`Example08Foldr` and `complex`) call the real GitHub API, which needs a token.
+Enter one in the field of the list page: it stays in the session storage of the
+tab and reaches the examples as a flag. A
+[fine-grained token](https://github.com/settings/personal-access-tokens) with
+read access to public repositories is enough.

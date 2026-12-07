@@ -17,12 +17,12 @@ import RepoWithOwner
 import View.Result
 
 
-makePackagesGithubQuery : List RepoWithOwner.RepoWithOwner -> Cmd Msg
-makePackagesGithubQuery reposWithOwner =
+makePackagesGithubQuery : String -> List RepoWithOwner.RepoWithOwner -> Cmd Msg
+makePackagesGithubQuery githubToken reposWithOwner =
     reposWithOwner
         |> ElmReposRequest.queryForRepos
         |> Graphql.Http.queryRequest "https://api.github.com/graphql"
-        |> Graphql.Http.withHeader "authorization" "Bearer dbd4c239b0bbaa40ab0ea291fa811775da8f5b59"
+        |> Graphql.Http.withHeader "authorization" ("Bearer " ++ githubToken)
         |> Graphql.Http.send
             (Graphql.Http.parseableErrorAsSuccess
                 >> Graphql.Http.withSimpleHttpError
@@ -38,15 +38,23 @@ type Msg
 
 
 type alias Model =
-    { githubResponse : RemoteData (Graphql.Http.RawError () Http.Error) (List ElmReposRequest.Repo)
+    { githubToken : String
+    , githubResponse : RemoteData (Graphql.Http.RawError () Http.Error) (List ElmReposRequest.Repo)
     , sortOrder : ElmReposRequest.SortOrder
     , elmPackages : RemoteData.WebData (List String)
     }
 
 
-init : () -> ( Model, Cmd Msg )
-init _ =
-    ( { githubResponse = RemoteData.Loading
+{-| The GitHub API needs a token. The page of the examples passes the one you enter.
+-}
+type alias Flags =
+    { githubToken : String }
+
+
+init : Flags -> ( Model, Cmd Msg )
+init flags =
+    ( { githubToken = flags.githubToken
+      , githubResponse = RemoteData.Loading
       , sortOrder = ElmReposRequest.Stars
       , elmPackages = RemoteData.Loading
       }
@@ -160,13 +168,13 @@ update msg model =
         GotElmPackages packagesData ->
             case packagesData of
                 RemoteData.Success data ->
-                    ( { model | elmPackages = packagesData }, makePackagesGithubQuery (data |> List.map RepoWithOwner.repoWithOwner) )
+                    ( { model | elmPackages = packagesData }, makePackagesGithubQuery model.githubToken (data |> List.map RepoWithOwner.repoWithOwner) )
 
                 _ ->
                     ( { model | elmPackages = packagesData }, Cmd.none )
 
 
-main : Program () Model Msg
+main : Program Flags Model Msg
 main =
     Browser.element
         { init = init

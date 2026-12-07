@@ -116,11 +116,11 @@ repositorySelection =
         |> with (Repository.stargazers identity Github.Object.StargazerConnection.totalCount)
 
 
-makeRequest : Maybe String -> Cmd Msg
-makeRequest cursor =
+makeRequest : String -> Maybe String -> Cmd Msg
+makeRequest githubToken cursor =
     query cursor
         |> Graphql.Http.queryRequest "https://api.github.com/graphql"
-        |> Graphql.Http.withHeader "authorization" "Bearer dbd4c239b0bbaa40ab0ea291fa811775da8f5b59"
+        |> Graphql.Http.withHeader "authorization" ("Bearer " ++ githubToken)
         |> Graphql.Http.send (\result -> result |> RemoteData.fromResult |> GotResponse)
 
 
@@ -130,7 +130,9 @@ type Msg
 
 
 type alias Model =
-    List RemoteDataResponse
+    { githubToken : String
+    , pages : List RemoteDataResponse
+    }
 
 
 type alias RemoteDataResponse =
@@ -139,7 +141,9 @@ type alias RemoteDataResponse =
 
 init : Flags -> ( Model, Cmd Msg )
 init flags =
-    ( [ RemoteData.Loading ], makeRequest Nothing )
+    ( { githubToken = flags.githubToken, pages = [ RemoteData.Loading ] }
+    , makeRequest flags.githubToken Nothing
+    )
 
 
 view : Model -> Html.Html Msg
@@ -152,7 +156,7 @@ view model =
         , div [] [ button [ onClick GetNextPage ] [ text "Load next page..." ] ]
         , div []
             [ h1 [] [ text "Response" ]
-            , PrintAny.view model
+            , PrintAny.view model.pages
             ]
         ]
 
@@ -161,10 +165,12 @@ update : Msg -> Model -> ( Model, Cmd Msg )
 update msg model =
     case msg of
         GetNextPage ->
-            case model of
-                (RemoteData.Success successResponse) :: rest ->
+            case model.pages of
+                (RemoteData.Success successResponse) :: _ ->
                     if successResponse.paginationData.hasNextPage then
-                        ( RemoteData.Loading :: model, makeRequest successResponse.paginationData.cursor )
+                        ( { model | pages = RemoteData.Loading :: model.pages }
+                        , makeRequest model.githubToken successResponse.paginationData.cursor
+                        )
 
                     else
                         ( model, Cmd.none )
@@ -173,16 +179,18 @@ update msg model =
                     ( model, Cmd.none )
 
         GotResponse response ->
-            case model of
-                head :: rest ->
-                    ( response :: rest, Cmd.none )
+            case model.pages of
+                _ :: rest ->
+                    ( { model | pages = response :: rest }, Cmd.none )
 
                 _ ->
                     ( model, Cmd.none )
 
 
+{-| The GitHub API needs a token. The page of the examples passes the one you enter.
+-}
 type alias Flags =
-    ()
+    { githubToken : String }
 
 
 main : Program Flags Model Msg

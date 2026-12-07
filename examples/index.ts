@@ -9,6 +9,10 @@
 // answers with a server simulated in the browser (star-wars-worker.ts). The page
 // registers the worker and waits until it handles the requests of the page
 // before it starts an example.
+//
+// The GitHub examples call the real GitHub API, which needs a token. The list
+// has a field for it; the token stays in the session storage of this tab and
+// reaches the examples as a flag.
 
 import type { ElmApp, ElmModule } from "./elm-types.ts";
 
@@ -18,12 +22,29 @@ type Example = {
   start: () => Promise<void>;
 };
 
-/** Starts the program of a module that has no flags and no ports. */
-function startDocument(load: () => Promise<ElmModule>, moduleName: string): () => Promise<void> {
+/** Starts the program of a module that has no ports, with the flags that `flags` returns. */
+function startDocument(
+  load: () => Promise<ElmModule>,
+  moduleName: string,
+  flags: () => unknown = () => undefined,
+): () => Promise<void> {
   return async () => {
     const { Elm } = await load();
-    Elm[moduleName]!.init({ node: mountPoint() });
+    Elm[moduleName]!.init({ node: mountPoint(), flags: flags() });
   };
+}
+
+const githubTokenKey = "elm-graphql-examples.github-token";
+
+/** The flags of the GitHub examples, with the token from the list page. */
+function githubFlags(): { githubToken: string } {
+  let githubToken = "";
+  try {
+    githubToken = sessionStorage.getItem(githubTokenKey) ?? "";
+  } catch {
+    // Without session storage, the examples get an empty token and show the error of GitHub.
+  }
+  return { githubToken };
 }
 
 function mountPoint(): HTMLElement {
@@ -111,7 +132,7 @@ const examples: Record<string, Example> = {
   Example08Foldr: {
     title: "08 Foldr",
     description: "Combining a list of selection sets (GitHub API).",
-    start: startDocument(() => import("./src/Example08Foldr.elm"), "Example08Foldr"),
+    start: startDocument(() => import("./src/Example08Foldr.elm"), "Example08Foldr", githubFlags),
   },
   Example09BasicMutation: {
     title: "09 Basic mutation",
@@ -126,22 +147,22 @@ const examples: Record<string, Example> = {
   Github: {
     title: "GitHub",
     description: "A query on the GitHub API.",
-    start: startDocument(() => import("./src/Github.elm"), "Github"),
+    start: startDocument(() => import("./src/Github.elm"), "Github", githubFlags),
   },
   GithubPagination: {
     title: "GitHub pagination",
     description: "Loading pages of results (GitHub API).",
-    start: startDocument(() => import("./src/GithubPagination.elm"), "GithubPagination"),
+    start: startDocument(() => import("./src/GithubPagination.elm"), "GithubPagination", githubFlags),
   },
   MobsterQuery: {
     title: "Mobster query",
     description: "A query on the GitHub API.",
-    start: startDocument(() => import("./src/MobsterQuery.elm"), "MobsterQuery"),
+    start: startDocument(() => import("./src/MobsterQuery.elm"), "MobsterQuery", githubFlags),
   },
   Complex: {
     title: "Complex",
     description: "GitHub data combined with the Elm package search.",
-    start: startDocument(() => import("./complex/Main.elm"), "Main"),
+    start: startDocument(() => import("./complex/Main.elm"), "Main", githubFlags),
   },
 };
 
@@ -157,7 +178,28 @@ function showList(): void {
   }
   const heading = document.createElement("h1");
   heading.textContent = "elm-graphql examples";
-  document.body.replaceChildren(heading, list);
+  document.body.replaceChildren(heading, githubTokenField(), list);
+}
+
+/** A field for the GitHub token, which the GitHub examples need. */
+function githubTokenField(): HTMLElement {
+  const input = document.createElement("input");
+  input.type = "password";
+  input.autocomplete = "off";
+  input.size = 44;
+  input.value = githubFlags().githubToken;
+  input.addEventListener("input", () => {
+    try {
+      sessionStorage.setItem(githubTokenKey, input.value);
+    } catch {
+      // Without session storage, the token cannot reach the examples.
+    }
+  });
+  const label = document.createElement("label");
+  label.append("GitHub token for the GitHub examples, kept in this tab only: ", input);
+  const paragraph = document.createElement("p");
+  paragraph.append(label);
+  return paragraph;
 }
 
 /** Registers the service worker of the Star Wars server and waits until it controls the page. */
