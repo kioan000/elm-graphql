@@ -36,8 +36,9 @@ config =
     , NoUnused.Dependencies.rule
     , NoUnused.CustomTypeConstructorArgs.rule
     , NoUnused.Variables.rule
-
-    -- , NoUnused.CustomTypeConstructors.rule []
+    , NoUnused.CustomTypeConstructors.rule []
+        -- Test types imitate generated enums, with constructors that no test uses.
+        |> Review.Rule.ignoreErrorsForDirectories [ "tests" ]
     , NoUnused.Parameters.rule
     , NoUnused.Patterns.rule
     , NoDebug.Log.rule

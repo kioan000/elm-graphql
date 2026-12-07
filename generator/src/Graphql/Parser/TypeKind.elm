@@ -8,7 +8,6 @@ type TypeKind
     | Object
     | List
     | NonNull
-    | Ignore
     | Enum
     | Interface
     | InputObject

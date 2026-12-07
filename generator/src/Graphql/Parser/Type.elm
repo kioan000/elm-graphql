@@ -432,9 +432,6 @@ parseRef (RawTypeRef rawTypeRef) =
                         ( TypeKind.NonNull, _ ) ->
                             Err "Can't have nested non-null types"
 
-                        ( TypeKind.Ignore, _ ) ->
-                            Ok ignoreRef
-
                         ( TypeKind.Enum, enumName ) ->
                             enumName
                                 |> expectPresent
@@ -461,9 +458,6 @@ parseRef (RawTypeRef rawTypeRef) =
 
                 Nothing ->
                     Ok ignoreRef
-
-        TypeKind.Ignore ->
-            Ok ignoreRef
 
         TypeKind.Enum ->
             case rawTypeRef.name of
