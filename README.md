@@ -195,16 +195,17 @@ You need Node 24 and corepack, which comes with Node. Run `corepack enable` once
 then `yarn install` in the repository. The Elm tools are npm packages of the
 repository: elm 0.19.3, elm-format, elm-test and elm-review.
 
-| Command               | What it does                                                                                                |
-| --------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `yarn test`           | Checks the TypeScript, runs the Elm tests of the package and of the generator, `check-generated` (below), then the tests of the command |
-| `yarn test:cli`       | Builds the command and runs its tests, in [`generator/cli-tests`](generator/cli-tests)                      |
-| `yarn build`          | Builds the command into `dist/`                                                                             |
-| `yarn examples`       | Serves the examples on http://localhost:8090, with hot reloading                                            |
-| `yarn examples:build` | Builds the examples into `examples/dist/`                                                                   |
-| `yarn elm-review`     | Runs elm-review on the package and on the generator                                                         |
-| `yarn format:check`   | Checks that the Elm code is formatted                                                                       |
-| `yarn reproduce-error` | Generates code from `reproducing-issues/schema.graphql`, see [its README](reproducing-issues/README.md)      |
+| Command                   | What it does                                                                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `yarn test`               | Checks the TypeScript, runs the Elm tests of the package and of the generator, `check-generated` (below), then the tests of the command |
+| `yarn test:cli`           | Builds the command and runs its tests, in [`generator/cli-tests`](generator/cli-tests)                                                  |
+| `yarn build`              | Builds the command into `dist/`                                                                                                         |
+| `yarn examples`           | Serves the examples on http://localhost:8090, with hot reloading                                                                        |
+| `yarn examples:build`     | Builds the examples into `examples/dist/`                                                                                               |
+| `yarn elm-review`         | Runs elm-review on the package and on the generator                                                                                     |
+| `yarn format:check`       | Checks that the Elm code is formatted                                                                                                   |
+| `yarn prettier --write .` | Formats the TypeScript, the Markdown and the other files that are not Elm, as [`.prettierrc.json`](.prettierrc.json) says               |
+| `yarn reproduce-error`    | Generates code from `reproducing-issues/schema.graphql`, see [its README](reproducing-issues/README.md)                                 |
 
 The code that the generator writes is part of the public API, so the repository
 keeps it in Git, in `examples/src` and `ete_tests`.

@@ -13,6 +13,7 @@ Again, ideally you could change your schema (e.g. `[string]!` becomes `[string!]
 Take a look at the [section about this from the official GraphQL docs](https://graphql.org/learn/schema/#lists-and-non-null).
 
 ## How do I read the type of a `SelectionSet`?
+
 There are two placeholder types in the `SelectionSet` type (known as "type variables" in Elm terminology, but you can think of them as generics, too).
 
 ```elm
@@ -54,7 +55,6 @@ currentDateString : SelectionSet String RootQuery
 ```
 
 So this allows us to grab `currentDateString` in a top-level query. But to get `firstName`, we need to use it within the context of selecting fields from a GraphQL `User` Object.
-
 
 ## Why do I get an error when I don't provide an Optional Argument? According to the schema it's optional.
 
@@ -129,7 +129,8 @@ There are two ways to turn your Custom Scalars into the data types you want.
 ```
 
 ## Why is there a custom `Graphql.Http.HttpError` type? How do I turn it into `Http.Error`?
-`elm/http@2.0.0` introduced a change to the `Http.Error` type where `BadStatus` went from containing the status code and the message to *only* containing the status code. Some users need that bit of data (the message for a bad status response). In order to prevent losing information, we needed to define a custom `HttpError` type for `elm-graphql`. See the full discussion [on this issue](https://github.com/dillonkearns/elm-graphql/issues/89).
+
+`elm/http@2.0.0` introduced a change to the `Http.Error` type where `BadStatus` went from containing the status code and the message to _only_ containing the status code. Some users need that bit of data (the message for a bad status response). In order to prevent losing information, we needed to define a custom `HttpError` type for `elm-graphql`. See the full discussion [on this issue](https://github.com/dillonkearns/elm-graphql/issues/89).
 
 You can use [`withSimpleHttpError`](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/Graphql-Http#withSimpleHttpError) to turn the data type from a `Graphql.Http.HttpError` into a standard `Http.Error`. See [the example in the docs for `withSimpleHttpError`](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/Graphql-Http#withSimpleHttpError) for details on how to use that function.
 

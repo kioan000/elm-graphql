@@ -1,0 +1,14 @@
+.yarn
+node_modules
+.idea
+dist
+elm-stuff
+**/*.elm
+# Elm writes its elm.json files itself, with four spaces.
+**/elm.json
+# Schemas and introspection results: data, not code.
+schemas
+examples/github-schema.json
+**/elm-graphql-metadata.json
+# Compiled Elm output.
+ete_tests/index.html
