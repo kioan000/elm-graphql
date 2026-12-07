@@ -1,3 +1,11 @@
+# Each ecosystem gets at most three kinds of pull requests:
+#
+# - one for all the minor and patch updates;
+# - one for all the security updates;
+# - one for each major update, which may break things and gets reviewed alone.
+#
+# A dependency that matches no group gets a pull request of its own, so major
+# updates, which the groups leave out, come one by one.
 version: 2
 updates:
   # Yarn 4: Dependabot reads package.json and yarn.lock.
@@ -6,7 +14,15 @@ updates:
     schedule:
       interval: weekly
     groups:
-      dev-tooling:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+        # The Elm tools are at 0.x, where a minor version can break things: a new
+        # elm-format, for instance, changes the generated code. They come alone.
+        exclude-patterns: [elm, elm-format, elm-test]
+      security:
+        applies-to: security-updates
         patterns: ['*']
 
   # The package, the generator, the elm-review configurations, the examples and
@@ -23,8 +39,24 @@ updates:
       - /ete_tests
     schedule:
       interval: weekly
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ['*']
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      minor-and-patch:
+        applies-to: version-updates
+        patterns: ['*']
+        update-types: [minor, patch]
+      security:
+        applies-to: security-updates
+        patterns: ['*']
