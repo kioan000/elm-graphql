@@ -44,7 +44,7 @@
     "typescript": "^5.8.3"
   },
   "dependencies": {
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^7.1.1",
     "glob": "^11.0.1",
     "graphql-request": "^7.1.2"
   },
