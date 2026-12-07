@@ -1,7 +1,6 @@
 # dillonkearns/elm-graphql
 
-[![CI](https://github.com/kioan000/elm-graphql/actions/workflows/ci.yml/badge.svg)](https://github.com/kioan000/elm-graphql/actions/workflows/ci.yml) [![Elm package](https://img.shields.io/elm-package/v/dillonkearns/elm-graphql.svg)](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/)
-[![npm](https://img.shields.io/npm/v/@dillonkearns/elm-graphql.svg)](https://npmjs.com/package/@dillonkearns/elm-graphql)
+[![CI](https://github.com/kioan000/elm-graphql/actions/workflows/ci.yml/badge.svg)](https://github.com/kioan000/elm-graphql/actions/workflows/ci.yml)
 
 ![elm-graphql logo](https://res.cloudinary.com/dillonkearns/image/upload/f_png,w_150,q_100/v1603750625/elm-graphql-logo.svg)
 
@@ -29,7 +28,7 @@ generator writes the same code, byte for byte, for every example.
 
 The tooling follows [elm-toolkit](https://github.com/kioan000/elm-toolkit):
 Yarn 4, Node 24, TypeScript, and a generator without elm-pages. The fork is not
-published yet, so the instructions below still install the original packages.
+published, so the instructions below install the original packages.
 
 ## Overview
 

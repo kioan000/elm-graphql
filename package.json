@@ -1,13 +1,10 @@
 {
   "name": "@dillonkearns/elm-graphql",
   "version": "4.3.2",
+  "private": true,
   "type": "module",
-  "files": [
-    "dist"
-  ],
   "scripts": {
     "build": "node scripts/build.ts",
-    "prepack": "node scripts/build.ts",
     "typecheck": "node scripts/build.ts --versions-only && tsc -p tsconfig.json && tsc -p examples/tsconfig.json",
     "test": "yarn typecheck && yarn test:elm && node scripts/check-generated.ts",
     "test:elm": "elm-test && cd generator && elm-test",
