@@ -2,29 +2,34 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Mutation exposing (..)
+module EdgeCases.Mutation exposing (CreatePunchListItemOptionalArguments, createPunchListItem)
+
+{-|
+
+@docs CreatePunchListItemOptionalArguments, createPunchListItem
+
+-}
 
 import EdgeCases.InputObject
-import EdgeCases.Interface
-import EdgeCases.Object
-import EdgeCases.Scalar
-import EdgeCases.ScalarCodecs
-import EdgeCases.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
+import Graphql.Operation exposing (RootMutation)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 
 
 type alias CreatePunchListItemOptionalArguments =
-    { shapes : OptionalArgument (List (Maybe EdgeCases.InputObject.ShapeInput)) }
+    { shapes :
+        OptionalArgument (List (Maybe EdgeCases.InputObject.ShapeInput))
+    }
 
 
 createPunchListItem :
-    (CreatePunchListItemOptionalArguments -> CreatePunchListItemOptionalArguments)
+    (CreatePunchListItemOptionalArguments
+     -> CreatePunchListItemOptionalArguments
+    )
     -> SelectionSet String RootMutation
 createPunchListItem fillInOptionals____ =
     let
@@ -32,7 +37,17 @@ createPunchListItem fillInOptionals____ =
             fillInOptionals____ { shapes = Absent }
 
         optionalArgs____ =
-            [ Argument.optional "shapes" filledInOptionals____.shapes (EdgeCases.InputObject.encodeShapeInput |> Encode.maybe |> Encode.list) ]
+            [ Argument.optional
+                "shapes"
+                filledInOptionals____.shapes
+                (Encode.list
+                    (Encode.maybe EdgeCases.InputObject.encodeShapeInput)
+                )
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForField "String" "createPunchListItem" optionalArgs____ Decode.string
+    Object.selectionForField
+        "String"
+        "createPunchListItem"
+        optionalArgs____
+        Decode.string

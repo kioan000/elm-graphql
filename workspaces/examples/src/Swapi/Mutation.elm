@@ -2,22 +2,24 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Mutation exposing (..)
+module Swapi.Mutation exposing (increment, SendMessageRequiredArguments, sendMessage)
+
+{-|
+
+@docs increment, SendMessageRequiredArguments, sendMessage
+
+-}
 
 import CustomScalarCodecs
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.Internal.Encode as Encode
+import Graphql.Operation exposing (RootMutation)
 import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 import Swapi.Enum.Phrase
-import Swapi.InputObject
-import Swapi.Interface
 import Swapi.Object
 import Swapi.Scalar
-import Swapi.Union
 
 
 increment : SelectionSet Int RootMutation
@@ -26,9 +28,7 @@ increment =
 
 
 type alias SendMessageRequiredArguments =
-    { phrase : Swapi.Enum.Phrase.Phrase
-    , characterId : CustomScalarCodecs.Id
-    }
+    { phrase : Swapi.Enum.Phrase.Phrase, characterId : CustomScalarCodecs.Id }
 
 
 sendMessage :
@@ -36,4 +36,18 @@ sendMessage :
     -> SelectionSet decodesTo Swapi.Object.ChatMessage
     -> SelectionSet (Maybe decodesTo) RootMutation
 sendMessage requiredArgs____ object____ =
-    Object.selectionForCompositeField "sendMessage" [ Argument.required "phrase" requiredArgs____.phrase (Encode.enum Swapi.Enum.Phrase.toString), Argument.required "characterId" requiredArgs____.characterId (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapEncoder .codecId) ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "sendMessage"
+        [ Argument.required
+            "phrase"
+            requiredArgs____.phrase
+            (Encode.enum Swapi.Enum.Phrase.toString)
+        , Argument.required
+            "characterId"
+            requiredArgs____.characterId
+            (CustomScalarCodecs.codecs
+                |> Swapi.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+            )
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)

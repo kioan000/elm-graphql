@@ -2,22 +2,40 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Query exposing (..)
+module Github.Query exposing
+    ( CodeOfConductRequiredArguments, codeOfConduct, codesOfConduct, LicenseRequiredArguments, license, licenses
+    , MarketplaceCategoriesOptionalArguments, marketplaceCategories, MarketplaceCategoryRequiredArguments, marketplaceCategory, MarketplaceListingRequiredArguments, marketplaceListing
+    , MarketplaceListingsOptionalArguments, marketplaceListings, meta, NodeRequiredArguments, node, NodesRequiredArguments
+    , nodes, OrganizationRequiredArguments, organization, RateLimitOptionalArguments, rateLimit, relay
+    , RepositoryRequiredArguments, repository, RepositoryOwnerRequiredArguments, repositoryOwner, ResourceRequiredArguments, resource
+    , SearchRequiredArguments, SearchOptionalArguments, search, TopicRequiredArguments, topic, UserRequiredArguments
+    , user, viewer
+    )
+
+{-|
+
+@docs CodeOfConductRequiredArguments, codeOfConduct, codesOfConduct, LicenseRequiredArguments, license, licenses
+@docs MarketplaceCategoriesOptionalArguments, marketplaceCategories, MarketplaceCategoryRequiredArguments, marketplaceCategory, MarketplaceListingRequiredArguments, marketplaceListing
+@docs MarketplaceListingsOptionalArguments, marketplaceListings, meta, NodeRequiredArguments, node, NodesRequiredArguments
+@docs nodes, OrganizationRequiredArguments, organization, RateLimitOptionalArguments, rateLimit, relay
+@docs RepositoryRequiredArguments, repository, RepositoryOwnerRequiredArguments, repositoryOwner, ResourceRequiredArguments, resource
+@docs SearchRequiredArguments, SearchOptionalArguments, search, TopicRequiredArguments, topic, UserRequiredArguments
+@docs user, viewer
+
+-}
 
 import Github.Enum.SearchType
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
+import Graphql.Operation exposing (RootQuery)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 
 
 type alias CodeOfConductRequiredArguments =
@@ -34,7 +52,11 @@ codeOfConduct :
     -> SelectionSet decodesTo Github.Object.CodeOfConduct
     -> SelectionSet (Maybe decodesTo) RootQuery
 codeOfConduct requiredArgs____ object____ =
-    Object.selectionForCompositeField "codeOfConduct" [ Argument.required "key" requiredArgs____.key Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "codeOfConduct"
+        [ Argument.required "key" requiredArgs____.key Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Look up a code of conduct by its key
@@ -43,7 +65,13 @@ codesOfConduct :
     SelectionSet decodesTo Github.Object.CodeOfConduct
     -> SelectionSet (Maybe (List (Maybe decodesTo))) RootQuery
 codesOfConduct object____ =
-    Object.selectionForCompositeField "codesOfConduct" [] object____ (Basics.identity >> Decode.nullable >> Decode.list >> Decode.nullable)
+    Object.selectionForCompositeField
+        "codesOfConduct"
+        []
+        object____
+        (\decoder ->
+            decoder |> Decode.nullable |> Decode.list |> Decode.nullable
+        )
 
 
 type alias LicenseRequiredArguments =
@@ -60,7 +88,11 @@ license :
     -> SelectionSet decodesTo Github.Object.License
     -> SelectionSet (Maybe decodesTo) RootQuery
 license requiredArgs____ object____ =
-    Object.selectionForCompositeField "license" [ Argument.required "key" requiredArgs____.key Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "license"
+        [ Argument.required "key" requiredArgs____.key Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Return a list of known open source licenses
@@ -69,7 +101,11 @@ licenses :
     SelectionSet decodesTo Github.Object.License
     -> SelectionSet (List (Maybe decodesTo)) RootQuery
 licenses object____ =
-    Object.selectionForCompositeField "licenses" [] object____ (Basics.identity >> Decode.nullable >> Decode.list)
+    Object.selectionForCompositeField
+        "licenses"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable |> Decode.list)
 
 
 type alias MarketplaceCategoriesOptionalArguments =
@@ -82,19 +118,30 @@ type alias MarketplaceCategoriesOptionalArguments =
 
 -}
 marketplaceCategories :
-    (MarketplaceCategoriesOptionalArguments -> MarketplaceCategoriesOptionalArguments)
+    (MarketplaceCategoriesOptionalArguments
+     -> MarketplaceCategoriesOptionalArguments
+    )
     -> SelectionSet decodesTo Github.Object.MarketplaceCategory
     -> SelectionSet (List decodesTo) RootQuery
 marketplaceCategories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { excludeEmpty = Absent }
+            fillInOptionals____
+                { excludeEmpty = Absent }
 
         optionalArgs____ =
-            [ Argument.optional "excludeEmpty" filledInOptionals____.excludeEmpty Encode.bool ]
+            [ Argument.optional
+                "excludeEmpty"
+                filledInOptionals____.excludeEmpty
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "marketplaceCategories" optionalArgs____ object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "marketplaceCategories"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.list)
 
 
 type alias MarketplaceCategoryRequiredArguments =
@@ -111,7 +158,11 @@ marketplaceCategory :
     -> SelectionSet decodesTo Github.Object.MarketplaceCategory
     -> SelectionSet (Maybe decodesTo) RootQuery
 marketplaceCategory requiredArgs____ object____ =
-    Object.selectionForCompositeField "marketplaceCategory" [ Argument.required "slug" requiredArgs____.slug Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "marketplaceCategory"
+        [ Argument.required "slug" requiredArgs____.slug Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias MarketplaceListingRequiredArguments =
@@ -128,7 +179,11 @@ marketplaceListing :
     -> SelectionSet decodesTo Github.Object.MarketplaceListing
     -> SelectionSet (Maybe decodesTo) RootQuery
 marketplaceListing requiredArgs____ object____ =
-    Object.selectionForCompositeField "marketplaceListing" [ Argument.required "slug" requiredArgs____.slug Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "marketplaceListing"
+        [ Argument.required "slug" requiredArgs____.slug Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias MarketplaceListingsOptionalArguments =
@@ -139,7 +194,8 @@ type alias MarketplaceListingsOptionalArguments =
     , categorySlug : OptionalArgument String
     , viewerCanAdmin : OptionalArgument Bool
     , adminId : OptionalArgument Github.ScalarCodecs.Id
-    , organizationId : OptionalArgument Github.ScalarCodecs.Id
+    , organizationId :
+        OptionalArgument Github.ScalarCodecs.Id
     , allStates : OptionalArgument Bool
     , slugs : OptionalArgument (List (Maybe String))
     , primaryCategoryOnly : OptionalArgument Bool
@@ -177,19 +233,84 @@ type alias MarketplaceListingsOptionalArguments =
 
 -}
 marketplaceListings :
-    (MarketplaceListingsOptionalArguments -> MarketplaceListingsOptionalArguments)
+    (MarketplaceListingsOptionalArguments
+     -> MarketplaceListingsOptionalArguments
+    )
     -> SelectionSet decodesTo Github.Object.MarketplaceListingConnection
     -> SelectionSet decodesTo RootQuery
 marketplaceListings fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, categorySlug = Absent, viewerCanAdmin = Absent, adminId = Absent, organizationId = Absent, allStates = Absent, slugs = Absent, primaryCategoryOnly = Absent, withFreeTrialsOnly = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , categorySlug = Absent
+                , viewerCanAdmin = Absent
+                , adminId = Absent
+                , organizationId = Absent
+                , allStates = Absent
+                , slugs = Absent
+                , primaryCategoryOnly = Absent
+                , withFreeTrialsOnly = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "categorySlug" filledInOptionals____.categorySlug Encode.string, Argument.optional "viewerCanAdmin" filledInOptionals____.viewerCanAdmin Encode.bool, Argument.optional "adminId" filledInOptionals____.adminId (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId), Argument.optional "organizationId" filledInOptionals____.organizationId (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId), Argument.optional "allStates" filledInOptionals____.allStates Encode.bool, Argument.optional "slugs" filledInOptionals____.slugs (Encode.string |> Encode.maybe |> Encode.list), Argument.optional "primaryCategoryOnly" filledInOptionals____.primaryCategoryOnly Encode.bool, Argument.optional "withFreeTrialsOnly" filledInOptionals____.withFreeTrialsOnly Encode.bool ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "categorySlug"
+                filledInOptionals____.categorySlug
+                Encode.string
+            , Argument.optional
+                "viewerCanAdmin"
+                filledInOptionals____.viewerCanAdmin
+                Encode.bool
+            , Argument.optional
+                "adminId"
+                filledInOptionals____.adminId
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                )
+            , Argument.optional
+                "organizationId"
+                filledInOptionals____.organizationId
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                )
+            , Argument.optional
+                "allStates"
+                filledInOptionals____.allStates
+                Encode.bool
+            , Argument.optional
+                "slugs"
+                filledInOptionals____.slugs
+                (Encode.list (Encode.maybe Encode.string))
+            , Argument.optional
+                "primaryCategoryOnly"
+                filledInOptionals____.primaryCategoryOnly
+                Encode.bool
+            , Argument.optional
+                "withFreeTrialsOnly"
+                filledInOptionals____.withFreeTrialsOnly
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "marketplaceListings" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "marketplaceListings"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 {-| Return information about the GitHub instance
@@ -215,7 +336,17 @@ node :
     -> SelectionSet decodesTo Github.Interface.Node
     -> SelectionSet (Maybe decodesTo) RootQuery
 node requiredArgs____ object____ =
-    Object.selectionForCompositeField "node" [ Argument.required "id" requiredArgs____.id (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "node"
+        [ Argument.required
+            "id"
+            requiredArgs____.id
+            (Github.ScalarCodecs.codecs
+                |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+            )
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias NodesRequiredArguments =
@@ -232,7 +363,19 @@ nodes :
     -> SelectionSet decodesTo Github.Interface.Node
     -> SelectionSet (List (Maybe decodesTo)) RootQuery
 nodes requiredArgs____ object____ =
-    Object.selectionForCompositeField "nodes" [ Argument.required "ids" requiredArgs____.ids ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) |> Encode.list) ] object____ (Basics.identity >> Decode.nullable >> Decode.list)
+    Object.selectionForCompositeField
+        "nodes"
+        [ Argument.required
+            "ids"
+            requiredArgs____.ids
+            (Encode.list
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                )
+            )
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable |> Decode.list)
 
 
 type alias OrganizationRequiredArguments =
@@ -249,7 +392,11 @@ organization :
     -> SelectionSet decodesTo Github.Object.Organization
     -> SelectionSet (Maybe decodesTo) RootQuery
 organization requiredArgs____ object____ =
-    Object.selectionForCompositeField "organization" [ Argument.required "login" requiredArgs____.login Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "organization"
+        [ Argument.required "login" requiredArgs____.login Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias RateLimitOptionalArguments =
@@ -271,10 +418,18 @@ rateLimit fillInOptionals____ object____ =
             fillInOptionals____ { dryRun = Absent }
 
         optionalArgs____ =
-            [ Argument.optional "dryRun" filledInOptionals____.dryRun Encode.bool ]
+            [ Argument.optional
+                "dryRun"
+                filledInOptionals____.dryRun
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "rateLimit" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "rateLimit"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Hack to workaround <https://github.com/facebook/relay/issues/112> re-exposing the root query object
@@ -287,9 +442,7 @@ relay object____ =
 
 
 type alias RepositoryRequiredArguments =
-    { owner : String
-    , name : String
-    }
+    { owner : String, name : String }
 
 
 {-| Lookup a given repository by the owner and repository name.
@@ -303,7 +456,13 @@ repository :
     -> SelectionSet decodesTo Github.Object.Repository
     -> SelectionSet (Maybe decodesTo) RootQuery
 repository requiredArgs____ object____ =
-    Object.selectionForCompositeField "repository" [ Argument.required "owner" requiredArgs____.owner Encode.string, Argument.required "name" requiredArgs____.name Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "repository"
+        [ Argument.required "owner" requiredArgs____.owner Encode.string
+        , Argument.required "name" requiredArgs____.name Encode.string
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias RepositoryOwnerRequiredArguments =
@@ -320,7 +479,11 @@ repositoryOwner :
     -> SelectionSet decodesTo Github.Interface.RepositoryOwner
     -> SelectionSet (Maybe decodesTo) RootQuery
 repositoryOwner requiredArgs____ object____ =
-    Object.selectionForCompositeField "repositoryOwner" [ Argument.required "login" requiredArgs____.login Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "repositoryOwner"
+        [ Argument.required "login" requiredArgs____.login Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias ResourceRequiredArguments =
@@ -337,7 +500,21 @@ resource :
     -> SelectionSet decodesTo Github.Interface.UniformResourceLocatable
     -> SelectionSet (Maybe decodesTo) RootQuery
 resource requiredArgs____ object____ =
-    Object.selectionForCompositeField "resource" [ Argument.required "url" requiredArgs____.url (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecUri) ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "resource"
+        [ Argument.required
+            "url"
+            requiredArgs____.url
+            (Github.ScalarCodecs.codecs
+                |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecUri)
+            )
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias SearchRequiredArguments =
+    { query : String, type_ : Github.Enum.SearchType.SearchType }
 
 
 type alias SearchOptionalArguments =
@@ -345,12 +522,6 @@ type alias SearchOptionalArguments =
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    }
-
-
-type alias SearchRequiredArguments =
-    { query : String
-    , type_ : Github.Enum.SearchType.SearchType
     }
 
 
@@ -372,13 +543,39 @@ search :
 search fillInOptionals____ requiredArgs____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "search" (optionalArgs____ ++ [ Argument.required "query" requiredArgs____.query Encode.string, Argument.required "type" requiredArgs____.type_ (Encode.enum Github.Enum.SearchType.toString) ]) object____ Basics.identity
+    Object.selectionForCompositeField
+        "search"
+        (optionalArgs____
+            ++ [ Argument.required "query" requiredArgs____.query Encode.string
+               , Argument.required
+                    "type"
+                    requiredArgs____.type_
+                    (Encode.enum Github.Enum.SearchType.toString)
+               ]
+        )
+        object____
+        Basics.identity
 
 
 type alias TopicRequiredArguments =
@@ -395,7 +592,11 @@ topic :
     -> SelectionSet decodesTo Github.Object.Topic
     -> SelectionSet (Maybe decodesTo) RootQuery
 topic requiredArgs____ object____ =
-    Object.selectionForCompositeField "topic" [ Argument.required "name" requiredArgs____.name Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "topic"
+        [ Argument.required "name" requiredArgs____.name Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias UserRequiredArguments =
@@ -412,7 +613,11 @@ user :
     -> SelectionSet decodesTo Github.Object.User
     -> SelectionSet (Maybe decodesTo) RootQuery
 user requiredArgs____ object____ =
-    Object.selectionForCompositeField "user" [ Argument.required "login" requiredArgs____.login Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "user"
+        [ Argument.required "login" requiredArgs____.login Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The currently authenticated user.
