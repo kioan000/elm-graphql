@@ -60,7 +60,7 @@ __metadata:
     prettier: "npm:^3.10.1"
     ts-loader: "npm:^9"
     typescript: "npm:^6.0.3"
-    webpack: "npm:^5"
+    webpack: "npm:^5.113.0"
     webpack-cli: "npm:^7.3.1"
     webpack-dev-server: "npm:^6.1.0"
   bin:
@@ -4062,7 +4062,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack@npm:^5":
+"webpack@npm:^5.113.0":
   version: 5.113.0
   resolution: "webpack@npm:5.113.0"
   dependencies:
