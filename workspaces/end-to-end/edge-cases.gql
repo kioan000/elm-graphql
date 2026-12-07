@@ -13,6 +13,7 @@ type RootMutationType {
 }
 
 type RootQueryType {
+  "A description that closes an Elm comment: -} and opens one: {-"
   hello(name: String!): String!
   characters: [Character!]!
   "A name that starts with a digit after its underscore."

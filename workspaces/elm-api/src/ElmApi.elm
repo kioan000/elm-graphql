@@ -1,4 +1,4 @@
-module ElmApi exposing (SourceFile, extract, moduleApi)
+module ElmApi exposing (SourceFile, extract, moduleApi, declarationText)
 
 {-| The public API of a set of Elm modules, as lines of text.
 
@@ -10,7 +10,7 @@ formatting, the imports or the order of the code.
 
 Documentation comments are not part of the lines.
 
-@docs SourceFile, extract, moduleApi
+@docs SourceFile, extract, moduleApi, declarationText
 
 -}
 
@@ -54,7 +54,10 @@ extract files =
     in
     case List.filterMap errorOf results of
         [] ->
-            Ok (List.sort (List.concatMap (Result.withDefault []) results))
+            results
+                |> List.concatMap (Result.withDefault [])
+                |> List.sort
+                |> Ok
 
         errors ->
             Err errors
@@ -93,7 +96,7 @@ moduleApi source =
                     Module.exposingList (Node.value file.moduleDefinition)
             in
             file.declarations
-                |> List.map (declarationApi (Resolve.context file) moduleName exposing_)
+                |> List.map (declarationApi (Resolve.context [] file) moduleName exposing_)
                 |> List.foldr (Result.map2 (++)) (Ok [])
 
 
@@ -182,11 +185,24 @@ declarationApi context moduleName exposing_ declaration =
                         |> Result.mapError (\error -> qualified ++ ": " ++ error)
 
 
+{-| The text of a declaration, as if its module exposed all of it, constructors
+included. For a value without a type annotation, an error.
+-}
+declarationText : Resolve.Context -> ModuleName -> Declaration -> Result String (List String)
+declarationText context moduleName declaration =
+    case declarationName declaration of
+        Nothing ->
+            Ok []
+
+        Just name ->
+            declarationLines context (String.join "." (moduleName ++ [ name ])) WithConstructors declaration
+
+
 declarationName : Declaration -> Maybe String
 declarationName declaration =
     case declaration of
         FunctionDeclaration function ->
-            Just (Node.value (Node.value function.declaration).name)
+            function.declaration |> Node.value |> .name |> Node.value |> Just
 
         AliasDeclaration alias ->
             Just (Node.value alias.name)

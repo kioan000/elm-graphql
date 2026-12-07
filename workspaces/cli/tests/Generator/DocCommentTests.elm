@@ -41,6 +41,25 @@ all =
 
 -}
 """
+        , test "the braces of comment delimiters in descriptions become HTML entities" <|
+            \() ->
+                { name = CamelCaseName.build "human"
+                , description = Just "Code like {- this -}."
+                , typeRef = Type.TypeReference (Type.InterfaceRef "Human") Type.NonNullable
+                , args =
+                    [ { name = CamelCaseName.build "id"
+                      , description = Just "Ends a comment: -}"
+                      , typeRef = Type.TypeReference (Type.Scalar Scalar.String) Type.NonNullable
+                      }
+                    ]
+                }
+                    |> DocComment.generate
+                    |> Expect.equal """{-| Code like &#123;- this -&#125;.
+
+  - id - Ends a comment: -&#125;
+
+-}
+"""
         , test "field with arg with no description" <|
             \() ->
                 { name = CamelCaseName.build "human"

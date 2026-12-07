@@ -1,5 +1,10 @@
-// The public API of the Elm modules in a folder, as sorted lines of text, from
-// the Elm program in src/ (see src/ElmApi.elm for what a line holds).
+// Runs the Elm program in src/ from Node:
+//
+// - `elmApi(folder)`: the public API of the Elm modules in a folder, as sorted
+//   lines of text (see src/ElmApi.elm for what a line holds);
+// - `elmDifferences(expected, actual)`: whether the Elm modules of two folders
+//   are the same program (see src/ElmApi/Compare.elm), as a list of
+//   differences, empty when they are.
 //
 // The program is compiled once, into dist/elm-api.cjs, the first time that
 // `elmApi` runs in a process.
@@ -13,14 +18,24 @@ import { elmBinary } from '../../scripts/tools.ts'
 
 const here = import.meta.dirname
 
-type SourceFile = { path: string; source: string }
+export type SourceFile = { path: string; source: string }
+
+type Flags = {
+  actual: SourceFile[]
+  command: 'api' | 'compare'
+  documentation: boolean
+  expected: SourceFile[]
+  known: SourceFile[]
+}
 
 type ElmApiProgram = {
-  Main: {
-    init(options: { flags: SourceFile[] }): {
-      ports: {
-        extracted: { subscribe(callback: (lines: string[]) => void): void }
-        failed: { subscribe(callback: (errors: string[]) => void): void }
+  ElmApi: {
+    Worker: {
+      init(options: { flags: Flags }): {
+        ports: {
+          failed: { subscribe(callback: (errors: string[]) => void): void }
+          succeeded: { subscribe(callback: (lines: string[]) => void): void }
+        }
       }
     }
   }
@@ -30,7 +45,7 @@ let program: ElmApiProgram | undefined
 
 async function load(): Promise<ElmApiProgram> {
   if (program === undefined) {
-    const compiled = await compileToString('src/Main.elm', { cwd: here, optimize: true, pathToElm: elmBinary })
+    const compiled = await compileToString('src/ElmApi/Worker.elm', { cwd: here, optimize: true, pathToElm: elmBinary })
     if (compiled.type_ === 'Err') {
       CliError.print(CompileError.title(compiled.error), CompileError.toCliError(compiled.error))
       throw new Error('Could not compile the Elm program of workspaces/elm-api.')
@@ -45,22 +60,53 @@ async function load(): Promise<ElmApiProgram> {
   return program
 }
 
-/** The .elm files under a folder, with their paths relative to it. */
-function elmFiles(folder: string): SourceFile[] {
+/**
+ * The .elm files under a folder, with their paths relative to it. `edit` can
+ * change their text, to rename a module prefix for instance.
+ */
+export function elmFiles(folder: string, edit: (source: string) => string = (source) => source): SourceFile[] {
   return readdirSync(folder, { recursive: true, encoding: 'utf8' })
     .filter((file) => file.endsWith('.elm'))
     .sort()
-    .map((file) => ({ path: file, source: readFileSync(join(folder, file), 'utf8') }))
+    .map((file) => ({ path: file, source: edit(readFileSync(join(folder, file), 'utf8')) }))
+}
+
+/** Runs the program with the flags; resolves with the lines of `succeeded`, or with the errors of `failed`. */
+async function run(flags: Flags): Promise<{ errors: string[]; lines: string[] }> {
+  const { Worker } = (await load()).ElmApi
+  return new Promise((done) => {
+    const app = Worker.init({ flags })
+    app.ports.succeeded.subscribe((lines) => done({ errors: [], lines }))
+    app.ports.failed.subscribe((errors) => done({ errors, lines: [] }))
+  })
 }
 
 /** The API lines of the Elm modules under `folder`. Throws when a file cannot be read. */
 export async function elmApi(folder: string): Promise<string[]> {
-  const { Main } = await load()
-  return new Promise((done, fail) => {
-    const app = Main.init({ flags: elmFiles(folder) })
-    app.ports.extracted.subscribe(done)
-    app.ports.failed.subscribe((errors) => {
-      fail(new Error(`Could not read the API of ${folder}:\n${errors.join('\n')}`))
-    })
+  const { errors, lines } = await run({
+    actual: [],
+    command: 'api',
+    documentation: true,
+    expected: elmFiles(folder),
+    known: [],
   })
+  if (errors.length > 0) {
+    throw new Error(`Could not read the API of ${folder}:\n${errors.join('\n')}`)
+  }
+  return lines
+}
+
+/**
+ * The differences between two sets of Elm modules, matched by module name:
+ * empty when they are the same program. `known` are modules that the code
+ * imports, such as those of a library: they only tell the constructors of their
+ * custom types. With `documentation: false`, documentation comments do not
+ * count: elm-format rewrites their Markdown.
+ */
+export async function elmDifferences(
+  expected: SourceFile[],
+  actual: SourceFile[],
+  { documentation = true, known = [] }: { documentation?: boolean; known?: SourceFile[] } = {}
+): Promise<string[]> {
+  return (await run({ actual, command: 'compare', documentation, expected, known })).errors
 }
