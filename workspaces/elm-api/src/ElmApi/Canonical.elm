@@ -17,10 +17,13 @@ below give the same value, so `==` compares them.
   - the arguments of a function become a lambda, and nested lambdas are merged:
     `f x = …`, `f = \x -> …` and `f = \x -> \y -> …` with `f x y = …` agree;
   - the fields of records are sorted;
-  - literals compare by value: `0x10` is `16`, `-1` is the integer -1.
+  - literals compare by value: `0x10` is `16`, `-1` is the integer -1;
+  - access to a field is the application of its accessor: `r.f` is `.f r`;
+  - a composition is a lambda: `f >> g` and `g << f` are `\x -> g (f x)`;
+  - `Basics.identity x` is `x`.
 
 Everything else stays: the order of `case` branches and `let` declarations,
-`\x -> f x` against `f`, `>>` against a lambda.
+`\x -> f x` against `f`.
 
 @docs Expr, LetBinding, Pattern, Literal, Name
 @docs Scope, scope, function
@@ -49,7 +52,6 @@ type Expr
     | ListOf (List Expr)
     | Record (List ( String, Expr ))
     | Update Name (List ( String, Expr ))
-    | Access Expr String
     | Accessor String
     | Lambda (List Pattern) Expr
     | Let (List LetBinding) Expr
@@ -302,7 +304,7 @@ expression scope_ node =
             Update (reference scope_ ( [], Node.value name )) (recordFields scope_ setters)
 
         RecordAccess record field ->
-            Access (expression scope_ record) (Node.value field)
+            apply (Accessor (Node.value field)) [ expression scope_ record ]
 
         LambdaExpression block ->
             lambda scope_ block.args block.expression
@@ -378,7 +380,7 @@ negate_ inner =
 
 
 {-| An application, flattened: the head of an application is never itself an
-application.
+application. `Basics.identity x` is `x`.
 -}
 apply : Expr -> List Expr -> Expr
 apply head arguments =
@@ -389,11 +391,15 @@ apply head arguments =
         ( Apply innerHead innerArguments, _ ) ->
             Apply innerHead (innerArguments ++ arguments)
 
+        ( Ref (Global ( [ "Basics" ], "identity" )), argument :: rest ) ->
+            apply argument rest
+
         _ ->
             Apply head arguments
 
 
-{-| `x |> f` and `f <| x` are the application `f x`.
+{-| `x |> f` and `f <| x` are the application `f x`. `f >> g` and `g << f` are
+the lambda `\x -> g (f x)`.
 -}
 operatorApplication : Scope -> String -> Node Expression -> Node Expression -> Expr
 operatorApplication scope_ operator left right =
@@ -404,8 +410,45 @@ operatorApplication scope_ operator left right =
         "<|" ->
             apply (expression scope_ left) [ expression scope_ right ]
 
+        ">>" ->
+            composition scope_ (compositionChain (Node.value left) ++ compositionChain (Node.value right))
+
+        "<<" ->
+            composition scope_ (compositionChain (Node.value right) ++ compositionChain (Node.value left))
+
         _ ->
             Operator operator (expression scope_ left) (expression scope_ right)
+
+
+{-| The functions of a chain of compositions, in the order they apply.
+Composition is associative, so the way the chain nests does not matter:
+`f >> g >> h`, `(f >> g) >> h` and `h << g << f` give `[ f, g, h ]`.
+-}
+compositionChain : Expression -> List (Node Expression)
+compositionChain node =
+    case node of
+        OperatorApplication ">>" _ left right ->
+            compositionChain (Node.value left) ++ compositionChain (Node.value right)
+
+        OperatorApplication "<<" _ left right ->
+            compositionChain (Node.value right) ++ compositionChain (Node.value left)
+
+        ParenthesizedExpression inner ->
+            compositionChain (Node.value inner)
+
+        _ ->
+            [ Node.empty node ]
+
+
+{-| The lambda that applies the functions one after the other. Its variable
+takes the next number of the scope, as the variable of a lambda written in its
+place would.
+-}
+composition : Scope -> List (Node Expression) -> Expr
+composition ((Scope s) as scope_) functions =
+    functions
+        |> List.foldl (\function_ applied -> apply (expression scope_ function_) [ applied ]) (Ref (Local s.next))
+        |> Lambda [ PVar s.next ]
 
 
 recordFields : Scope -> List (Node Expression.RecordSetter) -> List ( String, Expr )
