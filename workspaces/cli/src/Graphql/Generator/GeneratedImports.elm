@@ -1,6 +1,6 @@
 module Graphql.Generator.GeneratedImports exposing
     ( Import, file
-    , jsonDecode, scalar
+    , jsonDecode, jsonEncode, builderObject, codec, scalar
     )
 
 {-| The imports of the generated code, as the generator wrote them before
@@ -19,7 +19,7 @@ code uses.
 
 ## Imports
 
-@docs jsonDecode, scalar
+@docs jsonDecode, jsonEncode, builderObject, codec, scalar
 
 -}
 
@@ -52,6 +52,27 @@ jsonDecode =
     , alias = Just "Decode"
     , exposing_ = [ { name = "Decoder", constructors = [] } ]
     }
+
+
+{-| `import Json.Encode as Encode`
+-}
+jsonEncode : Import
+jsonEncode =
+    { moduleName = [ "Json", "Encode" ], alias = Just "Encode", exposing_ = [] }
+
+
+{-| `import Graphql.Internal.Builder.Object as Object`
+-}
+builderObject : Import
+builderObject =
+    { moduleName = [ "Graphql", "Internal", "Builder", "Object" ], alias = Just "Object", exposing_ = [] }
+
+
+{-| `import Graphql.Codec exposing (Codec)`
+-}
+codec : Import
+codec =
+    { moduleName = [ "Graphql", "Codec" ], alias = Nothing, exposing_ = [ { name = "Codec", constructors = [] } ] }
 
 
 {-| `import Api.Scalar exposing (defaultCodecs)`, for the given base module.

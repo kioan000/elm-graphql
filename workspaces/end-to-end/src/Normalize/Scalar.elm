@@ -2,12 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Scalar exposing (CatId(..), Codecs, DogId(..), Id(..), defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder)
+module Normalize.Scalar exposing
+    ( CatId(..), DogId(..), Id(..), Codecs, defineCodecs, unwrapCodecs
+    , unwrapEncoder, defaultCodecs
+    )
+
+{-|
+
+@docs CatId, DogId, Id, Codecs, defineCodecs, unwrapCodecs
+@docs unwrapEncoder, defaultCodecs
+
+-}
 
 import Graphql.Codec exposing (Codec)
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 import Json.Encode as Encode
 
 
@@ -21,6 +31,17 @@ type DogId
 
 type Id
     = Id String
+
+
+type Codecs valueCatId valueDogId valueId
+    = Codecs (RawCodecs valueCatId valueDogId valueId)
+
+
+type alias RawCodecs valueCatId valueDogId valueId =
+    { codecCatId : Codec valueCatId
+    , codecDogId : Codec valueDogId
+    , codecId : Codec valueId
+    }
 
 
 defineCodecs :
@@ -49,19 +70,8 @@ unwrapEncoder :
     -> Codecs valueCatId valueDogId valueId
     -> getterValue
     -> Graphql.Internal.Encode.Value
-unwrapEncoder getter (Codecs unwrappedCodecs) =
-    (unwrappedCodecs |> getter |> .encoder) >> Graphql.Internal.Encode.fromJson
-
-
-type Codecs valueCatId valueDogId valueId
-    = Codecs (RawCodecs valueCatId valueDogId valueId)
-
-
-type alias RawCodecs valueCatId valueDogId valueId =
-    { codecCatId : Codec valueCatId
-    , codecDogId : Codec valueDogId
-    , codecId : Codec valueId
-    }
+unwrapEncoder getter (Codecs unwrappedCodecs) value =
+    Graphql.Internal.Encode.fromJson ((getter unwrappedCodecs).encoder value)
 
 
 defaultCodecs : RawCodecs CatId DogId Id
