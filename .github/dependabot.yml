@@ -13,6 +13,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # @types/node follows the major version of Node in engines (24), as in
+      # elm-toolkit: it moves with Node, not on its own.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+      # TypeScript 7.0 lacks the JavaScript API that ts-loader needs; we wait
+      # for 7.1, which brings it back.
+      - dependency-name: typescript
+        versions: ['7.0.x']
     groups:
       minor-and-patch:
         applies-to: version-updates
