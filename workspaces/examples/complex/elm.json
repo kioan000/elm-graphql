@@ -1,7 +1,7 @@
 {
     "type": "application",
     "source-directories": [
-        "../../src",
+        "../../elm-library/src",
         "../src",
         "."
     ],

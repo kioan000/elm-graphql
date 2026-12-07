@@ -4,9 +4,9 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "rewriteRelativeImportExtensions": true,
-    "rootDir": "generator/node",
+    "rootDir": "node",
     "outDir": "dist",
     "types": ["node"]
   },
-  "include": ["generator/node/**/*.ts"]
+  "include": ["node/**/*.ts"]
 }

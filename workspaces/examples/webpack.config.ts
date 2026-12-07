@@ -1,10 +1,10 @@
 // Builds and serves the examples with @elm-toolkit/webpack-elm-loader.
 //
 //     yarn examples          the development server, with hot reloading
-//     yarn examples:build    a production build in examples/dist
+//     yarn examples:build    a production build in dist/
 //
-// Two Elm projects live here: examples/elm.json for the programs in src, and
-// examples/complex/elm.json for the complex example. Each has its own loader
+// Two Elm projects live here: elm.json for the programs in src, and
+// complex/elm.json for the complex example. Each has its own loader
 // rule, because Elm runs in the folder of the elm.json it uses.
 
 import { resolve } from 'node:path'
@@ -12,7 +12,7 @@ import type { ElmLoaderOptions } from '@elm-toolkit/webpack-elm-loader'
 import HtmlWebpackPlugin from 'html-webpack-plugin'
 import type { Configuration } from 'webpack'
 import type { Configuration as DevServerConfiguration } from 'webpack-dev-server'
-import { elmBinary } from '../scripts/tools.ts'
+import { elmBinary } from '../../scripts/tools.ts'
 
 const here = import.meta.dirname
 const complex = resolve(here, 'complex')

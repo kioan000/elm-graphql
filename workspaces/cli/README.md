@@ -1,0 +1,76 @@
+# The elm-graphql command
+
+The command reads the schema of a GraphQL API and writes Elm modules for it.
+The generated code uses [the Elm library](../elm-library/README.md) of this
+repository, `dillonkearns/elm-graphql`, to build type-safe queries and
+mutations, and to decode their responses.
+
+This workspace is the npm package `@dillonkearns/elm-graphql`. The fork does not
+publish it, so build it from the repository.
+
+## Use it from the repository
+
+```sh
+corepack enable
+yarn install
+yarn build
+node workspaces/cli/dist/cli.js https://example.com/graphql --base StarWars --output src
+```
+
+The schema can come from three places:
+
+- a URL: the command sends the introspection query to the server. `--header`
+  adds an HTTP header, for example an `authorization` token.
+- `--schema-file schema.graphql`: a schema in the GraphQL schema language, or
+  the JSON result of an introspection query.
+- `--introspection-file schema.json`: the JSON result of
+  [the introspection query](../../docs/introspection-query.gql).
+
+`--help` lists every option. The command formats the generated code with
+elm-format, which must be on the `PATH`. `--skip-elm-format` turns that off.
+
+## How it works
+
+The command has two parts:
+
+- [`node/`](node): the TypeScript of the command. [`cli.ts`](node/cli.ts) reads
+  the options with commander, then fetches or reads the schema. It starts the
+  generator with the introspection result, and writes and formats the files
+  that the generator sends back.
+- [`src/`](src): the code generator, an Elm program. [`Main.elm`](src/Main.elm)
+  receives the introspection result through its flags and sends back the
+  generated files, or an error, through ports.
+
+[`build.ts`](build.ts) builds the command into `dist/`. It writes
+`node/versions.ts`, compiles the generator with `--optimize` into
+`dist/elm.cjs`, and compiles the TypeScript with
+[`tsconfig.build.json`](tsconfig.build.json). `dist/cli.js` is the command.
+
+## Tests
+
+- [`tests/`](tests): the Elm tests of the generator, run by `elm-test`.
+- [`cli-tests/`](cli-tests): tests that run the built command from the
+  outside. They check which options it accepts, the files it writes, and that it
+  fails with exit code 1 on wrong arguments, naming the problem.
+- [`scripts/check-generated.ts`](../../scripts/check-generated.ts), at the root
+  of the repository, generates the code of the examples and of the end-to-end
+  tests again. It fails when that code differs from Git.
+
+| Command             | What it does                                   |
+| ------------------- | ---------------------------------------------- |
+| `yarn build`        | Builds the command into `dist/`                |
+| `yarn test`         | Runs the Elm tests, builds, runs `cli-tests/`  |
+| `yarn test:cli`     | Builds the command and runs `cli-tests/`       |
+| `yarn typecheck`    | Checks the TypeScript                          |
+| `yarn elm-review`   | Runs elm-review with [`review/`](../../review) |
+| `yarn format:check` | Checks that the Elm code is formatted          |
+
+Run them in this folder, or from the root with
+`yarn workspace @dillonkearns/elm-graphql run <command>`.
+
+## Reproduce a problem
+
+[`reproducing-issues/`](reproducing-issues) holds a small schema. Change it until
+it shows the problem, then run `yarn reproduce-error` from the root: the
+generated code goes to `reproducing-issues/gen`. See
+[its README](reproducing-issues/README.md).

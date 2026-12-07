@@ -19,18 +19,18 @@ node_modules
 .DS_Store
 .cache
 
-# Written by scripts/build.ts
-generator/node/versions.ts
+# Written by workspaces/cli/build.ts
+workspaces/cli/node/versions.ts
 
 # Yarn
 .yarn/*
 !.yarn/releases
 
 # Output of yarn reproduce-error
-reproducing-issues/gen/
+workspaces/cli/reproducing-issues/gen/
 
 # Output of yarn examples:build
-examples/dist/
+workspaces/examples/dist/
 
 # Editors
 .idea/

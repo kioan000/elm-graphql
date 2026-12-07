@@ -16,6 +16,6 @@ yarn install
 yarn reproduce-error
 ```
 
-This will build the generator, take the GraphQL schema from the file `reproducing-issues/schema.graphql`, and generate code from it in `reproducing-issues/gen`. From there you can check if you've reproduced the issue. This helps you iterate quickly to create a minimal schema that reproduces the fix.
+This will build the generator, take the GraphQL schema from the file `workspaces/cli/reproducing-issues/schema.graphql`, and generate code from it in `workspaces/cli/reproducing-issues/gen`. From there you can check if you've reproduced the issue. This helps you iterate quickly to create a minimal schema that reproduces the fix.
 
 Then you can share the SDL snippet that created the problem.

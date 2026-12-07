@@ -2,7 +2,7 @@ port module Main exposing (main)
 
 {-| The generator of elm-graphql.
 
-`generator/node/cli.ts` reads the command line, gets the schema and starts this
+`node/cli.ts` reads the command line, gets the schema and starts this
 program with them as flags. The program generates the Elm modules and sends them
 back through `generated`, and Node writes them. It does no input or output of its
 own.

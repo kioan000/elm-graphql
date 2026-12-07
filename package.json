@@ -1,54 +1,36 @@
 {
-  "name": "@dillonkearns/elm-graphql",
-  "version": "4.3.2",
+  "name": "elm-graphql-workspace",
   "private": true,
   "type": "module",
-  "scripts": {
-    "build": "node scripts/build.ts",
-    "typecheck": "node scripts/build.ts --versions-only && tsc -p tsconfig.json && tsc -p examples/tsconfig.json",
-    "test": "yarn typecheck && yarn test:elm && node scripts/check-generated.ts && node --test \"generator/cli-tests/*.test.ts\"",
-    "test:elm": "elm-test && cd generator && elm-test",
-    "test:cli": "node scripts/build.ts && node --test \"generator/cli-tests/*.test.ts\"",
-    "test:watch": "elm-test --watch",
-    "format:check": "elm-format --validate src generator",
-    "elm-review": "elm-review && cd generator && elm-review",
-    "examples": "webpack serve --config examples/webpack.config.ts --mode development",
-    "examples:build": "webpack --config examples/webpack.config.ts --mode production",
-    "gen:starwars": "yarn build && cd examples && node ../dist/cli.js --schema-file ../schemas/starwars-schema.json --base Swapi --scalar-codecs CustomScalarCodecs --output src",
-    "gen:github": "yarn build && cd examples && node ../dist/cli.js --introspection-file github-schema.json --base Github --output src",
-    "reproduce-error": "yarn build && cd reproducing-issues && node ../dist/cli.js --schema-file schema.graphql --output gen"
-  },
-  "keywords": [
-    "elm",
-    "graphql"
-  ],
+  "description": "The elm-graphql Elm library, the command that generates code for it, and their examples and tests",
   "repository": "https://github.com/kioan000/elm-graphql",
   "author": "kioan000",
   "license": "BSD-3-Clause",
+  "workspaces": [
+    "workspaces/*"
+  ],
+  "scripts": {
+    "build": "yarn workspace @dillonkearns/elm-graphql run build",
+    "typecheck": "yarn workspaces foreach -A --exclude elm-graphql-workspace run typecheck && tsc -p tsconfig.json",
+    "test": "yarn typecheck && yarn workspaces foreach -A --exclude elm-graphql-workspace run test && node scripts/check-generated.ts",
+    "elm-review": "yarn workspaces foreach -A --exclude elm-graphql-workspace run elm-review",
+    "format:check": "yarn workspaces foreach -A --exclude elm-graphql-workspace run format:check && elm-format --validate review",
+    "examples": "yarn workspace examples run start",
+    "examples:build": "yarn workspace examples run build",
+    "gen:starwars": "yarn build && cd workspaces/examples && node ../cli/dist/cli.js --schema-file starwars-schema.json --base Swapi --scalar-codecs CustomScalarCodecs --output src",
+    "gen:github": "yarn build && cd workspaces/examples && node ../cli/dist/cli.js --introspection-file github-schema.json --base Github --output src",
+    "reproduce-error": "yarn build && cd workspaces/cli/reproducing-issues && node ../dist/cli.js --schema-file schema.graphql --output gen"
+  },
   "devDependencies": {
-    "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
-    "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz",
-    "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz",
     "@tsconfig/node24": "^24.0.6",
-    "@types/elm": "^0.19.6",
     "@types/node": "^24.19.4",
-    "elm": "0.19.3-0",
+    "elm": "catalog:",
     "elm-format": "^0.8.8",
     "elm-review": "^2.13.5",
-    "elm-test": "0.19.3-0",
-    "html-webpack-plugin": "^5.6.8",
+    "elm-test": "catalog:",
     "prettier": "^3.10.2",
-    "ts-loader": "^9.6.2",
-    "typescript": "^6.0.3",
-    "webpack": "^5.113.0",
-    "webpack-cli": "^7.3.1",
-    "webpack-dev-server": "^6.1.0"
+    "typescript": "catalog:"
   },
-  "dependencies": {
-    "commander": "^15.1.0",
-    "graphql": "^17.1.0"
-  },
-  "bin": "dist/cli.js",
   "packageManager": "yarn@4.19.0",
   "engines": {
     "node": ">= 24.15.0 < 25",

@@ -1,0 +1,15 @@
+{
+  "name": "elm-library",
+  "private": true,
+  "description": "The Elm package dillonkearns/elm-graphql",
+  "scripts": {
+    "test": "elm-test",
+    "test:watch": "elm-test --watch",
+    "elm-review": "elm-review --config ../../review",
+    "format:check": "elm-format --validate src"
+  },
+  "devDependencies": {
+    "elm": "catalog:",
+    "elm-test": "catalog:"
+  }
+}

@@ -38,8 +38,8 @@ jobs:
       - name: Install dependencies
         run: yarn install --immutable
 
-      # Checks the TypeScript types, runs the unit tests of the package and of the
-      # generator, then scripts/check-generated.ts.
+      # Checks the TypeScript types, runs the tests of every workspace, then
+      # scripts/check-generated.ts.
       - name: Tests
         run: yarn test
 
@@ -79,7 +79,7 @@ jobs:
         run: yarn build
 
       - name: Tests of the command
-        run: node --test "generator/cli-tests/*.test.ts"
+        run: node --test "workspaces/cli/cli-tests/*.test.ts"
 
       # On Windows the command runs elm-format.cmd through a shell, with the
       # arguments in quotes. The output folder has a space to check the quotes.
@@ -88,7 +88,7 @@ jobs:
       - name: Generate the end-to-end code and compare it with Git
         shell: bash
         run: |
-          yarn node dist/cli.js --schema-file schemas/end-to-end-schema.json --base Normalize --output "generated code"
+          yarn node workspaces/cli/dist/cli.js --schema-file workspaces/end-to-end/end-to-end-schema.json --base Normalize --output "generated code"
           # Git keeps no empty folders, and the generator leaves an empty InputObject.
           find "generated code" -type d -empty -delete
-          diff -r -x elm-graphql-metadata.json "generated code/Normalize" ete_tests/src/Normalize
+          diff -r -x elm-graphql-metadata.json "generated code/Normalize" workspaces/end-to-end/src/Normalize

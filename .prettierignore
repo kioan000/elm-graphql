@@ -7,6 +7,5 @@ elm-stuff
 # Elm writes its elm.json files itself, with four spaces.
 **/elm.json
 # Schemas and introspection results: data, not code.
-schemas
-examples/github-schema.json
+**/*-schema.json
 **/elm-graphql-metadata.json
