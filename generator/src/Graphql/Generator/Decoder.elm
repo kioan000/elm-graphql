@@ -28,13 +28,6 @@ generateDecoder context (Type.TypeReference referrableType isNullable) =
                     [ "Decode.float" ]
 
                 Scalar.Custom customScalarName ->
-                    let
-                        constructor =
-                            context.apiSubmodule
-                                ++ [ "Scalar" ]
-                                ++ [ ClassCaseName.normalized customScalarName ]
-                                |> String.join "."
-                    in
                     [ (context.scalarCodecsModule |> Maybe.withDefault (ModuleName.fromList (context.apiSubmodule ++ [ "ScalarCodecs" ])))
                         |> ModuleName.append "codecs"
                     , context.apiSubmodule
@@ -49,13 +42,13 @@ generateDecoder context (Type.TypeReference referrableType isNullable) =
         Type.List listTypeRef ->
             generateDecoder context listTypeRef ++ [ "Decode.list" ]
 
-        Type.ObjectRef objectName ->
+        Type.ObjectRef _ ->
             [ "Basics.identity" ]
 
-        Type.InterfaceRef interfaceName ->
+        Type.InterfaceRef _ ->
             [ "Basics.identity" ]
 
-        Type.UnionRef unionName ->
+        Type.UnionRef _ ->
             [ "Basics.identity" ]
 
         Type.EnumRef enumName ->
@@ -131,10 +124,10 @@ generateEncoder_ context forInputObject (Type.TypeReference referrableType isNul
         Type.List typeRef ->
             generateEncoder_ context forInputObject typeRef ++ " |> Encode.list" ++ isNullableString
 
-        Type.ObjectRef objectName ->
+        Type.ObjectRef _ ->
             MyDebug.crash "I don't expect to see object references as argument types."
 
-        Type.InterfaceRef interfaceName ->
+        Type.InterfaceRef _ ->
             MyDebug.crash "Interfaces are never valid inputs https://spec.graphql.org/October2016/#sec-Interfaces"
 
         Type.UnionRef _ ->
@@ -152,7 +145,7 @@ generateEncoder_ context forInputObject (Type.TypeReference referrableType isNul
                 [ "encode" ++ ClassCaseName.normalized inputObjectName ]
 
               else
-                Graphql.Generator.ModuleName.inputObject { apiSubmodule = context.apiSubmodule } inputObjectName
+                Graphql.Generator.ModuleName.inputObject { apiSubmodule = context.apiSubmodule }
                     ++ [ "encode" ++ ClassCaseName.normalized inputObjectName ]
              )
                 |> String.join "."
@@ -201,13 +194,13 @@ generateTypeCommon fromInputObject nullableString context (Type.TypeReference re
         Type.List typeRef ->
             "(List " ++ generateType_ fromInputObject context typeRef ++ ")"
 
-        Type.ObjectRef objectName ->
+        Type.ObjectRef _ ->
             "decodesTo"
 
-        Type.InterfaceRef interfaceName ->
+        Type.InterfaceRef _ ->
             "decodesTo"
 
-        Type.UnionRef unionName ->
+        Type.UnionRef _ ->
             "decodesTo"
 
         Type.EnumRef enumName ->
@@ -219,7 +212,7 @@ generateTypeCommon fromInputObject nullableString context (Type.TypeReference re
                 [ ClassCaseName.normalized inputObjectName ]
 
              else
-                Graphql.Generator.ModuleName.inputObject { apiSubmodule = context.apiSubmodule } inputObjectName
+                Graphql.Generator.ModuleName.inputObject { apiSubmodule = context.apiSubmodule }
                     ++ [ ClassCaseName.normalized inputObjectName ]
             )
                 |> String.join "."

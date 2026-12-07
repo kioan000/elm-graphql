@@ -6,9 +6,9 @@ import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.Decoder as Decoder
 import Graphql.Generator.InputObjectFile.Details exposing (InputObjectDetails)
 import Graphql.Generator.Let as Let
-import Graphql.Parser.CamelCaseName as CamelCaseName exposing (CamelCaseName)
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
-import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
+import Graphql.Parser.CamelCaseName as CamelCaseName
+import Graphql.Parser.ClassCaseName as ClassCaseName
+import Graphql.Parser.Type as Type
 import String.Interpolate exposing (interpolate)
 
 
@@ -20,7 +20,7 @@ generate context { name, fields, hasLoop } =
                 |> List.filter
                     (\field ->
                         case field.typeRef of
-                            Type.TypeReference referrableType isNullable ->
+                            Type.TypeReference _ isNullable ->
                                 isNullable == Type.Nullable
                     )
 
@@ -29,7 +29,7 @@ generate context { name, fields, hasLoop } =
                 |> List.filter
                     (\field ->
                         case field.typeRef of
-                            Type.TypeReference referrableType isNullable ->
+                            Type.TypeReference _ isNullable ->
                                 isNullable == Type.NonNullable
                     )
 
@@ -40,7 +40,7 @@ generate context { name, fields, hasLoop } =
                         interpolate "{0} = {1}.{0}"
                             [ CamelCaseName.normalized field.name
                             , case field.typeRef of
-                                Type.TypeReference referrableType isNullable ->
+                                Type.TypeReference _ isNullable ->
                                     case isNullable of
                                         Type.Nullable ->
                                             "optionals____"

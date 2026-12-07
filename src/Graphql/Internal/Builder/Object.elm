@@ -97,7 +97,7 @@ exhaustiveFragmentSelection typeSpecificSelections =
     let
         selections =
             typeSpecificSelections
-                |> List.map (\(FragmentSelectionSet typeName fields decoder) -> composite ("...on " ++ typeName) [] fields)
+                |> List.map (\(FragmentSelectionSet typeName fields _) -> composite ("...on " ++ typeName) [] fields)
     in
     SelectionSet (Graphql.RawField.typename :: selections)
         (Decode.string
@@ -105,7 +105,7 @@ exhaustiveFragmentSelection typeSpecificSelections =
             |> Decode.andThen
                 (\typeName ->
                     typeSpecificSelections
-                        |> List.map (\(FragmentSelectionSet thisTypeName fields decoder) -> ( thisTypeName, decoder ))
+                        |> List.map (\(FragmentSelectionSet thisTypeName _ decoder) -> ( thisTypeName, decoder ))
                         |> Dict.fromList
                         |> Dict.get typeName
                         |> Maybe.withDefault (exhaustiveFailureMessage typeSpecificSelections typeName |> Decode.fail)
@@ -117,4 +117,4 @@ exhaustiveFailureMessage : List (FragmentSelectionSet decodesTo scope) -> String
 exhaustiveFailureMessage typeSpecificSelections typeName =
     interpolate
         "Unhandled type `{0}` in exhaustive fragment handling. The following types had handlers registered to handle them: [{1}]. This happens if you are parsing either a Union or Interface. Do you need to rerun the `@dillonkearns/elm-graphql` command line tool?"
-        [ typeName, typeSpecificSelections |> List.map (\(FragmentSelectionSet fragmentType fields decoder) -> fragmentType) |> String.join ", " ]
+        [ typeName, typeSpecificSelections |> List.map (\(FragmentSelectionSet fragmentType _ _) -> fragmentType) |> String.join ", " ]

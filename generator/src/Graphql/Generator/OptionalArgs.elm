@@ -103,7 +103,7 @@ typeAlias context optionalArgs =
 optionalArgOrNothing : Type.Arg -> Maybe OptionalArg
 optionalArgOrNothing { name, typeRef } =
     case typeRef of
-        Type.TypeReference referrableType Type.NonNullable ->
+        Type.TypeReference _ Type.NonNullable ->
             Nothing
 
         Type.TypeReference referrableType Type.Nullable ->

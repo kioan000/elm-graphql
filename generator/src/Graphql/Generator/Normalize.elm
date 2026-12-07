@@ -1,6 +1,5 @@
 module Graphql.Generator.Normalize exposing (capitalized, decapitalized)
 
-import Char
 import MyDebug
 import Regex
 import String.Extra

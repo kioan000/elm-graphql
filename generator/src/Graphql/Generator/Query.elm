@@ -4,7 +4,7 @@ import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.Field as FieldGenerator
 import Graphql.Generator.Imports as Imports
 import Graphql.Generator.StaticImports as StaticImports
-import Graphql.Parser.Type as Type exposing (Field)
+import Graphql.Parser.Type exposing (Field)
 import String.Interpolate exposing (interpolate)
 
 

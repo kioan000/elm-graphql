@@ -1,6 +1,6 @@
 module Graphql.RawField exposing (RawField(..), name, typename)
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument exposing (Argument)
 
 
 type RawField
@@ -11,10 +11,10 @@ type RawField
 name : RawField -> String
 name field =
     case field of
-        Composite fieldName argumentList fieldList ->
+        Composite fieldName _ _ ->
             fieldName
 
-        Leaf { typeString, fieldName } argumentList ->
+        Leaf { fieldName } _ ->
             fieldName
 
 

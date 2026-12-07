@@ -3,7 +3,7 @@ module Graphql.Generator.Object exposing (generate)
 import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.Field as FieldGenerator
 import Graphql.Generator.Imports as Imports
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
+import Graphql.Parser.ClassCaseName exposing (ClassCaseName)
 import Graphql.Parser.Type as Type
 import ModuleName
 import String.Interpolate exposing (interpolate)

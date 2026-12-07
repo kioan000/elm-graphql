@@ -76,15 +76,12 @@ inputObjectDecoder =
 
 interfaceDecoder : Decoder TypeDefinition
 interfaceDecoder =
-    Decode.map4 createInterface
+    Decode.map3 createInterface
         (Decode.field "name" Decode.string)
         (fieldDecoder
             |> Decode.andThen parseField
             |> Decode.list
             |> Decode.field "fields"
-        )
-        (Decode.field "possibleTypes" (Decode.string |> Decode.field "name" |> Decode.list)
-            |> Decode.map (List.map ClassCaseName.build)
         )
         (Decode.field "interfaces" (Decode.maybe (Decode.string |> Decode.field "name" |> Decode.list))
             |> Decode.map (Maybe.map (List.map ClassCaseName.build))
@@ -179,9 +176,9 @@ createObject objectName fields interfaces_ =
     typeDefinition objectName (ObjectType fields interfaces_) Nothing
 
 
-createInterface : String -> List Field -> List ClassCaseName -> List ClassCaseName -> TypeDefinition
-createInterface interfaceName fields possibleTypes interfaces_ =
-    typeDefinition interfaceName (InterfaceType fields possibleTypes interfaces_) Nothing
+createInterface : String -> List Field -> List ClassCaseName -> TypeDefinition
+createInterface interfaceName fields interfaces_ =
+    typeDefinition interfaceName (InterfaceType fields interfaces_) Nothing
 
 
 createInputObject : String -> List Field -> TypeDefinition
@@ -283,7 +280,7 @@ typeDefinition name definableType_ description =
 type DefinableType
     = ScalarType
     | ObjectType (List Field) (List ClassCaseName)
-    | InterfaceType (List Field) (List ClassCaseName) (List ClassCaseName)
+    | InterfaceType (List Field) (List ClassCaseName)
     | UnionType (List ClassCaseName)
     | EnumType (List EnumValue)
     | InputObjectType (List Field)
@@ -316,7 +313,7 @@ isObjectType typeDef =
 isInterfaceType : TypeDefinition -> Bool
 isInterfaceType typeDef =
     case typeDef of
-        TypeDefinition _ (InterfaceType _ _ _) _ ->
+        TypeDefinition _ (InterfaceType _ _) _ ->
             True
 
         _ ->
@@ -329,7 +326,7 @@ implements
 interfacesImplemented : TypeDefinition -> List ClassCaseName
 interfacesImplemented typeDef =
     case typeDef of
-        TypeDefinition _ (InterfaceType _ _ i) _ ->
+        TypeDefinition _ (InterfaceType _ i) _ ->
             i
 
         TypeDefinition _ (ObjectType _ i) _ ->
@@ -435,9 +432,6 @@ parseRef (RawTypeRef rawTypeRef) =
                         ( TypeKind.NonNull, _ ) ->
                             Err "Can't have nested non-null types"
 
-                        ( TypeKind.Ignore, _ ) ->
-                            Ok ignoreRef
-
                         ( TypeKind.Enum, enumName ) ->
                             enumName
                                 |> expectPresent
@@ -464,9 +458,6 @@ parseRef (RawTypeRef rawTypeRef) =
 
                 Nothing ->
                     Ok ignoreRef
-
-        TypeKind.Ignore ->
-            Ok ignoreRef
 
         TypeKind.Enum ->
             case rawTypeRef.name of

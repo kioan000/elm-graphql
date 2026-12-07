@@ -7,8 +7,8 @@ import ModuleName
 import String.Interpolate exposing (interpolate)
 
 
-generate : Context -> ClassCaseName -> List String -> List ClassCaseName -> String
-generate context name moduleName possibleTypes =
+generate : Context -> List String -> List ClassCaseName -> String
+generate context moduleName possibleTypes =
     prepend context moduleName
         ++ fragmentHelpers context possibleTypes moduleName
 
@@ -46,33 +46,33 @@ maybeFragments =
 """
         [ moduleName |> String.join "."
         , implementors
-            |> List.map (aliasFieldForFragment context moduleName)
+            |> List.map (aliasFieldForFragment context)
             |> String.join ",\n "
         , implementors
-            |> List.map (exhaustiveBuildupForFragment context moduleName)
+            |> List.map exhaustiveBuildupForFragment
             |> String.join ",\n "
         , implementors
-            |> List.map (maybeFragmentEntry context moduleName)
+            |> List.map maybeFragmentEntry
             |> String.join ",\n "
         ]
 
 
-aliasFieldForFragment : Context -> List String -> ClassCaseName -> String
-aliasFieldForFragment context moduleName interfaceImplementor =
+aliasFieldForFragment : Context -> ClassCaseName -> String
+aliasFieldForFragment context interfaceImplementor =
     interpolate
         "on{0} : SelectionSet decodesTo {1}"
         [ ClassCaseName.normalized interfaceImplementor, Graphql.Generator.ModuleName.object context interfaceImplementor |> String.join "." ]
 
 
-exhaustiveBuildupForFragment : Context -> List String -> ClassCaseName -> String
-exhaustiveBuildupForFragment context moduleName interfaceImplementor =
+exhaustiveBuildupForFragment : ClassCaseName -> String
+exhaustiveBuildupForFragment interfaceImplementor =
     interpolate
         """Object.buildFragment "{1}" selections____.on{0}"""
         [ ClassCaseName.normalized interfaceImplementor, ClassCaseName.raw interfaceImplementor ]
 
 
-maybeFragmentEntry : Context -> List String -> ClassCaseName -> String
-maybeFragmentEntry context moduleName interfaceImplementor =
+maybeFragmentEntry : ClassCaseName -> String
+maybeFragmentEntry interfaceImplementor =
     interpolate
         """on{0} = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\\_ -> Nothing)"""
         [ ClassCaseName.normalized interfaceImplementor, ClassCaseName.raw interfaceImplementor ]

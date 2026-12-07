@@ -1,7 +1,7 @@
 module Graphql.Generator.InputObjectFile.Details exposing (InputObjectDetails)
 
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
-import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
+import Graphql.Parser.ClassCaseName exposing (ClassCaseName)
+import Graphql.Parser.Type as Type
 
 
 type alias InputObjectDetails =

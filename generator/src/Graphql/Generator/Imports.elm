@@ -42,7 +42,7 @@ toImportString moduleName =
 
 
 imports : List String -> TypeReference -> Maybe (List String)
-imports apiSubmodule (Type.TypeReference referrableType isNullable) =
+imports apiSubmodule (Type.TypeReference referrableType _) =
     case referrableType of
         Type.Scalar _ ->
             Nothing
@@ -50,17 +50,17 @@ imports apiSubmodule (Type.TypeReference referrableType isNullable) =
         Type.List typeRef ->
             imports apiSubmodule typeRef
 
-        Type.ObjectRef objectName ->
+        Type.ObjectRef _ ->
             Nothing
 
-        Type.InterfaceRef interfaceName ->
+        Type.InterfaceRef _ ->
             Nothing
 
         Type.EnumRef enumName ->
             Just (ModuleName.enum { apiSubmodule = apiSubmodule } enumName)
 
-        Type.InputObjectRef inputObjectName ->
+        Type.InputObjectRef _ ->
             Nothing
 
-        Type.UnionRef unionName ->
+        Type.UnionRef _ ->
             Nothing

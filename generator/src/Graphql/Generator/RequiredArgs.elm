@@ -50,7 +50,7 @@ requiredArgOrNothing { name, typeRef } =
                 , typeRef = typeRef
                 }
 
-        Type.TypeReference referrableType Type.Nullable ->
+        Type.TypeReference _ Type.Nullable ->
             Nothing
 
 
@@ -64,7 +64,7 @@ requiredArgsString context requiredArgs =
 
 
 requiredArgString : Context -> RequiredArg -> String
-requiredArgString context { name, referrableType, typeRef } =
+requiredArgString context { name, typeRef } =
     interpolate
         "Argument.required \"{0}\" requiredArgs____.{1} ({2})"
         [ name |> CamelCaseName.raw

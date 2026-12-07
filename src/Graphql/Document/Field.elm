@@ -23,7 +23,7 @@ hashedAliasName field =
 maybeAliasHash : RawField -> Maybe Int
 maybeAliasHash field =
     (case field of
-        Composite name arguments children ->
+        Composite _ arguments _ ->
             if List.isEmpty arguments then
                 Nothing
 
@@ -250,7 +250,7 @@ findConflictingTypeFields rawFields =
         in
         fieldTypes
             |> UnorderedDict.filter
-                (\fieldType fields ->
+                (\_ fields ->
                     fields
                         |> Set.size
                         |> (\size -> size > 1)

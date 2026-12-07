@@ -19,14 +19,14 @@ import String.Interpolate exposing (interpolate)
 {-| Serialize a query selection set into a string for a GraphQL endpoint.
 -}
 serializeQuery : SelectionSet decodesTo RootQuery -> String
-serializeQuery (SelectionSet fields decoder_) =
+serializeQuery (SelectionSet fields _) =
     serialize "query" fields
 
 
 {-| Serialize a query selection set with an operation name into a string for a GraphQL endpoint.
 -}
 serializeQueryWithOperationName : String -> SelectionSet decodesTo RootQuery -> String
-serializeQueryWithOperationName operationName (SelectionSet fields decoder_) =
+serializeQueryWithOperationName operationName (SelectionSet fields _) =
     serializeWithOperationName "query" operationName fields
 
 
@@ -34,7 +34,7 @@ serializeQueryWithOperationName operationName (SelectionSet fields decoder_) =
 use with a GET request as a query param.
 -}
 serializeQueryForUrl : SelectionSet decodesTo RootQuery -> String
-serializeQueryForUrl (SelectionSet fields decoder_) =
+serializeQueryForUrl (SelectionSet fields _) =
     "{" ++ Field.serializeChildren Nothing fields ++ "}"
 
 
@@ -42,28 +42,28 @@ serializeQueryForUrl (SelectionSet fields decoder_) =
 minimal whitespace. For use with a GET request as a query param.
 -}
 serializeQueryForUrlWithOperationName : String -> SelectionSet decodesTo RootQuery -> String
-serializeQueryForUrlWithOperationName operationName (SelectionSet fields decoder_) =
+serializeQueryForUrlWithOperationName operationName (SelectionSet fields _) =
     "query " ++ operationName ++ " {" ++ Field.serializeChildren Nothing fields ++ "}"
 
 
 {-| Serialize a mutation selection set into a string for a GraphQL endpoint.
 -}
 serializeMutation : SelectionSet decodesTo RootMutation -> String
-serializeMutation (SelectionSet fields decoder_) =
+serializeMutation (SelectionSet fields _) =
     serialize "mutation" fields
 
 
 {-| Serialize a mutation selection set with an operation name into a string for a GraphQL endpoint.
 -}
 serializeMutationWithOperationName : String -> SelectionSet decodesTo RootMutation -> String
-serializeMutationWithOperationName operationName (SelectionSet fields decoder_) =
+serializeMutationWithOperationName operationName (SelectionSet fields _) =
     serializeWithOperationName "mutation" operationName fields
 
 
 {-| Serialize a subscription selection set into a string for a GraphQL endpoint.
 -}
 serializeSubscription : SelectionSet decodesTo RootSubscription -> String
-serializeSubscription (SelectionSet fields decoder_) =
+serializeSubscription (SelectionSet fields _) =
     serialize "subscription" fields
 
 
@@ -72,7 +72,7 @@ in the majority of cases. Instead, the high-level functions in `Graphql.Http`
 should be used.
 -}
 decoder : SelectionSet decodesTo scope -> Decoder decodesTo
-decoder (SelectionSet fields decoder_) =
+decoder (SelectionSet _ decoder_) =
     decoder_ |> Decode.field "data"
 
 

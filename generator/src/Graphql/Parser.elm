@@ -1,7 +1,7 @@
 module Graphql.Parser exposing (decoder)
 
 import Dict exposing (Dict)
-import Graphql.Generator.Group exposing (IntrospectionData, sortedIntrospectionData)
+import Graphql.Generator.Group exposing (sortedIntrospectionData)
 import Graphql.Parser.Type as Type
 import Json.Decode as Decode exposing (Decoder)
 import ModuleName exposing (ModuleName)

@@ -2,7 +2,7 @@ module Graphql.Generator.DocComment exposing (generate, generateForEnum)
 
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
-import Graphql.Parser.Type as Type exposing (EnumValue, Field)
+import Graphql.Parser.Type exposing (EnumValue, Field)
 import String.Interpolate exposing (interpolate)
 
 
@@ -13,7 +13,7 @@ type alias ItemDescription =
 hasDocs : Maybe String -> List ItemDescription -> Bool
 hasDocs mainDescription itemDescriptions =
     case mainDescription of
-        Just string ->
+        Just _ ->
             True
 
         Nothing ->

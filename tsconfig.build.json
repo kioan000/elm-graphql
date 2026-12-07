@@ -1,0 +1,12 @@
+{
+  "extends": "@tsconfig/node24/tsconfig.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": "generator/node",
+    "outDir": "dist",
+    "types": ["node"]
+  },
+  "include": ["generator/node/**/*.ts"]
+}

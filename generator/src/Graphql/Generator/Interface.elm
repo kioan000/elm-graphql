@@ -51,19 +51,19 @@ maybeFragments =
 """
         [ moduleName |> String.join "."
         , implementors
-            |> List.map (aliasFieldForFragment context moduleName)
+            |> List.map (aliasFieldForFragment context)
             |> String.join ",\n "
         , implementors
-            |> List.map (\(Type.TypeDefinition classCaseName _ _) -> exhaustiveBuildupForFragment context moduleName classCaseName)
+            |> List.map (\(Type.TypeDefinition classCaseName _ _) -> exhaustiveBuildupForFragment classCaseName)
             |> String.join ",\n "
         , implementors
-            |> List.map (\(Type.TypeDefinition classCaseName _ _) -> maybeFragmentEntry context moduleName classCaseName)
+            |> List.map (\(Type.TypeDefinition classCaseName _ _) -> maybeFragmentEntry classCaseName)
             |> String.join ",\n "
         ]
 
 
-aliasFieldForFragment : Context -> List String -> TypeDefinition -> String
-aliasFieldForFragment context moduleName interfaceImplementor =
+aliasFieldForFragment : Context -> TypeDefinition -> String
+aliasFieldForFragment context interfaceImplementor =
     let
         importPath : Maybe ( ClassCaseName, String )
         importPath =
@@ -71,7 +71,7 @@ aliasFieldForFragment context moduleName interfaceImplementor =
                 TypeDefinition m (ObjectType _ _) _ ->
                     Just ( m, String.join "." <| ModuleName.object context m )
 
-                TypeDefinition m (InterfaceType _ _ _) _ ->
+                TypeDefinition m (InterfaceType _ _) _ ->
                     Just ( m, String.join "." <| ModuleName.interface context m )
 
                 _ ->
@@ -87,15 +87,15 @@ aliasFieldForFragment context moduleName interfaceImplementor =
         |> Maybe.withDefault ""
 
 
-exhaustiveBuildupForFragment : Context -> List String -> ClassCaseName -> String
-exhaustiveBuildupForFragment context moduleName interfaceImplementor =
+exhaustiveBuildupForFragment : ClassCaseName -> String
+exhaustiveBuildupForFragment interfaceImplementor =
     interpolate
         """Object.buildFragment "{1}" selections____.on{0}"""
         [ ClassCaseName.normalized interfaceImplementor, ClassCaseName.raw interfaceImplementor ]
 
 
-maybeFragmentEntry : Context -> List String -> ClassCaseName -> String
-maybeFragmentEntry context moduleName interfaceImplementor =
+maybeFragmentEntry : ClassCaseName -> String
+maybeFragmentEntry interfaceImplementor =
     interpolate
         """on{0} = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\\_ -> Nothing)"""
         [ ClassCaseName.normalized interfaceImplementor, ClassCaseName.raw interfaceImplementor ]

@@ -2,80 +2,93 @@ name: CI
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
   pull_request:
-    branches: [ master ]
-
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  main:
+  check:
+    name: Test, format & review
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - name: Use Node.js 15
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      # Re-use node_modules between runs until package-lock.json changes.
-      - name: Cache node_modules
-        id: cache-node_modules
-        uses: actions/cache@v4
-        with:
-          path: node_modules
-          key: node_modules-${{ hashFiles('package-lock.json') }}
+      - uses: actions/checkout@v7
 
-      # Re-use ~/.elm between runs until elm.json, elm-tooling.json or
-      # review/elm.json changes. The Elm compiler saves downloaded Elm packages
-      # to ~/.elm, and elm-tooling saves downloaded tool executables there.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Enable Yarn
+        run: corepack enable
+
+      # The Elm compiler keeps the packages it downloads in ~/.elm.
       - name: Cache ~/.elm
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.elm
-          key: elm-${{ hashFiles('elm.json', 'elm-tooling.json', 'generator/elm.json', 'review/elm.json') }}
+          key: elm-${{ runner.os }}-${{ hashFiles('**/elm.json', '!**/elm-stuff/**', '!**/node_modules/**') }}
+          restore-keys: elm-${{ runner.os }}-
 
-      # Install npm packages, unless we restored them from cache.
-      # Since `npm ci` removes the node_modules folder before running it’s
-      # important to skip this step if cache was restored.
-      - name: npm ci
-        if: steps.cache-node_modules.outputs.cache-hit != 'true'
-        env:
-          # If you have a `"postinstall": "elm-tooling install"` script in your
-          # package.json, this turns it into a no-op. We’ll run it in the next
-          # step because of the caching. If elm-tooling.json changes but
-          # package-lock.json does not, the postinstall script needs running
-          # but this step won’t.
-          NO_ELM_TOOLING_INSTALL: 1
-        run: npm ci
-      - name: elm-tooling install
-        run: npx --no-install elm-tooling install
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      # Checks the TypeScript types, runs the unit tests of the package and of the
+      # generator, then scripts/check-generated.ts.
       - name: Tests
-        run: npm test
+        run: yarn test
+
+      - name: Build the examples
+        run: yarn examples:build
+
       - name: elm-format
-        run: npx --no-install elm-format --validate src/ generator/
+        run: yarn format:check
+
+      - name: Prettier
+        run: yarn prettier --check .
+
       - name: elm-review
-        run: npx --no-install elm-review && (cd generator && npx --no-install elm-review)
-      # - name: prettier
-      #   run: npx --no-install prettier --check .
-      - name: Build elm docs
-        id: docs
-        continue-on-error: true
-        run: npx --no-install elm make --docs docs.json
-      - name: Elm Publish
-        uses: dillonkearns/elm-publish-action@v1
+        run: yarn elm-review
+
+  windows:
+    name: Command on Windows
+    runs-on: windows-latest
+    steps:
+      # Keep the line endings of the repository, so the generated code compares as is.
+      - name: Keep LF line endings
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path-to-elm: ./node_modules/.bin/elm
-      - run: npm run build
-      - id: npm-publish
-        if: github.ref == 'refs/heads/master'
-        uses: JS-DevTools/npm-publish@v1
-        with:
-          token: ${{ secrets.NPM_TOKEN }}
-      - run: (cd examples/subscription/ && npm ci && npm run build)
-      - name: Deploy Subscriptions example
-        if: github.ref == 'refs/heads/master'
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./examples/subscription/dist
+          node-version: 24
+
+      - name: Enable Yarn
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Build the command
+        run: yarn build
+
+      - name: Tests of the command
+        run: node --test "generator/cli-tests/*.test.ts"
+
+      # On Windows the command runs elm-format.cmd through a shell, with the
+      # arguments in quotes. The output folder has a space to check the quotes.
+      # `yarn node` puts the binaries of the dependencies, elm-format among them,
+      # on the PATH.
+      - name: Generate the end-to-end code and compare it with Git
+        shell: bash
+        run: |
+          yarn node dist/cli.js --schema-file schemas/end-to-end-schema.json --base Normalize --output "generated code"
+          # Git keeps no empty folders, and the generator leaves an empty InputObject.
+          find "generated code" -type d -empty -delete
+          diff -r -x elm-graphql-metadata.json "generated code/Normalize" ete_tests/src/Normalize

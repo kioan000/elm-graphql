@@ -1,54 +1,60 @@
 {
   "name": "@dillonkearns/elm-graphql",
   "version": "4.3.2",
+  "private": true,
   "type": "module",
-  "files": [
-    "dist/bundle.js",
-    "bin/elm-graphql"
-  ],
   "scripts": {
-    "build": "node generator/src/build.js",
-    "elm-nuke": "rm -rf elm-stuff && elm package install -y && cd tests && rm -rf elm-stuff && elm package install -y && cd ..",
-    "start": "cd examples && elm-live src/Starwars.elm --open -- --output=elm.js",
-    "test": "./bin/approve && elm-test-rs && (cd generator && elm-test-rs)",
-    "test:watch": "elm-test-rs --watch",
-    "elm-review": "elm-review && echo 'in repo root\n' && cd generator && elm-review && echo 'in generator folder' && cd ..",
-    "gen:starwars": "npm run build && cd examples && ../bin/elm-graphql --scalar-codecs CustomScalarCodecs https://elm-graphql.onrender.com --base Swapi --output src",
-    "gen:normalize_test": "npm run build && cd ete_tests && ../bin/elm-graphql http://localhost:4000 --base Normalize && cd -",
-    "gen:github": "npm run build && cd examples && ../bin/elm-graphql --introspection-file examples/github-schema.json --base Github --output src",
-    "approve-compilation": "cd ete_tests && elm make src/NormalizeDemo.elm --output /dev/null && cd - && cd examples && elm make --output /dev/null src/Github.elm src/Starwars.elm src/SimpleMutation.elm && cd complex && elm make --output /dev/null Main.elm",
-    "reproduce-error": "node reproducing-issues/sdl-to-json.js > reproducing-issues/schema.json && npm run build && cd reproducing-issues && ../bin/elm-graphql --introspection-file schema.json --output gen",
-    "prepare": "elm-tooling install"
+    "build": "node scripts/build.ts",
+    "typecheck": "node scripts/build.ts --versions-only && tsc -p tsconfig.json && tsc -p examples/tsconfig.json",
+    "test": "yarn typecheck && yarn test:elm && node scripts/check-generated.ts && node --test \"generator/cli-tests/*.test.ts\"",
+    "test:elm": "elm-test && cd generator && elm-test",
+    "test:cli": "node scripts/build.ts && node --test \"generator/cli-tests/*.test.ts\"",
+    "test:watch": "elm-test --watch",
+    "format:check": "elm-format --validate src generator",
+    "elm-review": "elm-review && cd generator && elm-review",
+    "examples": "webpack serve --config examples/webpack.config.ts --mode development",
+    "examples:build": "webpack --config examples/webpack.config.ts --mode production",
+    "gen:starwars": "yarn build && cd examples && node ../dist/cli.js --schema-file ../schemas/starwars-schema.json --base Swapi --scalar-codecs CustomScalarCodecs --output src",
+    "gen:github": "yarn build && cd examples && node ../dist/cli.js --introspection-file github-schema.json --base Github --output src",
+    "reproduce-error": "yarn build && cd reproducing-issues && node ../dist/cli.js --schema-file schema.graphql --output gen"
   },
   "keywords": [
     "elm",
     "graphql"
   ],
-  "repository": "https://github.com/dillonkearns/elm-graphql",
-  "author": "Dillon Kearns",
+  "repository": "https://github.com/kioan000/elm-graphql",
+  "author": "kioan000",
   "license": "BSD-3-Clause",
   "devDependencies": {
-    "@types/cross-spawn": "^6.0.6",
-    "@types/glob": "^8.1.0",
-    "@types/node": "^22.14.1",
-    "elm-hot": "^1.1.6",
-    "elm-hot-loader": "0.5.4",
-    "elm-live": "4.0.2",
-    "elm-optimize-level-2": "^0.3.5",
-    "elm-pages": "^3.0.23",
-    "elm-review": "^2.13.2",
-    "elm-test": "^0.19.1-revision6",
-    "elm-tooling": "^1.15.1",
-    "graphql": "^16.10.0",
-    "node-elm-compiler": "^5.0.6",
-    "typescript": "^5.8.3"
+    "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
+    "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz",
+    "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz",
+    "@tsconfig/node24": "^24.0.6",
+    "@types/elm": "^0",
+    "@types/node": "^24",
+    "elm": "0.19.3-0",
+    "elm-format": "^0.8.8",
+    "elm-review": "^2.13.5",
+    "elm-test": "0.19.3-0",
+    "html-webpack-plugin": "^5",
+    "prettier": "^3.10.1",
+    "ts-loader": "^9",
+    "typescript": "^6.0.3",
+    "webpack": "^5",
+    "webpack-cli": "^7",
+    "webpack-dev-server": "^6"
   },
   "dependencies": {
-    "cross-spawn": "^7.0.6",
-    "glob": "^11.0.1",
-    "graphql-request": "^7.1.2"
+    "commander": "^15.1.0",
+    "graphql": "^16.10.0"
   },
-  "bin": {
-    "elm-graphql": "bin/elm-graphql"
+  "bin": "dist/cli.js",
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">= 24.15.0 < 25"
+  },
+  "resolutions": {
+    "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
+    "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz"
   }
 }

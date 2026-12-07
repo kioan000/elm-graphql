@@ -1,7 +1,6 @@
 # dillonkearns/elm-graphql
 
-[![Build Status](https://github.com/dillonkearns/elm-graphql/workflows/CI/badge.svg)](https://github.com/dillonkearns/elm-graphql/actions?query=branch%3Amaster) [![Elm package](https://img.shields.io/elm-package/v/dillonkearns/elm-graphql.svg)](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/)
-[![npm](https://img.shields.io/npm/v/@dillonkearns/elm-graphql.svg)](https://npmjs.com/package/@dillonkearns/elm-graphql)
+[![CI](https://github.com/kioan000/elm-graphql/actions/workflows/ci.yml/badge.svg)](https://github.com/kioan000/elm-graphql/actions/workflows/ci.yml)
 
 ![elm-graphql logo](https://res.cloudinary.com/dillonkearns/image/upload/f_png,w_150,q_100/v1603750625/elm-graphql-logo.svg)
 
@@ -16,9 +15,22 @@ I built this package because I wanted to have something that:
 2. Creates decoders for you in a seamless and failsafe way, and
 3. Eliminates GraphQL features in favor of Elm language constructs where possible for a simpler UX (for example, GraphQL variables & fragments should just be Elm functions, constants, lets).
 
-See an [example in action on Ellie](https://rebrand.ly/graphqelm). See more end-to-end example code in the
-[`examples/`](https://github.com/dillonkearns/elm-graphql/tree/master/examples)
-folder.
+See end-to-end example code in the [`examples/`](examples/) folder, which you
+can run on your machine (see [Development](#development)).
+
+## About this fork
+
+This is a fork of [dillonkearns/elm-graphql](https://github.com/dillonkearns/elm-graphql),
+which is less and less maintained. It keeps the public API: the Elm package, the
+code the generator writes and the options of the command line stay the same, so
+a project can switch to it without changing its code. A test checks that the
+generator writes the same code, byte for byte, for every example.
+
+The tooling follows [elm-toolkit](https://github.com/kioan000/elm-toolkit):
+Yarn 4, Node 24, TypeScript, and a generator without elm-pages. The fork is not
+published, so the instructions below install the original packages. The code
+that comes from the original keeps the notice of its author, in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Overview
 
@@ -71,20 +83,26 @@ Once you've installed everything, running the `elm-graphql` code generation tool
 is as simple as this:
 
 ```bash
-npx @dillonkearns/elm-graphql https://elm-graphql.onrender.com --base StarWars --output examples/src
+npx @dillonkearns/elm-graphql https://example.com/graphql --base StarWars --output src
 ```
 
 If headers are required, such as a Bearer Token, the `--header` flag can be supplied.
 
 ```bash
-npx @dillonkearns/elm-graphql https://elm-graphql.onrender.com --base StarWars --output examples/src --header 'headerKey: header value'
+npx @dillonkearns/elm-graphql https://example.com/graphql --base StarWars --output src --header 'authorization: Bearer abcdefg1234567'
 ```
+
+The schema can also come from a file instead of a running server:
+`--schema-file schema.graphql` reads a schema in SDL syntax (or an introspection
+result in JSON), and `--introspection-file schema.json` reads the JSON result of
+[the introspection query](docs/introspection-query.gql). `--help` lists every
+option.
 
 ## Learning Resources
 
 - There is a thorough tutorial in [the `SelectionSet` docs](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/Graphql-SelectionSet). `SelectionSet`s are the core concept in this library, so I recommend reading through the whole page (it's not very long!).
 
-- The [`examples/`](https://github.com/dillonkearns/elm-graphql/tree/master/examples) folder is another great place to start.
+- The [`examples/`](examples/) folder is another great place to start.
 
 - If you want to learn more GraphQL basics, this is a great tutorial, and a short read: [graphql.org/learn/](http://graphql.org/learn/)
 
@@ -104,7 +122,7 @@ npx @dillonkearns/elm-graphql https://elm-graphql.onrender.com --base StarWars -
 
 If you're wondering why code is generated a certain way, you're likely to find an answer in the [Frequently Asked Questions (FAQ)](https://github.com/dillonkearns/elm-graphql/blob/master/FAQ.md).
 
-There's a very helpful group of people in the #graphql channel in [the Elm Slack](http://elmlang.herokuapp.com/). Don't hesitate to ask any questions about getting started, best practices, or just general GraphQL in there!
+There's a very helpful group of people in the #graphql channel in [the Elm Slack](https://elm-lang.org/community/slack). Don't hesitate to ask any questions about getting started, best practices, or just general GraphQL in there!
 
 ## Setup
 
@@ -134,18 +152,21 @@ There's a very helpful group of people in the #graphql channel in [the Elm Slack
      "name": "star-wars-elm-graphql-project",
      "version": "1.0.0",
      "scripts": {
-       "api": "elm-graphql https://elm-graphql.onrender.com/api --base StarWars"
+       "api": "elm-graphql https://example.com/graphql --base StarWars"
      }
    ```
 
-4. With the above in your `package.json`, running `npm run api` will generate `dillonkearns/elm-graphql` code for you to call in `./src/StarWars/`. You can now use the generated code as in this [Ellie example](https://rebrand.ly/graphqelm) or in the [`examples`](https://github.com/dillonkearns/elm-graphql/tree/master/examples) folder.
+4. With the above in your `package.json`, running `npm run api` will generate `dillonkearns/elm-graphql` code for you to call in `./src/StarWars/`. You can now use the generated code as in the [`examples`](examples/) folder.
 
 ## Subscriptions Support
 
 You can do real-time APIs using GraphQL Subscriptions and `dillonkearns/elm-graphql`.
 Just wire in the framework-specific JavaScript code for opening the WebSocket connection
-through a port. Here's a [live demo](https://dillonkearns.github.io/elm-graphql/) and its
-[source code](https://github.com/dillonkearns/elm-graphql/tree/master/examples/subscription). The [demo server is running Elixir/Absinthe](https://github.com/dillonkearns/graphqelm-demo).
+through a port. The Star Chat example shows how:
+[`examples/src/StarChat.elm`](examples/src/StarChat.elm) sends the serialized
+subscription through a port and decodes each event that comes back. In the example
+the other side of the ports is a server simulated in the browser; with a real
+server, a WebSocket client for your framework takes its place.
 
 ## Contributors
 
@@ -167,6 +188,49 @@ Thank you [Romario](https://github.com/romariolopezc) for adding [`OptionalArgum
 
 Thank you [Aaron White](https://github.com/aaronwhite) for [your pull request to improve the performance and
 stability of the `elm-format` step](https://github.com/dillonkearns/elm-graphql/pull/87)! 🎉
+
+## Development
+
+You need Node 24 and corepack, which comes with Node. Run `corepack enable` once,
+then `yarn install` in the repository. The Elm tools are npm packages of the
+repository: elm 0.19.3, elm-format, elm-test and elm-review.
+
+| Command                   | What it does                                                                                                                            |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `yarn test`               | Checks the TypeScript, runs the Elm tests of the package and of the generator, `check-generated` (below), then the tests of the command |
+| `yarn test:cli`           | Builds the command and runs its tests, in [`generator/cli-tests`](generator/cli-tests)                                                  |
+| `yarn build`              | Builds the command into `dist/`                                                                                                         |
+| `yarn examples`           | Serves the examples on http://localhost:8090, with hot reloading                                                                        |
+| `yarn examples:build`     | Builds the examples into `examples/dist/`                                                                                               |
+| `yarn elm-review`         | Runs elm-review on the package and on the generator                                                                                     |
+| `yarn format:check`       | Checks that the Elm code is formatted                                                                                                   |
+| `yarn prettier --write .` | Formats the TypeScript, the Markdown and the other files that are not Elm, as [`.prettierrc.json`](.prettierrc.json) says               |
+| `yarn reproduce-error`    | Generates code from `reproducing-issues/schema.graphql`, see [its README](reproducing-issues/README.md)                                 |
+
+The code that the generator writes is part of the public API, so the repository
+keeps it in Git, in `examples/src` and `ete_tests`.
+[`scripts/check-generated.ts`](scripts/check-generated.ts) builds the generator,
+generates all of that code again, compiles it, and fails when it differs from
+Git. When a change to the generator changes that code on purpose, commit the new
+generated code with it.
+
+The tests of the command check its options from the outside: which ones it
+accepts, the files it writes, and that it fails with exit code 1, naming the
+problem, on wrong arguments. They do not compare the wording of `--help` or of
+the errors.
+
+The repository holds:
+
+- `src/`: the Elm package, `dillonkearns/elm-graphql`.
+- `generator/src/`: the code generator, an Elm program. `Main.elm` reads the
+  command line and talks to Node through ports.
+- `generator/node/`: the TypeScript of the command. `cli.ts` starts the
+  compiled generator and does what it asks for: fetching or reading the schema,
+  writing and formatting the files.
+- `scripts/`: the scripts of the repository, in TypeScript, which Node runs
+  directly.
+- `examples/` and `ete_tests/`: code that uses the generated modules. See
+  [`examples/README.md`](examples/README.md).
 
 ## Roadmap
 

@@ -2,8 +2,8 @@ module Generator.ScopeDefinitionsTests exposing (all)
 
 import Expect
 import Graphql.Generator.ScopeDefinitions as ScopeDefinitions
-import Graphql.Parser.Type as Type exposing (..)
-import Test exposing (..)
+import Graphql.Parser.Type exposing (DefinableType(..), typeDefinition)
+import Test exposing (Test, describe, test)
 
 
 all : Test
@@ -21,7 +21,7 @@ all =
                     (ObjectType [] [])
                     Nothing
                 , typeDefinition "MyInterface"
-                    (InterfaceType [] [] [])
+                    (InterfaceType [] [])
                     Nothing
                 ]
                     |> ScopeDefinitions.generate [ "Api" ]

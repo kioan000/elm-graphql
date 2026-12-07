@@ -76,11 +76,11 @@ release =
         |> with Github.Object.Release.url
 
 
-makeRequest : Cmd Msg
-makeRequest =
+makeRequest : String -> Cmd Msg
+makeRequest githubToken =
     query
         |> Graphql.Http.queryRequest "https://api.github.com/graphql"
-        |> Graphql.Http.withHeader "authorization" "Bearer dbd4c239b0bbaa40ab0ea291fa811775da8f5b59"
+        |> Graphql.Http.withHeader "authorization" ("Bearer " ++ githubToken)
         |> Graphql.Http.send (RemoteData.fromResult >> GotResponse)
 
 
@@ -92,10 +92,10 @@ type alias Model =
     RemoteData (Graphql.Http.Error Response) Response
 
 
-init : () -> ( Model, Cmd Msg )
-init _ =
+init : Flags -> ( Model, Cmd Msg )
+init flags =
     ( RemoteData.Loading
-    , makeRequest
+    , makeRequest flags.githubToken
     )
 
 
@@ -106,8 +106,10 @@ update msg model =
             ( response, Cmd.none )
 
 
+{-| The GitHub API needs a token. The page of the examples passes the one you enter.
+-}
 type alias Flags =
-    ()
+    { githubToken : String }
 
 
 main : Helpers.Main.Program Flags Model Msg

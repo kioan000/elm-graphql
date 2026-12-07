@@ -2,13 +2,13 @@ module Generator.FieldTests exposing (all)
 
 import Dict
 import Expect
-import Graphql.Generator.Context as Context exposing (Context, stub)
+import Graphql.Generator.Context exposing (Context, stub)
 import Graphql.Generator.Field as Field
 import Graphql.Parser.CamelCaseName as CamelCaseName
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
-import Graphql.Parser.Scalar as Scalar exposing (Scalar)
-import Graphql.Parser.Type as Type exposing (TypeDefinition, TypeReference)
-import Test exposing (..)
+import Graphql.Parser.ClassCaseName as ClassCaseName
+import Graphql.Parser.Scalar as Scalar
+import Graphql.Parser.Type as Type exposing (TypeDefinition)
+import Test exposing (Test, describe, test)
 
 
 contextWith : Maybe (Dict.Dict String (List TypeDefinition)) -> Context

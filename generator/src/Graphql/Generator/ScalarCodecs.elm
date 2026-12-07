@@ -12,7 +12,7 @@ generate context typeDefs =
 
 
 include : TypeDefinition -> Bool
-include (TypeDefinition name definableType description) =
+include (TypeDefinition name definableType _) =
     isScalar definableType
         && not (isBuiltIn name)
 
@@ -56,7 +56,7 @@ fileContents context typeDefinitions =
         typesToGenerate =
             typeDefinitions
                 |> List.filter include
-                |> List.map (\(TypeDefinition name definableType description) -> name)
+                |> List.map (\(TypeDefinition name _ _) -> name)
 
         moduleName =
             context.apiSubmodule ++ [ "ScalarCodecs" ] |> String.join "."

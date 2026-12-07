@@ -8,9 +8,8 @@ import Graphql.Generator.ModuleName as ModuleName
 import Graphql.Generator.OptionalArgs
 import Graphql.Generator.ReferenceLeaf as ReferenceLeaf
 import Graphql.Generator.RequiredArgs
-import Graphql.Parser.CamelCaseName as CamelCaseName exposing (CamelCaseName)
+import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
-import Graphql.Parser.Scalar as Scalar exposing (Scalar)
 import Graphql.Parser.Type as Type exposing (TypeReference)
 import MyDebug
 import String.Extra
@@ -38,17 +37,17 @@ type alias AnnotatedArg =
 generateForObject : Context -> ClassCaseName -> Type.Field -> String
 generateForObject context thisObjectName field =
     toFieldGenerator context field
-        |> forObject_ context (ModuleName.object context thisObjectName) field
+        |> forObject_ (ModuleName.object context thisObjectName) field
 
 
 generateForInterface : Context -> String -> Type.Field -> String
 generateForInterface context thisObjectName field =
     toFieldGenerator context field
-        |> forObject_ context (ModuleName.interface context (ClassCaseName.build thisObjectName)) field
+        |> forObject_ (ModuleName.interface context (ClassCaseName.build thisObjectName)) field
 
 
-forObject_ : Context -> List String -> Type.Field -> FieldGenerator -> String
-forObject_ context thisObjectName field fieldGenerator =
+forObject_ : List String -> Type.Field -> FieldGenerator -> String
+forObject_ thisObjectName field fieldGenerator =
     fieldGeneratorToString (interpolate "SelectionSet {0} {1}" [ fieldGenerator.decoderAnnotation, thisObjectName |> String.join "." ]) field fieldGenerator
 
 
@@ -128,8 +127,8 @@ fieldArgsString { fieldArgs } =
 
 
 toFieldGenerator : Context -> Type.Field -> FieldGenerator
-toFieldGenerator ({ apiSubmodule } as context) field =
-    init context field.name field.typeRef
+toFieldGenerator context field =
+    init context field.typeRef
         |> addRequiredArgs field context field.args
         |> addOptionalArgs field context field.args
 
@@ -177,13 +176,8 @@ addOptionalArgs field context args fieldGenerator =
             fieldGenerator
 
 
-type ObjectOrInterface
-    = Object
-    | Interface
-
-
-objectThing : Context -> TypeReference -> String -> ObjectOrInterface -> FieldGenerator
-objectThing context typeRef refName objectOrInterface =
+objectThing : Context -> TypeReference -> String -> FieldGenerator
+objectThing context typeRef refName =
     let
         scope =
             case ReferenceLeaf.get typeRef of
@@ -229,7 +223,7 @@ objectThing context typeRef refName objectOrInterface =
 
 
 prependArg : AnnotatedArg -> FieldGenerator -> FieldGenerator
-prependArg ({ annotation, arg } as annotatedArg) fieldGenerator =
+prependArg annotatedArg fieldGenerator =
     { fieldGenerator | annotatedArgs = annotatedArg :: fieldGenerator.annotatedArgs }
 
 
@@ -242,7 +236,7 @@ type LeafRef
 
 
 leafType : TypeReference -> LeafRef
-leafType (Type.TypeReference referrableType isNullable) =
+leafType (Type.TypeReference referrableType _) =
     case referrableType of
         Type.ObjectRef refName ->
             ObjectLeaf refName
@@ -266,17 +260,17 @@ leafType (Type.TypeReference referrableType isNullable) =
             MyDebug.crash "Unexpected type"
 
 
-init : Context -> CamelCaseName -> TypeReference -> FieldGenerator
-init ({ apiSubmodule } as context) fieldName ((Type.TypeReference referrableType isNullable) as typeRef) =
+init : Context -> TypeReference -> FieldGenerator
+init context ((Type.TypeReference _ _) as typeRef) =
     case leafType typeRef of
         ObjectLeaf refName ->
-            objectThing context typeRef refName Object
+            objectThing context typeRef refName
 
         InterfaceLeaf refName ->
-            objectThing context typeRef refName Interface
+            objectThing context typeRef refName
 
         UnionLeaf refName ->
-            objectThing context typeRef refName Interface
+            objectThing context typeRef refName
 
         EnumLeaf ->
             initScalarField context typeRef

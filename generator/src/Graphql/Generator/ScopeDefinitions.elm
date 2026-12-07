@@ -19,7 +19,7 @@ generateCommon typeName includeName apiSubmodule typeDefinitions =
         typesToGenerate =
             typeDefinitions
                 |> List.filter includeName
-                |> List.map (\(TypeDefinition name definableType description) -> name)
+                |> List.map (\(TypeDefinition name _ _) -> name)
      in
      if typesToGenerate == [] then
         interpolate
@@ -57,7 +57,7 @@ generateType name =
 
 
 objectName : TypeDefinition -> Bool
-objectName (TypeDefinition name definableType description) =
+objectName (TypeDefinition _ definableType _) =
     case definableType of
         Type.ObjectType _ _ ->
             True
@@ -67,7 +67,7 @@ objectName (TypeDefinition name definableType description) =
 
 
 unionName : TypeDefinition -> Bool
-unionName (TypeDefinition name definableType description) =
+unionName (TypeDefinition _ definableType _) =
     case definableType of
         Type.UnionType _ ->
             True
@@ -77,9 +77,9 @@ unionName (TypeDefinition name definableType description) =
 
 
 interfaceName : TypeDefinition -> Bool
-interfaceName (TypeDefinition name definableType description) =
+interfaceName (TypeDefinition _ definableType _) =
     case definableType of
-        Type.InterfaceType _ _ _ ->
+        Type.InterfaceType _ _ ->
             True
 
         _ ->

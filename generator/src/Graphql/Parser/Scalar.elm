@@ -28,23 +28,3 @@ parse scalarName =
 
         _ ->
             Custom (ClassCaseName.build scalarName)
-
-
-toString : Scalar -> String
-toString scalar =
-    case scalar of
-        String ->
-            "String"
-
-        Boolean ->
-            "Boolean"
-
-        Int ->
-            "Int"
-
-        Float ->
-            "Float"
-
-        Custom customScalarName ->
-            customScalarName
-                |> ClassCaseName.raw

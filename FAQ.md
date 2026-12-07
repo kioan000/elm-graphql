@@ -13,6 +13,7 @@ Again, ideally you could change your schema (e.g. `[string]!` becomes `[string!]
 Take a look at the [section about this from the official GraphQL docs](https://graphql.org/learn/schema/#lists-and-non-null).
 
 ## How do I read the type of a `SelectionSet`?
+
 There are two placeholder types in the `SelectionSet` type (known as "type variables" in Elm terminology, but you can think of them as generics, too).
 
 ```elm
@@ -55,7 +56,6 @@ currentDateString : SelectionSet String RootQuery
 
 So this allows us to grab `currentDateString` in a top-level query. But to get `firstName`, we need to use it within the context of selecting fields from a GraphQL `User` Object.
 
-
 ## Why do I get an error when I don't provide an Optional Argument? According to the schema it's optional.
 
 This is very common, if you look at your schema you will probably find that the optional argument is marked as nullable (i.e. it doesn't end with a `!`). And in GraphQL, a nullable argument is exactly what an optional argument is, see http://spec.graphql.org/June2018/#sec-Required-Arguments
@@ -72,8 +72,8 @@ An optional argument can be either present, absent, or null, so using a Maybe do
 
 ## Where is the best place to store my queries/mutations, at the page/view level or somewhere higher?
 
-My recommendation is to keep them in their own module. I have an example of this with [ElmReposRequest.elm](https://github.com/dillonkearns/elm-graphql/blob/master/examples/complex/ElmReposRequest.elm).
-That query module is consumed by the [Main.elm](https://github.com/dillonkearns/elm-graphql/blob/master/examples/complex/Main.elm#L23) module.
+My recommendation is to keep them in their own module. I have an example of this with [ElmReposRequest.elm](examples/complex/ElmReposRequest.elm).
+That query module is consumed by the [Main.elm](examples/complex/Main.elm) module.
 
 ## How and why does `dillonkearns/elm-graphql` change some of the names from my GraphQL schema?
 
@@ -83,10 +83,6 @@ For example, it is conventional to name a Union's values with all caps in GraphQ
 Elm also has to avoid reserved words in the language like, so it would convert a field name like `module` or `import` into `module_` and `import_` (See https://github.com/dillonkearns/elm-graphql/pull/41 for more in-depth discussion of this). If you want more details on the normalization behavior you can take a look at [the normalization test suite](https://github.com/dillonkearns/elm-graphql/blob/master/generator/tests/Generator/NormalizeTests.elm).
 
 What if you have two names that `dillonkearns/elm-graphql` normalizes to the same thing, like a field called `user` and `User` (which would both turn into `user`? This is possible, but indicates that you are not following GraphQL conventions. Consider using a different naming convention. If you have a compelling reason for your naming, open an issue so we can discuss the normalization strategy.
-
-## How do I upgrade to Elm 0.19?
-
-Take a look at the [`dillonkearns/elm-graphql` Elm 0.19 upgrade guide](https://github.com/dillonkearns/elm-graphql/blob/master/docs/elm-19-upgrade.md).
 
 ## Wasn't this library called Graphqelm before?
 
@@ -123,7 +119,7 @@ As for the type wrappers, like `type Numeric = Numeric String`, the reason for t
 
 There are two ways to turn your Custom Scalars into the data types you want.
 
-1. Use the Custom Scalar Decoders feature of `dillonkearns/elm-graphql`. Look at [this example and mini-tutorial](https://github.com/dillonkearns/elm-graphql/blob/master/examples/src/Example07CustomCodecs.elm) to see how and what the resulting code looks like. There is also an [11-minute demo and tutorial video on setting up and using Custom Scalar Codecs](https://incrementalelm.com/scalar-codecs-tutorial/).
+1. Use the Custom Scalar Decoders feature of `dillonkearns/elm-graphql`. Look at [this example and mini-tutorial](examples/src/Example07CustomCodecs.elm) to see how and what the resulting code looks like. There is also an [11-minute demo and tutorial video on setting up and using Custom Scalar Codecs](https://incrementalelm.com/scalar-codecs-tutorial/).
 
 2. Or you can unwrap the default scalar wrapper type using [`SelectionSet.map`](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/Graphql-SelectionSet#map). The result looks something like this:
 
@@ -133,7 +129,8 @@ There are two ways to turn your Custom Scalars into the data types you want.
 ```
 
 ## Why is there a custom `Graphql.Http.HttpError` type? How do I turn it into `Http.Error`?
-`elm/http@2.0.0` introduced a change to the `Http.Error` type where `BadStatus` went from containing the status code and the message to *only* containing the status code. Some users need that bit of data (the message for a bad status response). In order to prevent losing information, we needed to define a custom `HttpError` type for `elm-graphql`. See the full discussion [on this issue](https://github.com/dillonkearns/elm-graphql/issues/89).
+
+`elm/http@2.0.0` introduced a change to the `Http.Error` type where `BadStatus` went from containing the status code and the message to _only_ containing the status code. Some users need that bit of data (the message for a bad status response). In order to prevent losing information, we needed to define a custom `HttpError` type for `elm-graphql`. See the full discussion [on this issue](https://github.com/dillonkearns/elm-graphql/issues/89).
 
 You can use [`withSimpleHttpError`](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/Graphql-Http#withSimpleHttpError) to turn the data type from a `Graphql.Http.HttpError` into a standard `Http.Error`. See [the example in the docs for `withSimpleHttpError`](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/Graphql-Http#withSimpleHttpError) for details on how to use that function.
 

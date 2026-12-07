@@ -1,11 +1,11 @@
 module TypeTests exposing (all)
 
 import Expect
-import Graphql.Parser.Scalar as Scalar exposing (Scalar)
+import Graphql.Parser.Scalar as Scalar
 import Graphql.Parser.Type as Type exposing (RawTypeRef(..))
-import Graphql.Parser.TypeKind as TypeKind exposing (TypeKind(..))
-import Json.Decode as Decode exposing (Decoder)
-import Test exposing (..)
+import Graphql.Parser.TypeKind exposing (TypeKind(..))
+import Json.Decode as Decode
+import Test exposing (Test, describe, test)
 
 
 all : Test

@@ -277,7 +277,7 @@ take a look at the
 -}
 
 import Dict exposing (Dict)
-import Graphql.RawField as RawField exposing (RawField)
+import Graphql.RawField exposing (RawField)
 import Json.Decode as Decode exposing (Decoder)
 
 

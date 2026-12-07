@@ -1,11 +1,10 @@
 # Distribution
-dist/bundle.js
+dist/
 build/
 documentation.json
 docs.json
 */elm.js
 *elm-graphql-metadata.json
-generator/.elm-pages/
 
 # elm-package generated files
 elm-stuff
@@ -19,3 +18,19 @@ node_modules
 # Desktop Services Store on macOS
 .DS_Store
 .cache
+
+# Written by scripts/build.ts
+generator/node/versions.ts
+
+# Yarn
+.yarn/*
+!.yarn/releases
+
+# Output of yarn reproduce-error
+reproducing-issues/gen/
+
+# Output of yarn examples:build
+examples/dist/
+
+# Editors
+.idea/
