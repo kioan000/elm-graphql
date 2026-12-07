@@ -7,7 +7,7 @@
 // went wrong. They do not compare the wording of --help or of the errors, which
 // is free to change. scripts/check-generated.ts checks the generated code itself.
 //
-// Run them after a build: `yarn test:cli`.
+// Run them with `yarn test:cli` in workspaces/cli, which builds the command first.
 
 import assert from 'node:assert/strict'
 import { execFile } from 'node:child_process'
@@ -17,11 +17,11 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { after, before, describe, test } from 'node:test'
-import { root, toolsEnv } from '../../scripts/tools.ts'
+import { root, toolsEnv } from '../../../scripts/tools.ts'
 
-const cli = resolve(root, 'dist/cli.js')
-const starWarsIntrospection = resolve(root, 'schemas/starwars-schema.json')
-const sdlSchema = resolve(root, 'reproducing-issues/schema.graphql')
+const cli = resolve(root, 'workspaces/cli/dist/cli.js')
+const starWarsIntrospection = resolve(root, 'workspaces/examples/starwars-schema.json')
+const sdlSchema = resolve(root, 'workspaces/cli/reproducing-issues/schema.graphql')
 
 type Run = { code: number; stdout: string; stderr: string }
 
@@ -104,8 +104,12 @@ describe('information', { concurrency: true }, () => {
   })
 
   test('--version prints the npm and the Elm package versions', async () => {
-    const npmVersion = (JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8')) as { version: string }).version
-    const elmVersion = (JSON.parse(readFileSync(resolve(root, 'elm.json'), 'utf8')) as { version: string }).version
+    const npmVersion = (
+      JSON.parse(readFileSync(resolve(root, 'workspaces/cli/package.json'), 'utf8')) as { version: string }
+    ).version
+    const elmVersion = (
+      JSON.parse(readFileSync(resolve(root, 'workspaces/elm-library/elm.json'), 'utf8')) as { version: string }
+    ).version
     const result = await run(['--version'], folder())
     assertSuccess(result)
     assert.ok(result.stdout.includes(npmVersion), show(result))
@@ -238,8 +242,8 @@ describe('options', { concurrency: true }, () => {
     writeFileSync(
       join(cwd, 'elm.json'),
       JSON.stringify({
-        ...(JSON.parse(readFileSync(resolve(root, 'ete_tests/elm.json'), 'utf8')) as object),
-        'source-directories': ['src', resolve(root, 'src')],
+        ...(JSON.parse(readFileSync(resolve(root, 'workspaces/end-to-end/elm.json'), 'utf8')) as object),
+        'source-directories': ['src', resolve(root, 'workspaces/elm-library/src')],
       })
     )
     assertSuccess(await run(['--introspection-file', starWarsIntrospection], cwd))

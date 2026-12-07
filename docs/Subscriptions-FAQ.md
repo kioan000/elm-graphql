@@ -1,6 +1,6 @@
 ## Is there an example?
 
-Yes, see the Star Chat example: [`examples/src/StarChat.elm`](../examples/src/StarChat.elm) for the Elm side, and [`examples/index.ts`](../examples/index.ts) for the JavaScript that connects its ports. In the example the ports talk to a server simulated in the browser ([`examples/star-wars-server.ts`](../examples/star-wars-server.ts)). With a real server, replace that part with the WebSocket client of your server-side framework, for example Absinthe for Elixir.
+Yes, see the Star Chat example: [`workspaces/examples/src/StarChat.elm`](../workspaces/examples/src/StarChat.elm) for the Elm side, and [`workspaces/examples/index.ts`](../workspaces/examples/index.ts) for the JavaScript that connects its ports. In the example the ports talk to a server simulated in the browser ([`workspaces/examples/star-wars-server.ts`](../workspaces/examples/star-wars-server.ts)). With a real server, replace that part with the WebSocket client of your server-side framework, for example Absinthe for Elixir.
 
 ## How do I connect to my GraphQL Server using a Subscription?
 

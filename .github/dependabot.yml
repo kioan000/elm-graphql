@@ -34,18 +34,18 @@ updates:
         applies-to: security-updates
         patterns: ['*']
 
-  # The package, the generator, the elm-review configurations, the examples and
-  # the end-to-end tests. CI checks that an update in the generator does not
+  # The Elm library, the generator, the elm-review configurations, the examples
+  # and the end-to-end tests. CI checks that an update in the generator does not
   # change the generated code.
   - package-ecosystem: elm
     directories:
-      - /
-      - /generator
-      - /review
-      - /generator/review
-      - /examples
-      - /examples/complex
-      - /ete_tests
+      - /workspaces/elm-library
+      - /workspaces/elm-library/review
+      - /workspaces/cli
+      - /workspaces/cli/review
+      - /workspaces/examples
+      - /workspaces/examples/complex
+      - /workspaces/end-to-end
     schedule:
       interval: weekly
     groups:

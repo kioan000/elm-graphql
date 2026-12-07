@@ -20,7 +20,7 @@ The public Star Wars demo server is gone, so the Star Wars examples talk to a
 server that runs in the browser and need no network:
 
 - [`star-wars-server.ts`](star-wars-server.ts) runs GraphQL with graphql-js, the
-  Star Wars schema of [`../schemas/starwars-schema.json`](../schemas/starwars-schema.json)
+  Star Wars schema of [`starwars-schema.json`](starwars-schema.json)
   and a few characters. It runs the real documents that elm-graphql serializes,
   so the responses have the shape that the generated decoders expect.
 - [`star-wars-worker.ts`](star-wars-worker.ts) is a service worker that answers

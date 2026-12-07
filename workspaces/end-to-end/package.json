@@ -1,0 +1,7 @@
+{
+  "name": "end-to-end",
+  "private": true,
+  "devDependencies": {
+    "elm": "0.19.3-0"
+  }
+}

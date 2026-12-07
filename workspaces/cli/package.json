@@ -1,0 +1,39 @@
+{
+  "name": "@dillonkearns/elm-graphql",
+  "version": "4.3.2",
+  "private": true,
+  "type": "module",
+  "description": "The elm-graphql command: generates Elm code for the elm-graphql library from a GraphQL schema",
+  "keywords": [
+    "elm",
+    "graphql"
+  ],
+  "repository": "https://github.com/kioan000/elm-graphql",
+  "author": "kioan000",
+  "license": "BSD-3-Clause",
+  "bin": "dist/cli.js",
+  "scripts": {
+    "build": "node build.ts",
+    "typecheck": "node build.ts --versions-only && tsc -p tsconfig.json",
+    "test": "elm-test && node build.ts && node --test \"cli-tests/*.test.ts\"",
+    "test:cli": "node build.ts && node --test \"cli-tests/*.test.ts\"",
+    "elm-review": "elm-review",
+    "format:check": "elm-format --validate src tests review"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "graphql": "^17.1.0"
+  },
+  "devDependencies": {
+    "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
+    "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz",
+    "@tsconfig/node24": "^24.0.6",
+    "@types/node": "^24.19.4",
+    "elm": "0.19.3-0",
+    "elm-format": "^0.8.8",
+    "elm-review": "^2.13.5",
+    "elm-test": "0.19.3-0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3"
+  }
+}

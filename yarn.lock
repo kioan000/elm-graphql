@@ -40,15 +40,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@dillonkearns/elm-graphql@workspace:.":
+"@dillonkearns/elm-graphql@workspace:workspaces/cli":
   version: 0.0.0-use.local
-  resolution: "@dillonkearns/elm-graphql@workspace:."
+  resolution: "@dillonkearns/elm-graphql@workspace:workspaces/cli"
   dependencies:
     "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz"
     "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz"
-    "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz"
     "@tsconfig/node24": "npm:^24.0.6"
-    "@types/elm": "npm:^0.19.6"
     "@types/node": "npm:^24.19.4"
     commander: "npm:^15.1.0"
     elm: "npm:0.19.3-0"
@@ -56,13 +54,8 @@ __metadata:
     elm-review: "npm:^2.13.5"
     elm-test: "npm:0.19.3-0"
     graphql: "npm:^17.1.0"
-    html-webpack-plugin: "npm:^5.6.8"
     prettier: "npm:^3.10.2"
-    ts-loader: "npm:^9.6.2"
     typescript: "npm:^6.0.3"
-    webpack: "npm:^5.113.0"
-    webpack-cli: "npm:^7.3.1"
-    webpack-dev-server: "npm:^6.1.0"
   bin:
     elm-graphql: dist/cli.js
   languageName: unknown
@@ -1795,6 +1788,32 @@ __metadata:
   languageName: node
   linkType: hard
 
+"elm-graphql-workspace@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "elm-graphql-workspace@workspace:."
+  dependencies:
+    "@tsconfig/node24": "npm:^24.0.6"
+    "@types/node": "npm:^24.19.4"
+    elm: "npm:0.19.3-0"
+    elm-format: "npm:^0.8.8"
+    elm-review: "npm:^2.13.5"
+    elm-test: "npm:0.19.3-0"
+    prettier: "npm:^3.10.2"
+    typescript: "npm:^6.0.3"
+  languageName: unknown
+  linkType: soft
+
+"elm-library@workspace:workspaces/elm-library":
+  version: 0.0.0-use.local
+  resolution: "elm-library@workspace:workspaces/elm-library"
+  dependencies:
+    elm: "npm:0.19.3-0"
+    elm-format: "npm:^0.8.8"
+    elm-review: "npm:^2.13.5"
+    elm-test: "npm:0.19.3-0"
+  languageName: unknown
+  linkType: soft
+
 "elm-review@npm:^2.13.5":
   version: 2.13.5
   resolution: "elm-review@npm:2.13.5"
@@ -1894,6 +1913,14 @@ __metadata:
   languageName: node
   linkType: hard
 
+"end-to-end@workspace:workspaces/end-to-end":
+  version: 0.0.0-use.local
+  resolution: "end-to-end@workspace:workspaces/end-to-end"
+  dependencies:
+    elm: "npm:0.19.3-0"
+  languageName: unknown
+  linkType: soft
+
 "enhanced-resolve@npm:^5.27.0":
   version: 5.27.2
   resolution: "enhanced-resolve@npm:5.27.2"
@@ -1977,6 +2004,24 @@ __metadata:
   checksum: 10c0/d6b6f2adbccbcda74ddbab52ed07db727ef52e31a61ed26db9feb7dc62af7fc8e060defa65e5f8af9449b86b52cc1a1f6a79f2eafcf4e62add2b7a1fa4a432f6
   languageName: node
   linkType: hard
+
+"examples@workspace:workspaces/examples":
+  version: 0.0.0-use.local
+  resolution: "examples@workspace:workspaces/examples"
+  dependencies:
+    "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz"
+    "@types/elm": "npm:^0.19.6"
+    "@types/node": "npm:^24.19.4"
+    elm: "npm:0.19.3-0"
+    graphql: "npm:^17.1.0"
+    html-webpack-plugin: "npm:^5.6.8"
+    ts-loader: "npm:^9.6.2"
+    typescript: "npm:^6.0.3"
+    webpack: "npm:^5.113.0"
+    webpack-cli: "npm:^7.3.1"
+    webpack-dev-server: "npm:^6.1.0"
+  languageName: unknown
+  linkType: soft
 
 "exponential-backoff@npm:^3.1.1":
   version: 3.1.3

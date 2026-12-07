@@ -13,15 +13,15 @@ import { readdirSync, rmSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { elmBinary, root, run } from './tools.ts'
 
-const generator = resolve(root, 'dist/cli.js')
+const generator = resolve(root, 'workspaces/cli/dist/cli.js')
 
 /** The folders that the generator writes, compared with Git at the end. */
 const generatedFolders = [
-  'examples/src/Github',
-  'examples/src/Swapi',
-  'ete_tests/src/Normalize',
-  'ete_tests/src/EdgeCases',
-  'ete_tests/no-format-example',
+  'workspaces/examples/src/Github',
+  'workspaces/examples/src/Swapi',
+  'workspaces/end-to-end/src/Normalize',
+  'workspaces/end-to-end/src/EdgeCases',
+  'workspaces/end-to-end/no-format-example',
 ]
 
 function elmGraphql(cwd: string, args: string[]): void {
@@ -39,14 +39,14 @@ function compileAll(cwd: string, folders: string[]): void {
 }
 
 console.log('Building the generator...')
-run(process.execPath, ['scripts/build.ts'])
+run(process.execPath, ['workspaces/cli/build.ts'])
 elmGraphql('.', ['--version'])
 
 console.log('Generating the examples...')
-elmGraphql('examples', ['--introspection-file', 'github-schema.json', '--base', 'Github', '--output', 'src'])
-elmGraphql('examples', [
+elmGraphql('workspaces/examples', ['--introspection-file', 'github-schema.json', '--base', 'Github', '--output', 'src'])
+elmGraphql('workspaces/examples', [
   '--schema-file',
-  '../schemas/starwars-schema.json',
+  'starwars-schema.json',
   '--base',
   'Swapi',
   '--scalar-codecs',
@@ -54,18 +54,18 @@ elmGraphql('examples', [
   '--output',
   'src',
 ])
-compileAll('examples', ['src'])
+compileAll('workspaces/examples', ['src'])
 
 console.log('Generating the end-to-end tests...')
-elmGraphql('ete_tests', [
+elmGraphql('workspaces/end-to-end', [
   '--schema-file',
-  '../schemas/end-to-end-schema.json',
+  'end-to-end-schema.json',
   '--base',
   'Normalize',
   '--output',
   'src',
 ])
-elmGraphql('ete_tests', [
+elmGraphql('workspaces/end-to-end', [
   '--introspection-file',
   '../examples/github-schema.json',
   '--base',
@@ -74,21 +74,21 @@ elmGraphql('ete_tests', [
   'no-format-example',
   '--skip-elm-format',
 ])
-elmGraphql('ete_tests', ['--schema-file', 'edge-cases.gql', '--base', 'EdgeCases', '--output', 'src'])
-compileAll('ete_tests', ['no-format-example', 'src'])
+elmGraphql('workspaces/end-to-end', ['--schema-file', 'edge-cases.gql', '--base', 'EdgeCases', '--output', 'src'])
+compileAll('workspaces/end-to-end', ['no-format-example', 'src'])
 
 console.log('Compiling the programs that use the generated code...')
-run(elmBinary, ['make', 'src/NormalizeDemo.elm', '--output', '/dev/null'], 'ete_tests')
+run(elmBinary, ['make', 'src/NormalizeDemo.elm', '--output', '/dev/null'], 'workspaces/end-to-end')
 run(
   elmBinary,
   ['make', 'src/Github.elm', 'src/Starwars.elm', 'src/SimpleMutation.elm', '--output', '/dev/null'],
-  'examples'
+  'workspaces/examples'
 )
-run(elmBinary, ['make', 'Main.elm', '--output', '/dev/null'], 'examples/complex')
+run(elmBinary, ['make', 'Main.elm', '--output', '/dev/null'], 'workspaces/examples/complex')
 
 console.log('Checking the documentation of the Elm package...')
-run(elmBinary, ['make', '--docs=documentation.json'])
-rmSync(resolve(root, 'documentation.json'))
+run(elmBinary, ['make', '--docs=documentation.json'], 'workspaces/elm-library')
+rmSync(resolve(root, 'workspaces/elm-library/documentation.json'))
 
 console.log('Comparing the generated code with the code in Git...')
 const changes = execFileSync('git', ['status', '--porcelain', '--', ...generatedFolders], {

@@ -26,7 +26,7 @@ import {
   subscribe,
   validate,
 } from 'graphql'
-import introspection from '../schemas/starwars-schema.json'
+import introspection from './starwars-schema.json'
 
 // The file comes from an older introspection query: its root types have no
 // `kind`. buildClientSchema reads only their names, so the cast is safe.
