@@ -32,7 +32,7 @@ makeRequest : Cmd Msg
 makeRequest =
     Id "1001"
         |> query
-        |> Graphql.Http.queryRequest "https://elm-graphql.onrender.com"
+        |> Graphql.Http.queryRequest "/graphql"
         |> Graphql.Http.send (RemoteData.fromResult >> GotResponse)
 
 

@@ -29,3 +29,6 @@ generator/src/versions.ts
 
 # Output of yarn reproduce-error
 reproducing-issues/gen/
+
+# Output of yarn examples:build
+examples/dist/

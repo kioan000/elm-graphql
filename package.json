@@ -8,13 +8,15 @@
   "scripts": {
     "build": "node scripts/build.ts",
     "tools": "elm-tooling install",
-    "typecheck": "node scripts/build.ts --versions-only && tsc -p tsconfig.json",
+    "typecheck": "node scripts/build.ts --versions-only && tsc -p tsconfig.json && tsc -p examples/tsconfig.json",
     "test": "yarn tools && yarn typecheck && yarn test:elm && node scripts/check-generated.ts",
     "test:elm": "node scripts/with-tools.ts elm-test-rs && cd generator && node ../scripts/with-tools.ts elm-test-rs",
     "test:watch": "node scripts/with-tools.ts elm-test-rs --watch",
     "format:check": "node scripts/with-tools.ts elm-format --validate src generator",
     "elm-review": "node scripts/with-tools.ts elm-review && cd generator && node ../scripts/with-tools.ts elm-review",
-    "gen:starwars": "yarn build && cd examples && node ../scripts/with-tools.ts node ../dist/bundle.js --scalar-codecs CustomScalarCodecs https://elm-graphql.onrender.com --base Swapi --output src",
+    "examples": "webpack serve --config examples/webpack.config.ts --mode development",
+    "examples:build": "webpack --config examples/webpack.config.ts --mode production",
+    "gen:starwars": "yarn build && cd examples && node ../scripts/with-tools.ts node ../dist/bundle.js --schema-file ../schemas/starwars-schema.json --base Swapi --scalar-codecs CustomScalarCodecs --output src",
     "gen:normalize_test": "yarn build && cd ete_tests && node ../scripts/with-tools.ts node ../dist/bundle.js http://localhost:4000 --base Normalize",
     "gen:github": "yarn build && cd examples && node ../scripts/with-tools.ts node ../dist/bundle.js --introspection-file github-schema.json --base Github --output src",
     "reproduce-error": "yarn build && cd reproducing-issues && node ../scripts/with-tools.ts node ../dist/bundle.js --schema-file schema.graphql --output gen"
@@ -27,6 +29,7 @@
   "author": "Dillon Kearns",
   "license": "BSD-3-Clause",
   "devDependencies": {
+    "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz",
     "@tsconfig/node24": "^24.0.6",
     "@types/cross-spawn": "^6.0.6",
     "@types/node": "^24",
@@ -35,7 +38,12 @@
     "elm-review": "^2.13.2",
     "elm-tooling": "^1.15.1",
     "graphql": "^16.10.0",
-    "typescript": "^6.0.3"
+    "html-webpack-plugin": "^5",
+    "ts-loader": "^9",
+    "typescript": "^6.0.3",
+    "webpack": "^5",
+    "webpack-cli": "^7",
+    "webpack-dev-server": "^6"
   },
   "dependencies": {
     "cross-spawn": "^7.0.6",
@@ -46,5 +54,9 @@
   "packageManager": "yarn@4.19.0",
   "engines": {
     "node": ">= 24.15.0 < 25"
+  },
+  "resolutions": {
+    "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
+    "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz"
   }
 }

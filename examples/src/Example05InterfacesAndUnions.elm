@@ -100,7 +100,7 @@ nonExhaustiveFragment =
 makeRequest : Cmd Msg
 makeRequest =
     query
-        |> Graphql.Http.queryRequest "https://elm-graphql.onrender.com"
+        |> Graphql.Http.queryRequest "/graphql"
         |> Graphql.Http.send (RemoteData.fromResult >> GotResponse)
 
 
