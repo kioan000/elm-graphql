@@ -11,6 +11,7 @@ when inside the directory containing this file.
 
 -}
 
+import CognitiveComplexity
 import NoDebug.Log
 import NoDebug.TodoOrToString
 import NoExposingEverything
@@ -31,7 +32,8 @@ import Review.Rule exposing (Rule)
 
 config : List Rule
 config =
-    [ NoUnused.Modules.rule
+    [ CognitiveComplexity.rule 12
+    , NoUnused.Modules.rule
     , NoUnused.Exports.rule
     , NoUnused.Dependencies.rule
     , NoUnused.CustomTypeConstructorArgs.rule
