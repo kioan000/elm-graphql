@@ -10,5 +10,3 @@ elm-stuff
 schemas
 examples/github-schema.json
 **/elm-graphql-metadata.json
-# Compiled Elm output.
-ete_tests/index.html
