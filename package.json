@@ -51,7 +51,8 @@
   "bin": "dist/cli.js",
   "packageManager": "yarn@4.19.0",
   "engines": {
-    "node": ">= 24.15.0 < 25"
+    "node": ">= 24.15.0 < 25",
+    "npm": ">= 11.4.1 <12"
   },
   "resolutions": {
     "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
