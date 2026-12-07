@@ -11,7 +11,7 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { root, run } from "./tools.ts";
+import { elmBinary, root, run } from "./tools.ts";
 
 const generator = resolve(root, "dist/cli.js");
 
@@ -25,7 +25,7 @@ const generatedFolders = [
 ];
 
 function elmGraphql(cwd: string, args: string[]): void {
-  run("node", [generator, ...args], cwd);
+  run(process.execPath, [generator, ...args], cwd);
 }
 
 /** Compiles every Elm file in the given folders of `cwd`. */
@@ -35,11 +35,11 @@ function compileAll(cwd: string, folders: string[]): void {
       .filter((file) => file.endsWith(".elm"))
       .map((file) => join(folder, file)),
   );
-  run("elm", ["make", "--output", "/dev/null", ...files], cwd);
+  run(elmBinary, ["make", "--output", "/dev/null", ...files], cwd);
 }
 
 console.log("Building the generator...");
-run("node", ["scripts/build.ts"]);
+run(process.execPath, ["scripts/build.ts"]);
 elmGraphql(".", ["--version"]);
 
 console.log("Generating the examples...");
@@ -64,12 +64,12 @@ elmGraphql("ete_tests", ["--schema-file", "edge-cases.gql", "--base", "EdgeCases
 compileAll("ete_tests", ["no-format-example", "src"]);
 
 console.log("Compiling the programs that use the generated code...");
-run("elm", ["make", "src/NormalizeDemo.elm", "--output", "/dev/null"], "ete_tests");
-run("elm", ["make", "src/Github.elm", "src/Starwars.elm", "src/SimpleMutation.elm", "--output", "/dev/null"], "examples");
-run("elm", ["make", "Main.elm", "--output", "/dev/null"], "examples/complex");
+run(elmBinary, ["make", "src/NormalizeDemo.elm", "--output", "/dev/null"], "ete_tests");
+run(elmBinary, ["make", "src/Github.elm", "src/Starwars.elm", "src/SimpleMutation.elm", "--output", "/dev/null"], "examples");
+run(elmBinary, ["make", "Main.elm", "--output", "/dev/null"], "examples/complex");
 
 console.log("Checking the documentation of the Elm package...");
-run("elm", ["make", "--docs=documentation.json"]);
+run(elmBinary, ["make", "--docs=documentation.json"]);
 rmSync(resolve(root, "documentation.json"));
 
 console.log("Comparing the generated code with the code in Git...");

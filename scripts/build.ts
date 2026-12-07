@@ -15,7 +15,7 @@ import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:
 import { resolve } from "node:path";
 import { CliError } from "@elm-toolkit/cli-lib";
 import { CompileError, compileToString } from "@elm-toolkit/node-elm-compiler/result-api";
-import { root, run } from "./tools.ts";
+import { elmBinary, root, run, tscScript } from "./tools.ts";
 
 function readVersion(file: string): string {
   const content: unknown = JSON.parse(readFileSync(resolve(root, file), "utf8"));
@@ -43,7 +43,7 @@ if (!process.argv.includes("--versions-only")) {
   const compiled = await compileToString("src/Main.elm", {
     cwd: resolve(root, "generator"),
     optimize: true,
-    pathToElm: resolve(root, "node_modules/.bin/elm"),
+    pathToElm: elmBinary,
   });
   if (compiled.type_ === "Err") {
     CliError.print(CompileError.title(compiled.error), CompileError.toCliError(compiled.error));
@@ -52,7 +52,7 @@ if (!process.argv.includes("--versions-only")) {
   writeFileSync(resolve(dist, "elm.cjs"), compiled.value.javascript);
   console.log("Compiled the Elm generator into dist/elm.cjs.");
 
-  run("tsc", ["-p", "tsconfig.build.json"]);
+  run(process.execPath, [tscScript, "-p", "tsconfig.build.json"]);
   chmodSync(resolve(dist, "cli.js"), 0o755);
   console.log("Built dist/cli.js.");
 }

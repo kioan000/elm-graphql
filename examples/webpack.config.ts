@@ -12,6 +12,7 @@ import type { ElmLoaderOptions } from "@elm-toolkit/webpack-elm-loader";
 import HtmlWebpackPlugin from "html-webpack-plugin";
 import type { Configuration } from "webpack";
 import type { Configuration as DevServerConfiguration } from "webpack-dev-server";
+import { elmBinary } from "../scripts/tools.ts";
 
 const here = import.meta.dirname;
 const complex = resolve(here, "complex");
@@ -21,7 +22,7 @@ function elmRule(cwd: string, include: string | undefined, exclude: string[]) {
   const options: ElmLoaderOptions = {
     cwd,
     // The compiler of package.json, the one the examples are written for.
-    pathToElm: resolve(here, "../node_modules/.bin/elm"),
+    pathToElm: elmBinary,
     // The examples show the responses with Debug.toString, which --optimize forbids.
     optimize: false,
   };
