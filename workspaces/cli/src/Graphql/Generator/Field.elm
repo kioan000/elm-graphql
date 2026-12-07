@@ -20,7 +20,6 @@ import Gen.Graphql.Internal.Builder.Object as Object
 import Gen.Graphql.OptionalArgument as OptionalArgument
 import Gen.Graphql.SelectionSet as SelectionSet
 import Graphql.Generator.Context exposing (Context)
-import Graphql.Generator.Decoder as Decoder
 import Graphql.Generator.DocComment as DocComment
 import Graphql.Generator.Input as Input
 import Graphql.Generator.ModuleName as GeneratedModule
@@ -28,7 +27,9 @@ import Graphql.Generator.Output as Output
 import Graphql.Generator.TypeAnnotation as TypeAnnotation
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
+import Graphql.Parser.Scalar as Scalar
 import Graphql.Parser.Type as Type exposing (TypeReference(..))
+import ModuleName
 import MyDebug
 import String.Extra
 
@@ -284,12 +285,58 @@ fieldSelection context field object argumentList =
 
 
 {-| The name of the type of a scalar or enum field, which the library uses to
-tell apart fields of the same name and different types. It is the type as the
-generator wrote it before, without the base module.
+tell apart fields of the same name and different types, such as
+`(Maybe (List Enum.Episode.Episode))`: the type of the field, without the base
+module. The library hashes it into the alias of the field in the query, so it
+stays as the generator always wrote it.
 -}
 typeName : Context -> TypeReference -> String
-typeName context typeRef =
-    Decoder.generateType { context | apiSubmodule = [] } typeRef
+typeName context (TypeReference referrableType nullable) =
+    let
+        name : String
+        name =
+            case referrableType of
+                Type.Scalar scalar ->
+                    scalarTypeName context scalar
+
+                Type.List typeRef ->
+                    "(List " ++ typeName context typeRef ++ ")"
+
+                Type.EnumRef enumName ->
+                    GeneratedModule.enumTypeName { apiSubmodule = [] } enumName |> String.join "."
+
+                _ ->
+                    "decodesTo"
+    in
+    case nullable of
+        Type.Nullable ->
+            "(Maybe " ++ name ++ ")"
+
+        Type.NonNullable ->
+            name
+
+
+scalarTypeName : Context -> Scalar.Scalar -> String
+scalarTypeName context scalar =
+    case scalar of
+        Scalar.String ->
+            "String"
+
+        Scalar.Boolean ->
+            "Bool"
+
+        Scalar.Int ->
+            "Int"
+
+        Scalar.Float ->
+            "Float"
+
+        Scalar.Custom customScalarName ->
+            context.scalarCodecsModule
+                |> Maybe.map ModuleName.toList
+                |> Maybe.withDefault [ "ScalarCodecs" ]
+                |> (\moduleName -> moduleName ++ [ ClassCaseName.normalized customScalarName ])
+                |> String.join "."
 
 
 {-| The scope type of the object, interface or union at the bottom of a type,

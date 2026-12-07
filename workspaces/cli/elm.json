@@ -2,8 +2,7 @@
     "type": "application",
     "source-directories": [
         "src",
-        "codegen",
-        "../elm-api/src"
+        "codegen"
     ],
     "elm-version": "0.19.3",
     "dependencies": {
@@ -14,13 +13,12 @@
             "elm-community/list-extra": "8.7.0",
             "elm-community/result-extra": "2.4.0",
             "elm-community/string-extra": "4.0.1",
-            "lukewestby/elm-string-interpolate": "1.0.4",
-            "mdgriffith/elm-codegen": "6.0.3",
-            "stil4m/elm-syntax": "7.3.9"
+            "mdgriffith/elm-codegen": "6.0.3"
         },
         "indirect": {
             "elm/parser": "1.1.0",
             "rtfeldman/elm-hex": "1.0.0",
+            "stil4m/elm-syntax": "7.3.9",
             "stil4m/structured-writer": "1.0.3",
             "the-sett/elm-pretty-printer": "3.3.1"
         }

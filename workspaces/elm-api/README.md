@@ -6,7 +6,8 @@ Two tools for Elm code, both built on
 - **the API of a set of modules**, as lines of text, which the API snapshots
   of the generated code use;
 - **a structural comparison**, which tells whether two versions of Elm code are
-  the same program. The tests of the move of the generator to elm-codegen use it.
+  the same program. The tests of the move of the generator to elm-codegen used
+  it; that move is over, and nothing else uses it yet.
 
 ## The API
 
@@ -95,10 +96,6 @@ with and without elm-format is the same program apart from that:
 
 The documentation of the module alone can be left out too: elm-codegen always
 writes one, with the `@docs` of what the module exposes.
-
-The tests of the generator compile these modules too
-([`../cli/elm.json`](../cli/elm.json) lists `../elm-api/src` among its
-source directories), and `tests/Migration.elm` there uses the comparison.
 
 ## The parts
 

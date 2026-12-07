@@ -10,7 +10,7 @@ import Test exposing (Test, describe, test)
 
 all : Test
 all =
-    describe "doc comment generator"
+    describe "the documentation of a field"
         [ test "field with no args" <|
             \() ->
                 { name = CamelCaseName.build "human"
@@ -18,10 +18,8 @@ all =
                 , typeRef = Type.TypeReference (Type.InterfaceRef "Human") Type.NonNullable
                 , args = []
                 }
-                    |> DocComment.generate
-                    |> Expect.equal """{-| A human in the star wars universe.
--}
-"""
+                    |> DocComment.fieldDocumentation
+                    |> Expect.equal (Just """ A human in the star wars universe.""")
         , test "field with arg" <|
             \() ->
                 { name = CamelCaseName.build "human"
@@ -34,13 +32,11 @@ all =
                       }
                     ]
                 }
-                    |> DocComment.generate
-                    |> Expect.equal """{-| A human in the star wars universe.
+                    |> DocComment.fieldDocumentation
+                    |> Expect.equal (Just """ A human in the star wars universe.
 
-  - id - The human's id.
-
--}
-"""
+- id - The human's id.
+""")
         , test "the braces of comment delimiters in descriptions become HTML entities" <|
             \() ->
                 { name = CamelCaseName.build "human"
@@ -53,13 +49,11 @@ all =
                       }
                     ]
                 }
-                    |> DocComment.generate
-                    |> Expect.equal """{-| Code like &#123;- this -&#125;.
+                    |> DocComment.fieldDocumentation
+                    |> Expect.equal (Just """ Code like &#123;- this -&#125;.
 
-  - id - Ends a comment: -&#125;
-
--}
-"""
+- id - Ends a comment: -&#125;
+""")
         , test "field with arg with no description" <|
             \() ->
                 { name = CamelCaseName.build "human"
@@ -72,10 +66,8 @@ all =
                       }
                     ]
                 }
-                    |> DocComment.generate
-                    |> Expect.equal """{-| A human in the star wars universe.
--}
-"""
+                    |> DocComment.fieldDocumentation
+                    |> Expect.equal (Just """ A human in the star wars universe.""")
         , test "field with no field description but with arg description" <|
             \() ->
                 { name = CamelCaseName.build "human"
@@ -88,11 +80,9 @@ all =
                       }
                     ]
                 }
-                    |> DocComment.generate
-                    |> Expect.equal """{-|
+                    |> DocComment.fieldDocumentation
+                    |> Expect.equal (Just """
 
-  - id - The human's id.
-
--}
-"""
+- id - The human's id.
+""")
         ]
