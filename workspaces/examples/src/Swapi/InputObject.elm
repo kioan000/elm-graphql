@@ -2,20 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.InputObject exposing (..)
+module Swapi.InputObject exposing
+    ( buildGreeting, GreetingRequiredFields, GreetingOptionalFields, Greeting, encodeGreeting, buildGreetingOptions
+    , GreetingOptionsOptionalFields, GreetingOptions, encodeGreetingOptions
+    )
 
-import CustomScalarCodecs
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
-import Graphql.Internal.Builder.Object as Object
+{-|
+
+@docs buildGreeting, GreetingRequiredFields, GreetingOptionalFields, Greeting, encodeGreeting, buildGreetingOptions
+@docs GreetingOptionsOptionalFields, GreetingOptions, encodeGreetingOptions
+
+-}
+
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode
 import Swapi.Enum.Language
-import Swapi.Interface
-import Swapi.Object
-import Swapi.Scalar
-import Swapi.Union
 
 
 buildGreeting :
@@ -26,9 +27,14 @@ buildGreeting required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { options = Absent, language = Absent }
+                { options = Absent
+                , language = Absent
+                }
     in
-    { name = required____.name, options = optionals____.options, language = optionals____.language }
+    { name = required____.name
+    , options = optionals____.options
+    , language = optionals____.language
+    }
 
 
 type alias GreetingRequiredFields =
@@ -37,7 +43,8 @@ type alias GreetingRequiredFields =
 
 type alias GreetingOptionalFields =
     { options : OptionalArgument GreetingOptions
-    , language : OptionalArgument Swapi.Enum.Language.Language
+    , language :
+        OptionalArgument Swapi.Enum.Language.Language
     }
 
 
@@ -46,7 +53,8 @@ type alias GreetingOptionalFields =
 type alias Greeting =
     { name : String
     , options : OptionalArgument GreetingOptions
-    , language : OptionalArgument Swapi.Enum.Language.Language
+    , language :
+        OptionalArgument Swapi.Enum.Language.Language
     }
 
 
@@ -55,7 +63,14 @@ type alias Greeting =
 encodeGreeting : Greeting -> Value
 encodeGreeting input____ =
     Encode.maybeObject
-        [ ( "name", Encode.string input____.name |> Just ), ( "options", encodeGreetingOptions |> Encode.optional input____.options ), ( "language", Encode.enum Swapi.Enum.Language.toString |> Encode.optional input____.language ) ]
+        [ ( "name", Just (Encode.string input____.name) )
+        , ( "options", Encode.optional input____.options encodeGreetingOptions )
+        , ( "language"
+          , Encode.optional
+                input____.language
+                (Encode.enum Swapi.Enum.Language.toString)
+          )
+        ]
 
 
 buildGreetingOptions :
@@ -64,8 +79,7 @@ buildGreetingOptions :
 buildGreetingOptions fillOptionals____ =
     let
         optionals____ =
-            fillOptionals____
-                { prefix = Absent }
+            fillOptionals____ { prefix = Absent }
     in
     { prefix = optionals____.prefix }
 
@@ -85,4 +99,4 @@ type alias GreetingOptions =
 encodeGreetingOptions : GreetingOptions -> Value
 encodeGreetingOptions input____ =
     Encode.maybeObject
-        [ ( "prefix", Encode.string |> Encode.optional input____.prefix ) ]
+        [ ( "prefix", Encode.optional input____.prefix Encode.string ) ]

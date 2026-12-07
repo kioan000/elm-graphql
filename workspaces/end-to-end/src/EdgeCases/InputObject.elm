@@ -2,36 +2,34 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.InputObject exposing (..)
+module EdgeCases.InputObject exposing (buildShapeInput, ShapeInputOptionalFields, ShapeInput, encodeShapeInput)
 
-import EdgeCases.Interface
-import EdgeCases.Object
-import EdgeCases.Scalar
-import EdgeCases.ScalarCodecs
-import EdgeCases.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
-import Graphql.Internal.Builder.Object as Object
+{-|
+
+@docs buildShapeInput, ShapeInputOptionalFields, ShapeInput, encodeShapeInput
+
+-}
+
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode
 
 
-buildShapeInput :
-    (ShapeInputOptionalFields -> ShapeInputOptionalFields)
-    -> ShapeInput
+buildShapeInput : (ShapeInputOptionalFields -> ShapeInputOptionalFields) -> ShapeInput
 buildShapeInput fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { kind = Absent, geometry = Absent }
+                { kind = Absent
+                , geometry = Absent
+                }
     in
     { kind = optionals____.kind, geometry = optionals____.geometry }
 
 
 type alias ShapeInputOptionalFields =
     { kind : OptionalArgument String
-    , geometry : OptionalArgument (List (Maybe (List (Maybe Float))))
+    , geometry :
+        OptionalArgument (List (Maybe (List (Maybe Float))))
     }
 
 
@@ -39,7 +37,8 @@ type alias ShapeInputOptionalFields =
 -}
 type alias ShapeInput =
     { kind : OptionalArgument String
-    , geometry : OptionalArgument (List (Maybe (List (Maybe Float))))
+    , geometry :
+        OptionalArgument (List (Maybe (List (Maybe Float))))
     }
 
 
@@ -48,4 +47,12 @@ type alias ShapeInput =
 encodeShapeInput : ShapeInput -> Value
 encodeShapeInput input____ =
     Encode.maybeObject
-        [ ( "kind", Encode.string |> Encode.optional input____.kind ), ( "geometry", (Encode.float |> Encode.maybe |> Encode.list |> Encode.maybe |> Encode.list) |> Encode.optional input____.geometry ) ]
+        [ ( "kind", Encode.optional input____.kind Encode.string )
+        , ( "geometry"
+          , Encode.optional
+                input____.geometry
+                (Encode.list
+                    (Encode.maybe (Encode.list (Encode.maybe Encode.float)))
+                )
+          )
+        ]

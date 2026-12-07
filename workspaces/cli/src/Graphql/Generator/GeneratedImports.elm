@@ -1,6 +1,7 @@
 module Graphql.Generator.GeneratedImports exposing
     ( Import, file
     , jsonDecode, jsonEncode, builderObject, codec, scalar
+    , builderArgument, internalEncode, optionalArgument, selectionSet
     )
 
 {-| The imports of the generated code, as the generator wrote them before
@@ -20,6 +21,7 @@ code uses.
 ## Imports
 
 @docs jsonDecode, jsonEncode, builderObject, codec, scalar
+@docs builderArgument, internalEncode, optionalArgument, selectionSet
 
 -}
 
@@ -73,6 +75,46 @@ builderObject =
 codec : Import
 codec =
     { moduleName = [ "Graphql", "Codec" ], alias = Nothing, exposing_ = [ { name = "Codec", constructors = [] } ] }
+
+
+{-| `import Graphql.Internal.Builder.Argument as Argument exposing (Argument)`
+-}
+builderArgument : Import
+builderArgument =
+    { moduleName = [ "Graphql", "Internal", "Builder", "Argument" ]
+    , alias = Just "Argument"
+    , exposing_ = [ { name = "Argument", constructors = [] } ]
+    }
+
+
+{-| `import Graphql.Internal.Encode as Encode exposing (Value)`
+-}
+internalEncode : Import
+internalEncode =
+    { moduleName = [ "Graphql", "Internal", "Encode" ]
+    , alias = Just "Encode"
+    , exposing_ = [ { name = "Value", constructors = [] } ]
+    }
+
+
+{-| `import Graphql.OptionalArgument exposing (OptionalArgument(..))`
+-}
+optionalArgument : Import
+optionalArgument =
+    { moduleName = [ "Graphql", "OptionalArgument" ]
+    , alias = Nothing
+    , exposing_ = [ { name = "OptionalArgument", constructors = [ "Present", "Absent", "Null" ] } ]
+    }
+
+
+{-| `import Graphql.SelectionSet exposing (SelectionSet)`
+-}
+selectionSet : Import
+selectionSet =
+    { moduleName = [ "Graphql", "SelectionSet" ]
+    , alias = Nothing
+    , exposing_ = [ { name = "SelectionSet", constructors = [] } ]
+    }
 
 
 {-| `import Api.Scalar exposing (defaultCodecs)`, for the given base module.

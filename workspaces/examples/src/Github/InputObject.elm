@@ -2,7 +2,83 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.InputObject exposing (..)
+module Github.InputObject exposing
+    ( buildAcceptTopicSuggestionInput, AcceptTopicSuggestionInputRequiredFields, AcceptTopicSuggestionInputOptionalFields, AcceptTopicSuggestionInput, encodeAcceptTopicSuggestionInput, buildAddCommentInput
+    , AddCommentInputRequiredFields, AddCommentInputOptionalFields, AddCommentInput, encodeAddCommentInput, buildAddProjectCardInput, AddProjectCardInputRequiredFields
+    , AddProjectCardInputOptionalFields, AddProjectCardInput, encodeAddProjectCardInput, buildAddProjectColumnInput, AddProjectColumnInputRequiredFields, AddProjectColumnInputOptionalFields
+    , AddProjectColumnInput, encodeAddProjectColumnInput, buildAddPullRequestReviewCommentInput, AddPullRequestReviewCommentInputRequiredFields, AddPullRequestReviewCommentInputOptionalFields, AddPullRequestReviewCommentInput
+    , encodeAddPullRequestReviewCommentInput, buildAddPullRequestReviewInput, AddPullRequestReviewInputRequiredFields, AddPullRequestReviewInputOptionalFields, AddPullRequestReviewInput, encodeAddPullRequestReviewInput
+    , buildAddReactionInput, AddReactionInputRequiredFields, AddReactionInputOptionalFields, AddReactionInput, encodeAddReactionInput, buildAddStarInput
+    , AddStarInputRequiredFields, AddStarInputOptionalFields, AddStarInput, encodeAddStarInput, buildCommitAuthor, CommitAuthorOptionalFields
+    , CommitAuthor, encodeCommitAuthor, buildCreateProjectInput, CreateProjectInputRequiredFields, CreateProjectInputOptionalFields, CreateProjectInput
+    , encodeCreateProjectInput, buildDeclineTopicSuggestionInput, DeclineTopicSuggestionInputRequiredFields, DeclineTopicSuggestionInputOptionalFields, DeclineTopicSuggestionInput, encodeDeclineTopicSuggestionInput
+    , buildDeleteProjectCardInput, DeleteProjectCardInputRequiredFields, DeleteProjectCardInputOptionalFields, DeleteProjectCardInput, encodeDeleteProjectCardInput, buildDeleteProjectColumnInput
+    , DeleteProjectColumnInputRequiredFields, DeleteProjectColumnInputOptionalFields, DeleteProjectColumnInput, encodeDeleteProjectColumnInput, buildDeleteProjectInput, DeleteProjectInputRequiredFields
+    , DeleteProjectInputOptionalFields, DeleteProjectInput, encodeDeleteProjectInput, buildDeletePullRequestReviewInput, DeletePullRequestReviewInputRequiredFields, DeletePullRequestReviewInputOptionalFields
+    , DeletePullRequestReviewInput, encodeDeletePullRequestReviewInput, buildDismissPullRequestReviewInput, DismissPullRequestReviewInputRequiredFields, DismissPullRequestReviewInputOptionalFields, DismissPullRequestReviewInput
+    , encodeDismissPullRequestReviewInput, buildDraftPullRequestReviewComment, DraftPullRequestReviewCommentRequiredFields, DraftPullRequestReviewComment, encodeDraftPullRequestReviewComment, buildGistOrder
+    , GistOrderRequiredFields, GistOrder, encodeGistOrder, buildIssueOrder, IssueOrderRequiredFields, IssueOrder
+    , encodeIssueOrder, buildLanguageOrder, LanguageOrderRequiredFields, LanguageOrder, encodeLanguageOrder, buildLockLockableInput
+    , LockLockableInputRequiredFields, LockLockableInputOptionalFields, LockLockableInput, encodeLockLockableInput, buildMilestoneOrder, MilestoneOrderRequiredFields
+    , MilestoneOrder, encodeMilestoneOrder, buildMoveProjectCardInput, MoveProjectCardInputRequiredFields, MoveProjectCardInputOptionalFields, MoveProjectCardInput
+    , encodeMoveProjectCardInput, buildMoveProjectColumnInput, MoveProjectColumnInputRequiredFields, MoveProjectColumnInputOptionalFields, MoveProjectColumnInput, encodeMoveProjectColumnInput
+    , buildProjectOrder, ProjectOrderRequiredFields, ProjectOrder, encodeProjectOrder, buildReactionOrder, ReactionOrderRequiredFields
+    , ReactionOrder, encodeReactionOrder, buildRefOrder, RefOrderRequiredFields, RefOrder, encodeRefOrder
+    , buildReleaseOrder, ReleaseOrderRequiredFields, ReleaseOrder, encodeReleaseOrder, buildRemoveOutsideCollaboratorInput, RemoveOutsideCollaboratorInputRequiredFields
+    , RemoveOutsideCollaboratorInputOptionalFields, RemoveOutsideCollaboratorInput, encodeRemoveOutsideCollaboratorInput, buildRemoveReactionInput, RemoveReactionInputRequiredFields, RemoveReactionInputOptionalFields
+    , RemoveReactionInput, encodeRemoveReactionInput, buildRemoveStarInput, RemoveStarInputRequiredFields, RemoveStarInputOptionalFields, RemoveStarInput
+    , encodeRemoveStarInput, buildRepositoryOrder, RepositoryOrderRequiredFields, RepositoryOrder, encodeRepositoryOrder, buildRequestReviewsInput
+    , RequestReviewsInputRequiredFields, RequestReviewsInputOptionalFields, RequestReviewsInput, encodeRequestReviewsInput, buildStarOrder, StarOrderRequiredFields
+    , StarOrder, encodeStarOrder, buildSubmitPullRequestReviewInput, SubmitPullRequestReviewInputRequiredFields, SubmitPullRequestReviewInputOptionalFields, SubmitPullRequestReviewInput
+    , encodeSubmitPullRequestReviewInput, buildTeamOrder, TeamOrderRequiredFields, TeamOrder, encodeTeamOrder, buildTeamRepositoryOrder
+    , TeamRepositoryOrderRequiredFields, TeamRepositoryOrder, encodeTeamRepositoryOrder, buildUpdateProjectCardInput, UpdateProjectCardInputRequiredFields, UpdateProjectCardInputOptionalFields
+    , UpdateProjectCardInput, encodeUpdateProjectCardInput, buildUpdateProjectColumnInput, UpdateProjectColumnInputRequiredFields, UpdateProjectColumnInputOptionalFields, UpdateProjectColumnInput
+    , encodeUpdateProjectColumnInput, buildUpdateProjectInput, UpdateProjectInputRequiredFields, UpdateProjectInputOptionalFields, UpdateProjectInput, encodeUpdateProjectInput
+    , buildUpdatePullRequestReviewCommentInput, UpdatePullRequestReviewCommentInputRequiredFields, UpdatePullRequestReviewCommentInputOptionalFields, UpdatePullRequestReviewCommentInput, encodeUpdatePullRequestReviewCommentInput, buildUpdatePullRequestReviewInput
+    , UpdatePullRequestReviewInputRequiredFields, UpdatePullRequestReviewInputOptionalFields, UpdatePullRequestReviewInput, encodeUpdatePullRequestReviewInput, buildUpdateSubscriptionInput, UpdateSubscriptionInputRequiredFields
+    , UpdateSubscriptionInputOptionalFields, UpdateSubscriptionInput, encodeUpdateSubscriptionInput, buildUpdateTopicsInput, UpdateTopicsInputRequiredFields, UpdateTopicsInputOptionalFields
+    , UpdateTopicsInput, encodeUpdateTopicsInput
+    )
+
+{-|
+
+@docs buildAcceptTopicSuggestionInput, AcceptTopicSuggestionInputRequiredFields, AcceptTopicSuggestionInputOptionalFields, AcceptTopicSuggestionInput, encodeAcceptTopicSuggestionInput, buildAddCommentInput
+@docs AddCommentInputRequiredFields, AddCommentInputOptionalFields, AddCommentInput, encodeAddCommentInput, buildAddProjectCardInput, AddProjectCardInputRequiredFields
+@docs AddProjectCardInputOptionalFields, AddProjectCardInput, encodeAddProjectCardInput, buildAddProjectColumnInput, AddProjectColumnInputRequiredFields, AddProjectColumnInputOptionalFields
+@docs AddProjectColumnInput, encodeAddProjectColumnInput, buildAddPullRequestReviewCommentInput, AddPullRequestReviewCommentInputRequiredFields, AddPullRequestReviewCommentInputOptionalFields, AddPullRequestReviewCommentInput
+@docs encodeAddPullRequestReviewCommentInput, buildAddPullRequestReviewInput, AddPullRequestReviewInputRequiredFields, AddPullRequestReviewInputOptionalFields, AddPullRequestReviewInput, encodeAddPullRequestReviewInput
+@docs buildAddReactionInput, AddReactionInputRequiredFields, AddReactionInputOptionalFields, AddReactionInput, encodeAddReactionInput, buildAddStarInput
+@docs AddStarInputRequiredFields, AddStarInputOptionalFields, AddStarInput, encodeAddStarInput, buildCommitAuthor, CommitAuthorOptionalFields
+@docs CommitAuthor, encodeCommitAuthor, buildCreateProjectInput, CreateProjectInputRequiredFields, CreateProjectInputOptionalFields, CreateProjectInput
+@docs encodeCreateProjectInput, buildDeclineTopicSuggestionInput, DeclineTopicSuggestionInputRequiredFields, DeclineTopicSuggestionInputOptionalFields, DeclineTopicSuggestionInput, encodeDeclineTopicSuggestionInput
+@docs buildDeleteProjectCardInput, DeleteProjectCardInputRequiredFields, DeleteProjectCardInputOptionalFields, DeleteProjectCardInput, encodeDeleteProjectCardInput, buildDeleteProjectColumnInput
+@docs DeleteProjectColumnInputRequiredFields, DeleteProjectColumnInputOptionalFields, DeleteProjectColumnInput, encodeDeleteProjectColumnInput, buildDeleteProjectInput, DeleteProjectInputRequiredFields
+@docs DeleteProjectInputOptionalFields, DeleteProjectInput, encodeDeleteProjectInput, buildDeletePullRequestReviewInput, DeletePullRequestReviewInputRequiredFields, DeletePullRequestReviewInputOptionalFields
+@docs DeletePullRequestReviewInput, encodeDeletePullRequestReviewInput, buildDismissPullRequestReviewInput, DismissPullRequestReviewInputRequiredFields, DismissPullRequestReviewInputOptionalFields, DismissPullRequestReviewInput
+@docs encodeDismissPullRequestReviewInput, buildDraftPullRequestReviewComment, DraftPullRequestReviewCommentRequiredFields, DraftPullRequestReviewComment, encodeDraftPullRequestReviewComment, buildGistOrder
+@docs GistOrderRequiredFields, GistOrder, encodeGistOrder, buildIssueOrder, IssueOrderRequiredFields, IssueOrder
+@docs encodeIssueOrder, buildLanguageOrder, LanguageOrderRequiredFields, LanguageOrder, encodeLanguageOrder, buildLockLockableInput
+@docs LockLockableInputRequiredFields, LockLockableInputOptionalFields, LockLockableInput, encodeLockLockableInput, buildMilestoneOrder, MilestoneOrderRequiredFields
+@docs MilestoneOrder, encodeMilestoneOrder, buildMoveProjectCardInput, MoveProjectCardInputRequiredFields, MoveProjectCardInputOptionalFields, MoveProjectCardInput
+@docs encodeMoveProjectCardInput, buildMoveProjectColumnInput, MoveProjectColumnInputRequiredFields, MoveProjectColumnInputOptionalFields, MoveProjectColumnInput, encodeMoveProjectColumnInput
+@docs buildProjectOrder, ProjectOrderRequiredFields, ProjectOrder, encodeProjectOrder, buildReactionOrder, ReactionOrderRequiredFields
+@docs ReactionOrder, encodeReactionOrder, buildRefOrder, RefOrderRequiredFields, RefOrder, encodeRefOrder
+@docs buildReleaseOrder, ReleaseOrderRequiredFields, ReleaseOrder, encodeReleaseOrder, buildRemoveOutsideCollaboratorInput, RemoveOutsideCollaboratorInputRequiredFields
+@docs RemoveOutsideCollaboratorInputOptionalFields, RemoveOutsideCollaboratorInput, encodeRemoveOutsideCollaboratorInput, buildRemoveReactionInput, RemoveReactionInputRequiredFields, RemoveReactionInputOptionalFields
+@docs RemoveReactionInput, encodeRemoveReactionInput, buildRemoveStarInput, RemoveStarInputRequiredFields, RemoveStarInputOptionalFields, RemoveStarInput
+@docs encodeRemoveStarInput, buildRepositoryOrder, RepositoryOrderRequiredFields, RepositoryOrder, encodeRepositoryOrder, buildRequestReviewsInput
+@docs RequestReviewsInputRequiredFields, RequestReviewsInputOptionalFields, RequestReviewsInput, encodeRequestReviewsInput, buildStarOrder, StarOrderRequiredFields
+@docs StarOrder, encodeStarOrder, buildSubmitPullRequestReviewInput, SubmitPullRequestReviewInputRequiredFields, SubmitPullRequestReviewInputOptionalFields, SubmitPullRequestReviewInput
+@docs encodeSubmitPullRequestReviewInput, buildTeamOrder, TeamOrderRequiredFields, TeamOrder, encodeTeamOrder, buildTeamRepositoryOrder
+@docs TeamRepositoryOrderRequiredFields, TeamRepositoryOrder, encodeTeamRepositoryOrder, buildUpdateProjectCardInput, UpdateProjectCardInputRequiredFields, UpdateProjectCardInputOptionalFields
+@docs UpdateProjectCardInput, encodeUpdateProjectCardInput, buildUpdateProjectColumnInput, UpdateProjectColumnInputRequiredFields, UpdateProjectColumnInputOptionalFields, UpdateProjectColumnInput
+@docs encodeUpdateProjectColumnInput, buildUpdateProjectInput, UpdateProjectInputRequiredFields, UpdateProjectInputOptionalFields, UpdateProjectInput, encodeUpdateProjectInput
+@docs buildUpdatePullRequestReviewCommentInput, UpdatePullRequestReviewCommentInputRequiredFields, UpdatePullRequestReviewCommentInputOptionalFields, UpdatePullRequestReviewCommentInput, encodeUpdatePullRequestReviewCommentInput, buildUpdatePullRequestReviewInput
+@docs UpdatePullRequestReviewInputRequiredFields, UpdatePullRequestReviewInputOptionalFields, UpdatePullRequestReviewInput, encodeUpdatePullRequestReviewInput, buildUpdateSubscriptionInput, UpdateSubscriptionInputRequiredFields
+@docs UpdateSubscriptionInputOptionalFields, UpdateSubscriptionInput, encodeUpdateSubscriptionInput, buildUpdateTopicsInput, UpdateTopicsInputRequiredFields, UpdateTopicsInputOptionalFields
+@docs UpdateTopicsInput, encodeUpdateTopicsInput
+
+-}
 
 import Github.Enum.GistOrderField
 import Github.Enum.IssueOrderField
@@ -23,22 +99,18 @@ import Github.Enum.SubscriptionState
 import Github.Enum.TeamOrderField
 import Github.Enum.TeamRepositoryOrderField
 import Github.Enum.TopicSuggestionDeclineReason
-import Github.Interface
-import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
-import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode
 
 
 buildAcceptTopicSuggestionInput :
     AcceptTopicSuggestionInputRequiredFields
-    -> (AcceptTopicSuggestionInputOptionalFields -> AcceptTopicSuggestionInputOptionalFields)
+    ->
+        (AcceptTopicSuggestionInputOptionalFields
+         -> AcceptTopicSuggestionInputOptionalFields
+        )
     -> AcceptTopicSuggestionInput
 buildAcceptTopicSuggestionInput required____ fillOptionals____ =
     let
@@ -46,13 +118,14 @@ buildAcceptTopicSuggestionInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, repositoryId = required____.repositoryId, name = required____.name }
+    { clientMutationId = optionals____.clientMutationId
+    , repositoryId = required____.repositoryId
+    , name = required____.name
+    }
 
 
 type alias AcceptTopicSuggestionInputRequiredFields =
-    { repositoryId : Github.ScalarCodecs.Id
-    , name : String
-    }
+    { repositoryId : Github.ScalarCodecs.Id, name : String }
 
 
 type alias AcceptTopicSuggestionInputOptionalFields =
@@ -73,7 +146,19 @@ type alias AcceptTopicSuggestionInput =
 encodeAcceptTopicSuggestionInput : AcceptTopicSuggestionInput -> Value
 encodeAcceptTopicSuggestionInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "repositoryId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.repositoryId |> Just ), ( "name", Encode.string input____.name |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "repositoryId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.repositoryId
+                )
+          )
+        , ( "name", Just (Encode.string input____.name) )
+        ]
 
 
 buildAddCommentInput :
@@ -86,13 +171,14 @@ buildAddCommentInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, subjectId = required____.subjectId, body = required____.body }
+    { clientMutationId = optionals____.clientMutationId
+    , subjectId = required____.subjectId
+    , body = required____.body
+    }
 
 
 type alias AddCommentInputRequiredFields =
-    { subjectId : Github.ScalarCodecs.Id
-    , body : String
-    }
+    { subjectId : Github.ScalarCodecs.Id, body : String }
 
 
 type alias AddCommentInputOptionalFields =
@@ -113,7 +199,19 @@ type alias AddCommentInput =
 encodeAddCommentInput : AddCommentInput -> Value
 encodeAddCommentInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "subjectId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.subjectId |> Just ), ( "body", Encode.string input____.body |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "subjectId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.subjectId
+                )
+          )
+        , ( "body", Just (Encode.string input____.body) )
+        ]
 
 
 buildAddProjectCardInput :
@@ -124,9 +222,16 @@ buildAddProjectCardInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, contentId = Absent, note = Absent }
+                { clientMutationId = Absent
+                , contentId = Absent
+                , note = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, projectColumnId = required____.projectColumnId, contentId = optionals____.contentId, note = optionals____.note }
+    { clientMutationId = optionals____.clientMutationId
+    , projectColumnId = required____.projectColumnId
+    , contentId = optionals____.contentId
+    , note = optionals____.note
+    }
 
 
 type alias AddProjectCardInputRequiredFields =
@@ -135,7 +240,8 @@ type alias AddProjectCardInputRequiredFields =
 
 type alias AddProjectCardInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , contentId : OptionalArgument Github.ScalarCodecs.Id
+    , contentId :
+        OptionalArgument Github.ScalarCodecs.Id
     , note : OptionalArgument String
     }
 
@@ -145,7 +251,8 @@ type alias AddProjectCardInputOptionalFields =
 type alias AddProjectCardInput =
     { clientMutationId : OptionalArgument String
     , projectColumnId : Github.ScalarCodecs.Id
-    , contentId : OptionalArgument Github.ScalarCodecs.Id
+    , contentId :
+        OptionalArgument Github.ScalarCodecs.Id
     , note : OptionalArgument String
     }
 
@@ -155,12 +262,34 @@ type alias AddProjectCardInput =
 encodeAddProjectCardInput : AddProjectCardInput -> Value
 encodeAddProjectCardInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "projectColumnId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.projectColumnId |> Just ), ( "contentId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) |> Encode.optional input____.contentId ), ( "note", Encode.string |> Encode.optional input____.note ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "projectColumnId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.projectColumnId
+                )
+          )
+        , ( "contentId"
+          , Encode.optional
+                input____.contentId
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                )
+          )
+        , ( "note", Encode.optional input____.note Encode.string )
+        ]
 
 
 buildAddProjectColumnInput :
     AddProjectColumnInputRequiredFields
-    -> (AddProjectColumnInputOptionalFields -> AddProjectColumnInputOptionalFields)
+    ->
+        (AddProjectColumnInputOptionalFields
+         -> AddProjectColumnInputOptionalFields
+        )
     -> AddProjectColumnInput
 buildAddProjectColumnInput required____ fillOptionals____ =
     let
@@ -168,13 +297,14 @@ buildAddProjectColumnInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, projectId = required____.projectId, name = required____.name }
+    { clientMutationId = optionals____.clientMutationId
+    , projectId = required____.projectId
+    , name = required____.name
+    }
 
 
 type alias AddProjectColumnInputRequiredFields =
-    { projectId : Github.ScalarCodecs.Id
-    , name : String
-    }
+    { projectId : Github.ScalarCodecs.Id, name : String }
 
 
 type alias AddProjectColumnInputOptionalFields =
@@ -195,34 +325,61 @@ type alias AddProjectColumnInput =
 encodeAddProjectColumnInput : AddProjectColumnInput -> Value
 encodeAddProjectColumnInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "projectId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.projectId |> Just ), ( "name", Encode.string input____.name |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "projectId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.projectId
+                )
+          )
+        , ( "name", Just (Encode.string input____.name) )
+        ]
 
 
 buildAddPullRequestReviewCommentInput :
     AddPullRequestReviewCommentInputRequiredFields
-    -> (AddPullRequestReviewCommentInputOptionalFields -> AddPullRequestReviewCommentInputOptionalFields)
+    ->
+        (AddPullRequestReviewCommentInputOptionalFields
+         -> AddPullRequestReviewCommentInputOptionalFields
+        )
     -> AddPullRequestReviewCommentInput
 buildAddPullRequestReviewCommentInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, commitOID = Absent, path = Absent, position = Absent, inReplyTo = Absent }
+                { clientMutationId = Absent
+                , commitOID = Absent
+                , path = Absent
+                , position = Absent
+                , inReplyTo = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, pullRequestReviewId = required____.pullRequestReviewId, commitOID = optionals____.commitOID, body = required____.body, path = optionals____.path, position = optionals____.position, inReplyTo = optionals____.inReplyTo }
+    { clientMutationId = optionals____.clientMutationId
+    , pullRequestReviewId = required____.pullRequestReviewId
+    , commitOID = optionals____.commitOID
+    , body = required____.body
+    , path = optionals____.path
+    , position = optionals____.position
+    , inReplyTo = optionals____.inReplyTo
+    }
 
 
 type alias AddPullRequestReviewCommentInputRequiredFields =
-    { pullRequestReviewId : Github.ScalarCodecs.Id
-    , body : String
-    }
+    { pullRequestReviewId : Github.ScalarCodecs.Id, body : String }
 
 
 type alias AddPullRequestReviewCommentInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , commitOID : OptionalArgument Github.ScalarCodecs.GitObjectID
+    , commitOID :
+        OptionalArgument Github.ScalarCodecs.GitObjectID
     , path : OptionalArgument String
     , position : OptionalArgument Int
-    , inReplyTo : OptionalArgument Github.ScalarCodecs.Id
+    , inReplyTo :
+        OptionalArgument Github.ScalarCodecs.Id
     }
 
 
@@ -231,11 +388,13 @@ type alias AddPullRequestReviewCommentInputOptionalFields =
 type alias AddPullRequestReviewCommentInput =
     { clientMutationId : OptionalArgument String
     , pullRequestReviewId : Github.ScalarCodecs.Id
-    , commitOID : OptionalArgument Github.ScalarCodecs.GitObjectID
+    , commitOID :
+        OptionalArgument Github.ScalarCodecs.GitObjectID
     , body : String
     , path : OptionalArgument String
     , position : OptionalArgument Int
-    , inReplyTo : OptionalArgument Github.ScalarCodecs.Id
+    , inReplyTo :
+        OptionalArgument Github.ScalarCodecs.Id
     }
 
 
@@ -244,20 +403,63 @@ type alias AddPullRequestReviewCommentInput =
 encodeAddPullRequestReviewCommentInput : AddPullRequestReviewCommentInput -> Value
 encodeAddPullRequestReviewCommentInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "pullRequestReviewId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.pullRequestReviewId |> Just ), ( "commitOID", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecGitObjectID) |> Encode.optional input____.commitOID ), ( "body", Encode.string input____.body |> Just ), ( "path", Encode.string |> Encode.optional input____.path ), ( "position", Encode.int |> Encode.optional input____.position ), ( "inReplyTo", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) |> Encode.optional input____.inReplyTo ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "pullRequestReviewId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.pullRequestReviewId
+                )
+          )
+        , ( "commitOID"
+          , Encode.optional
+                input____.commitOID
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder
+                        (\codecs -> codecs.codecGitObjectID)
+                )
+          )
+        , ( "body", Just (Encode.string input____.body) )
+        , ( "path", Encode.optional input____.path Encode.string )
+        , ( "position", Encode.optional input____.position Encode.int )
+        , ( "inReplyTo"
+          , Encode.optional
+                input____.inReplyTo
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                )
+          )
+        ]
 
 
 buildAddPullRequestReviewInput :
     AddPullRequestReviewInputRequiredFields
-    -> (AddPullRequestReviewInputOptionalFields -> AddPullRequestReviewInputOptionalFields)
+    ->
+        (AddPullRequestReviewInputOptionalFields
+         -> AddPullRequestReviewInputOptionalFields
+        )
     -> AddPullRequestReviewInput
 buildAddPullRequestReviewInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, commitOID = Absent, body = Absent, event = Absent, comments = Absent }
+                { clientMutationId = Absent
+                , commitOID = Absent
+                , body = Absent
+                , event = Absent
+                , comments = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, pullRequestId = required____.pullRequestId, commitOID = optionals____.commitOID, body = optionals____.body, event = optionals____.event, comments = optionals____.comments }
+    { clientMutationId = optionals____.clientMutationId
+    , pullRequestId = required____.pullRequestId
+    , commitOID = optionals____.commitOID
+    , body = optionals____.body
+    , event = optionals____.event
+    , comments = optionals____.comments
+    }
 
 
 type alias AddPullRequestReviewInputRequiredFields =
@@ -266,10 +468,13 @@ type alias AddPullRequestReviewInputRequiredFields =
 
 type alias AddPullRequestReviewInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , commitOID : OptionalArgument Github.ScalarCodecs.GitObjectID
+    , commitOID :
+        OptionalArgument Github.ScalarCodecs.GitObjectID
     , body : OptionalArgument String
-    , event : OptionalArgument Github.Enum.PullRequestReviewEvent.PullRequestReviewEvent
-    , comments : OptionalArgument (List (Maybe DraftPullRequestReviewComment))
+    , event :
+        OptionalArgument Github.Enum.PullRequestReviewEvent.PullRequestReviewEvent
+    , comments :
+        OptionalArgument (List (Maybe DraftPullRequestReviewComment))
     }
 
 
@@ -278,10 +483,13 @@ type alias AddPullRequestReviewInputOptionalFields =
 type alias AddPullRequestReviewInput =
     { clientMutationId : OptionalArgument String
     , pullRequestId : Github.ScalarCodecs.Id
-    , commitOID : OptionalArgument Github.ScalarCodecs.GitObjectID
+    , commitOID :
+        OptionalArgument Github.ScalarCodecs.GitObjectID
     , body : OptionalArgument String
-    , event : OptionalArgument Github.Enum.PullRequestReviewEvent.PullRequestReviewEvent
-    , comments : OptionalArgument (List (Maybe DraftPullRequestReviewComment))
+    , event :
+        OptionalArgument Github.Enum.PullRequestReviewEvent.PullRequestReviewEvent
+    , comments :
+        OptionalArgument (List (Maybe DraftPullRequestReviewComment))
     }
 
 
@@ -290,7 +498,37 @@ type alias AddPullRequestReviewInput =
 encodeAddPullRequestReviewInput : AddPullRequestReviewInput -> Value
 encodeAddPullRequestReviewInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "pullRequestId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.pullRequestId |> Just ), ( "commitOID", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecGitObjectID) |> Encode.optional input____.commitOID ), ( "body", Encode.string |> Encode.optional input____.body ), ( "event", Encode.enum Github.Enum.PullRequestReviewEvent.toString |> Encode.optional input____.event ), ( "comments", (encodeDraftPullRequestReviewComment |> Encode.maybe |> Encode.list) |> Encode.optional input____.comments ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "pullRequestId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.pullRequestId
+                )
+          )
+        , ( "commitOID"
+          , Encode.optional
+                input____.commitOID
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder
+                        (\codecs -> codecs.codecGitObjectID)
+                )
+          )
+        , ( "body", Encode.optional input____.body Encode.string )
+        , ( "event"
+          , Encode.optional
+                input____.event
+                (Encode.enum Github.Enum.PullRequestReviewEvent.toString)
+          )
+        , ( "comments"
+          , Encode.optional
+                input____.comments
+                (Encode.list (Encode.maybe encodeDraftPullRequestReviewComment))
+          )
+        ]
 
 
 buildAddReactionInput :
@@ -303,7 +541,10 @@ buildAddReactionInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, subjectId = required____.subjectId, content = required____.content }
+    { clientMutationId = optionals____.clientMutationId
+    , subjectId = required____.subjectId
+    , content = required____.content
+    }
 
 
 type alias AddReactionInputRequiredFields =
@@ -330,7 +571,24 @@ type alias AddReactionInput =
 encodeAddReactionInput : AddReactionInput -> Value
 encodeAddReactionInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "subjectId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.subjectId |> Just ), ( "content", Encode.enum Github.Enum.ReactionContent.toString input____.content |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "subjectId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.subjectId
+                )
+          )
+        , ( "content"
+          , Just
+                (Encode.enum Github.Enum.ReactionContent.toString
+                    input____.content
+                )
+          )
+        ]
 
 
 buildAddStarInput :
@@ -343,7 +601,9 @@ buildAddStarInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, starrableId = required____.starrableId }
+    { clientMutationId = optionals____.clientMutationId
+    , starrableId = required____.starrableId
+    }
 
 
 type alias AddStarInputRequiredFields =
@@ -367,17 +627,28 @@ type alias AddStarInput =
 encodeAddStarInput : AddStarInput -> Value
 encodeAddStarInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "starrableId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.starrableId |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "starrableId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.starrableId
+                )
+          )
+        ]
 
 
-buildCommitAuthor :
-    (CommitAuthorOptionalFields -> CommitAuthorOptionalFields)
-    -> CommitAuthor
+buildCommitAuthor : (CommitAuthorOptionalFields -> CommitAuthorOptionalFields) -> CommitAuthor
 buildCommitAuthor fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { id = Absent, emails = Absent }
+                { id = Absent
+                , emails = Absent
+                }
     in
     { id = optionals____.id, emails = optionals____.emails }
 
@@ -401,7 +672,17 @@ type alias CommitAuthor =
 encodeCommitAuthor : CommitAuthor -> Value
 encodeCommitAuthor input____ =
     Encode.maybeObject
-        [ ( "id", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) |> Encode.optional input____.id ), ( "emails", (Encode.string |> Encode.list) |> Encode.optional input____.emails ) ]
+        [ ( "id"
+          , Encode.optional
+                input____.id
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                )
+          )
+        , ( "emails"
+          , Encode.optional input____.emails (Encode.list Encode.string)
+          )
+        ]
 
 
 buildCreateProjectInput :
@@ -412,15 +693,19 @@ buildCreateProjectInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, body = Absent }
+                { clientMutationId = Absent
+                , body = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, ownerId = required____.ownerId, name = required____.name, body = optionals____.body }
+    { clientMutationId = optionals____.clientMutationId
+    , ownerId = required____.ownerId
+    , name = required____.name
+    , body = optionals____.body
+    }
 
 
 type alias CreateProjectInputRequiredFields =
-    { ownerId : Github.ScalarCodecs.Id
-    , name : String
-    }
+    { ownerId : Github.ScalarCodecs.Id, name : String }
 
 
 type alias CreateProjectInputOptionalFields =
@@ -444,12 +729,28 @@ type alias CreateProjectInput =
 encodeCreateProjectInput : CreateProjectInput -> Value
 encodeCreateProjectInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "ownerId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.ownerId |> Just ), ( "name", Encode.string input____.name |> Just ), ( "body", Encode.string |> Encode.optional input____.body ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "ownerId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.ownerId
+                )
+          )
+        , ( "name", Just (Encode.string input____.name) )
+        , ( "body", Encode.optional input____.body Encode.string )
+        ]
 
 
 buildDeclineTopicSuggestionInput :
     DeclineTopicSuggestionInputRequiredFields
-    -> (DeclineTopicSuggestionInputOptionalFields -> DeclineTopicSuggestionInputOptionalFields)
+    ->
+        (DeclineTopicSuggestionInputOptionalFields
+         -> DeclineTopicSuggestionInputOptionalFields
+        )
     -> DeclineTopicSuggestionInput
 buildDeclineTopicSuggestionInput required____ fillOptionals____ =
     let
@@ -457,13 +758,18 @@ buildDeclineTopicSuggestionInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, repositoryId = required____.repositoryId, name = required____.name, reason = required____.reason }
+    { clientMutationId = optionals____.clientMutationId
+    , repositoryId = required____.repositoryId
+    , name = required____.name
+    , reason = required____.reason
+    }
 
 
 type alias DeclineTopicSuggestionInputRequiredFields =
     { repositoryId : Github.ScalarCodecs.Id
     , name : String
-    , reason : Github.Enum.TopicSuggestionDeclineReason.TopicSuggestionDeclineReason
+    , reason :
+        Github.Enum.TopicSuggestionDeclineReason.TopicSuggestionDeclineReason
     }
 
 
@@ -477,7 +783,8 @@ type alias DeclineTopicSuggestionInput =
     { clientMutationId : OptionalArgument String
     , repositoryId : Github.ScalarCodecs.Id
     , name : String
-    , reason : Github.Enum.TopicSuggestionDeclineReason.TopicSuggestionDeclineReason
+    , reason :
+        Github.Enum.TopicSuggestionDeclineReason.TopicSuggestionDeclineReason
     }
 
 
@@ -486,12 +793,33 @@ type alias DeclineTopicSuggestionInput =
 encodeDeclineTopicSuggestionInput : DeclineTopicSuggestionInput -> Value
 encodeDeclineTopicSuggestionInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "repositoryId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.repositoryId |> Just ), ( "name", Encode.string input____.name |> Just ), ( "reason", Encode.enum Github.Enum.TopicSuggestionDeclineReason.toString input____.reason |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "repositoryId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.repositoryId
+                )
+          )
+        , ( "name", Just (Encode.string input____.name) )
+        , ( "reason"
+          , Just
+                (Encode.enum Github.Enum.TopicSuggestionDeclineReason.toString
+                    input____.reason
+                )
+          )
+        ]
 
 
 buildDeleteProjectCardInput :
     DeleteProjectCardInputRequiredFields
-    -> (DeleteProjectCardInputOptionalFields -> DeleteProjectCardInputOptionalFields)
+    ->
+        (DeleteProjectCardInputOptionalFields
+         -> DeleteProjectCardInputOptionalFields
+        )
     -> DeleteProjectCardInput
 buildDeleteProjectCardInput required____ fillOptionals____ =
     let
@@ -499,7 +827,9 @@ buildDeleteProjectCardInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, cardId = required____.cardId }
+    { clientMutationId = optionals____.clientMutationId
+    , cardId = required____.cardId
+    }
 
 
 type alias DeleteProjectCardInputRequiredFields =
@@ -523,12 +853,26 @@ type alias DeleteProjectCardInput =
 encodeDeleteProjectCardInput : DeleteProjectCardInput -> Value
 encodeDeleteProjectCardInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "cardId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.cardId |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "cardId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.cardId
+                )
+          )
+        ]
 
 
 buildDeleteProjectColumnInput :
     DeleteProjectColumnInputRequiredFields
-    -> (DeleteProjectColumnInputOptionalFields -> DeleteProjectColumnInputOptionalFields)
+    ->
+        (DeleteProjectColumnInputOptionalFields
+         -> DeleteProjectColumnInputOptionalFields
+        )
     -> DeleteProjectColumnInput
 buildDeleteProjectColumnInput required____ fillOptionals____ =
     let
@@ -536,7 +880,9 @@ buildDeleteProjectColumnInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, columnId = required____.columnId }
+    { clientMutationId = optionals____.clientMutationId
+    , columnId = required____.columnId
+    }
 
 
 type alias DeleteProjectColumnInputRequiredFields =
@@ -560,7 +906,18 @@ type alias DeleteProjectColumnInput =
 encodeDeleteProjectColumnInput : DeleteProjectColumnInput -> Value
 encodeDeleteProjectColumnInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "columnId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.columnId |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "columnId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.columnId
+                )
+          )
+        ]
 
 
 buildDeleteProjectInput :
@@ -573,7 +930,9 @@ buildDeleteProjectInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, projectId = required____.projectId }
+    { clientMutationId = optionals____.clientMutationId
+    , projectId = required____.projectId
+    }
 
 
 type alias DeleteProjectInputRequiredFields =
@@ -597,12 +956,26 @@ type alias DeleteProjectInput =
 encodeDeleteProjectInput : DeleteProjectInput -> Value
 encodeDeleteProjectInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "projectId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.projectId |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "projectId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.projectId
+                )
+          )
+        ]
 
 
 buildDeletePullRequestReviewInput :
     DeletePullRequestReviewInputRequiredFields
-    -> (DeletePullRequestReviewInputOptionalFields -> DeletePullRequestReviewInputOptionalFields)
+    ->
+        (DeletePullRequestReviewInputOptionalFields
+         -> DeletePullRequestReviewInputOptionalFields
+        )
     -> DeletePullRequestReviewInput
 buildDeletePullRequestReviewInput required____ fillOptionals____ =
     let
@@ -610,7 +983,9 @@ buildDeletePullRequestReviewInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, pullRequestReviewId = required____.pullRequestReviewId }
+    { clientMutationId = optionals____.clientMutationId
+    , pullRequestReviewId = required____.pullRequestReviewId
+    }
 
 
 type alias DeletePullRequestReviewInputRequiredFields =
@@ -634,12 +1009,26 @@ type alias DeletePullRequestReviewInput =
 encodeDeletePullRequestReviewInput : DeletePullRequestReviewInput -> Value
 encodeDeletePullRequestReviewInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "pullRequestReviewId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.pullRequestReviewId |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "pullRequestReviewId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.pullRequestReviewId
+                )
+          )
+        ]
 
 
 buildDismissPullRequestReviewInput :
     DismissPullRequestReviewInputRequiredFields
-    -> (DismissPullRequestReviewInputOptionalFields -> DismissPullRequestReviewInputOptionalFields)
+    ->
+        (DismissPullRequestReviewInputOptionalFields
+         -> DismissPullRequestReviewInputOptionalFields
+        )
     -> DismissPullRequestReviewInput
 buildDismissPullRequestReviewInput required____ fillOptionals____ =
     let
@@ -647,13 +1036,14 @@ buildDismissPullRequestReviewInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, pullRequestReviewId = required____.pullRequestReviewId, message = required____.message }
+    { clientMutationId = optionals____.clientMutationId
+    , pullRequestReviewId = required____.pullRequestReviewId
+    , message = required____.message
+    }
 
 
 type alias DismissPullRequestReviewInputRequiredFields =
-    { pullRequestReviewId : Github.ScalarCodecs.Id
-    , message : String
-    }
+    { pullRequestReviewId : Github.ScalarCodecs.Id, message : String }
 
 
 type alias DismissPullRequestReviewInputOptionalFields =
@@ -674,30 +1064,37 @@ type alias DismissPullRequestReviewInput =
 encodeDismissPullRequestReviewInput : DismissPullRequestReviewInput -> Value
 encodeDismissPullRequestReviewInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "pullRequestReviewId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.pullRequestReviewId |> Just ), ( "message", Encode.string input____.message |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "pullRequestReviewId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.pullRequestReviewId
+                )
+          )
+        , ( "message", Just (Encode.string input____.message) )
+        ]
 
 
-buildDraftPullRequestReviewComment :
-    DraftPullRequestReviewCommentRequiredFields
-    -> DraftPullRequestReviewComment
+buildDraftPullRequestReviewComment : DraftPullRequestReviewCommentRequiredFields -> DraftPullRequestReviewComment
 buildDraftPullRequestReviewComment required____ =
-    { path = required____.path, position = required____.position, body = required____.body }
+    { path = required____.path
+    , position = required____.position
+    , body = required____.body
+    }
 
 
 type alias DraftPullRequestReviewCommentRequiredFields =
-    { path : String
-    , position : Int
-    , body : String
-    }
+    { path : String, position : Int, body : String }
 
 
 {-| Type for the DraftPullRequestReviewComment input object.
 -}
 type alias DraftPullRequestReviewComment =
-    { path : String
-    , position : Int
-    , body : String
-    }
+    { path : String, position : Int, body : String }
 
 
 {-| Encode a DraftPullRequestReviewComment into a value that can be used as an argument.
@@ -705,12 +1102,13 @@ type alias DraftPullRequestReviewComment =
 encodeDraftPullRequestReviewComment : DraftPullRequestReviewComment -> Value
 encodeDraftPullRequestReviewComment input____ =
     Encode.maybeObject
-        [ ( "path", Encode.string input____.path |> Just ), ( "position", Encode.int input____.position |> Just ), ( "body", Encode.string input____.body |> Just ) ]
+        [ ( "path", Just (Encode.string input____.path) )
+        , ( "position", Just (Encode.int input____.position) )
+        , ( "body", Just (Encode.string input____.body) )
+        ]
 
 
-buildGistOrder :
-    GistOrderRequiredFields
-    -> GistOrder
+buildGistOrder : GistOrderRequiredFields -> GistOrder
 buildGistOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -734,12 +1132,22 @@ type alias GistOrder =
 encodeGistOrder : GistOrder -> Value
 encodeGistOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.GistOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.GistOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
-buildIssueOrder :
-    IssueOrderRequiredFields
-    -> IssueOrder
+buildIssueOrder : IssueOrderRequiredFields -> IssueOrder
 buildIssueOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -763,12 +1171,22 @@ type alias IssueOrder =
 encodeIssueOrder : IssueOrder -> Value
 encodeIssueOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.IssueOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.IssueOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
-buildLanguageOrder :
-    LanguageOrderRequiredFields
-    -> LanguageOrder
+buildLanguageOrder : LanguageOrderRequiredFields -> LanguageOrder
 buildLanguageOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -792,7 +1210,19 @@ type alias LanguageOrder =
 encodeLanguageOrder : LanguageOrder -> Value
 encodeLanguageOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.LanguageOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.LanguageOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
 buildLockLockableInput :
@@ -803,9 +1233,14 @@ buildLockLockableInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, lockReason = Absent }
+                { clientMutationId = Absent
+                , lockReason = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, lockableId = required____.lockableId, lockReason = optionals____.lockReason }
+    { clientMutationId = optionals____.clientMutationId
+    , lockableId = required____.lockableId
+    , lockReason = optionals____.lockReason
+    }
 
 
 type alias LockLockableInputRequiredFields =
@@ -814,7 +1249,8 @@ type alias LockLockableInputRequiredFields =
 
 type alias LockLockableInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , lockReason : OptionalArgument Github.Enum.LockReason.LockReason
+    , lockReason :
+        OptionalArgument Github.Enum.LockReason.LockReason
     }
 
 
@@ -823,7 +1259,8 @@ type alias LockLockableInputOptionalFields =
 type alias LockLockableInput =
     { clientMutationId : OptionalArgument String
     , lockableId : Github.ScalarCodecs.Id
-    , lockReason : OptionalArgument Github.Enum.LockReason.LockReason
+    , lockReason :
+        OptionalArgument Github.Enum.LockReason.LockReason
     }
 
 
@@ -832,12 +1269,26 @@ type alias LockLockableInput =
 encodeLockLockableInput : LockLockableInput -> Value
 encodeLockLockableInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "lockableId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.lockableId |> Just ), ( "lockReason", Encode.enum Github.Enum.LockReason.toString |> Encode.optional input____.lockReason ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "lockableId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.lockableId
+                )
+          )
+        , ( "lockReason"
+          , Encode.optional
+                input____.lockReason
+                (Encode.enum Github.Enum.LockReason.toString)
+          )
+        ]
 
 
-buildMilestoneOrder :
-    MilestoneOrderRequiredFields
-    -> MilestoneOrder
+buildMilestoneOrder : MilestoneOrderRequiredFields -> MilestoneOrder
 buildMilestoneOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -861,31 +1312,51 @@ type alias MilestoneOrder =
 encodeMilestoneOrder : MilestoneOrder -> Value
 encodeMilestoneOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.MilestoneOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.MilestoneOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
 buildMoveProjectCardInput :
     MoveProjectCardInputRequiredFields
-    -> (MoveProjectCardInputOptionalFields -> MoveProjectCardInputOptionalFields)
+    ->
+        (MoveProjectCardInputOptionalFields
+         -> MoveProjectCardInputOptionalFields
+        )
     -> MoveProjectCardInput
 buildMoveProjectCardInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, afterCardId = Absent }
+                { clientMutationId = Absent
+                , afterCardId = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, cardId = required____.cardId, columnId = required____.columnId, afterCardId = optionals____.afterCardId }
+    { clientMutationId = optionals____.clientMutationId
+    , cardId = required____.cardId
+    , columnId = required____.columnId
+    , afterCardId = optionals____.afterCardId
+    }
 
 
 type alias MoveProjectCardInputRequiredFields =
-    { cardId : Github.ScalarCodecs.Id
-    , columnId : Github.ScalarCodecs.Id
-    }
+    { cardId : Github.ScalarCodecs.Id, columnId : Github.ScalarCodecs.Id }
 
 
 type alias MoveProjectCardInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , afterCardId : OptionalArgument Github.ScalarCodecs.Id
+    , afterCardId :
+        OptionalArgument Github.ScalarCodecs.Id
     }
 
 
@@ -895,7 +1366,8 @@ type alias MoveProjectCardInput =
     { clientMutationId : OptionalArgument String
     , cardId : Github.ScalarCodecs.Id
     , columnId : Github.ScalarCodecs.Id
-    , afterCardId : OptionalArgument Github.ScalarCodecs.Id
+    , afterCardId :
+        OptionalArgument Github.ScalarCodecs.Id
     }
 
 
@@ -904,20 +1376,54 @@ type alias MoveProjectCardInput =
 encodeMoveProjectCardInput : MoveProjectCardInput -> Value
 encodeMoveProjectCardInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "cardId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.cardId |> Just ), ( "columnId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.columnId |> Just ), ( "afterCardId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) |> Encode.optional input____.afterCardId ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "cardId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.cardId
+                )
+          )
+        , ( "columnId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.columnId
+                )
+          )
+        , ( "afterCardId"
+          , Encode.optional
+                input____.afterCardId
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                )
+          )
+        ]
 
 
 buildMoveProjectColumnInput :
     MoveProjectColumnInputRequiredFields
-    -> (MoveProjectColumnInputOptionalFields -> MoveProjectColumnInputOptionalFields)
+    ->
+        (MoveProjectColumnInputOptionalFields
+         -> MoveProjectColumnInputOptionalFields
+        )
     -> MoveProjectColumnInput
 buildMoveProjectColumnInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, afterColumnId = Absent }
+                { clientMutationId = Absent
+                , afterColumnId = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, columnId = required____.columnId, afterColumnId = optionals____.afterColumnId }
+    { clientMutationId = optionals____.clientMutationId
+    , columnId = required____.columnId
+    , afterColumnId = optionals____.afterColumnId
+    }
 
 
 type alias MoveProjectColumnInputRequiredFields =
@@ -926,7 +1432,8 @@ type alias MoveProjectColumnInputRequiredFields =
 
 type alias MoveProjectColumnInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , afterColumnId : OptionalArgument Github.ScalarCodecs.Id
+    , afterColumnId :
+        OptionalArgument Github.ScalarCodecs.Id
     }
 
 
@@ -935,7 +1442,8 @@ type alias MoveProjectColumnInputOptionalFields =
 type alias MoveProjectColumnInput =
     { clientMutationId : OptionalArgument String
     , columnId : Github.ScalarCodecs.Id
-    , afterColumnId : OptionalArgument Github.ScalarCodecs.Id
+    , afterColumnId :
+        OptionalArgument Github.ScalarCodecs.Id
     }
 
 
@@ -944,12 +1452,28 @@ type alias MoveProjectColumnInput =
 encodeMoveProjectColumnInput : MoveProjectColumnInput -> Value
 encodeMoveProjectColumnInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "columnId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.columnId |> Just ), ( "afterColumnId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) |> Encode.optional input____.afterColumnId ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "columnId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.columnId
+                )
+          )
+        , ( "afterColumnId"
+          , Encode.optional
+                input____.afterColumnId
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                )
+          )
+        ]
 
 
-buildProjectOrder :
-    ProjectOrderRequiredFields
-    -> ProjectOrder
+buildProjectOrder : ProjectOrderRequiredFields -> ProjectOrder
 buildProjectOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -973,12 +1497,22 @@ type alias ProjectOrder =
 encodeProjectOrder : ProjectOrder -> Value
 encodeProjectOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.ProjectOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.ProjectOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
-buildReactionOrder :
-    ReactionOrderRequiredFields
-    -> ReactionOrder
+buildReactionOrder : ReactionOrderRequiredFields -> ReactionOrder
 buildReactionOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -1002,12 +1536,22 @@ type alias ReactionOrder =
 encodeReactionOrder : ReactionOrder -> Value
 encodeReactionOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.ReactionOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.ReactionOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
-buildRefOrder :
-    RefOrderRequiredFields
-    -> RefOrder
+buildRefOrder : RefOrderRequiredFields -> RefOrder
 buildRefOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -1031,12 +1575,22 @@ type alias RefOrder =
 encodeRefOrder : RefOrder -> Value
 encodeRefOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.RefOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.RefOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
-buildReleaseOrder :
-    ReleaseOrderRequiredFields
-    -> ReleaseOrder
+buildReleaseOrder : ReleaseOrderRequiredFields -> ReleaseOrder
 buildReleaseOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -1060,12 +1614,27 @@ type alias ReleaseOrder =
 encodeReleaseOrder : ReleaseOrder -> Value
 encodeReleaseOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.ReleaseOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.ReleaseOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
 buildRemoveOutsideCollaboratorInput :
     RemoveOutsideCollaboratorInputRequiredFields
-    -> (RemoveOutsideCollaboratorInputOptionalFields -> RemoveOutsideCollaboratorInputOptionalFields)
+    ->
+        (RemoveOutsideCollaboratorInputOptionalFields
+         -> RemoveOutsideCollaboratorInputOptionalFields
+        )
     -> RemoveOutsideCollaboratorInput
 buildRemoveOutsideCollaboratorInput required____ fillOptionals____ =
     let
@@ -1073,13 +1642,14 @@ buildRemoveOutsideCollaboratorInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, userId = required____.userId, organizationId = required____.organizationId }
+    { clientMutationId = optionals____.clientMutationId
+    , userId = required____.userId
+    , organizationId = required____.organizationId
+    }
 
 
 type alias RemoveOutsideCollaboratorInputRequiredFields =
-    { userId : Github.ScalarCodecs.Id
-    , organizationId : Github.ScalarCodecs.Id
-    }
+    { userId : Github.ScalarCodecs.Id, organizationId : Github.ScalarCodecs.Id }
 
 
 type alias RemoveOutsideCollaboratorInputOptionalFields =
@@ -1100,7 +1670,26 @@ type alias RemoveOutsideCollaboratorInput =
 encodeRemoveOutsideCollaboratorInput : RemoveOutsideCollaboratorInput -> Value
 encodeRemoveOutsideCollaboratorInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "userId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.userId |> Just ), ( "organizationId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.organizationId |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "userId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.userId
+                )
+          )
+        , ( "organizationId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.organizationId
+                )
+          )
+        ]
 
 
 buildRemoveReactionInput :
@@ -1113,7 +1702,10 @@ buildRemoveReactionInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, subjectId = required____.subjectId, content = required____.content }
+    { clientMutationId = optionals____.clientMutationId
+    , subjectId = required____.subjectId
+    , content = required____.content
+    }
 
 
 type alias RemoveReactionInputRequiredFields =
@@ -1140,7 +1732,24 @@ type alias RemoveReactionInput =
 encodeRemoveReactionInput : RemoveReactionInput -> Value
 encodeRemoveReactionInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "subjectId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.subjectId |> Just ), ( "content", Encode.enum Github.Enum.ReactionContent.toString input____.content |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "subjectId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.subjectId
+                )
+          )
+        , ( "content"
+          , Just
+                (Encode.enum Github.Enum.ReactionContent.toString
+                    input____.content
+                )
+          )
+        ]
 
 
 buildRemoveStarInput :
@@ -1153,7 +1762,9 @@ buildRemoveStarInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, starrableId = required____.starrableId }
+    { clientMutationId = optionals____.clientMutationId
+    , starrableId = required____.starrableId
+    }
 
 
 type alias RemoveStarInputRequiredFields =
@@ -1177,12 +1788,21 @@ type alias RemoveStarInput =
 encodeRemoveStarInput : RemoveStarInput -> Value
 encodeRemoveStarInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "starrableId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.starrableId |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "starrableId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.starrableId
+                )
+          )
+        ]
 
 
-buildRepositoryOrder :
-    RepositoryOrderRequiredFields
-    -> RepositoryOrder
+buildRepositoryOrder : RepositoryOrderRequiredFields -> RepositoryOrder
 buildRepositoryOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -1206,7 +1826,19 @@ type alias RepositoryOrder =
 encodeRepositoryOrder : RepositoryOrder -> Value
 encodeRepositoryOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.RepositoryOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.RepositoryOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
 buildRequestReviewsInput :
@@ -1217,9 +1849,18 @@ buildRequestReviewsInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, userIds = Absent, teamIds = Absent, union = Absent }
+                { clientMutationId = Absent
+                , userIds = Absent
+                , teamIds = Absent
+                , union = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, pullRequestId = required____.pullRequestId, userIds = optionals____.userIds, teamIds = optionals____.teamIds, union = optionals____.union }
+    { clientMutationId = optionals____.clientMutationId
+    , pullRequestId = required____.pullRequestId
+    , userIds = optionals____.userIds
+    , teamIds = optionals____.teamIds
+    , union = optionals____.union
+    }
 
 
 type alias RequestReviewsInputRequiredFields =
@@ -1228,8 +1869,10 @@ type alias RequestReviewsInputRequiredFields =
 
 type alias RequestReviewsInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , userIds : OptionalArgument (List Github.ScalarCodecs.Id)
-    , teamIds : OptionalArgument (List Github.ScalarCodecs.Id)
+    , userIds :
+        OptionalArgument (List Github.ScalarCodecs.Id)
+    , teamIds :
+        OptionalArgument (List Github.ScalarCodecs.Id)
     , union : OptionalArgument Bool
     }
 
@@ -1239,8 +1882,10 @@ type alias RequestReviewsInputOptionalFields =
 type alias RequestReviewsInput =
     { clientMutationId : OptionalArgument String
     , pullRequestId : Github.ScalarCodecs.Id
-    , userIds : OptionalArgument (List Github.ScalarCodecs.Id)
-    , teamIds : OptionalArgument (List Github.ScalarCodecs.Id)
+    , userIds :
+        OptionalArgument (List Github.ScalarCodecs.Id)
+    , teamIds :
+        OptionalArgument (List Github.ScalarCodecs.Id)
     , union : OptionalArgument Bool
     }
 
@@ -1250,12 +1895,42 @@ type alias RequestReviewsInput =
 encodeRequestReviewsInput : RequestReviewsInput -> Value
 encodeRequestReviewsInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "pullRequestId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.pullRequestId |> Just ), ( "userIds", ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) |> Encode.list) |> Encode.optional input____.userIds ), ( "teamIds", ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) |> Encode.list) |> Encode.optional input____.teamIds ), ( "union", Encode.bool |> Encode.optional input____.union ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "pullRequestId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.pullRequestId
+                )
+          )
+        , ( "userIds"
+          , Encode.optional
+                input____.userIds
+                (Encode.list
+                    (Github.ScalarCodecs.codecs
+                        |> Github.Scalar.unwrapEncoder
+                            (\codecs -> codecs.codecId)
+                    )
+                )
+          )
+        , ( "teamIds"
+          , Encode.optional
+                input____.teamIds
+                (Encode.list
+                    (Github.ScalarCodecs.codecs
+                        |> Github.Scalar.unwrapEncoder
+                            (\codecs -> codecs.codecId)
+                    )
+                )
+          )
+        , ( "union", Encode.optional input____.union Encode.bool )
+        ]
 
 
-buildStarOrder :
-    StarOrderRequiredFields
-    -> StarOrder
+buildStarOrder : StarOrderRequiredFields -> StarOrder
 buildStarOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -1279,20 +1954,41 @@ type alias StarOrder =
 encodeStarOrder : StarOrder -> Value
 encodeStarOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.StarOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.StarOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
 buildSubmitPullRequestReviewInput :
     SubmitPullRequestReviewInputRequiredFields
-    -> (SubmitPullRequestReviewInputOptionalFields -> SubmitPullRequestReviewInputOptionalFields)
+    ->
+        (SubmitPullRequestReviewInputOptionalFields
+         -> SubmitPullRequestReviewInputOptionalFields
+        )
     -> SubmitPullRequestReviewInput
 buildSubmitPullRequestReviewInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, body = Absent }
+                { clientMutationId = Absent
+                , body = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, pullRequestReviewId = required____.pullRequestReviewId, event = required____.event, body = optionals____.body }
+    { clientMutationId = optionals____.clientMutationId
+    , pullRequestReviewId = required____.pullRequestReviewId
+    , event = required____.event
+    , body = optionals____.body
+    }
 
 
 type alias SubmitPullRequestReviewInputRequiredFields =
@@ -1322,12 +2018,28 @@ type alias SubmitPullRequestReviewInput =
 encodeSubmitPullRequestReviewInput : SubmitPullRequestReviewInput -> Value
 encodeSubmitPullRequestReviewInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "pullRequestReviewId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.pullRequestReviewId |> Just ), ( "event", Encode.enum Github.Enum.PullRequestReviewEvent.toString input____.event |> Just ), ( "body", Encode.string |> Encode.optional input____.body ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "pullRequestReviewId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.pullRequestReviewId
+                )
+          )
+        , ( "event"
+          , Just
+                (Encode.enum Github.Enum.PullRequestReviewEvent.toString
+                    input____.event
+                )
+          )
+        , ( "body", Encode.optional input____.body Encode.string )
+        ]
 
 
-buildTeamOrder :
-    TeamOrderRequiredFields
-    -> TeamOrder
+buildTeamOrder : TeamOrderRequiredFields -> TeamOrder
 buildTeamOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -1351,12 +2063,22 @@ type alias TeamOrder =
 encodeTeamOrder : TeamOrder -> Value
 encodeTeamOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.TeamOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.TeamOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
-buildTeamRepositoryOrder :
-    TeamRepositoryOrderRequiredFields
-    -> TeamRepositoryOrder
+buildTeamRepositoryOrder : TeamRepositoryOrderRequiredFields -> TeamRepositoryOrder
 buildTeamRepositoryOrder required____ =
     { field = required____.field, direction = required____.direction }
 
@@ -1380,12 +2102,27 @@ type alias TeamRepositoryOrder =
 encodeTeamRepositoryOrder : TeamRepositoryOrder -> Value
 encodeTeamRepositoryOrder input____ =
     Encode.maybeObject
-        [ ( "field", Encode.enum Github.Enum.TeamRepositoryOrderField.toString input____.field |> Just ), ( "direction", Encode.enum Github.Enum.OrderDirection.toString input____.direction |> Just ) ]
+        [ ( "field"
+          , Just
+                (Encode.enum Github.Enum.TeamRepositoryOrderField.toString
+                    input____.field
+                )
+          )
+        , ( "direction"
+          , Just
+                (Encode.enum Github.Enum.OrderDirection.toString
+                    input____.direction
+                )
+          )
+        ]
 
 
 buildUpdateProjectCardInput :
     UpdateProjectCardInputRequiredFields
-    -> (UpdateProjectCardInputOptionalFields -> UpdateProjectCardInputOptionalFields)
+    ->
+        (UpdateProjectCardInputOptionalFields
+         -> UpdateProjectCardInputOptionalFields
+        )
     -> UpdateProjectCardInput
 buildUpdateProjectCardInput required____ fillOptionals____ =
     let
@@ -1393,13 +2130,14 @@ buildUpdateProjectCardInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, projectCardId = required____.projectCardId, note = required____.note }
+    { clientMutationId = optionals____.clientMutationId
+    , projectCardId = required____.projectCardId
+    , note = required____.note
+    }
 
 
 type alias UpdateProjectCardInputRequiredFields =
-    { projectCardId : Github.ScalarCodecs.Id
-    , note : String
-    }
+    { projectCardId : Github.ScalarCodecs.Id, note : String }
 
 
 type alias UpdateProjectCardInputOptionalFields =
@@ -1420,12 +2158,27 @@ type alias UpdateProjectCardInput =
 encodeUpdateProjectCardInput : UpdateProjectCardInput -> Value
 encodeUpdateProjectCardInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "projectCardId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.projectCardId |> Just ), ( "note", Encode.string input____.note |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "projectCardId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.projectCardId
+                )
+          )
+        , ( "note", Just (Encode.string input____.note) )
+        ]
 
 
 buildUpdateProjectColumnInput :
     UpdateProjectColumnInputRequiredFields
-    -> (UpdateProjectColumnInputOptionalFields -> UpdateProjectColumnInputOptionalFields)
+    ->
+        (UpdateProjectColumnInputOptionalFields
+         -> UpdateProjectColumnInputOptionalFields
+        )
     -> UpdateProjectColumnInput
 buildUpdateProjectColumnInput required____ fillOptionals____ =
     let
@@ -1433,13 +2186,14 @@ buildUpdateProjectColumnInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, projectColumnId = required____.projectColumnId, name = required____.name }
+    { clientMutationId = optionals____.clientMutationId
+    , projectColumnId = required____.projectColumnId
+    , name = required____.name
+    }
 
 
 type alias UpdateProjectColumnInputRequiredFields =
-    { projectColumnId : Github.ScalarCodecs.Id
-    , name : String
-    }
+    { projectColumnId : Github.ScalarCodecs.Id, name : String }
 
 
 type alias UpdateProjectColumnInputOptionalFields =
@@ -1460,7 +2214,19 @@ type alias UpdateProjectColumnInput =
 encodeUpdateProjectColumnInput : UpdateProjectColumnInput -> Value
 encodeUpdateProjectColumnInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "projectColumnId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.projectColumnId |> Just ), ( "name", Encode.string input____.name |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "projectColumnId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.projectColumnId
+                )
+          )
+        , ( "name", Just (Encode.string input____.name) )
+        ]
 
 
 buildUpdateProjectInput :
@@ -1471,9 +2237,20 @@ buildUpdateProjectInput required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { clientMutationId = Absent, name = Absent, body = Absent, state = Absent, public = Absent }
+                { clientMutationId = Absent
+                , name = Absent
+                , body = Absent
+                , state = Absent
+                , public = Absent
+                }
     in
-    { clientMutationId = optionals____.clientMutationId, projectId = required____.projectId, name = optionals____.name, body = optionals____.body, state = optionals____.state, public = optionals____.public }
+    { clientMutationId = optionals____.clientMutationId
+    , projectId = required____.projectId
+    , name = optionals____.name
+    , body = optionals____.body
+    , state = optionals____.state
+    , public = optionals____.public
+    }
 
 
 type alias UpdateProjectInputRequiredFields =
@@ -1484,7 +2261,8 @@ type alias UpdateProjectInputOptionalFields =
     { clientMutationId : OptionalArgument String
     , name : OptionalArgument String
     , body : OptionalArgument String
-    , state : OptionalArgument Github.Enum.ProjectState.ProjectState
+    , state :
+        OptionalArgument Github.Enum.ProjectState.ProjectState
     , public : OptionalArgument Bool
     }
 
@@ -1496,7 +2274,8 @@ type alias UpdateProjectInput =
     , projectId : Github.ScalarCodecs.Id
     , name : OptionalArgument String
     , body : OptionalArgument String
-    , state : OptionalArgument Github.Enum.ProjectState.ProjectState
+    , state :
+        OptionalArgument Github.Enum.ProjectState.ProjectState
     , public : OptionalArgument Bool
     }
 
@@ -1506,12 +2285,34 @@ type alias UpdateProjectInput =
 encodeUpdateProjectInput : UpdateProjectInput -> Value
 encodeUpdateProjectInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "projectId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.projectId |> Just ), ( "name", Encode.string |> Encode.optional input____.name ), ( "body", Encode.string |> Encode.optional input____.body ), ( "state", Encode.enum Github.Enum.ProjectState.toString |> Encode.optional input____.state ), ( "public", Encode.bool |> Encode.optional input____.public ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "projectId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.projectId
+                )
+          )
+        , ( "name", Encode.optional input____.name Encode.string )
+        , ( "body", Encode.optional input____.body Encode.string )
+        , ( "state"
+          , Encode.optional
+                input____.state
+                (Encode.enum Github.Enum.ProjectState.toString)
+          )
+        , ( "public", Encode.optional input____.public Encode.bool )
+        ]
 
 
 buildUpdatePullRequestReviewCommentInput :
     UpdatePullRequestReviewCommentInputRequiredFields
-    -> (UpdatePullRequestReviewCommentInputOptionalFields -> UpdatePullRequestReviewCommentInputOptionalFields)
+    ->
+        (UpdatePullRequestReviewCommentInputOptionalFields
+         -> UpdatePullRequestReviewCommentInputOptionalFields
+        )
     -> UpdatePullRequestReviewCommentInput
 buildUpdatePullRequestReviewCommentInput required____ fillOptionals____ =
     let
@@ -1519,13 +2320,14 @@ buildUpdatePullRequestReviewCommentInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, pullRequestReviewCommentId = required____.pullRequestReviewCommentId, body = required____.body }
+    { clientMutationId = optionals____.clientMutationId
+    , pullRequestReviewCommentId = required____.pullRequestReviewCommentId
+    , body = required____.body
+    }
 
 
 type alias UpdatePullRequestReviewCommentInputRequiredFields =
-    { pullRequestReviewCommentId : Github.ScalarCodecs.Id
-    , body : String
-    }
+    { pullRequestReviewCommentId : Github.ScalarCodecs.Id, body : String }
 
 
 type alias UpdatePullRequestReviewCommentInputOptionalFields =
@@ -1546,12 +2348,27 @@ type alias UpdatePullRequestReviewCommentInput =
 encodeUpdatePullRequestReviewCommentInput : UpdatePullRequestReviewCommentInput -> Value
 encodeUpdatePullRequestReviewCommentInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "pullRequestReviewCommentId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.pullRequestReviewCommentId |> Just ), ( "body", Encode.string input____.body |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "pullRequestReviewCommentId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.pullRequestReviewCommentId
+                )
+          )
+        , ( "body", Just (Encode.string input____.body) )
+        ]
 
 
 buildUpdatePullRequestReviewInput :
     UpdatePullRequestReviewInputRequiredFields
-    -> (UpdatePullRequestReviewInputOptionalFields -> UpdatePullRequestReviewInputOptionalFields)
+    ->
+        (UpdatePullRequestReviewInputOptionalFields
+         -> UpdatePullRequestReviewInputOptionalFields
+        )
     -> UpdatePullRequestReviewInput
 buildUpdatePullRequestReviewInput required____ fillOptionals____ =
     let
@@ -1559,13 +2376,14 @@ buildUpdatePullRequestReviewInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, pullRequestReviewId = required____.pullRequestReviewId, body = required____.body }
+    { clientMutationId = optionals____.clientMutationId
+    , pullRequestReviewId = required____.pullRequestReviewId
+    , body = required____.body
+    }
 
 
 type alias UpdatePullRequestReviewInputRequiredFields =
-    { pullRequestReviewId : Github.ScalarCodecs.Id
-    , body : String
-    }
+    { pullRequestReviewId : Github.ScalarCodecs.Id, body : String }
 
 
 type alias UpdatePullRequestReviewInputOptionalFields =
@@ -1586,12 +2404,27 @@ type alias UpdatePullRequestReviewInput =
 encodeUpdatePullRequestReviewInput : UpdatePullRequestReviewInput -> Value
 encodeUpdatePullRequestReviewInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "pullRequestReviewId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.pullRequestReviewId |> Just ), ( "body", Encode.string input____.body |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "pullRequestReviewId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.pullRequestReviewId
+                )
+          )
+        , ( "body", Just (Encode.string input____.body) )
+        ]
 
 
 buildUpdateSubscriptionInput :
     UpdateSubscriptionInputRequiredFields
-    -> (UpdateSubscriptionInputOptionalFields -> UpdateSubscriptionInputOptionalFields)
+    ->
+        (UpdateSubscriptionInputOptionalFields
+         -> UpdateSubscriptionInputOptionalFields
+        )
     -> UpdateSubscriptionInput
 buildUpdateSubscriptionInput required____ fillOptionals____ =
     let
@@ -1599,7 +2432,10 @@ buildUpdateSubscriptionInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, subscribableId = required____.subscribableId, state = required____.state }
+    { clientMutationId = optionals____.clientMutationId
+    , subscribableId = required____.subscribableId
+    , state = required____.state
+    }
 
 
 type alias UpdateSubscriptionInputRequiredFields =
@@ -1626,7 +2462,24 @@ type alias UpdateSubscriptionInput =
 encodeUpdateSubscriptionInput : UpdateSubscriptionInput -> Value
 encodeUpdateSubscriptionInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "subscribableId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.subscribableId |> Just ), ( "state", Encode.enum Github.Enum.SubscriptionState.toString input____.state |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "subscribableId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.subscribableId
+                )
+          )
+        , ( "state"
+          , Just
+                (Encode.enum Github.Enum.SubscriptionState.toString
+                    input____.state
+                )
+          )
+        ]
 
 
 buildUpdateTopicsInput :
@@ -1639,13 +2492,14 @@ buildUpdateTopicsInput required____ fillOptionals____ =
             fillOptionals____
                 { clientMutationId = Absent }
     in
-    { clientMutationId = optionals____.clientMutationId, repositoryId = required____.repositoryId, topicNames = required____.topicNames }
+    { clientMutationId = optionals____.clientMutationId
+    , repositoryId = required____.repositoryId
+    , topicNames = required____.topicNames
+    }
 
 
 type alias UpdateTopicsInputRequiredFields =
-    { repositoryId : Github.ScalarCodecs.Id
-    , topicNames : List String
-    }
+    { repositoryId : Github.ScalarCodecs.Id, topicNames : List String }
 
 
 type alias UpdateTopicsInputOptionalFields =
@@ -1666,4 +2520,18 @@ type alias UpdateTopicsInput =
 encodeUpdateTopicsInput : UpdateTopicsInput -> Value
 encodeUpdateTopicsInput input____ =
     Encode.maybeObject
-        [ ( "clientMutationId", Encode.string |> Encode.optional input____.clientMutationId ), ( "repositoryId", (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecId) input____.repositoryId |> Just ), ( "topicNames", (Encode.string |> Encode.list) input____.topicNames |> Just ) ]
+        [ ( "clientMutationId"
+          , Encode.optional input____.clientMutationId Encode.string
+          )
+        , ( "repositoryId"
+          , Just
+                ((Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+                 )
+                    input____.repositoryId
+                )
+          )
+        , ( "topicNames"
+          , Just (Encode.list Encode.string input____.topicNames)
+          )
+        ]
