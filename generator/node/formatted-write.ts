@@ -16,10 +16,10 @@ export const applyElmFormat = (fileOrFolderToFormat: string): void => {
     const useShell = process.platform === "win32";
     const args = ["--elm-version", "0.19", "--yes", fileOrFolderToFormat];
     // elm-format writes its errors to stderr, which goes straight to the terminal.
-    const result = spawnSync("elm-format", useShell ? args.map(quoteWindowsArgument) : args, {
-      shell: useShell,
-      stdio: ["ignore", "ignore", "inherit"],
-    });
+    const options = { stdio: ["ignore", "ignore", "inherit"] } as const;
+    const result = useShell
+      ? spawnSync(["elm-format", ...args.map(quoteWindowsArgument)].join(" "), { ...options, shell: true })
+      : spawnSync("elm-format", args, options);
     if (result.status !== 0) {
       const message = "Unable to run elm-format. Please ensure that elm-format is available on your PATH and try again. Or re-run using --skip-elm-format.";
       if (result.error === undefined) {
