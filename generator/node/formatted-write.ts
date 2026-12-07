@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { type SpawnSyncOptions, spawnSync } from "node:child_process";
 
 /**
  * Puts an argument in quotes for a Windows command line. A program there reads
@@ -16,7 +16,7 @@ export const applyElmFormat = (fileOrFolderToFormat: string): void => {
     const useShell = process.platform === "win32";
     const args = ["--elm-version", "0.19", "--yes", fileOrFolderToFormat];
     // elm-format writes its errors to stderr, which goes straight to the terminal.
-    const options = { stdio: ["ignore", "ignore", "inherit"] } as const;
+    const options: SpawnSyncOptions = { stdio: ["ignore", "ignore", "inherit"] };
     const result = useShell
       ? spawnSync(["elm-format", ...args.map(quoteWindowsArgument)].join(" "), { ...options, shell: true })
       : spawnSync("elm-format", args, options);
