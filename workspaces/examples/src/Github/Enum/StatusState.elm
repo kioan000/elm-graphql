@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.StatusState exposing (..)
+module Github.Enum.StatusState exposing (StatusState(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs StatusState, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible commit status states.
@@ -29,7 +35,7 @@ list =
     [ Expected, Error, Failure, Pending, Success ]
 
 
-decoder : Decoder StatusState
+decoder : Decode.Decoder StatusState
 decoder =
     Decode.string
         |> Decode.andThen
@@ -51,7 +57,11 @@ decoder =
                         Decode.succeed Success
 
                     _ ->
-                        Decode.fail ("Invalid StatusState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid StatusState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.MergeableState exposing (..)
+module Github.Enum.MergeableState exposing (MergeableState(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs MergeableState, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Whether or not a PullRequest can be merged.
@@ -25,7 +31,7 @@ list =
     [ Mergeable, Conflicting, Unknown ]
 
 
-decoder : Decoder MergeableState
+decoder : Decode.Decoder MergeableState
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed Unknown
 
                     _ ->
-                        Decode.fail ("Invalid MergeableState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid MergeableState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

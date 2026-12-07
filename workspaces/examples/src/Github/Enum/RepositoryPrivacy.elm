@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryPrivacy exposing (..)
+module Github.Enum.RepositoryPrivacy exposing (RepositoryPrivacy(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs RepositoryPrivacy, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The privacy of a repository
@@ -23,7 +29,7 @@ list =
     [ Public, Private ]
 
 
-decoder : Decoder RepositoryPrivacy
+decoder : Decode.Decoder RepositoryPrivacy
 decoder =
     Decode.string
         |> Decode.andThen
@@ -36,7 +42,11 @@ decoder =
                         Decode.succeed Private
 
                     _ ->
-                        Decode.fail ("Invalid RepositoryPrivacy type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid RepositoryPrivacy type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

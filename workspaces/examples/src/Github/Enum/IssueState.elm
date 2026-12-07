@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.IssueState exposing (..)
+module Github.Enum.IssueState exposing (IssueState(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs IssueState, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible states of an issue.
@@ -23,7 +29,7 @@ list =
     [ Open, Closed ]
 
 
-decoder : Decoder IssueState
+decoder : Decode.Decoder IssueState
 decoder =
     Decode.string
         |> Decode.andThen
@@ -36,7 +42,11 @@ decoder =
                         Decode.succeed Closed
 
                     _ ->
-                        Decode.fail ("Invalid IssueState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid IssueState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

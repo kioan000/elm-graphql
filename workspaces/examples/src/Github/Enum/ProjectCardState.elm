@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ProjectCardState exposing (..)
+module Github.Enum.ProjectCardState exposing (ProjectCardState(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs ProjectCardState, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Various content states of a ProjectCard
@@ -25,7 +31,7 @@ list =
     [ ContentOnly, NoteOnly, Redacted ]
 
 
-decoder : Decoder ProjectCardState
+decoder : Decode.Decoder ProjectCardState
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed Redacted
 
                     _ ->
-                        Decode.fail ("Invalid ProjectCardState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid ProjectCardState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

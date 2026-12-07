@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.SearchType exposing (..)
+module Github.Enum.SearchType exposing (SearchType(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs SearchType, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Represents the individual results of a search.
@@ -25,7 +31,7 @@ list =
     [ Issue, Repository, User ]
 
 
-decoder : Decoder SearchType
+decoder : Decode.Decoder SearchType
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed User
 
                     _ ->
-                        Decode.fail ("Invalid SearchType type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid SearchType type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

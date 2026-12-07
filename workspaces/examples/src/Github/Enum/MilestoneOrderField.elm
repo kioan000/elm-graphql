@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.MilestoneOrderField exposing (..)
+module Github.Enum.MilestoneOrderField exposing (MilestoneOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs MilestoneOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which milestone connections can be ordered.
@@ -27,7 +33,7 @@ list =
     [ DueDate, CreatedAt, UpdatedAt, Number ]
 
 
-decoder : Decoder MilestoneOrderField
+decoder : Decode.Decoder MilestoneOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -46,7 +52,11 @@ decoder =
                         Decode.succeed Number
 
                     _ ->
-                        Decode.fail ("Invalid MilestoneOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid MilestoneOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

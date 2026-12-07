@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ProjectState exposing (..)
+module Github.Enum.ProjectState exposing (ProjectState(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs ProjectState, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| State of the project; either 'open' or 'closed'
@@ -23,7 +29,7 @@ list =
     [ Open, Closed ]
 
 
-decoder : Decoder ProjectState
+decoder : Decode.Decoder ProjectState
 decoder =
     Decode.string
         |> Decode.andThen
@@ -36,7 +42,11 @@ decoder =
                         Decode.succeed Closed
 
                     _ ->
-                        Decode.fail ("Invalid ProjectState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid ProjectState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.PullRequestReviewState exposing (..)
+module Github.Enum.PullRequestReviewState exposing (PullRequestReviewState(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs PullRequestReviewState, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible states of a pull request review.
@@ -29,7 +35,7 @@ list =
     [ Pending, Commented, Approved, ChangesRequested, Dismissed ]
 
 
-decoder : Decoder PullRequestReviewState
+decoder : Decode.Decoder PullRequestReviewState
 decoder =
     Decode.string
         |> Decode.andThen
@@ -51,7 +57,11 @@ decoder =
                         Decode.succeed Dismissed
 
                     _ ->
-                        Decode.fail ("Invalid PullRequestReviewState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid PullRequestReviewState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

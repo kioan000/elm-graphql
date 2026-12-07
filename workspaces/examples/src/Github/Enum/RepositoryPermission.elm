@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryPermission exposing (..)
+module Github.Enum.RepositoryPermission exposing (RepositoryPermission(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs RepositoryPermission, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The access level to a repository
@@ -25,7 +31,7 @@ list =
     [ Admin, Write, Read ]
 
 
-decoder : Decoder RepositoryPermission
+decoder : Decode.Decoder RepositoryPermission
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed Read
 
                     _ ->
-                        Decode.fail ("Invalid RepositoryPermission type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid RepositoryPermission type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

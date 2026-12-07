@@ -10,6 +10,20 @@ all =
     describe "ElmApi.Compare.sameModule"
         [ describe "the same program written in different ways" sameCases
         , describe "programs that differ" differentCases
+        , describe "IgnoreModuleDocumentation"
+            [ test "leaves out the documentation of the module" <|
+                \() ->
+                    Compare.sameModule { options | documentation = Compare.IgnoreModuleDocumentation }
+                        "module A exposing (f)\n\n{-| One.\n@docs f\n-}\n\nf = 1\n"
+                        "module A exposing (f)\n\nf = 1\n"
+                        |> Expect.equal (Ok ())
+            , test "compares the documentation of declarations" <|
+                \() ->
+                    Compare.sameModule { options | documentation = Compare.IgnoreModuleDocumentation }
+                        (module_ "{-| One. -}\nf = 1")
+                        (module_ "{-| Two. -}\nf = 1")
+                        |> expectErr
+            ]
         , test "a difference names the module, the declaration and the smallest part that differs" <|
             \() ->
                 Compare.sameModule options
@@ -113,6 +127,9 @@ sameCases =
     , same "the variables of a type annotation"
         "f : List decodesTo -> List decodesTo\nf x = x"
         "f : List a -> List a\nf x = x"
+    , same "an empty documentation comment and none"
+        "{-| -}\nf = 1"
+        "f = 1"
     , same "documentation with other spaces and line breaks"
         "{-| Some  text\nhere. -}\nf = 1"
         "{-| Some text here.\n-}\nf = 1"

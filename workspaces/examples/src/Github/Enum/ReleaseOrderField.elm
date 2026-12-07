@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ReleaseOrderField exposing (..)
+module Github.Enum.ReleaseOrderField exposing (ReleaseOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs ReleaseOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which release connections can be ordered.
@@ -23,7 +29,7 @@ list =
     [ CreatedAt, Name ]
 
 
-decoder : Decoder ReleaseOrderField
+decoder : Decode.Decoder ReleaseOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -36,7 +42,11 @@ decoder =
                         Decode.succeed Name
 
                     _ ->
-                        Decode.fail ("Invalid ReleaseOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid ReleaseOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

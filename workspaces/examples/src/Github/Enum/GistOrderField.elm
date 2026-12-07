@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.GistOrderField exposing (..)
+module Github.Enum.GistOrderField exposing (GistOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs GistOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which gist connections can be ordered.
@@ -25,7 +31,7 @@ list =
     [ CreatedAt, UpdatedAt, PushedAt ]
 
 
-decoder : Decoder GistOrderField
+decoder : Decode.Decoder GistOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed PushedAt
 
                     _ ->
-                        Decode.fail ("Invalid GistOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid GistOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

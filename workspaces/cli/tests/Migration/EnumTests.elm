@@ -1,8 +1,7 @@
 module Migration.EnumTests exposing (all)
 
-{-| The Enum generator, old and new. Until the elm-codegen Enum exists, `new`
-is the old generator itself: the test already runs its fuzzers and the
-comparison, and the new generator only has to take its place.
+{-| The Enum generator, old and new: the generator of today, written with
+elm-codegen, against the one it replaced.
 -}
 
 import Fuzz exposing (Fuzzer)
@@ -11,6 +10,7 @@ import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
 import Graphql.Parser.Type exposing (EnumValue)
 import GraphqlFuzz
 import Migration
+import Migration.Legacy.Enum as Legacy
 import Test exposing (Test, fuzz)
 
 
@@ -29,12 +29,12 @@ type alias EnumInput =
 
 old : EnumInput -> String
 old input =
-    Enum.generate input.name (moduleName input) input.values input.description
+    Legacy.generate input.name (moduleName input) input.values input.description
 
 
 new : EnumInput -> String
-new =
-    old
+new input =
+    Enum.generate input.name (moduleName input) input.values input.description
 
 
 {-| The module of an enum, as the generator names it under the base `Api`.

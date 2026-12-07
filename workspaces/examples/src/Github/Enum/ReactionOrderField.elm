@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ReactionOrderField exposing (..)
+module Github.Enum.ReactionOrderField exposing (ReactionOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs ReactionOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| A list of fields that reactions can be ordered by.
@@ -21,7 +27,7 @@ list =
     [ CreatedAt ]
 
 
-decoder : Decoder ReactionOrderField
+decoder : Decode.Decoder ReactionOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -31,7 +37,11 @@ decoder =
                         Decode.succeed CreatedAt
 
                     _ ->
-                        Decode.fail ("Invalid ReactionOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid ReactionOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

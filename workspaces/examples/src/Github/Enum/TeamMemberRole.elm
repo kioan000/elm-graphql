@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamMemberRole exposing (..)
+module Github.Enum.TeamMemberRole exposing (TeamMemberRole(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs TeamMemberRole, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible team member roles; either 'maintainer' or 'member'.
@@ -23,7 +29,7 @@ list =
     [ Maintainer, Member ]
 
 
-decoder : Decoder TeamMemberRole
+decoder : Decode.Decoder TeamMemberRole
 decoder =
     Decode.string
         |> Decode.andThen
@@ -36,7 +42,11 @@ decoder =
                         Decode.succeed Member
 
                     _ ->
-                        Decode.fail ("Invalid TeamMemberRole type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid TeamMemberRole type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.CollaboratorAffiliation exposing (..)
+module Github.Enum.CollaboratorAffiliation exposing (CollaboratorAffiliation(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs CollaboratorAffiliation, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Collaborators affiliation level with a repository.
@@ -25,7 +31,7 @@ list =
     [ Outside, Direct, All ]
 
 
-decoder : Decoder CollaboratorAffiliation
+decoder : Decode.Decoder CollaboratorAffiliation
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed All
 
                     _ ->
-                        Decode.fail ("Invalid CollaboratorAffiliation type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid CollaboratorAffiliation type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

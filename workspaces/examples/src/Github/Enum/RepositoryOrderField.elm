@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryOrderField exposing (..)
+module Github.Enum.RepositoryOrderField exposing (RepositoryOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs RepositoryOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which repository connections can be ordered.
@@ -29,7 +35,7 @@ list =
     [ CreatedAt, UpdatedAt, PushedAt, Name, Stargazers ]
 
 
-decoder : Decoder RepositoryOrderField
+decoder : Decode.Decoder RepositoryOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -51,7 +57,11 @@ decoder =
                         Decode.succeed Stargazers
 
                     _ ->
-                        Decode.fail ("Invalid RepositoryOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid RepositoryOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

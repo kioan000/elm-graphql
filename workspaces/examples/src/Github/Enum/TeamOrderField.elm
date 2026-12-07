@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamOrderField exposing (..)
+module Github.Enum.TeamOrderField exposing (TeamOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs TeamOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which team connections can be ordered.
@@ -21,7 +27,7 @@ list =
     [ Name ]
 
 
-decoder : Decoder TeamOrderField
+decoder : Decode.Decoder TeamOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -31,7 +37,11 @@ decoder =
                         Decode.succeed Name
 
                     _ ->
-                        Decode.fail ("Invalid TeamOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid TeamOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

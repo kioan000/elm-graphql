@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.StarOrderField exposing (..)
+module Github.Enum.StarOrderField exposing (StarOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs StarOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which star connections can be ordered.
@@ -21,7 +27,7 @@ list =
     [ StarredAt ]
 
 
-decoder : Decoder StarOrderField
+decoder : Decode.Decoder StarOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -31,7 +37,11 @@ decoder =
                         Decode.succeed StarredAt
 
                     _ ->
-                        Decode.fail ("Invalid StarOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid StarOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

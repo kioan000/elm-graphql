@@ -1,4 +1,4 @@
-module Graphql.Generator.DocComment exposing (generate, generateForEnum)
+module Graphql.Generator.DocComment exposing (enumDocumentation, generate)
 
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
@@ -29,19 +29,35 @@ generate { description, args } =
 
 generate_ : Maybe String -> List ItemDescription -> String
 generate_ mainDescription itemDescriptions =
-    if hasDocs mainDescription itemDescriptions then
-        interpolate """{-|{0}{1}
+    documentation mainDescription itemDescriptions
+        |> Maybe.map (\text -> "{-|" ++ text ++ "\n-}\n")
+        |> Maybe.withDefault ""
+
+
+{-| The text of a documentation comment, without `{-|` and `-}`: the main
+description, then one line for each item that has a description. Nothing when
+there is no description at all.
 -}
-"""
-            [ mainDescription |> Maybe.map (\description -> " " ++ escape description) |> Maybe.withDefault "", argsDoc itemDescriptions ]
+documentation : Maybe String -> List ItemDescription -> Maybe String
+documentation mainDescription itemDescriptions =
+    if hasDocs mainDescription itemDescriptions then
+        Just
+            ((mainDescription |> Maybe.map (\description -> " " ++ escape description) |> Maybe.withDefault "")
+                ++ argsDoc itemDescriptions
+            )
 
     else
-        ""
+        Nothing
 
 
-generateForEnum : Maybe String -> List EnumValue -> String
-generateForEnum description enumValues =
-    generate_ description (enumValues |> List.map (\enumValue -> { name = enumValue.name |> ClassCaseName.normalized, description = enumValue.description }))
+{-| The text of the documentation comment of an enum: its description, and the
+description of each value.
+-}
+enumDocumentation : Maybe String -> List EnumValue -> Maybe String
+enumDocumentation description enumValues =
+    enumValues
+        |> List.map (\enumValue -> { name = enumValue.name |> ClassCaseName.normalized, description = enumValue.description })
+        |> documentation description
 
 
 argsDoc : List ItemDescription -> String

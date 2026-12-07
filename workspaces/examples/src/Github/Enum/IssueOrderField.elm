@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.IssueOrderField exposing (..)
+module Github.Enum.IssueOrderField exposing (IssueOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs IssueOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which issue connections can be ordered.
@@ -25,7 +31,7 @@ list =
     [ CreatedAt, UpdatedAt, Comments ]
 
 
-decoder : Decoder IssueOrderField
+decoder : Decode.Decoder IssueOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed Comments
 
                     _ ->
-                        Decode.fail ("Invalid IssueOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid IssueOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.CommentCannotUpdateReason exposing (..)
+module Github.Enum.CommentCannotUpdateReason exposing (CommentCannotUpdateReason(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs CommentCannotUpdateReason, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible errors that will prevent a user from updating a comment.
@@ -26,10 +32,15 @@ type CommentCannotUpdateReason
 
 list : List CommentCannotUpdateReason
 list =
-    [ InsufficientAccess, Locked, LoginRequired, Maintenance, VerifiedEmailRequired ]
+    [ InsufficientAccess
+    , Locked
+    , LoginRequired
+    , Maintenance
+    , VerifiedEmailRequired
+    ]
 
 
-decoder : Decoder CommentCannotUpdateReason
+decoder : Decode.Decoder CommentCannotUpdateReason
 decoder =
     Decode.string
         |> Decode.andThen
@@ -51,7 +62,11 @@ decoder =
                         Decode.succeed VerifiedEmailRequired
 
                     _ ->
-                        Decode.fail ("Invalid CommentCannotUpdateReason type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid CommentCannotUpdateReason type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

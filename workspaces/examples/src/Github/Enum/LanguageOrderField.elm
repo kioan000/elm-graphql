@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.LanguageOrderField exposing (..)
+module Github.Enum.LanguageOrderField exposing (LanguageOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs LanguageOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which language connections can be ordered.
@@ -21,7 +27,7 @@ list =
     [ Size ]
 
 
-decoder : Decoder LanguageOrderField
+decoder : Decode.Decoder LanguageOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -31,7 +37,11 @@ decoder =
                         Decode.succeed Size
 
                     _ ->
-                        Decode.fail ("Invalid LanguageOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid LanguageOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

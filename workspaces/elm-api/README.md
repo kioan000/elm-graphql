@@ -70,6 +70,7 @@ does not depend on:
 | the way of writing a literal            | `0x10` and `16`, escapes in strings       |
 | the variables of an annotation          | `List decodesTo` and `List a`             |
 | spaces and line breaks of documentation |                                           |
+| an empty documentation comment          | and no documentation                      |
 
 Everything else is a difference, on purpose: the order of the branches of a
 `case` or of the declarations of a `let`, `\x -> f x` against `f`, `>>`
@@ -84,6 +85,9 @@ documentation comments (it escapes `_`, puts URLs in `< >`, turns some brackets
 into links), so formatted and unformatted code differ there. The GitHub code
 with and without elm-format is the same program apart from that:
 [`test/compare.test.ts`](test/compare.test.ts) checks it on its 600 modules.
+
+The documentation of the module alone can be left out too: elm-codegen always
+writes one, with the `@docs` of what the module exposes.
 
 The tests of the generator compile these modules too
 ([`../cli/elm.json`](../cli/elm.json) lists `../elm-api/src` among its

@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ProjectOrderField exposing (..)
+module Github.Enum.ProjectOrderField exposing (ProjectOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs ProjectOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which project connections can be ordered.
@@ -25,7 +31,7 @@ list =
     [ CreatedAt, UpdatedAt, Name ]
 
 
-decoder : Decoder ProjectOrderField
+decoder : Decode.Decoder ProjectOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed Name
 
                     _ ->
-                        Decode.fail ("Invalid ProjectOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid ProjectOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

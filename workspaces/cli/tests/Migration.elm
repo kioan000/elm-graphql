@@ -23,14 +23,16 @@ expectSameProgram old new =
             Expect.fail difference
 
 
-{-| Both texts come straight from a generator, without elm-format, so their
-documentation must match too. The custom types of the library tell the
-constructors that the generated code can use by name.
+{-| Both texts come straight from a generator, without elm-format, so the
+documentation of their declarations must match too. The documentation of the
+module is a difference on purpose: elm-codegen writes one, with the `@docs` of
+what the module exposes, and the old generator wrote none. The custom types of
+the library tell the constructors that the generated code can use by name.
 -}
 options : Compare.Options
 options =
     { knownTypes = libraryTypes
-    , documentation = Compare.CompareDocumentation
+    , documentation = Compare.IgnoreModuleDocumentation
     }
 
 

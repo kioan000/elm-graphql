@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Enum.Phrase exposing (..)
+module Swapi.Enum.Phrase exposing (Phrase(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs Phrase, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Phrases for StarChat
@@ -37,7 +43,7 @@ list =
     [ Faith, Try, Help, BadFeeling, Droids, Father, TheForce, Traitor, Trap ]
 
 
-decoder : Decoder Phrase
+decoder : Decode.Decoder Phrase
 decoder =
     Decode.string
         |> Decode.andThen
@@ -71,7 +77,11 @@ decoder =
                         Decode.succeed Trap
 
                     _ ->
-                        Decode.fail ("Invalid Phrase type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid Phrase type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.SubscriptionState exposing (..)
+module Github.Enum.SubscriptionState exposing (SubscriptionState(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs SubscriptionState, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible states of a subscription.
@@ -27,7 +33,7 @@ list =
     [ Unsubscribed, Subscribed, Ignored, Unavailable ]
 
 
-decoder : Decoder SubscriptionState
+decoder : Decode.Decoder SubscriptionState
 decoder =
     Decode.string
         |> Decode.andThen
@@ -46,7 +52,11 @@ decoder =
                         Decode.succeed Unavailable
 
                     _ ->
-                        Decode.fail ("Invalid SubscriptionState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid SubscriptionState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

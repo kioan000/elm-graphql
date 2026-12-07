@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Enum.Episode exposing (..)
+module Swapi.Enum.Episode exposing (Episode(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs Episode, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| One of the films in the Star Wars Trilogy
@@ -25,7 +31,7 @@ list =
     [ Jedi, Empire, Newhope ]
 
 
-decoder : Decoder Episode
+decoder : Decode.Decoder Episode
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed Newhope
 
                     _ ->
-                        Decode.fail ("Invalid Episode type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid Episode type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.DeploymentStatusState exposing (..)
+module Github.Enum.DeploymentStatusState exposing (DeploymentStatusState(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs DeploymentStatusState, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible states for a deployment status.
@@ -29,7 +35,7 @@ list =
     [ Pending, Success, Failure, Inactive, Error ]
 
 
-decoder : Decoder DeploymentStatusState
+decoder : Decode.Decoder DeploymentStatusState
 decoder =
     Decode.string
         |> Decode.andThen
@@ -51,7 +57,11 @@ decoder =
                         Decode.succeed Error
 
                     _ ->
-                        Decode.fail ("Invalid DeploymentStatusState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid DeploymentStatusState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

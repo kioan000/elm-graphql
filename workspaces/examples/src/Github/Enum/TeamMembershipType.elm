@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamMembershipType exposing (..)
+module Github.Enum.TeamMembershipType exposing (TeamMembershipType(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs TeamMembershipType, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Defines which types of team members are included in the returned list. Can be one of IMMEDIATE, CHILD\_TEAM or ALL.
@@ -25,7 +31,7 @@ list =
     [ Immediate, ChildTeam, All ]
 
 
-decoder : Decoder TeamMembershipType
+decoder : Decode.Decoder TeamMembershipType
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed All
 
                     _ ->
-                        Decode.fail ("Invalid TeamMembershipType type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid TeamMembershipType type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

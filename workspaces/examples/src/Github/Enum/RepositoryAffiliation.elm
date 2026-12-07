@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryAffiliation exposing (..)
+module Github.Enum.RepositoryAffiliation exposing (RepositoryAffiliation(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs RepositoryAffiliation, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The affiliation of a user to a repository
@@ -25,7 +31,7 @@ list =
     [ Owner, Collaborator, OrganizationMember ]
 
 
-decoder : Decoder RepositoryAffiliation
+decoder : Decode.Decoder RepositoryAffiliation
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed OrganizationMember
 
                     _ ->
-                        Decode.fail ("Invalid RepositoryAffiliation type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid RepositoryAffiliation type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

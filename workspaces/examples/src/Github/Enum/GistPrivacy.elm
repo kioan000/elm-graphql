@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.GistPrivacy exposing (..)
+module Github.Enum.GistPrivacy exposing (GistPrivacy(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs GistPrivacy, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The privacy of a Gist
@@ -25,7 +31,7 @@ list =
     [ Public, Secret, All ]
 
 
-decoder : Decoder GistPrivacy
+decoder : Decode.Decoder GistPrivacy
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed All
 
                     _ ->
-                        Decode.fail ("Invalid GistPrivacy type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid GistPrivacy type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

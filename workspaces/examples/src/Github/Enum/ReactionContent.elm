@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ReactionContent exposing (..)
+module Github.Enum.ReactionContent exposing (ReactionContent(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs ReactionContent, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Emojis that can be attached to Issues, Pull Requests and Comments.
@@ -31,7 +37,7 @@ list =
     [ ThumbsUp, ThumbsDown, Laugh, Hooray, Confused, Heart ]
 
 
-decoder : Decoder ReactionContent
+decoder : Decode.Decoder ReactionContent
 decoder =
     Decode.string
         |> Decode.andThen
@@ -56,7 +62,11 @@ decoder =
                         Decode.succeed Heart
 
                     _ ->
-                        Decode.fail ("Invalid ReactionContent type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid ReactionContent type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

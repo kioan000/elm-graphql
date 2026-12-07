@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamRepositoryOrderField exposing (..)
+module Github.Enum.TeamRepositoryOrderField exposing (TeamRepositoryOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs TeamRepositoryOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which team repository connections can be ordered.
@@ -31,7 +37,7 @@ list =
     [ CreatedAt, UpdatedAt, PushedAt, Name, Permission, Stargazers ]
 
 
-decoder : Decoder TeamRepositoryOrderField
+decoder : Decode.Decoder TeamRepositoryOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -56,7 +62,11 @@ decoder =
                         Decode.succeed Stargazers
 
                     _ ->
-                        Decode.fail ("Invalid TeamRepositoryOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid TeamRepositoryOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.LockReason exposing (..)
+module Github.Enum.LockReason exposing (LockReason(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs LockReason, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible reasons that an issue or pull request was locked.
@@ -27,7 +33,7 @@ list =
     [ OffTopic, TooHeated, Resolved, Spam ]
 
 
-decoder : Decoder LockReason
+decoder : Decode.Decoder LockReason
 decoder =
     Decode.string
         |> Decode.andThen
@@ -46,7 +52,11 @@ decoder =
                         Decode.succeed Spam
 
                     _ ->
-                        Decode.fail ("Invalid LockReason type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid LockReason type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

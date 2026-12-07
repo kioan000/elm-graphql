@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.IssuePubSubTopic exposing (..)
+module Github.Enum.IssuePubSubTopic exposing (IssuePubSubTopic(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs IssuePubSubTopic, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible PubSub channels for an issue.
@@ -23,7 +29,7 @@ list =
     [ Updated, Markasread ]
 
 
-decoder : Decoder IssuePubSubTopic
+decoder : Decode.Decoder IssuePubSubTopic
 decoder =
     Decode.string
         |> Decode.andThen
@@ -36,7 +42,11 @@ decoder =
                         Decode.succeed Markasread
 
                     _ ->
-                        Decode.fail ("Invalid IssuePubSubTopic type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid IssuePubSubTopic type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

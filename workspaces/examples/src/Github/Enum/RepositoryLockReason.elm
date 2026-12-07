@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryLockReason exposing (..)
+module Github.Enum.RepositoryLockReason exposing (RepositoryLockReason(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs RepositoryLockReason, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible reasons a given repository could be in a locked state.
@@ -27,7 +33,7 @@ list =
     [ Moving, Billing, Rename, Migrating ]
 
 
-decoder : Decoder RepositoryLockReason
+decoder : Decode.Decoder RepositoryLockReason
 decoder =
     Decode.string
         |> Decode.andThen
@@ -46,7 +52,11 @@ decoder =
                         Decode.succeed Migrating
 
                     _ ->
-                        Decode.fail ("Invalid RepositoryLockReason type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid RepositoryLockReason type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,16 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Enum.Language exposing (..)
+module Normalize.Enum.Language exposing (Language(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs Language, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-|
 
   - No - Norwegian
-  - Es - Spanish
-  - En - English
+      - Es - Spanish
+      - En - English
 
 -}
 type Language
@@ -25,7 +31,7 @@ list =
     [ No, Es, En ]
 
 
-decoder : Decoder Language
+decoder : Decode.Decoder Language
 decoder =
     Decode.string
         |> Decode.andThen
@@ -41,7 +47,11 @@ decoder =
                         Decode.succeed En
 
                     _ ->
-                        Decode.fail ("Invalid Language type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid Language type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

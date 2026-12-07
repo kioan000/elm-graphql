@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.OrganizationInvitationRole exposing (..)
+module Github.Enum.OrganizationInvitationRole exposing (OrganizationInvitationRole(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs OrganizationInvitationRole, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| The possible organization invitation roles.
@@ -27,7 +33,7 @@ list =
     [ DirectMember, Admin, BillingManager, Reinstate ]
 
 
-decoder : Decoder OrganizationInvitationRole
+decoder : Decode.Decoder OrganizationInvitationRole
 decoder =
     Decode.string
         |> Decode.andThen
@@ -46,7 +52,11 @@ decoder =
                         Decode.succeed Reinstate
 
                     _ ->
-                        Decode.fail ("Invalid OrganizationInvitationRole type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid OrganizationInvitationRole type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

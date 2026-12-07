@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RefOrderField exposing (..)
+module Github.Enum.RefOrderField exposing (RefOrderField(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs RefOrderField, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| Properties by which ref connections can be ordered.
@@ -23,7 +29,7 @@ list =
     [ TagCommitDate, Alphabetical ]
 
 
-decoder : Decoder RefOrderField
+decoder : Decode.Decoder RefOrderField
 decoder =
     Decode.string
         |> Decode.andThen
@@ -36,7 +42,11 @@ decoder =
                         Decode.succeed Alphabetical
 
                     _ ->
-                        Decode.fail ("Invalid RefOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid RefOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

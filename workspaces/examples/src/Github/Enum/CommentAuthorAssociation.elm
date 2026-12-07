@@ -2,9 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.CommentAuthorAssociation exposing (..)
+module Github.Enum.CommentAuthorAssociation exposing (CommentAuthorAssociation(..), list, decoder, toString, fromString)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs CommentAuthorAssociation, list, decoder, toString, fromString
+
+-}
+
+import Json.Decode as Decode
 
 
 {-| A comment author association with repository.
@@ -30,10 +36,17 @@ type CommentAuthorAssociation
 
 list : List CommentAuthorAssociation
 list =
-    [ Member, Owner, Collaborator, Contributor, FirstTimeContributor, FirstTimer, None ]
+    [ Member
+    , Owner
+    , Collaborator
+    , Contributor
+    , FirstTimeContributor
+    , FirstTimer
+    , None
+    ]
 
 
-decoder : Decoder CommentAuthorAssociation
+decoder : Decode.Decoder CommentAuthorAssociation
 decoder =
     Decode.string
         |> Decode.andThen
@@ -61,7 +74,11 @@ decoder =
                         Decode.succeed None
 
                     _ ->
-                        Decode.fail ("Invalid CommentAuthorAssociation type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid CommentAuthorAssociation type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 
