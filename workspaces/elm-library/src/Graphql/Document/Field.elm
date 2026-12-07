@@ -182,81 +182,56 @@ canAllowHashing forceHashing rawFields =
 
 findConflictingTypeFields : List RawField -> Set String
 findConflictingTypeFields rawFields =
-    let
-        compositeCount : Int
-        compositeCount =
-            rawFields
-                |> List.filterMap
-                    (\field ->
-                        case field of
-                            Composite _ _ _ ->
-                                Just ()
-
-                            Leaf _ _ ->
-                                Nothing
-                    )
-                |> List.length
-    in
-    if compositeCount <= 1 then
+    if List.length (List.filter isComposite rawFields) <= 1 then
         -- if there are no siblings then there are no type conflicts
         Set.empty
 
     else
-        let
-            levelBelowNodes : List RawField
-            levelBelowNodes =
-                rawFields
-                    |> List.concatMap
-                        (\field ->
-                            case field of
-                                Leaf _ _ ->
-                                    []
-
-                                Composite _ _ children ->
-                                    children
-                        )
-
-            fieldTypes : UnorderedDict.Dict String (Set String)
-            fieldTypes =
-                levelBelowNodes
-                    |> List.filterMap
-                        (\field ->
-                            case field of
-                                Leaf { typeString } _ ->
-                                    Just
-                                        ( name field
-                                        , typeString
-                                        )
-
-                                Composite _ _ _ ->
-                                    Nothing
-                        )
-                    |> List.foldl
-                        (\( fieldName, fieldType ) acc ->
-                            acc
-                                |> UnorderedDict.update fieldName
-                                    (\maybeFieldTypes ->
-                                        case maybeFieldTypes of
-                                            Nothing ->
-                                                Just (Set.singleton fieldType)
-
-                                            Just fieldTypes_ ->
-                                                fieldTypes_
-                                                    |> Set.insert fieldType
-                                                    |> Just
-                                    )
-                        )
-                        UnorderedDict.empty
-        in
-        fieldTypes
-            |> UnorderedDict.filter
-                (\_ fields ->
-                    fields
-                        |> Set.size
-                        |> (\size -> size > 1)
-                )
+        rawFields
+            |> List.concatMap childFields
+            |> List.filterMap leafType
+            |> List.foldl addFieldType UnorderedDict.empty
+            |> UnorderedDict.filter (\_ types -> Set.size types > 1)
             |> UnorderedDict.keys
             |> Set.fromList
+
+
+isComposite : RawField -> Bool
+isComposite field =
+    case field of
+        Composite _ _ _ ->
+            True
+
+        Leaf _ _ ->
+            False
+
+
+childFields : RawField -> List RawField
+childFields field =
+    case field of
+        Composite _ _ fields ->
+            fields
+
+        Leaf _ _ ->
+            []
+
+
+{-| The name and the type of a leaf field.
+-}
+leafType : RawField -> Maybe ( String, String )
+leafType field =
+    case field of
+        Leaf { typeString } _ ->
+            Just ( name field, typeString )
+
+        Composite _ _ _ ->
+            Nothing
+
+
+addFieldType : ( String, String ) -> UnorderedDict.Dict String (Set String) -> UnorderedDict.Dict String (Set String)
+addFieldType ( fieldName, fieldType ) =
+    UnorderedDict.update fieldName
+        (Maybe.withDefault Set.empty >> Set.insert fieldType >> Just)
 
 
 mergedFields : List RawField -> List RawField
