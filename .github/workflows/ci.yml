@@ -27,19 +27,19 @@ jobs:
       - name: Enable Yarn
         run: corepack enable
 
-      # elm-tooling and the Elm compiler keep their downloads in ~/.elm.
+      # The Elm compiler keeps the packages it downloads in ~/.elm.
       - name: Cache ~/.elm
         uses: actions/cache@v6
         with:
           path: ~/.elm
-          key: elm-${{ runner.os }}-${{ hashFiles('elm.json', 'elm-tooling.json', 'generator/elm.json', 'review/elm.json', 'generator/review/elm.json') }}
+          key: elm-${{ runner.os }}-${{ hashFiles('**/elm.json', '!**/elm-stuff/**', '!**/node_modules/**') }}
           restore-keys: elm-${{ runner.os }}-
 
       - name: Install dependencies
         run: yarn install --immutable
 
-      # Installs the tools of elm-tooling.json, checks the TypeScript types, runs the
-      # unit tests of the package and of the generator, then scripts/check-generated.ts.
+      # Checks the TypeScript types, runs the unit tests of the package and of the
+      # generator, then scripts/check-generated.ts.
       - name: Tests
         run: yarn test
 

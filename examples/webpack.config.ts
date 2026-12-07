@@ -20,7 +20,7 @@ const complex = resolve(here, "complex");
 function elmRule(cwd: string, include: string | undefined, exclude: string[]) {
   const options: ElmLoaderOptions = {
     cwd,
-    // The compiler of elm-tooling.json, the one the examples are written for.
+    // The compiler of package.json, the one the examples are written for.
     pathToElm: resolve(here, "../node_modules/.bin/elm"),
     // The examples show the responses with Debug.toString, which --optimize forbids.
     optimize: false,

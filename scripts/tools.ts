@@ -1,10 +1,10 @@
-// Runs commands with the tools of elm-tooling.json.
+// Runs commands with the Elm tools of package.json: elm and elm-format.
 //
-// elm-tooling links elm, elm-format and elm-test-rs into node_modules/.bin, but
-// Yarn does not put that folder on the PATH of its scripts. Without it, a command
-// would run whatever elm or elm-format the machine has, and different versions of
-// elm-format write different code. So every command here gets node_modules/.bin
-// first on its PATH, and so do the programs it starts, such as the generator.
+// A script started by Yarn finds them on its PATH, but one started with
+// `node scripts/...` would run whatever elm or elm-format the machine has, and
+// different versions of elm-format write different code. So every command here
+// gets node_modules/.bin first on its PATH, and so do the programs it starts,
+// such as the generator, which runs elm-format.
 
 import { execFileSync } from "node:child_process";
 import { delimiter, resolve } from "node:path";

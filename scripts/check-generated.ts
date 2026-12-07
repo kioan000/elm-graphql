@@ -6,7 +6,7 @@
 // a change to it must be deliberate and committed with the change that causes it.
 //
 // Nothing is installed globally. The generator runs from this checkout, with the
-// tools of elm-tooling.json (see tools.ts).
+// Elm tools of package.json (see tools.ts).
 
 import { execFileSync } from "node:child_process";
 import { readdirSync, rmSync } from "node:fs";

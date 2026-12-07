@@ -191,8 +191,8 @@ stability of the `elm-format` step](https://github.com/dillonkearns/elm-graphql/
 ## Development
 
 You need Node 24 and corepack, which comes with Node. Run `corepack enable` once,
-then `yarn install` in the repository. Yarn also installs the Elm tools that
-[`elm-tooling.json`](elm-tooling.json) lists: elm, elm-format and elm-test-rs.
+then `yarn install` in the repository. The Elm tools are npm packages of the
+repository: elm 0.19.3, elm-format, elm-test and elm-review.
 
 | Command               | What it does                                                                                                |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- |

@@ -5,6 +5,41 @@ __metadata:
   version: 10
   cacheKey: 10c0
 
+"@avh4/elm-format-darwin-arm64@npm:0.8.8-1":
+  version: 0.8.8-1
+  resolution: "@avh4/elm-format-darwin-arm64@npm:0.8.8-1"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@avh4/elm-format-darwin-x64@npm:0.8.8-1":
+  version: 0.8.8-1
+  resolution: "@avh4/elm-format-darwin-x64@npm:0.8.8-1"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@avh4/elm-format-linux-arm64@npm:0.8.8-1":
+  version: 0.8.8-1
+  resolution: "@avh4/elm-format-linux-arm64@npm:0.8.8-1"
+  conditions: os=linux & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@avh4/elm-format-linux-x64@npm:0.8.8-1":
+  version: 0.8.8-1
+  resolution: "@avh4/elm-format-linux-x64@npm:0.8.8-1"
+  conditions: os=linux & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@avh4/elm-format-win32-x64@npm:0.8.8-1":
+  version: 0.8.8-1
+  resolution: "@avh4/elm-format-win32-x64@npm:0.8.8-1"
+  conditions: os=win32 & cpu=x64
+  languageName: node
+  linkType: hard
+
 "@dillonkearns/elm-graphql@workspace:.":
   version: 0.0.0-use.local
   resolution: "@dillonkearns/elm-graphql@workspace:."
@@ -13,9 +48,12 @@ __metadata:
     "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz"
     "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz"
     "@tsconfig/node24": "npm:^24.0.6"
+    "@types/elm": "npm:^0"
     "@types/node": "npm:^24"
-    elm-review: "npm:^2.13.2"
-    elm-tooling: "npm:^1.15.1"
+    elm: "npm:0.19.3-0"
+    elm-format: "npm:^0.8.8"
+    elm-review: "npm:^2.13.5"
+    elm-test: "npm:0.19.3-0"
     graphql: "npm:^16.10.0"
     html-webpack-plugin: "npm:^5"
     ts-loader: "npm:^9"
@@ -60,6 +98,41 @@ __metadata:
   peerDependencies:
     webpack: ^5.0.0
   checksum: 10c0/bf09a8092734965c840737179684cf744f9a41784ae5454d6a7d799fc9b4a2df27957c3697771450665567df717d4cb0bfb8ffa71f956c699e23ce0956737053
+  languageName: node
+  linkType: hard
+
+"@elm_binaries/darwin_arm64@npm:0.19.3-0":
+  version: 0.19.3-0
+  resolution: "@elm_binaries/darwin_arm64@npm:0.19.3-0"
+  conditions: os=darwin & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@elm_binaries/darwin_x64@npm:0.19.3-0":
+  version: 0.19.3-0
+  resolution: "@elm_binaries/darwin_x64@npm:0.19.3-0"
+  conditions: os=darwin & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@elm_binaries/linux_arm64@npm:0.19.3-0":
+  version: 0.19.3-0
+  resolution: "@elm_binaries/linux_arm64@npm:0.19.3-0"
+  conditions: os=linux & cpu=arm64
+  languageName: node
+  linkType: hard
+
+"@elm_binaries/linux_x64@npm:0.19.3-0":
+  version: 0.19.3-0
+  resolution: "@elm_binaries/linux_x64@npm:0.19.3-0"
+  conditions: os=linux & cpu=x64
+  languageName: node
+  linkType: hard
+
+"@elm_binaries/win32_x64@npm:0.19.3-0":
+  version: 0.19.3-0
+  resolution: "@elm_binaries/win32_x64@npm:0.19.3-0"
+  conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
@@ -595,6 +668,13 @@ __metadata:
   dependencies:
     "@types/node": "npm:*"
   checksum: 10c0/2e1cdba2c410f25649e77856505cd60223250fa12dff7a503e492208dbfdd25f62859918f28aba95315251fd1f5e1ffbfca1e25e73037189ab85dd3f8d0a148c
+  languageName: node
+  linkType: hard
+
+"@types/elm@npm:^0":
+  version: 0.19.6
+  resolution: "@types/elm@npm:0.19.6"
+  checksum: 10c0/e86833f1dd004d7c1975ad7722daefddfa1f9d13c1d5822e10f7abf5a5857e56e97de95864cfc973cabb7b0a7236568736fcf701cb8b886e6349cc33a9157910
   languageName: node
   linkType: hard
 
@@ -1266,7 +1346,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chokidar@npm:^3.5.2":
+"chokidar@npm:^3.5.2, chokidar@npm:^3.5.3":
   version: 3.6.0
   resolution: "chokidar@npm:3.6.0"
   dependencies:
@@ -1394,6 +1474,13 @@ __metadata:
   version: 8.3.0
   resolution: "commander@npm:8.3.0"
   checksum: 10c0/8b043bb8322ea1c39664a1598a95e0495bfe4ca2fad0d84a92d7d1d8d213e2a155b441d2470c8e08de7c4a28cf2bc6e169211c49e1b21d9f7edc6ae4d9356060
+  languageName: node
+  linkType: hard
+
+"commander@npm:^9.4.1":
+  version: 9.5.0
+  resolution: "commander@npm:9.5.0"
+  checksum: 10c0/5f7784fbda2aaec39e89eb46f06a999e00224b3763dc65976e05929ec486e174fe9aac2655f03ba6a5e83875bd173be5283dc19309b7c65954701c02025b3c1d
   languageName: node
   linkType: hard
 
@@ -1689,7 +1776,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"elm-review@npm:^2.13.2":
+"elm-format@npm:^0.8.8":
+  version: 0.8.8
+  resolution: "elm-format@npm:0.8.8"
+  dependencies:
+    "@avh4/elm-format-darwin-arm64": "npm:0.8.8-1"
+    "@avh4/elm-format-darwin-x64": "npm:0.8.8-1"
+    "@avh4/elm-format-linux-arm64": "npm:0.8.8-1"
+    "@avh4/elm-format-linux-x64": "npm:0.8.8-1"
+    "@avh4/elm-format-win32-x64": "npm:0.8.8-1"
+  dependenciesMeta:
+    "@avh4/elm-format-darwin-arm64":
+      optional: true
+    "@avh4/elm-format-darwin-x64":
+      optional: true
+    "@avh4/elm-format-linux-arm64":
+      optional: true
+    "@avh4/elm-format-linux-x64":
+      optional: true
+    "@avh4/elm-format-win32-x64":
+      optional: true
+  bin:
+    elm-format: bin/elm-format
+  checksum: 10c0/aecf3e33a5e99aa7a09e451048031a89e2b6732f5ff8213ddc90ea11210415502864ec349aa0c66d59c5f7dc22c12e9ddd87bec038a3eb424e3b010cde6f3c1d
+  languageName: node
+  linkType: hard
+
+"elm-review@npm:^2.13.5":
   version: 2.13.5
   resolution: "elm-review@npm:2.13.5"
   dependencies:
@@ -1724,12 +1837,44 @@ __metadata:
   languageName: node
   linkType: hard
 
-"elm-tooling@npm:^1.15.1":
-  version: 1.21.0
-  resolution: "elm-tooling@npm:1.21.0"
+"elm-test@npm:0.19.3-0":
+  version: 0.19.3-0
+  resolution: "elm-test@npm:0.19.3-0"
+  dependencies:
+    chokidar: "npm:^3.5.3"
+    commander: "npm:^9.4.1"
+    elm-solve-deps-wasm: "npm:^1.0.2 || ^2.0.0"
+    tinyglobby: "npm:^0.2.10"
+    which: "npm:^2.0.2"
   bin:
-    elm-tooling: index.js
-  checksum: 10c0/a5c18625557eddbb460714c1d6be92d6aefd34c139ab10483fe9981d751b116d2ac645a9c555cf308aef7d0dc424f003164707258bde88cc3cb77bde0a5e9e19
+    elm-test: bin/elm-test
+  checksum: 10c0/10592146cbb53fec5a582ee05dc18270da7eea1dd4e1ceba1633e2922fe67ebd440d53399e86a5b40f5a211863ad604cd9f2c83a7ddd02ce27af7f6b9b4e27b1
+  languageName: node
+  linkType: hard
+
+"elm@npm:0.19.3-0":
+  version: 0.19.3-0
+  resolution: "elm@npm:0.19.3-0"
+  dependencies:
+    "@elm_binaries/darwin_arm64": "npm:0.19.3-0"
+    "@elm_binaries/darwin_x64": "npm:0.19.3-0"
+    "@elm_binaries/linux_arm64": "npm:0.19.3-0"
+    "@elm_binaries/linux_x64": "npm:0.19.3-0"
+    "@elm_binaries/win32_x64": "npm:0.19.3-0"
+  dependenciesMeta:
+    "@elm_binaries/darwin_arm64":
+      optional: true
+    "@elm_binaries/darwin_x64":
+      optional: true
+    "@elm_binaries/linux_arm64":
+      optional: true
+    "@elm_binaries/linux_x64":
+      optional: true
+    "@elm_binaries/win32_x64":
+      optional: true
+  bin:
+    elm: bin/elm
+  checksum: 10c0/60f4578da6913eea4562f64f0b02ef7f63e1d9e0c29316aaeba51fe7b3eed0583fc02392fcce80bf8f43fc3772b6fdceccacda87a591971a110587ae20219f4b
   languageName: node
   linkType: hard
 
