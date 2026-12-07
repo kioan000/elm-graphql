@@ -31,7 +31,7 @@
     "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz",
     "@tsconfig/node24": "^24.0.6",
     "@types/elm": "^0",
-    "@types/node": "^24",
+    "@types/node": "^26",
     "elm": "0.19.3-0",
     "elm-format": "^0.8.8",
     "elm-review": "^2.13.5",
