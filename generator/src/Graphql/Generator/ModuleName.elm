@@ -8,7 +8,7 @@ import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
 generate : Context -> TypeDefinition -> List String
 generate context (TypeDefinition name definableType description) =
     case definableType of
-        Type.ObjectType fields interfaces ->
+        Type.ObjectType _ _ ->
             if name == context.query then
                 query context
 
@@ -24,13 +24,13 @@ generate context (TypeDefinition name definableType description) =
         Type.ScalarType ->
             []
 
-        Type.EnumType enumValues ->
+        Type.EnumType _ ->
             enum context name
 
-        Type.InterfaceType fields possibleTypes interfaces ->
+        Type.InterfaceType _ _ ->
             interface context name
 
-        Type.UnionType possibleTypes ->
+        Type.UnionType _ ->
             union context name
 
         Type.InputObjectType _ ->

@@ -306,7 +306,6 @@ all =
                                       , args = []
                                       }
                                     ]
-                                    [ ClassCaseName.build "Human" ]
                                     []
                                 )
                                 Nothing
@@ -521,7 +520,6 @@ all =
                                       , args = []
                                       }
                                     ]
-                                    [ ClassCaseName.build "Human" ]
                                     []
                                 )
                                 Nothing
@@ -533,7 +531,6 @@ all =
                                       , args = []
                                       }
                                     ]
-                                    [ ClassCaseName.build "Human" ]
                                     [ ClassCaseName.build "Character" ]
                                 )
                                 Nothing

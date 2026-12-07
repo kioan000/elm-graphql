@@ -220,7 +220,7 @@ toSimpleHttpError httpError =
         NetworkError ->
             Http.NetworkError
 
-        BadStatus metadata body ->
+        BadStatus metadata _ ->
             Http.BadStatus metadata.statusCode
 
         BadPayload jsonError ->
@@ -353,7 +353,7 @@ discardParsedErrorData result =
         Err (HttpError httpError) ->
             Err (HttpError httpError)
 
-        Err (GraphqlError (GraphqlError.ParsedData parsed) errorList) ->
+        Err (GraphqlError (GraphqlError.ParsedData _) errorList) ->
             Err (GraphqlError (GraphqlError.UnparsedData Json.Encode.null) errorList)
 
         Err (GraphqlError (GraphqlError.UnparsedData value) errorList) ->
@@ -513,7 +513,7 @@ expectJson toMsg decoder =
                 Http.BadStatus_ metadata body ->
                     BadStatus metadata body |> Err
 
-                Http.GoodStatus_ metadata body ->
+                Http.GoodStatus_ _ body ->
                     case Json.Decode.decodeString decoder body of
                         Ok value ->
                             Ok value
@@ -539,7 +539,7 @@ jsonResolver decoder =
                 Http.BadStatus_ metadata body ->
                     BadStatus metadata body |> Err
 
-                Http.GoodStatus_ metadata body ->
+                Http.GoodStatus_ _ body ->
                     case Json.Decode.decodeString decoder body of
                         Ok value ->
                             Ok value

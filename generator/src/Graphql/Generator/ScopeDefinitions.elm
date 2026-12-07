@@ -79,7 +79,7 @@ unionName (TypeDefinition name definableType description) =
 interfaceName : TypeDefinition -> Bool
 interfaceName (TypeDefinition name definableType description) =
     case definableType of
-        Type.InterfaceType _ _ _ ->
+        Type.InterfaceType _ _ ->
             True
 
         _ ->

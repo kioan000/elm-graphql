@@ -50,7 +50,7 @@ requiredArgOrNothing { name, typeRef } =
                 , typeRef = typeRef
                 }
 
-        Type.TypeReference referrableType Type.Nullable ->
+        Type.TypeReference _ Type.Nullable ->
             Nothing
 
 

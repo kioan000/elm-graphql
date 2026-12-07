@@ -23,7 +23,7 @@ hashedAliasName field =
 maybeAliasHash : RawField -> Maybe Int
 maybeAliasHash field =
     (case field of
-        Composite name arguments children ->
+        Composite _ arguments _ ->
             if List.isEmpty arguments then
                 Nothing
 

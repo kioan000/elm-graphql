@@ -13,7 +13,7 @@ type alias ItemDescription =
 hasDocs : Maybe String -> List ItemDescription -> Bool
 hasDocs mainDescription itemDescriptions =
     case mainDescription of
-        Just string ->
+        Just _ ->
             True
 
         Nothing ->

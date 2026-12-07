@@ -186,7 +186,7 @@ toPair context ((TypeDefinition name definableType description) as definition) =
             Graphql.Generator.Enum.generate name moduleName enumValues description
                 |> Just
 
-        Type.InterfaceType fields _ _ ->
+        Type.InterfaceType fields _ ->
             Graphql.Generator.Interface.generate context (ClassCaseName.raw name) moduleName fields
                 |> Just
 

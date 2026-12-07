@@ -42,13 +42,13 @@ generateDecoder context (Type.TypeReference referrableType isNullable) =
         Type.List listTypeRef ->
             generateDecoder context listTypeRef ++ [ "Decode.list" ]
 
-        Type.ObjectRef objectName ->
+        Type.ObjectRef _ ->
             [ "Basics.identity" ]
 
-        Type.InterfaceRef interfaceName ->
+        Type.InterfaceRef _ ->
             [ "Basics.identity" ]
 
-        Type.UnionRef unionName ->
+        Type.UnionRef _ ->
             [ "Basics.identity" ]
 
         Type.EnumRef enumName ->
@@ -124,10 +124,10 @@ generateEncoder_ context forInputObject (Type.TypeReference referrableType isNul
         Type.List typeRef ->
             generateEncoder_ context forInputObject typeRef ++ " |> Encode.list" ++ isNullableString
 
-        Type.ObjectRef objectName ->
+        Type.ObjectRef _ ->
             MyDebug.crash "I don't expect to see object references as argument types."
 
-        Type.InterfaceRef interfaceName ->
+        Type.InterfaceRef _ ->
             MyDebug.crash "Interfaces are never valid inputs https://spec.graphql.org/October2016/#sec-Interfaces"
 
         Type.UnionRef _ ->
@@ -194,13 +194,13 @@ generateTypeCommon fromInputObject nullableString context (Type.TypeReference re
         Type.List typeRef ->
             "(List " ++ generateType_ fromInputObject context typeRef ++ ")"
 
-        Type.ObjectRef objectName ->
+        Type.ObjectRef _ ->
             "decodesTo"
 
-        Type.InterfaceRef interfaceName ->
+        Type.InterfaceRef _ ->
             "decodesTo"
 
-        Type.UnionRef unionName ->
+        Type.UnionRef _ ->
             "decodesTo"
 
         Type.EnumRef enumName ->

@@ -36,7 +36,7 @@ fieldIsCircular_ visitedNames typeDefs inputObjectName fieldTypeRef =
                 |> List.Extra.allDifferent
     in
     case fieldTypeRef of
-        TypeReference referrableType isNullable ->
+        TypeReference referrableType _ ->
             case referrableType of
                 InputObjectRef inputObjectRefName ->
                     case lookupInputObject typeDefs inputObjectRefName of
@@ -84,7 +84,7 @@ isRecursive inputObjectName fields =
 fieldIsRecursive : ClassCaseName -> Field -> Bool
 fieldIsRecursive inputObjectName field =
     case field.typeRef of
-        TypeReference referrableType isNullable ->
+        TypeReference referrableType _ ->
             hasRecursiveRef inputObjectName referrableType
 
 
@@ -96,7 +96,7 @@ hasRecursiveRef inputObjectName referrableType =
 
         Type.List listTypeRef ->
             case listTypeRef of
-                Type.TypeReference listType isNullable ->
+                Type.TypeReference listType _ ->
                     hasRecursiveRef inputObjectName listType
 
         Type.Scalar _ ->

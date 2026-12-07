@@ -21,7 +21,7 @@ all =
                     (ObjectType [] [])
                     Nothing
                 , typeDefinition "MyInterface"
-                    (InterfaceType [] [] [])
+                    (InterfaceType [] [])
                     Nothing
                 ]
                     |> ScopeDefinitions.generate [ "Api" ]

@@ -39,7 +39,7 @@ config =
 
     -- , NoUnused.CustomTypeConstructors.rule []
     --, NoUnused.Parameters.rule
-    --, NoUnused.Patterns.rule
+    , NoUnused.Patterns.rule
     , NoDebug.Log.rule
     , NoDebug.TodoOrToString.rule
         |> Review.Rule.ignoreErrorsForDirectories [ "tests" ]

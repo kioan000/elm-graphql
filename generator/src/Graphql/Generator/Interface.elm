@@ -71,7 +71,7 @@ aliasFieldForFragment context moduleName interfaceImplementor =
                 TypeDefinition m (ObjectType _ _) _ ->
                     Just ( m, String.join "." <| ModuleName.object context m )
 
-                TypeDefinition m (InterfaceType _ _ _) _ ->
+                TypeDefinition m (InterfaceType _ _) _ ->
                     Just ( m, String.join "." <| ModuleName.interface context m )
 
                 _ ->

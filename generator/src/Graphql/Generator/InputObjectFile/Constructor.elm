@@ -20,7 +20,7 @@ generate context { name, fields, hasLoop } =
                 |> List.filter
                     (\field ->
                         case field.typeRef of
-                            Type.TypeReference referrableType isNullable ->
+                            Type.TypeReference _ isNullable ->
                                 isNullable == Type.Nullable
                     )
 
@@ -29,7 +29,7 @@ generate context { name, fields, hasLoop } =
                 |> List.filter
                     (\field ->
                         case field.typeRef of
-                            Type.TypeReference referrableType isNullable ->
+                            Type.TypeReference _ isNullable ->
                                 isNullable == Type.NonNullable
                     )
 
@@ -40,7 +40,7 @@ generate context { name, fields, hasLoop } =
                         interpolate "{0} = {1}.{0}"
                             [ CamelCaseName.normalized field.name
                             , case field.typeRef of
-                                Type.TypeReference referrableType isNullable ->
+                                Type.TypeReference _ isNullable ->
                                     case isNullable of
                                         Type.Nullable ->
                                             "optionals____"
