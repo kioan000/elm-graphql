@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.VerifyScalarCodecs exposing (..)
+module Normalize.VerifyScalarCodecs exposing (placeholder)
+
+{-|
+
+@docs placeholder
+
+-}
 
 
 placeholder : String

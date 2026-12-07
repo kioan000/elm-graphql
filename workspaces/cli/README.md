@@ -44,8 +44,8 @@ The command has two parts:
 The generator is moving to
 [elm-codegen](https://package.elm-lang.org/packages/mdgriffith/elm-codegen/latest/),
 one kind of module at a time: it builds the code as Elm values instead of text.
-Enums and the modules of scopes (`Object`, `Union`, `Interface`) are done. The
-others still write text.
+Done: enums, the modules of scopes (`Object`, `Union`, `Interface`) and
+`VerifyScalarCodecs`. The others still write text.
 
 [`codegen/Gen/`](codegen/Gen) holds what elm-codegen writes for the functions
 of the packages that the generated code calls, `elm/json` for now. It is

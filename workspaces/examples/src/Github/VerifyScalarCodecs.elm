@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.VerifyScalarCodecs exposing (..)
+module Github.VerifyScalarCodecs exposing (placeholder)
+
+{-|
+
+@docs placeholder
+
+-}
 
 
 placeholder : String
