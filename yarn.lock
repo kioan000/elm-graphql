@@ -2002,6 +2002,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "examples@workspace:workspaces/examples"
   dependencies:
+    "@elm-toolkit/cli-lib": "catalog:"
+    "@elm-toolkit/node-elm-compiler": "catalog:"
     "@elm-toolkit/webpack-elm-loader": "catalog:"
     "@types/elm": "npm:^0.19.6"
     elm: "catalog:"

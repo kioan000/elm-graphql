@@ -8,6 +8,8 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
+    "@elm-toolkit/cli-lib": "catalog:",
+    "@elm-toolkit/node-elm-compiler": "catalog:",
     "@elm-toolkit/webpack-elm-loader": "catalog:",
     "@types/elm": "^0.19.6",
     "elm": "catalog:",
