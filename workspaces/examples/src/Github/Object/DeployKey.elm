@@ -2,58 +2,66 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeployKey exposing (..)
+module Github.Object.DeployKey exposing (createdAt, id, key, readOnly, title, verified)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs createdAt, id, key, readOnly, title, verified
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.DeployKey
+createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.DeployKey
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.DeployKey
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.DeployKey
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The deploy key.
 -}
-key : SelectionSet String Github.Object.DeployKey
+key : Graphql.SelectionSet.SelectionSet String Github.Object.DeployKey
 key =
     Object.selectionForField "String" "key" [] Decode.string
 
 
 {-| Whether or not the deploy key is read only.
 -}
-readOnly : SelectionSet Bool Github.Object.DeployKey
+readOnly : Graphql.SelectionSet.SelectionSet Bool Github.Object.DeployKey
 readOnly =
     Object.selectionForField "Bool" "readOnly" [] Decode.bool
 
 
 {-| The deploy key title.
 -}
-title : SelectionSet String Github.Object.DeployKey
+title : Graphql.SelectionSet.SelectionSet String Github.Object.DeployKey
 title =
     Object.selectionForField "String" "title" [] Decode.string
 
 
 {-| Whether or not the deploy key has been verified.
 -}
-verified : SelectionSet Bool Github.Object.DeployKey
+verified : Graphql.SelectionSet.SelectionSet Bool Github.Object.DeployKey
 verified =
     Object.selectionForField "Bool" "verified" [] Decode.bool

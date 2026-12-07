@@ -2,31 +2,36 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Status exposing (..)
+module Github.Object.Status exposing (commit, ContextRequiredArguments, context, contexts, id, state)
+
+{-|
+
+@docs commit, ContextRequiredArguments, context, contexts, id, state
+
+-}
 
 import Github.Enum.StatusState
-import Github.InputObject
-import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.Internal.Encode as Encode
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| The commit this status is attached to.
 -}
 commit :
-    SelectionSet decodesTo Github.Object.Commit
-    -> SelectionSet (Maybe decodesTo) Github.Object.Status
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Status
 commit object____ =
-    Object.selectionForCompositeField "commit" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "commit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias ContextRequiredArguments =
@@ -40,28 +45,44 @@ type alias ContextRequiredArguments =
 -}
 context :
     ContextRequiredArguments
-    -> SelectionSet decodesTo Github.Object.StatusContext
-    -> SelectionSet (Maybe decodesTo) Github.Object.Status
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.StatusContext
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Status
 context requiredArgs____ object____ =
-    Object.selectionForCompositeField "context" [ Argument.required "name" requiredArgs____.name Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "context"
+        [ Argument.required "name" requiredArgs____.name Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The individual status contexts for this commit.
 -}
 contexts :
-    SelectionSet decodesTo Github.Object.StatusContext
-    -> SelectionSet (List decodesTo) Github.Object.Status
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.StatusContext
+    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Github.Object.Status
 contexts object____ =
-    Object.selectionForCompositeField "contexts" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "contexts"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.Status
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Status
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The combined commit status.
 -}
-state : SelectionSet Github.Enum.StatusState.StatusState Github.Object.Status
+state : Graphql.SelectionSet.SelectionSet Github.Enum.StatusState.StatusState Github.Object.Status
 state =
-    Object.selectionForField "Enum.StatusState.StatusState" "state" [] Github.Enum.StatusState.decoder
+    Object.selectionForField
+        "Enum.StatusState.StatusState"
+        "state"
+        []
+        Github.Enum.StatusState.decoder

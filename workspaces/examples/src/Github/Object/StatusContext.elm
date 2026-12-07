@@ -2,77 +2,112 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.StatusContext exposing (..)
+module Github.Object.StatusContext exposing
+    ( commit, context, createdAt, creator, description, id
+    , state, targetUrl
+    )
+
+{-|
+
+@docs commit, context, createdAt, creator, description, id
+@docs state, targetUrl
+
+-}
 
 import Github.Enum.StatusState
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| This commit this status context is attached to.
 -}
 commit :
-    SelectionSet decodesTo Github.Object.Commit
-    -> SelectionSet (Maybe decodesTo) Github.Object.StatusContext
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.StatusContext
 commit object____ =
-    Object.selectionForCompositeField "commit" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "commit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The name of this status context.
 -}
-context : SelectionSet String Github.Object.StatusContext
+context : Graphql.SelectionSet.SelectionSet String Github.Object.StatusContext
 context =
     Object.selectionForField "String" "context" [] Decode.string
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.StatusContext
+createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.StatusContext
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The actor who created this status context.
 -}
 creator :
-    SelectionSet decodesTo Github.Interface.Actor
-    -> SelectionSet (Maybe decodesTo) Github.Object.StatusContext
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.StatusContext
 creator object____ =
-    Object.selectionForCompositeField "creator" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "creator"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The description for this status context.
 -}
-description : SelectionSet (Maybe String) Github.Object.StatusContext
+description : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.StatusContext
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.StatusContext
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.StatusContext
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The state of this status context.
 -}
-state : SelectionSet Github.Enum.StatusState.StatusState Github.Object.StatusContext
+state : Graphql.SelectionSet.SelectionSet Github.Enum.StatusState.StatusState Github.Object.StatusContext
 state =
-    Object.selectionForField "Enum.StatusState.StatusState" "state" [] Github.Enum.StatusState.decoder
+    Object.selectionForField
+        "Enum.StatusState.StatusState"
+        "state"
+        []
+        Github.Enum.StatusState.decoder
 
 
 {-| The URL for this status context.
 -}
-targetUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.StatusContext
+targetUrl : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.StatusContext
 targetUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "targetUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "targetUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )

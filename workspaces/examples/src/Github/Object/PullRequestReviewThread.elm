@@ -2,28 +2,30 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PullRequestReviewThread exposing (..)
+module Github.Object.PullRequestReviewThread exposing (CommentsOptionalArguments, comments, id, pullRequest, repository)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs CommentsOptionalArguments, comments, id, pullRequest, repository
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.Internal.Encode as Encode
+import Graphql.OptionalArgument
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
     }
 
 
@@ -37,38 +39,65 @@ type alias CommentsOptionalArguments =
 -}
 comments :
     (CommentsOptionalArguments -> CommentsOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.PullRequestReviewCommentConnection
-    -> SelectionSet decodesTo Github.Object.PullRequestReviewThread
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewCommentConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewThread
 comments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "comments" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "comments"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequestReviewThread
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequestReviewThread
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the pull request associated with this thread.
 -}
 pullRequest :
-    SelectionSet decodesTo Github.Object.PullRequest
-    -> SelectionSet decodesTo Github.Object.PullRequestReviewThread
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewThread
 pullRequest object____ =
-    Object.selectionForCompositeField "pullRequest" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequest"
+        []
+        object____
+        Basics.identity
 
 
 {-| Identifies the repository associated with this thread.
 -}
 repository :
-    SelectionSet decodesTo Github.Object.Repository
-    -> SelectionSet decodesTo Github.Object.PullRequestReviewThread
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewThread
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity

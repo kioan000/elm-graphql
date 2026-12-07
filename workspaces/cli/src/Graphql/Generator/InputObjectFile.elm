@@ -18,6 +18,7 @@ import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Generator.Input as Input
 import Graphql.Generator.InputObjectLoops as InputObjectLoops
+import Graphql.Generator.TypeAnnotation as TypeAnnotation
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
@@ -113,7 +114,7 @@ fieldName field =
 fieldsRecord : Context -> List Type.Field -> Type.Annotation
 fieldsRecord context fields =
     fields
-        |> List.map (\field -> ( fieldName field, Input.annotation context field.typeRef ))
+        |> List.map (\field -> ( fieldName field, TypeAnnotation.inputObjectField context field.typeRef ))
         |> Type.record
 
 

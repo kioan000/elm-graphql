@@ -2,30 +2,34 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PublicKey exposing (..)
+module Github.Object.PublicKey exposing (id, key)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs id, key
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.PublicKey
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.PublicKey
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The public key string
 -}
-key : SelectionSet String Github.Object.PublicKey
+key : Graphql.SelectionSet.SelectionSet String Github.Object.PublicKey
 key =
     Object.selectionForField "String" "key" [] Decode.string

@@ -2,31 +2,35 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Topic exposing (..)
+module Github.Object.Topic exposing (id, name, relatedTopics)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs id, name, relatedTopics
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.Topic
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Topic
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The topic's name.
 -}
-name : SelectionSet String Github.Object.Topic
+name : Graphql.SelectionSet.SelectionSet String Github.Object.Topic
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
@@ -35,7 +39,11 @@ name =
 first.
 -}
 relatedTopics :
-    SelectionSet decodesTo Github.Object.Topic
-    -> SelectionSet (List decodesTo) Github.Object.Topic
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Topic
+    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Github.Object.Topic
 relatedTopics object____ =
-    Object.selectionForCompositeField "relatedTopics" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "relatedTopics"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)

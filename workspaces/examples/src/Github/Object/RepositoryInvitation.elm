@@ -2,34 +2,38 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RepositoryInvitation exposing (..)
+module Github.Object.RepositoryInvitation exposing (id, invitee, inviter, permission, repository)
+
+{-|
+
+@docs id, invitee, inviter, permission, repository
+
+-}
 
 import Github.Enum.RepositoryPermission
-import Github.InputObject
-import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.RepositoryInvitation
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.RepositoryInvitation
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The user who received the invitation.
 -}
 invitee :
-    SelectionSet decodesTo Github.Object.User
-    -> SelectionSet decodesTo Github.Object.RepositoryInvitation
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.RepositoryInvitation
 invitee object____ =
     Object.selectionForCompositeField "invitee" [] object____ Basics.identity
 
@@ -37,23 +41,31 @@ invitee object____ =
 {-| The user who created the invitation.
 -}
 inviter :
-    SelectionSet decodesTo Github.Object.User
-    -> SelectionSet decodesTo Github.Object.RepositoryInvitation
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.RepositoryInvitation
 inviter object____ =
     Object.selectionForCompositeField "inviter" [] object____ Basics.identity
 
 
 {-| The permission granted on this repository by this invitation.
 -}
-permission : SelectionSet Github.Enum.RepositoryPermission.RepositoryPermission Github.Object.RepositoryInvitation
+permission : Graphql.SelectionSet.SelectionSet Github.Enum.RepositoryPermission.RepositoryPermission Github.Object.RepositoryInvitation
 permission =
-    Object.selectionForField "Enum.RepositoryPermission.RepositoryPermission" "permission" [] Github.Enum.RepositoryPermission.decoder
+    Object.selectionForField
+        "Enum.RepositoryPermission.RepositoryPermission"
+        "permission"
+        []
+        Github.Enum.RepositoryPermission.decoder
 
 
 {-| The Repository the user is invited to.
 -}
 repository :
-    SelectionSet decodesTo Github.Object.RepositoryInvitationRepository
-    -> SelectionSet (Maybe decodesTo) Github.Object.RepositoryInvitation
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.RepositoryInvitationRepository
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.RepositoryInvitation
 repository object____ =
-    Object.selectionForCompositeField "repository" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "repository"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)

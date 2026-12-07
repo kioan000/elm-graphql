@@ -2,39 +2,37 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.LicenseRule exposing (..)
+module Github.Object.LicenseRule exposing (description, key, label)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs description, key, label
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| A description of the rule
 -}
-description : SelectionSet String Github.Object.LicenseRule
+description : Graphql.SelectionSet.SelectionSet String Github.Object.LicenseRule
 description =
     Object.selectionForField "String" "description" [] Decode.string
 
 
 {-| The machine-readable rule key
 -}
-key : SelectionSet String Github.Object.LicenseRule
+key : Graphql.SelectionSet.SelectionSet String Github.Object.LicenseRule
 key =
     Object.selectionForField "String" "key" [] Decode.string
 
 
 {-| The human-readable rule label
 -}
-label : SelectionSet String Github.Object.LicenseRule
+label : Graphql.SelectionSet.SelectionSet String Github.Object.LicenseRule
 label =
     Object.selectionForField "String" "label" [] Decode.string

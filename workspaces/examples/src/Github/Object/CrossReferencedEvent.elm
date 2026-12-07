@@ -2,70 +2,96 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.CrossReferencedEvent exposing (..)
+module Github.Object.CrossReferencedEvent exposing
+    ( actor, createdAt, id, isCrossRepository, referencedAt, resourcePath
+    , source, target, url, willCloseTarget
+    )
 
-import Github.InputObject
+{-|
+
+@docs actor, createdAt, id, isCrossRepository, referencedAt, resourcePath
+@docs source, target, url, willCloseTarget
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
 import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    SelectionSet decodesTo Github.Interface.Actor
-    -> SelectionSet (Maybe decodesTo) Github.Object.CrossReferencedEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.CrossReferencedEvent
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.CrossReferencedEvent
+createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.CrossReferencedEvent
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.CrossReferencedEvent
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.CrossReferencedEvent
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Reference originated in a different repository.
 -}
-isCrossRepository : SelectionSet Bool Github.Object.CrossReferencedEvent
+isCrossRepository : Graphql.SelectionSet.SelectionSet Bool Github.Object.CrossReferencedEvent
 isCrossRepository =
     Object.selectionForField "Bool" "isCrossRepository" [] Decode.bool
 
 
 {-| Identifies when the reference was made.
 -}
-referencedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.CrossReferencedEvent
+referencedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.CrossReferencedEvent
 referencedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "referencedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "referencedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The HTTP path for this pull request.
 -}
-resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.CrossReferencedEvent
+resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.CrossReferencedEvent
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Issue or pull request that made the reference.
 -}
 source :
-    SelectionSet decodesTo Github.Union.ReferencedSubject
-    -> SelectionSet decodesTo Github.Object.CrossReferencedEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.ReferencedSubject
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.CrossReferencedEvent
 source object____ =
     Object.selectionForCompositeField "source" [] object____ Basics.identity
 
@@ -73,21 +99,25 @@ source object____ =
 {-| Issue or pull request to which the reference was made.
 -}
 target :
-    SelectionSet decodesTo Github.Union.ReferencedSubject
-    -> SelectionSet decodesTo Github.Object.CrossReferencedEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.ReferencedSubject
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.CrossReferencedEvent
 target object____ =
     Object.selectionForCompositeField "target" [] object____ Basics.identity
 
 
 {-| The HTTP URL for this pull request.
 -}
-url : SelectionSet Github.ScalarCodecs.Uri Github.Object.CrossReferencedEvent
+url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.CrossReferencedEvent
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Checks if the target will be closed when the source is merged.
 -}
-willCloseTarget : SelectionSet Bool Github.Object.CrossReferencedEvent
+willCloseTarget : Graphql.SelectionSet.SelectionSet Bool Github.Object.CrossReferencedEvent
 willCloseTarget =
     Object.selectionForField "Bool" "willCloseTarget" [] Decode.bool

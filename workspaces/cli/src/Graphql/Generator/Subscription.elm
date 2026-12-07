@@ -1,7 +1,7 @@
 module Graphql.Generator.Subscription exposing (generate)
 
 import Graphql.Generator.Context exposing (Context)
-import Graphql.Generator.Field as FieldGenerator
+import Graphql.Generator.FieldText as FieldGenerator
 import Graphql.Generator.Imports as Imports
 import Graphql.Generator.StaticImports as StaticImports
 import Graphql.Parser.ClassCaseName as ClassCaseName

@@ -2,38 +2,40 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TeamRepositoryEdge exposing (..)
+module Github.Object.TeamRepositoryEdge exposing (cursor, node, permission)
+
+{-|
+
+@docs cursor, node, permission
+
+-}
 
 import Github.Enum.RepositoryPermission
-import Github.InputObject
-import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
-cursor : SelectionSet String Github.Object.TeamRepositoryEdge
+cursor : Graphql.SelectionSet.SelectionSet String Github.Object.TeamRepositoryEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 node :
-    SelectionSet decodesTo Github.Object.Repository
-    -> SelectionSet decodesTo Github.Object.TeamRepositoryEdge
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TeamRepositoryEdge
 node object____ =
     Object.selectionForCompositeField "node" [] object____ Basics.identity
 
 
 {-| The permission level the team has on the repository
 -}
-permission : SelectionSet Github.Enum.RepositoryPermission.RepositoryPermission Github.Object.TeamRepositoryEdge
+permission : Graphql.SelectionSet.SelectionSet Github.Enum.RepositoryPermission.RepositoryPermission Github.Object.TeamRepositoryEdge
 permission =
-    Object.selectionForField "Enum.RepositoryPermission.RepositoryPermission" "permission" [] Github.Enum.RepositoryPermission.decoder
+    Object.selectionForField
+        "Enum.RepositoryPermission.RepositoryPermission"
+        "permission"
+        []
+        Github.Enum.RepositoryPermission.decoder

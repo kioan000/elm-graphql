@@ -2,23 +2,31 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Object.ListId exposing (..)
+module Normalize.Object.ListId exposing (id)
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-|
+
+@docs id
+
+-}
+
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
-import Normalize.InputObject
-import Normalize.Interface
 import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
-import Normalize.Union
 
 
-id : SelectionSet (Maybe (List (Maybe Normalize.ScalarCodecs.DogId))) Normalize.Object.ListId
+id : Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe Normalize.ScalarCodecs.DogId))) Normalize.Object.ListId
 id =
-    Object.selectionForField "(Maybe (List (Maybe ScalarCodecs.DogId)))" "id" [] (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs |> .codecDogId |> .decoder |> Decode.nullable |> Decode.list |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe (List (Maybe ScalarCodecs.DogId)))"
+        "id"
+        []
+        ((Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs).codecDogId.decoder
+            |> Decode.nullable
+            |> Decode.list
+            |> Decode.nullable
+        )

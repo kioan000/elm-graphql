@@ -2,63 +2,80 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Object.Droid exposing (..)
+module Swapi.Object.Droid exposing (id, name, appearsIn, friends, avatarUrl, primaryFunction)
+
+{-|
+
+@docs id, name, appearsIn, friends, avatarUrl, primaryFunction
+
+-}
 
 import CustomScalarCodecs
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 import Swapi.Enum.Episode
-import Swapi.InputObject
 import Swapi.Interface
 import Swapi.Object
 import Swapi.Scalar
-import Swapi.Union
 
 
 {-| The ID of the droid.
 -}
-id : SelectionSet CustomScalarCodecs.Id Swapi.Object.Droid
+id : Graphql.SelectionSet.SelectionSet CustomScalarCodecs.Id Swapi.Object.Droid
 id =
-    Object.selectionForField "CustomScalarCodecs.Id" "id" [] (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "CustomScalarCodecs.Id"
+        "id"
+        []
+        (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The name of the droid.
 -}
-name : SelectionSet String Swapi.Object.Droid
+name : Graphql.SelectionSet.SelectionSet String Swapi.Object.Droid
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Which movies they appear in.
 -}
-appearsIn : SelectionSet (List Swapi.Enum.Episode.Episode) Swapi.Object.Droid
+appearsIn : Graphql.SelectionSet.SelectionSet (List Swapi.Enum.Episode.Episode) Swapi.Object.Droid
 appearsIn =
-    Object.selectionForField "(List Enum.Episode.Episode)" "appearsIn" [] (Swapi.Enum.Episode.decoder |> Decode.list)
+    Object.selectionForField
+        "(List Enum.Episode.Episode)"
+        "appearsIn"
+        []
+        (Swapi.Enum.Episode.decoder |> Decode.list)
 
 
 {-| The friends of the droid, or an empty list if they have none.
 -}
 friends :
-    SelectionSet decodesTo Swapi.Interface.Character
-    -> SelectionSet (List decodesTo) Swapi.Object.Droid
+    Graphql.SelectionSet.SelectionSet decodesTo Swapi.Interface.Character
+    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Swapi.Object.Droid
 friends object____ =
-    Object.selectionForCompositeField "friends" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "friends"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)
 
 
 {-| Url to a profile picture for the character.
 -}
-avatarUrl : SelectionSet String Swapi.Object.Droid
+avatarUrl : Graphql.SelectionSet.SelectionSet String Swapi.Object.Droid
 avatarUrl =
     Object.selectionForField "String" "avatarUrl" [] Decode.string
 
 
 {-| The primary function of the droid.
 -}
-primaryFunction : SelectionSet (Maybe String) Swapi.Object.Droid
+primaryFunction : Graphql.SelectionSet.SelectionSet (Maybe String) Swapi.Object.Droid
 primaryFunction =
-    Object.selectionForField "(Maybe String)" "primaryFunction" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "primaryFunction"
+        []
+        (Decode.string |> Decode.nullable)

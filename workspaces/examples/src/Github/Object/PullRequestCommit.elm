@@ -2,55 +2,71 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PullRequestCommit exposing (..)
+module Github.Object.PullRequestCommit exposing (commit, id, pullRequest, resourcePath, url)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs commit, id, pullRequest, resourcePath, url
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| The Git commit object
 -}
 commit :
-    SelectionSet decodesTo Github.Object.Commit
-    -> SelectionSet decodesTo Github.Object.PullRequestCommit
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestCommit
 commit object____ =
     Object.selectionForCompositeField "commit" [] object____ Basics.identity
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequestCommit
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequestCommit
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The pull request this commit belongs to
 -}
 pullRequest :
-    SelectionSet decodesTo Github.Object.PullRequest
-    -> SelectionSet decodesTo Github.Object.PullRequestCommit
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequest
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestCommit
 pullRequest object____ =
-    Object.selectionForCompositeField "pullRequest" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequest"
+        []
+        object____
+        Basics.identity
 
 
 {-| The HTTP path for this pull request commit
 -}
-resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestCommit
+resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestCommit
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL for this pull request commit
 -}
-url : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestCommit
+url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestCommit
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

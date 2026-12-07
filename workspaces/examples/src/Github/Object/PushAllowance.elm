@@ -2,41 +2,54 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PushAllowance exposing (..)
+module Github.Object.PushAllowance exposing (actor, id, protectedBranch)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs actor, id, protectedBranch
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
 import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| The actor that can push.
 -}
 actor :
-    SelectionSet decodesTo Github.Union.PushAllowanceActor
-    -> SelectionSet (Maybe decodesTo) Github.Object.PushAllowance
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.PushAllowanceActor
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.PushAllowance
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.PushAllowance
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.PushAllowance
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the protected branch associated with the allowed user or team.
 -}
 protectedBranch :
-    SelectionSet decodesTo Github.Object.ProtectedBranch
-    -> SelectionSet decodesTo Github.Object.PushAllowance
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProtectedBranch
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PushAllowance
 protectedBranch object____ =
-    Object.selectionForCompositeField "protectedBranch" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "protectedBranch"
+        []
+        object____
+        Basics.identity

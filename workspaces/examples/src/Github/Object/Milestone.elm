@@ -2,7 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Milestone exposing (..)
+module Github.Object.Milestone exposing
+    ( closed, closedAt, createdAt, creator, description, dueOn
+    , id, IssuesOptionalArguments, issues, number, PullRequestsOptionalArguments, pullRequests
+    , repository, resourcePath, state, title, updatedAt, url
+    )
+
+{-|
+
+@docs closed, closedAt, createdAt, creator, description, dueOn
+@docs id, IssuesOptionalArguments, issues, number, PullRequestsOptionalArguments, pullRequests
+@docs repository, resourcePath, state, title, updatedAt, url
+
+-}
 
 import Github.Enum.IssueState
 import Github.Enum.MilestoneState
@@ -12,73 +24,101 @@ import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.Internal.Encode as Encode
+import Graphql.OptionalArgument
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| `true` if the object is closed (definition of closed may depend on type)
 -}
-closed : SelectionSet Bool Github.Object.Milestone
+closed : Graphql.SelectionSet.SelectionSet Bool Github.Object.Milestone
 closed =
     Object.selectionForField "Bool" "closed" [] Decode.bool
 
 
 {-| Identifies the date and time when the object was closed.
 -}
-closedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Milestone
+closedAt : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Milestone
 closedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "closedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "closedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Milestone
+createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Milestone
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the actor who created the milestone.
 -}
 creator :
-    SelectionSet decodesTo Github.Interface.Actor
-    -> SelectionSet (Maybe decodesTo) Github.Object.Milestone
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Milestone
 creator object____ =
-    Object.selectionForCompositeField "creator" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "creator"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the description of the milestone.
 -}
-description : SelectionSet (Maybe String) Github.Object.Milestone
+description : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Milestone
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Identifies the due date of the milestone.
 -}
-dueOn : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Milestone
+dueOn : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Milestone
 dueOn =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "dueOn" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "dueOn"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.Milestone
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Milestone
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 type alias IssuesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , labels : OptionalArgument (List String)
-    , orderBy : OptionalArgument Github.InputObject.IssueOrder
-    , states : OptionalArgument (List Github.Enum.IssueState.IssueState)
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
+    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
+    , orderBy :
+        Graphql.OptionalArgument.OptionalArgument Github.InputObject.IssueOrder
+    , states :
+        Graphql.OptionalArgument.OptionalArgument (List Github.Enum.IssueState.IssueState)
     }
 
 
@@ -95,37 +135,73 @@ type alias IssuesOptionalArguments =
 -}
 issues :
     (IssuesOptionalArguments -> IssuesOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.IssueConnection
-    -> SelectionSet decodesTo Github.Object.Milestone
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.IssueConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Milestone
 issues fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, labels = Absent, orderBy = Absent, states = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                , labels = Graphql.OptionalArgument.Absent
+                , orderBy = Graphql.OptionalArgument.Absent
+                , states = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "labels" filledInOptionals____.labels (Encode.string |> Encode.list), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeIssueOrder, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.IssueState.toString |> Encode.list) ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "labels"
+                filledInOptionals____.labels
+                (Encode.list Encode.string)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeIssueOrder
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list (Encode.enum Github.Enum.IssueState.toString))
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "issues" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "issues"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 {-| Identifies the number of the milestone.
 -}
-number : SelectionSet Int Github.Object.Milestone
+number : Graphql.SelectionSet.SelectionSet Int Github.Object.Milestone
 number =
     Object.selectionForField "Int" "number" [] Decode.int
 
 
 type alias PullRequestsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , states : OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : OptionalArgument (List String)
-    , headRefName : OptionalArgument String
-    , baseRefName : OptionalArgument String
-    , orderBy : OptionalArgument Github.InputObject.IssueOrder
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
+    , states :
+        Graphql.OptionalArgument.OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
+    , headRefName : Graphql.OptionalArgument.OptionalArgument String
+    , baseRefName : Graphql.OptionalArgument.OptionalArgument String
+    , orderBy :
+        Graphql.OptionalArgument.OptionalArgument Github.InputObject.IssueOrder
     }
 
 
@@ -144,46 +220,98 @@ type alias PullRequestsOptionalArguments =
 -}
 pullRequests :
     (PullRequestsOptionalArguments -> PullRequestsOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.PullRequestConnection
-    -> SelectionSet decodesTo Github.Object.Milestone
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Milestone
 pullRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, states = Absent, labels = Absent, headRefName = Absent, baseRefName = Absent, orderBy = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                , states = Graphql.OptionalArgument.Absent
+                , labels = Graphql.OptionalArgument.Absent
+                , headRefName = Graphql.OptionalArgument.Absent
+                , baseRefName = Graphql.OptionalArgument.Absent
+                , orderBy = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.PullRequestState.toString |> Encode.list), Argument.optional "labels" filledInOptionals____.labels (Encode.string |> Encode.list), Argument.optional "headRefName" filledInOptionals____.headRefName Encode.string, Argument.optional "baseRefName" filledInOptionals____.baseRefName Encode.string, Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeIssueOrder ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list (Encode.enum Github.Enum.PullRequestState.toString))
+            , Argument.optional
+                "labels"
+                filledInOptionals____.labels
+                (Encode.list Encode.string)
+            , Argument.optional
+                "headRefName"
+                filledInOptionals____.headRefName
+                Encode.string
+            , Argument.optional
+                "baseRefName"
+                filledInOptionals____.baseRefName
+                Encode.string
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeIssueOrder
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "pullRequests" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequests"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 {-| The repository associated with this milestone.
 -}
 repository :
-    SelectionSet decodesTo Github.Object.Repository
-    -> SelectionSet decodesTo Github.Object.Milestone
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Milestone
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| The HTTP path for this milestone
 -}
-resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Milestone
+resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Milestone
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Identifies the state of the milestone.
 -}
-state : SelectionSet Github.Enum.MilestoneState.MilestoneState Github.Object.Milestone
+state : Graphql.SelectionSet.SelectionSet Github.Enum.MilestoneState.MilestoneState Github.Object.Milestone
 state =
-    Object.selectionForField "Enum.MilestoneState.MilestoneState" "state" [] Github.Enum.MilestoneState.decoder
+    Object.selectionForField
+        "Enum.MilestoneState.MilestoneState"
+        "state"
+        []
+        Github.Enum.MilestoneState.decoder
 
 
 {-| Identifies the title of the milestone.
 -}
-title : SelectionSet String Github.Object.Milestone
+title : Graphql.SelectionSet.SelectionSet String Github.Object.Milestone
 title =
     Object.selectionForField "String" "title" [] Decode.string
 
@@ -191,13 +319,21 @@ title =
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
-updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Milestone
+updatedAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Milestone
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The HTTP URL for this milestone
 -}
-url : SelectionSet Github.ScalarCodecs.Uri Github.Object.Milestone
+url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Milestone
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

@@ -2,54 +2,68 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RenamedTitleEvent exposing (..)
+module Github.Object.RenamedTitleEvent exposing (actor, createdAt, currentTitle, id, previousTitle, subject)
 
-import Github.InputObject
+{-|
+
+@docs actor, createdAt, currentTitle, id, previousTitle, subject
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
 import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    SelectionSet decodesTo Github.Interface.Actor
-    -> SelectionSet (Maybe decodesTo) Github.Object.RenamedTitleEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.RenamedTitleEvent
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.RenamedTitleEvent
+createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.RenamedTitleEvent
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the current title of the issue or pull request.
 -}
-currentTitle : SelectionSet String Github.Object.RenamedTitleEvent
+currentTitle : Graphql.SelectionSet.SelectionSet String Github.Object.RenamedTitleEvent
 currentTitle =
     Object.selectionForField "String" "currentTitle" [] Decode.string
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.RenamedTitleEvent
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.RenamedTitleEvent
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the previous title of the issue or pull request.
 -}
-previousTitle : SelectionSet String Github.Object.RenamedTitleEvent
+previousTitle : Graphql.SelectionSet.SelectionSet String Github.Object.RenamedTitleEvent
 previousTitle =
     Object.selectionForField "String" "previousTitle" [] Decode.string
 
@@ -57,7 +71,7 @@ previousTitle =
 {-| Subject that was renamed.
 -}
 subject :
-    SelectionSet decodesTo Github.Union.RenamedTitleSubject
-    -> SelectionSet decodesTo Github.Object.RenamedTitleEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.RenamedTitleSubject
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.RenamedTitleEvent
 subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity

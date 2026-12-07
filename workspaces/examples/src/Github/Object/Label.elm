@@ -2,59 +2,76 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Label exposing (..)
+module Github.Object.Label exposing
+    ( color, description, id, isDefault, IssuesOptionalArguments, issues
+    , name, PullRequestsOptionalArguments, pullRequests, repository
+    )
+
+{-|
+
+@docs color, description, id, isDefault, IssuesOptionalArguments, issues
+@docs name, PullRequestsOptionalArguments, pullRequests, repository
+
+-}
 
 import Github.Enum.IssueState
 import Github.Enum.PullRequestState
 import Github.InputObject
-import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.Internal.Encode as Encode
+import Graphql.OptionalArgument
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| Identifies the label color.
 -}
-color : SelectionSet String Github.Object.Label
+color : Graphql.SelectionSet.SelectionSet String Github.Object.Label
 color =
     Object.selectionForField "String" "color" [] Decode.string
 
 
 {-| A brief description of this label.
 -}
-description : SelectionSet (Maybe String) Github.Object.Label
+description : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Label
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.Label
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Label
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Indicates whether or not this is a default label.
 -}
-isDefault : SelectionSet Bool Github.Object.Label
+isDefault : Graphql.SelectionSet.SelectionSet Bool Github.Object.Label
 isDefault =
     Object.selectionForField "Bool" "isDefault" [] Decode.bool
 
 
 type alias IssuesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , labels : OptionalArgument (List String)
-    , orderBy : OptionalArgument Github.InputObject.IssueOrder
-    , states : OptionalArgument (List Github.Enum.IssueState.IssueState)
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
+    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
+    , orderBy :
+        Graphql.OptionalArgument.OptionalArgument Github.InputObject.IssueOrder
+    , states :
+        Graphql.OptionalArgument.OptionalArgument (List Github.Enum.IssueState.IssueState)
     }
 
 
@@ -71,37 +88,73 @@ type alias IssuesOptionalArguments =
 -}
 issues :
     (IssuesOptionalArguments -> IssuesOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.IssueConnection
-    -> SelectionSet decodesTo Github.Object.Label
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.IssueConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Label
 issues fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, labels = Absent, orderBy = Absent, states = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                , labels = Graphql.OptionalArgument.Absent
+                , orderBy = Graphql.OptionalArgument.Absent
+                , states = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "labels" filledInOptionals____.labels (Encode.string |> Encode.list), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeIssueOrder, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.IssueState.toString |> Encode.list) ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "labels"
+                filledInOptionals____.labels
+                (Encode.list Encode.string)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeIssueOrder
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list (Encode.enum Github.Enum.IssueState.toString))
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "issues" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "issues"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 {-| Identifies the label name.
 -}
-name : SelectionSet String Github.Object.Label
+name : Graphql.SelectionSet.SelectionSet String Github.Object.Label
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 type alias PullRequestsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , states : OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : OptionalArgument (List String)
-    , headRefName : OptionalArgument String
-    , baseRefName : OptionalArgument String
-    , orderBy : OptionalArgument Github.InputObject.IssueOrder
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
+    , states :
+        Graphql.OptionalArgument.OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : Graphql.OptionalArgument.OptionalArgument (List String)
+    , headRefName : Graphql.OptionalArgument.OptionalArgument String
+    , baseRefName : Graphql.OptionalArgument.OptionalArgument String
+    , orderBy :
+        Graphql.OptionalArgument.OptionalArgument Github.InputObject.IssueOrder
     }
 
 
@@ -120,24 +173,68 @@ type alias PullRequestsOptionalArguments =
 -}
 pullRequests :
     (PullRequestsOptionalArguments -> PullRequestsOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.PullRequestConnection
-    -> SelectionSet decodesTo Github.Object.Label
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Label
 pullRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, states = Absent, labels = Absent, headRefName = Absent, baseRefName = Absent, orderBy = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                , states = Graphql.OptionalArgument.Absent
+                , labels = Graphql.OptionalArgument.Absent
+                , headRefName = Graphql.OptionalArgument.Absent
+                , baseRefName = Graphql.OptionalArgument.Absent
+                , orderBy = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.PullRequestState.toString |> Encode.list), Argument.optional "labels" filledInOptionals____.labels (Encode.string |> Encode.list), Argument.optional "headRefName" filledInOptionals____.headRefName Encode.string, Argument.optional "baseRefName" filledInOptionals____.baseRefName Encode.string, Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeIssueOrder ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list (Encode.enum Github.Enum.PullRequestState.toString))
+            , Argument.optional
+                "labels"
+                filledInOptionals____.labels
+                (Encode.list Encode.string)
+            , Argument.optional
+                "headRefName"
+                filledInOptionals____.headRefName
+                Encode.string
+            , Argument.optional
+                "baseRefName"
+                filledInOptionals____.baseRefName
+                Encode.string
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeIssueOrder
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "pullRequests" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequests"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 {-| The repository associated with this label.
 -}
 repository :
-    SelectionSet decodesTo Github.Object.Repository
-    -> SelectionSet decodesTo Github.Object.Label
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Label
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity

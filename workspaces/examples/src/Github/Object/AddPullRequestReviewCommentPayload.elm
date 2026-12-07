@@ -2,35 +2,37 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AddPullRequestReviewCommentPayload exposing (..)
+module Github.Object.AddPullRequestReviewCommentPayload exposing (clientMutationId, comment, commentEdge)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs clientMutationId, comment, commentEdge
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : SelectionSet (Maybe String) Github.Object.AddPullRequestReviewCommentPayload
+clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.AddPullRequestReviewCommentPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The newly created comment.
 -}
 comment :
-    SelectionSet decodesTo Github.Object.PullRequestReviewComment
-    -> SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewComment
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
 comment object____ =
     Object.selectionForCompositeField "comment" [] object____ Basics.identity
 
@@ -38,7 +40,11 @@ comment object____ =
 {-| The edge from the review's comment connection.
 -}
 commentEdge :
-    SelectionSet decodesTo Github.Object.PullRequestReviewCommentEdge
-    -> SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PullRequestReviewCommentEdge
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
 commentEdge object____ =
-    Object.selectionForCompositeField "commentEdge" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "commentEdge"
+        []
+        object____
+        Basics.identity

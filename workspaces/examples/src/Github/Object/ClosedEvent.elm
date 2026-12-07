@@ -2,37 +2,43 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ClosedEvent exposing (..)
+module Github.Object.ClosedEvent exposing (actor, closable, closer, commit, createdAt, id)
 
-import Github.InputObject
+{-|
+
+@docs actor, closable, closer, commit, createdAt, id
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
 import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| Identifies the actor who performed the event.
 -}
 actor :
-    SelectionSet decodesTo Github.Interface.Actor
-    -> SelectionSet (Maybe decodesTo) Github.Object.ClosedEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Actor
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ClosedEvent
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Object that was closed.
 -}
 closable :
-    SelectionSet decodesTo Github.Interface.Closable
-    -> SelectionSet decodesTo Github.Object.ClosedEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Closable
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ClosedEvent
 closable object____ =
     Object.selectionForCompositeField "closable" [] object____ Basics.identity
 
@@ -40,29 +46,45 @@ closable object____ =
 {-| Object which triggered the creation of this event.
 -}
 closer :
-    SelectionSet decodesTo Github.Union.Closer
-    -> SelectionSet (Maybe decodesTo) Github.Object.ClosedEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Union.Closer
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ClosedEvent
 closer object____ =
-    Object.selectionForCompositeField "closer" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "closer"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the commit associated with the 'closed' event.
 @deprecated `ClosedEvent` may be associated with other objects than a commit. Use ClosedEvent.closer instead. Removal on 2018-07-01 UTC.
 -}
 commit :
-    SelectionSet decodesTo Github.Object.Commit
-    -> SelectionSet (Maybe decodesTo) Github.Object.ClosedEvent
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Commit
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ClosedEvent
 commit object____ =
-    Object.selectionForCompositeField "commit" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "commit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ClosedEvent
+createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.ClosedEvent
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.ClosedEvent
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.ClosedEvent
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder

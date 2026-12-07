@@ -2,66 +2,86 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ExternalIdentity exposing (..)
+module Github.Object.ExternalIdentity exposing (guid, id, organizationInvitation, samlIdentity, scimIdentity, user)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs guid, id, organizationInvitation, samlIdentity, scimIdentity, user
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| The GUID for this identity
 -}
-guid : SelectionSet String Github.Object.ExternalIdentity
+guid : Graphql.SelectionSet.SelectionSet String Github.Object.ExternalIdentity
 guid =
     Object.selectionForField "String" "guid" [] Decode.string
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.ExternalIdentity
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.ExternalIdentity
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Organization invitation for this SCIM-provisioned external identity
 -}
 organizationInvitation :
-    SelectionSet decodesTo Github.Object.OrganizationInvitation
-    -> SelectionSet (Maybe decodesTo) Github.Object.ExternalIdentity
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.OrganizationInvitation
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ExternalIdentity
 organizationInvitation object____ =
-    Object.selectionForCompositeField "organizationInvitation" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "organizationInvitation"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| SAML Identity attributes
 -}
 samlIdentity :
-    SelectionSet decodesTo Github.Object.ExternalIdentitySamlAttributes
-    -> SelectionSet (Maybe decodesTo) Github.Object.ExternalIdentity
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ExternalIdentitySamlAttributes
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ExternalIdentity
 samlIdentity object____ =
-    Object.selectionForCompositeField "samlIdentity" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "samlIdentity"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| SCIM Identity attributes
 -}
 scimIdentity :
-    SelectionSet decodesTo Github.Object.ExternalIdentityScimAttributes
-    -> SelectionSet (Maybe decodesTo) Github.Object.ExternalIdentity
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ExternalIdentityScimAttributes
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ExternalIdentity
 scimIdentity object____ =
-    Object.selectionForCompositeField "scimIdentity" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "scimIdentity"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| User linked to this external identity
 -}
 user :
-    SelectionSet decodesTo Github.Object.User
-    -> SelectionSet (Maybe decodesTo) Github.Object.ExternalIdentity
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.ExternalIdentity
 user object____ =
-    Object.selectionForCompositeField "user" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "user"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)

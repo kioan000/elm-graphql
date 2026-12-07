@@ -2,56 +2,73 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Reaction exposing (..)
+module Github.Object.Reaction exposing (content, createdAt, databaseId, id, reactable, user)
+
+{-|
+
+@docs content, createdAt, databaseId, id, reactable, user
+
+-}
 
 import Github.Enum.ReactionContent
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| Identifies the emoji reaction.
 -}
-content : SelectionSet Github.Enum.ReactionContent.ReactionContent Github.Object.Reaction
+content : Graphql.SelectionSet.SelectionSet Github.Enum.ReactionContent.ReactionContent Github.Object.Reaction
 content =
-    Object.selectionForField "Enum.ReactionContent.ReactionContent" "content" [] Github.Enum.ReactionContent.decoder
+    Object.selectionForField
+        "Enum.ReactionContent.ReactionContent"
+        "content"
+        []
+        Github.Enum.ReactionContent.decoder
 
 
 {-| Identifies the date and time when the object was created.
 -}
-createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Reaction
+createdAt : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.DateTime Github.Object.Reaction
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : SelectionSet (Maybe Int) Github.Object.Reaction
+databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.Reaction
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.Reaction
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Reaction
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The reactable piece of content
 -}
 reactable :
-    SelectionSet decodesTo Github.Interface.Reactable
-    -> SelectionSet decodesTo Github.Object.Reaction
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.Reactable
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Reaction
 reactable object____ =
     Object.selectionForCompositeField "reactable" [] object____ Basics.identity
 
@@ -59,7 +76,11 @@ reactable object____ =
 {-| Identifies the user who created this reaction.
 -}
 user :
-    SelectionSet decodesTo Github.Object.User
-    -> SelectionSet (Maybe decodesTo) Github.Object.Reaction
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Reaction
 user object____ =
-    Object.selectionForCompositeField "user" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "user"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)

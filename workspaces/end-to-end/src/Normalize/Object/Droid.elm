@@ -2,56 +2,73 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Object.Droid exposing (..)
+module Normalize.Object.Droid exposing (id, name, appearsIn, friends, primaryFunction)
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-|
+
+@docs id, name, appearsIn, friends, primaryFunction
+
+-}
+
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 import Normalize.Enum.Episode_
-import Normalize.InputObject
 import Normalize.Interface
 import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
-import Normalize.Union
 
 
 {-| The ID of the droid.
 -}
-id : SelectionSet Normalize.ScalarCodecs.Id Normalize.Object.Droid
+id : Graphql.SelectionSet.SelectionSet Normalize.ScalarCodecs.Id Normalize.Object.Droid
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The name of the droid.
 -}
-name : SelectionSet String Normalize.Object.Droid
+name : Graphql.SelectionSet.SelectionSet String Normalize.Object.Droid
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Which movies they appear in.
 -}
-appearsIn : SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Object.Droid
+appearsIn : Graphql.SelectionSet.SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Object.Droid
 appearsIn =
-    Object.selectionForField "(List Enum.Episode_.Episode_)" "appearsIn" [] (Normalize.Enum.Episode_.decoder |> Decode.list)
+    Object.selectionForField
+        "(List Enum.Episode_.Episode_)"
+        "appearsIn"
+        []
+        (Normalize.Enum.Episode_.decoder |> Decode.list)
 
 
 {-| The friends of the droid, or an empty list if they have none.
 -}
 friends :
-    SelectionSet decodesTo Normalize.Interface.Character
-    -> SelectionSet (List decodesTo) Normalize.Object.Droid
+    Graphql.SelectionSet.SelectionSet decodesTo Normalize.Interface.Character
+    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Normalize.Object.Droid
 friends object____ =
-    Object.selectionForCompositeField "friends" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "friends"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)
 
 
 {-| The primary function of the droid.
 -}
-primaryFunction : SelectionSet (Maybe String) Normalize.Object.Droid
+primaryFunction : Graphql.SelectionSet.SelectionSet (Maybe String) Normalize.Object.Droid
 primaryFunction =
-    Object.selectionForField "(Maybe String)" "primaryFunction" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "primaryFunction"
+        []
+        (Decode.string |> Decode.nullable)

@@ -2,7 +2,7 @@ module Graphql.Generator.Interface exposing (generate)
 
 import Dict
 import Graphql.Generator.Context exposing (Context)
-import Graphql.Generator.Field as FieldGenerator
+import Graphql.Generator.FieldText as FieldGenerator
 import Graphql.Generator.Imports as Imports
 import Graphql.Generator.ModuleName as ModuleName
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)

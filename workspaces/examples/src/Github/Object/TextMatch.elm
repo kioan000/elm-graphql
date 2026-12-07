@@ -2,26 +2,24 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TextMatch exposing (..)
+module Github.Object.TextMatch exposing (fragment, highlights, property)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs fragment, highlights, property
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| The specific text fragment within the property matched on.
 -}
-fragment : SelectionSet String Github.Object.TextMatch
+fragment : Graphql.SelectionSet.SelectionSet String Github.Object.TextMatch
 fragment =
     Object.selectionForField "String" "fragment" [] Decode.string
 
@@ -29,14 +27,18 @@ fragment =
 {-| Highlights within the matched fragment.
 -}
 highlights :
-    SelectionSet decodesTo Github.Object.TextMatchHighlight
-    -> SelectionSet (List (Maybe decodesTo)) Github.Object.TextMatch
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TextMatchHighlight
+    -> Graphql.SelectionSet.SelectionSet (List (Maybe decodesTo)) Github.Object.TextMatch
 highlights object____ =
-    Object.selectionForCompositeField "highlights" [] object____ (Basics.identity >> Decode.nullable >> Decode.list)
+    Object.selectionForCompositeField
+        "highlights"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable |> Decode.list)
 
 
 {-| The property matched on.
 -}
-property : SelectionSet String Github.Object.TextMatch
+property : Graphql.SelectionSet.SelectionSet String Github.Object.TextMatch
 property =
     Object.selectionForField "String" "property" [] Decode.string

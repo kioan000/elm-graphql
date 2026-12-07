@@ -2,33 +2,34 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TreeEntry exposing (..)
+module Github.Object.TreeEntry exposing (mode, name, object, oid, repository, type_)
 
-import Github.InputObject
+{-|
+
+@docs mode, name, object, oid, repository, type_
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| Entry file mode.
 -}
-mode : SelectionSet Int Github.Object.TreeEntry
+mode : Graphql.SelectionSet.SelectionSet Int Github.Object.TreeEntry
 mode =
     Object.selectionForField "Int" "mode" [] Decode.int
 
 
 {-| Entry file name.
 -}
-name : SelectionSet String Github.Object.TreeEntry
+name : Graphql.SelectionSet.SelectionSet String Github.Object.TreeEntry
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
@@ -36,30 +37,38 @@ name =
 {-| Entry file object.
 -}
 object :
-    SelectionSet decodesTo Github.Interface.GitObject
-    -> SelectionSet (Maybe decodesTo) Github.Object.TreeEntry
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Interface.GitObject
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.TreeEntry
 object object____ =
-    Object.selectionForCompositeField "object" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "object"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Entry file Git object ID.
 -}
-oid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.TreeEntry
+oid : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.TreeEntry
 oid =
-    Object.selectionForField "ScalarCodecs.GitObjectID" "oid" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecGitObjectID |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.GitObjectID"
+        "oid"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitObjectID.decoder
 
 
 {-| The Repository the tree entry belongs to
 -}
 repository :
-    SelectionSet decodesTo Github.Object.Repository
-    -> SelectionSet decodesTo Github.Object.TreeEntry
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TreeEntry
 repository object____ =
     Object.selectionForCompositeField "repository" [] object____ Basics.identity
 
 
 {-| Entry file type.
 -}
-type_ : SelectionSet String Github.Object.TreeEntry
+type_ : Graphql.SelectionSet.SelectionSet String Github.Object.TreeEntry
 type_ =
     Object.selectionForField "String" "type" [] Decode.string

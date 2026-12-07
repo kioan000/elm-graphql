@@ -2,34 +2,40 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UpdateProjectCardPayload exposing (..)
+module Github.Object.UpdateProjectCardPayload exposing (clientMutationId, projectCard)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs clientMutationId, projectCard
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : SelectionSet (Maybe String) Github.Object.UpdateProjectCardPayload
+clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.UpdateProjectCardPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The updated ProjectCard.
 -}
 projectCard :
-    SelectionSet decodesTo Github.Object.ProjectCard
-    -> SelectionSet decodesTo Github.Object.UpdateProjectCardPayload
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectCard
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.UpdateProjectCardPayload
 projectCard object____ =
-    Object.selectionForCompositeField "projectCard" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "projectCard"
+        []
+        object____
+        Basics.identity

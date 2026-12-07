@@ -2,34 +2,40 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UpdateProjectColumnPayload exposing (..)
+module Github.Object.UpdateProjectColumnPayload exposing (clientMutationId, projectColumn)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs clientMutationId, projectColumn
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : SelectionSet (Maybe String) Github.Object.UpdateProjectColumnPayload
+clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.UpdateProjectColumnPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The updated project column.
 -}
 projectColumn :
-    SelectionSet decodesTo Github.Object.ProjectColumn
-    -> SelectionSet decodesTo Github.Object.UpdateProjectColumnPayload
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectColumn
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.UpdateProjectColumnPayload
 projectColumn object____ =
-    Object.selectionForCompositeField "projectColumn" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "projectColumn"
+        []
+        object____
+        Basics.identity

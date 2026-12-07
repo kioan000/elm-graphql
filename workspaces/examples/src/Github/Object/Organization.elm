@@ -2,7 +2,27 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Organization exposing (..)
+module Github.Object.Organization exposing
+    ( AvatarUrlOptionalArguments, avatarUrl, databaseId, description, email, id
+    , location, login, MembersOptionalArguments, members, name, newTeamResourcePath
+    , newTeamUrl, organizationBillingEmail, PinnedRepositoriesOptionalArguments, pinnedRepositories, ProjectRequiredArguments, project
+    , ProjectsOptionalArguments, projects, projectsResourcePath, projectsUrl, RepositoriesOptionalArguments, repositories
+    , RepositoryRequiredArguments, repository, resourcePath, samlIdentityProvider, TeamRequiredArguments, team
+    , TeamsOptionalArguments, teams, teamsResourcePath, teamsUrl, url, viewerCanAdminister
+    , viewerCanCreateProjects, viewerCanCreateRepositories, viewerCanCreateTeams, viewerIsAMember, websiteUrl
+    )
+
+{-|
+
+@docs AvatarUrlOptionalArguments, avatarUrl, databaseId, description, email, id
+@docs location, login, MembersOptionalArguments, members, name, newTeamResourcePath
+@docs newTeamUrl, organizationBillingEmail, PinnedRepositoriesOptionalArguments, pinnedRepositories, ProjectRequiredArguments, project
+@docs ProjectsOptionalArguments, projects, projectsResourcePath, projectsUrl, RepositoriesOptionalArguments, repositories
+@docs RepositoryRequiredArguments, repository, resourcePath, samlIdentityProvider, TeamRequiredArguments, team
+@docs TeamsOptionalArguments, teams, teamsResourcePath, teamsUrl, url, viewerCanAdminister
+@docs viewerCanCreateProjects, viewerCanCreateRepositories, viewerCanCreateTeams, viewerIsAMember, websiteUrl
+
+-}
 
 import Github.Enum.ProjectState
 import Github.Enum.RepositoryAffiliation
@@ -10,22 +30,19 @@ import Github.Enum.RepositoryPrivacy
 import Github.Enum.TeamPrivacy
 import Github.Enum.TeamRole
 import Github.InputObject
-import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.Internal.Encode as Encode
+import Graphql.OptionalArgument
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
+    { size : Graphql.OptionalArgument.OptionalArgument Int }
 
 
 {-| A URL pointing to the organization's public avatar.
@@ -35,65 +52,89 @@ type alias AvatarUrlOptionalArguments =
 -}
 avatarUrl :
     (AvatarUrlOptionalArguments -> AvatarUrlOptionalArguments)
-    -> SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 avatarUrl fillInOptionals____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { size = Absent }
+            fillInOptionals____ { size = Graphql.OptionalArgument.Absent }
 
         optionalArgs____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForField "ScalarCodecs.Uri" "avatarUrl" optionalArgs____ (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "avatarUrl"
+        optionalArgs____
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Identifies the primary key from the database.
 @deprecated Exposed database IDs will eventually be removed in favor of global Relay IDs. Use `Node.id` instead. Removal on 2018-07-01 UTC.
 -}
-databaseId : SelectionSet (Maybe Int) Github.Object.Organization
+databaseId : Graphql.SelectionSet.SelectionSet (Maybe Int) Github.Object.Organization
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 {-| The organization's public profile description.
 -}
-description : SelectionSet (Maybe String) Github.Object.Organization
+description : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Organization
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The organization's public email.
 -}
-email : SelectionSet (Maybe String) Github.Object.Organization
+email : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Organization
 email =
-    Object.selectionForField "(Maybe String)" "email" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "email"
+        []
+        (Decode.string |> Decode.nullable)
 
 
-id : SelectionSet Github.ScalarCodecs.Id Github.Object.Organization
+id : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.Organization
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The organization's public profile location.
 -}
-location : SelectionSet (Maybe String) Github.Object.Organization
+location : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Organization
 location =
-    Object.selectionForField "(Maybe String)" "location" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "location"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The organization's login name.
 -}
-login : SelectionSet String Github.Object.Organization
+login : Graphql.SelectionSet.SelectionSet String Github.Object.Organization
 login =
     Object.selectionForField "String" "login" [] Decode.string
 
 
 type alias MembersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
     }
 
 
@@ -107,57 +148,95 @@ type alias MembersOptionalArguments =
 -}
 members :
     (MembersOptionalArguments -> MembersOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.UserConnection
-    -> SelectionSet decodesTo Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.UserConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Organization
 members fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "members" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "members"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 {-| The organization's public profile name.
 -}
-name : SelectionSet (Maybe String) Github.Object.Organization
+name : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Organization
 name =
-    Object.selectionForField "(Maybe String)" "name" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "name"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The HTTP path creating a new team
 -}
-newTeamResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+newTeamResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 newTeamResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "newTeamResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "newTeamResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL creating a new team
 -}
-newTeamUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+newTeamUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 newTeamUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "newTeamUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "newTeamUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The billing email for the organization.
 -}
-organizationBillingEmail : SelectionSet (Maybe String) Github.Object.Organization
+organizationBillingEmail : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.Organization
 organizationBillingEmail =
-    Object.selectionForField "(Maybe String)" "organizationBillingEmail" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "organizationBillingEmail"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 type alias PinnedRepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy : OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations : OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
+    , privacy :
+        Graphql.OptionalArgument.OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        Graphql.OptionalArgument.OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        Graphql.OptionalArgument.OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : Graphql.OptionalArgument.OptionalArgument Bool
     }
 
 
@@ -175,18 +254,61 @@ type alias PinnedRepositoriesOptionalArguments =
 -}
 pinnedRepositories :
     (PinnedRepositoriesOptionalArguments -> PinnedRepositoriesOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.RepositoryConnection
-    -> SelectionSet decodesTo Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.RepositoryConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Organization
 pinnedRepositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, orderBy = Absent, affiliations = Absent, isLocked = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                , privacy = Graphql.OptionalArgument.Absent
+                , orderBy = Graphql.OptionalArgument.Absent
+                , affiliations = Graphql.OptionalArgument.Absent
+                , isLocked = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.RepositoryPrivacy.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeRepositoryOrder, Argument.optional "affiliations" filledInOptionals____.affiliations (Encode.enum Github.Enum.RepositoryAffiliation.toString |> Encode.maybe |> Encode.list), Argument.optional "isLocked" filledInOptionals____.isLocked Encode.bool ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.RepositoryPrivacy.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeRepositoryOrder
+            , Argument.optional
+                "affiliations"
+                filledInOptionals____.affiliations
+                (Encode.list
+                    (Encode.maybe
+                        (Encode.enum Github.Enum.RepositoryAffiliation.toString)
+                    )
+                )
+            , Argument.optional
+                "isLocked"
+                filledInOptionals____.isLocked
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "pinnedRepositories" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "pinnedRepositories"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 type alias ProjectRequiredArguments =
@@ -200,20 +322,26 @@ type alias ProjectRequiredArguments =
 -}
 project :
     ProjectRequiredArguments
-    -> SelectionSet decodesTo Github.Object.Project
-    -> SelectionSet (Maybe decodesTo) Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Project
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Organization
 project requiredArgs____ object____ =
-    Object.selectionForCompositeField "project" [ Argument.required "number" requiredArgs____.number Encode.int ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "project"
+        [ Argument.required "number" requiredArgs____.number Encode.int ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias ProjectsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy : OptionalArgument Github.InputObject.ProjectOrder
-    , search : OptionalArgument String
-    , states : OptionalArgument (List Github.Enum.ProjectState.ProjectState)
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
+    , orderBy :
+        Graphql.OptionalArgument.OptionalArgument Github.InputObject.ProjectOrder
+    , search : Graphql.OptionalArgument.OptionalArgument String
+    , states :
+        Graphql.OptionalArgument.OptionalArgument (List Github.Enum.ProjectState.ProjectState)
     }
 
 
@@ -230,44 +358,89 @@ type alias ProjectsOptionalArguments =
 -}
 projects :
     (ProjectsOptionalArguments -> ProjectsOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.ProjectConnection
-    -> SelectionSet decodesTo Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Organization
 projects fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, orderBy = Absent, search = Absent, states = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                , orderBy = Graphql.OptionalArgument.Absent
+                , search = Graphql.OptionalArgument.Absent
+                , states = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeProjectOrder, Argument.optional "search" filledInOptionals____.search Encode.string, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.ProjectState.toString |> Encode.list) ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeProjectOrder
+            , Argument.optional
+                "search"
+                filledInOptionals____.search
+                Encode.string
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list (Encode.enum Github.Enum.ProjectState.toString))
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "projects" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "projects"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 {-| The HTTP path listing organization's projects
 -}
-projectsResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+projectsResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 projectsResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "projectsResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "projectsResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL listing organization's projects
 -}
-projectsUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+projectsUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 projectsUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "projectsUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "projectsUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 type alias RepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy : OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations : OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    , isFork : OptionalArgument Bool
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
+    , privacy :
+        Graphql.OptionalArgument.OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        Graphql.OptionalArgument.OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        Graphql.OptionalArgument.OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : Graphql.OptionalArgument.OptionalArgument Bool
+    , isFork : Graphql.OptionalArgument.OptionalArgument Bool
     }
 
 
@@ -286,18 +459,66 @@ type alias RepositoriesOptionalArguments =
 -}
 repositories :
     (RepositoriesOptionalArguments -> RepositoriesOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.RepositoryConnection
-    -> SelectionSet decodesTo Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.RepositoryConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Organization
 repositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, orderBy = Absent, affiliations = Absent, isLocked = Absent, isFork = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                , privacy = Graphql.OptionalArgument.Absent
+                , orderBy = Graphql.OptionalArgument.Absent
+                , affiliations = Graphql.OptionalArgument.Absent
+                , isLocked = Graphql.OptionalArgument.Absent
+                , isFork = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.RepositoryPrivacy.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeRepositoryOrder, Argument.optional "affiliations" filledInOptionals____.affiliations (Encode.enum Github.Enum.RepositoryAffiliation.toString |> Encode.maybe |> Encode.list), Argument.optional "isLocked" filledInOptionals____.isLocked Encode.bool, Argument.optional "isFork" filledInOptionals____.isFork Encode.bool ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.RepositoryPrivacy.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeRepositoryOrder
+            , Argument.optional
+                "affiliations"
+                filledInOptionals____.affiliations
+                (Encode.list
+                    (Encode.maybe
+                        (Encode.enum Github.Enum.RepositoryAffiliation.toString)
+                    )
+                )
+            , Argument.optional
+                "isLocked"
+                filledInOptionals____.isLocked
+                Encode.bool
+            , Argument.optional
+                "isFork"
+                filledInOptionals____.isFork
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "repositories" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "repositories"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 type alias RepositoryRequiredArguments =
@@ -311,26 +532,38 @@ type alias RepositoryRequiredArguments =
 -}
 repository :
     RepositoryRequiredArguments
-    -> SelectionSet decodesTo Github.Object.Repository
-    -> SelectionSet (Maybe decodesTo) Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Repository
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Organization
 repository requiredArgs____ object____ =
-    Object.selectionForCompositeField "repository" [ Argument.required "name" requiredArgs____.name Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "repository"
+        [ Argument.required "name" requiredArgs____.name Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The HTTP path for this user
 -}
-resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+resourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The Organization's SAML Identity Providers
 -}
 samlIdentityProvider :
-    SelectionSet decodesTo Github.Object.OrganizationIdentityProvider
-    -> SelectionSet (Maybe decodesTo) Github.Object.Organization
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.OrganizationIdentityProvider
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Organization
 samlIdentityProvider object____ =
-    Object.selectionForCompositeField "samlIdentityProvider" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "samlIdentityProvider"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias TeamRequiredArguments =
@@ -344,24 +577,31 @@ type alias TeamRequiredArguments =
 -}
 team :
     TeamRequiredArguments
-    -> SelectionSet decodesTo Github.Object.Team
-    -> SelectionSet (Maybe decodesTo) Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Team
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.Organization
 team requiredArgs____ object____ =
-    Object.selectionForCompositeField "team" [ Argument.required "slug" requiredArgs____.slug Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "team"
+        [ Argument.required "slug" requiredArgs____.slug Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 type alias TeamsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.TeamPrivacy.TeamPrivacy
-    , role : OptionalArgument Github.Enum.TeamRole.TeamRole
-    , query : OptionalArgument String
-    , userLogins : OptionalArgument (List String)
-    , orderBy : OptionalArgument Github.InputObject.TeamOrder
-    , ldapMapped : OptionalArgument Bool
-    , rootTeamsOnly : OptionalArgument Bool
+    { first : Graphql.OptionalArgument.OptionalArgument Int
+    , after : Graphql.OptionalArgument.OptionalArgument String
+    , last : Graphql.OptionalArgument.OptionalArgument Int
+    , before : Graphql.OptionalArgument.OptionalArgument String
+    , privacy :
+        Graphql.OptionalArgument.OptionalArgument Github.Enum.TeamPrivacy.TeamPrivacy
+    , role :
+        Graphql.OptionalArgument.OptionalArgument Github.Enum.TeamRole.TeamRole
+    , query : Graphql.OptionalArgument.OptionalArgument String
+    , userLogins : Graphql.OptionalArgument.OptionalArgument (List String)
+    , orderBy :
+        Graphql.OptionalArgument.OptionalArgument Github.InputObject.TeamOrder
+    , ldapMapped : Graphql.OptionalArgument.OptionalArgument Bool
+    , rootTeamsOnly : Graphql.OptionalArgument.OptionalArgument Bool
     }
 
 
@@ -382,78 +622,150 @@ type alias TeamsOptionalArguments =
 -}
 teams :
     (TeamsOptionalArguments -> TeamsOptionalArguments)
-    -> SelectionSet decodesTo Github.Object.TeamConnection
-    -> SelectionSet decodesTo Github.Object.Organization
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.TeamConnection
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Organization
 teams fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, role = Absent, query = Absent, userLogins = Absent, orderBy = Absent, ldapMapped = Absent, rootTeamsOnly = Absent }
+            fillInOptionals____
+                { first = Graphql.OptionalArgument.Absent
+                , after = Graphql.OptionalArgument.Absent
+                , last = Graphql.OptionalArgument.Absent
+                , before = Graphql.OptionalArgument.Absent
+                , privacy = Graphql.OptionalArgument.Absent
+                , role = Graphql.OptionalArgument.Absent
+                , query = Graphql.OptionalArgument.Absent
+                , userLogins = Graphql.OptionalArgument.Absent
+                , orderBy = Graphql.OptionalArgument.Absent
+                , ldapMapped = Graphql.OptionalArgument.Absent
+                , rootTeamsOnly = Graphql.OptionalArgument.Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.TeamPrivacy.toString), Argument.optional "role" filledInOptionals____.role (Encode.enum Github.Enum.TeamRole.toString), Argument.optional "query" filledInOptionals____.query Encode.string, Argument.optional "userLogins" filledInOptionals____.userLogins (Encode.string |> Encode.list), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeTeamOrder, Argument.optional "ldapMapped" filledInOptionals____.ldapMapped Encode.bool, Argument.optional "rootTeamsOnly" filledInOptionals____.rootTeamsOnly Encode.bool ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.TeamPrivacy.toString)
+            , Argument.optional
+                "role"
+                filledInOptionals____.role
+                (Encode.enum Github.Enum.TeamRole.toString)
+            , Argument.optional
+                "query"
+                filledInOptionals____.query
+                Encode.string
+            , Argument.optional
+                "userLogins"
+                filledInOptionals____.userLogins
+                (Encode.list Encode.string)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeTeamOrder
+            , Argument.optional
+                "ldapMapped"
+                filledInOptionals____.ldapMapped
+                Encode.bool
+            , Argument.optional
+                "rootTeamsOnly"
+                filledInOptionals____.rootTeamsOnly
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "teams" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "teams"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
 {-| The HTTP path listing organization's teams
 -}
-teamsResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+teamsResourcePath : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 teamsResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "teamsResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "teamsResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL listing organization's teams
 -}
-teamsUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+teamsUrl : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 teamsUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "teamsUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "teamsUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL for this user
 -}
-url : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
+url : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Organization is adminable by the viewer.
 -}
-viewerCanAdminister : SelectionSet Bool Github.Object.Organization
+viewerCanAdminister : Graphql.SelectionSet.SelectionSet Bool Github.Object.Organization
 viewerCanAdminister =
     Object.selectionForField "Bool" "viewerCanAdminister" [] Decode.bool
 
 
 {-| Can the current viewer create new projects on this owner.
 -}
-viewerCanCreateProjects : SelectionSet Bool Github.Object.Organization
+viewerCanCreateProjects : Graphql.SelectionSet.SelectionSet Bool Github.Object.Organization
 viewerCanCreateProjects =
     Object.selectionForField "Bool" "viewerCanCreateProjects" [] Decode.bool
 
 
 {-| Viewer can create repositories on this organization
 -}
-viewerCanCreateRepositories : SelectionSet Bool Github.Object.Organization
+viewerCanCreateRepositories : Graphql.SelectionSet.SelectionSet Bool Github.Object.Organization
 viewerCanCreateRepositories =
     Object.selectionForField "Bool" "viewerCanCreateRepositories" [] Decode.bool
 
 
 {-| Viewer can create teams on this organization.
 -}
-viewerCanCreateTeams : SelectionSet Bool Github.Object.Organization
+viewerCanCreateTeams : Graphql.SelectionSet.SelectionSet Bool Github.Object.Organization
 viewerCanCreateTeams =
     Object.selectionForField "Bool" "viewerCanCreateTeams" [] Decode.bool
 
 
 {-| Viewer is an active member of this organization.
 -}
-viewerIsAMember : SelectionSet Bool Github.Object.Organization
+viewerIsAMember : Graphql.SelectionSet.SelectionSet Bool Github.Object.Organization
 viewerIsAMember =
     Object.selectionForField "Bool" "viewerIsAMember" [] Decode.bool
 
 
 {-| The organization's public profile URL.
 -}
-websiteUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.Organization
+websiteUrl : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.Organization
 websiteUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "websiteUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "websiteUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )

@@ -2,33 +2,31 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Object.Human exposing (..)
+module EdgeCases.Object.Human exposing (name, numberOfHearts, ogTerrain)
 
-import EdgeCases.InputObject
-import EdgeCases.Interface
+{-|
+
+@docs name, numberOfHearts, ogTerrain
+
+-}
+
 import EdgeCases.Object
-import EdgeCases.Scalar
-import EdgeCases.ScalarCodecs
-import EdgeCases.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
-name : SelectionSet String EdgeCases.Object.Human
+name : Graphql.SelectionSet.SelectionSet String EdgeCases.Object.Human
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
-numberOfHearts : SelectionSet Int EdgeCases.Object.Human
+numberOfHearts : Graphql.SelectionSet.SelectionSet Int EdgeCases.Object.Human
 numberOfHearts =
     Object.selectionForField "Int" "numberOfHearts" [] Decode.int
 
 
-ogTerrain : SelectionSet Bool EdgeCases.Object.Human
+ogTerrain : Graphql.SelectionSet.SelectionSet Bool EdgeCases.Object.Human
 ogTerrain =
     Object.selectionForField "Bool" "ogTerrain" [] Decode.bool

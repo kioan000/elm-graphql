@@ -45,8 +45,10 @@ The generator is moving to
 [elm-codegen](https://package.elm-lang.org/packages/mdgriffith/elm-codegen/latest/),
 one kind of module at a time: it builds the code as Elm values instead of text.
 Done: enums, the modules of scopes (`Object`, `Union`, `Interface`),
-`VerifyScalarCodecs`, `ScalarCodecs`, `Scalar`, `InputObject` and unions. The
-others still write text.
+`VerifyScalarCodecs`, `ScalarCodecs`, `Scalar`, `InputObject`, unions and
+objects, with their fields (`Graphql.Generator.Field`). The others still write
+text, with the fields of `Graphql.Generator.FieldText`, which goes away once
+they move.
 
 [`codegen/Gen/`](codegen/Gen) holds what elm-codegen writes for the functions
 that the generated code calls: those of `elm/json`, and those of our Elm

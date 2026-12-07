@@ -2,37 +2,35 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.LanguageEdge exposing (..)
+module Github.Object.LanguageEdge exposing (cursor, node, size)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs cursor, node, size
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
-cursor : SelectionSet String Github.Object.LanguageEdge
+cursor : Graphql.SelectionSet.SelectionSet String Github.Object.LanguageEdge
 cursor =
     Object.selectionForField "String" "cursor" [] Decode.string
 
 
 node :
-    SelectionSet decodesTo Github.Object.Language
-    -> SelectionSet decodesTo Github.Object.LanguageEdge
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Language
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.LanguageEdge
 node object____ =
     Object.selectionForCompositeField "node" [] object____ Basics.identity
 
 
 {-| The number of bytes of code written in the language.
 -}
-size : SelectionSet Int Github.Object.LanguageEdge
+size : Graphql.SelectionSet.SelectionSet Int Github.Object.LanguageEdge
 size =
     Object.selectionForField "Int" "size" [] Decode.int

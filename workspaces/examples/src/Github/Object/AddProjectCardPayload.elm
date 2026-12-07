@@ -2,43 +2,49 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AddProjectCardPayload exposing (..)
+module Github.Object.AddProjectCardPayload exposing (cardEdge, clientMutationId, projectColumn)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs cardEdge, clientMutationId, projectColumn
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| The edge from the ProjectColumn's card connection.
 -}
 cardEdge :
-    SelectionSet decodesTo Github.Object.ProjectCardEdge
-    -> SelectionSet decodesTo Github.Object.AddProjectCardPayload
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProjectCardEdge
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddProjectCardPayload
 cardEdge object____ =
     Object.selectionForCompositeField "cardEdge" [] object____ Basics.identity
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : SelectionSet (Maybe String) Github.Object.AddProjectCardPayload
+clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.AddProjectCardPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The ProjectColumn
 -}
 projectColumn :
-    SelectionSet decodesTo Github.Object.Project
-    -> SelectionSet decodesTo Github.Object.AddProjectCardPayload
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Project
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.AddProjectCardPayload
 projectColumn object____ =
-    Object.selectionForCompositeField "projectColumn" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "projectColumn"
+        []
+        object____
+        Basics.identity

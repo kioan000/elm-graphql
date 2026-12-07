@@ -2,33 +2,31 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.SuggestedReviewer exposing (..)
+module Github.Object.SuggestedReviewer exposing (isAuthor, isCommenter, reviewer)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs isAuthor, isCommenter, reviewer
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| Is this suggestion based on past commits?
 -}
-isAuthor : SelectionSet Bool Github.Object.SuggestedReviewer
+isAuthor : Graphql.SelectionSet.SelectionSet Bool Github.Object.SuggestedReviewer
 isAuthor =
     Object.selectionForField "Bool" "isAuthor" [] Decode.bool
 
 
 {-| Is this suggestion based on past review comments?
 -}
-isCommenter : SelectionSet Bool Github.Object.SuggestedReviewer
+isCommenter : Graphql.SelectionSet.SelectionSet Bool Github.Object.SuggestedReviewer
 isCommenter =
     Object.selectionForField "Bool" "isCommenter" [] Decode.bool
 
@@ -36,7 +34,7 @@ isCommenter =
 {-| Identifies the user suggested to review the pull request.
 -}
 reviewer :
-    SelectionSet decodesTo Github.Object.User
-    -> SelectionSet decodesTo Github.Object.SuggestedReviewer
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.SuggestedReviewer
 reviewer object____ =
     Object.selectionForCompositeField "reviewer" [] object____ Basics.identity

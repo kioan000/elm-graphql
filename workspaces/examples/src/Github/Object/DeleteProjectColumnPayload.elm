@@ -2,41 +2,49 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeleteProjectColumnPayload exposing (..)
+module Github.Object.DeleteProjectColumnPayload exposing (clientMutationId, deletedColumnId, project)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs clientMutationId, deletedColumnId, project
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| A unique identifier for the client performing the mutation.
 -}
-clientMutationId : SelectionSet (Maybe String) Github.Object.DeleteProjectColumnPayload
+clientMutationId : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.DeleteProjectColumnPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The deleted column ID.
 -}
-deletedColumnId : SelectionSet Github.ScalarCodecs.Id Github.Object.DeleteProjectColumnPayload
+deletedColumnId : Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Id Github.Object.DeleteProjectColumnPayload
 deletedColumnId =
-    Object.selectionForField "ScalarCodecs.Id" "deletedColumnId" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "deletedColumnId"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The project the deleted column was in.
 -}
 project :
-    SelectionSet decodesTo Github.Object.Project
-    -> SelectionSet decodesTo Github.Object.DeleteProjectColumnPayload
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.Project
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.DeleteProjectColumnPayload
 project object____ =
     Object.selectionForCompositeField "project" [] object____ Basics.identity

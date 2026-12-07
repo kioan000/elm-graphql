@@ -2,56 +2,73 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Object.Human_ exposing (..)
+module Normalize.Object.Human_ exposing (id, name, appearsIn, friends, homePlanet)
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-|
+
+@docs id, name, appearsIn, friends, homePlanet
+
+-}
+
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 import Normalize.Enum.Episode_
-import Normalize.InputObject
 import Normalize.Interface
 import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
-import Normalize.Union
 
 
 {-| The ID of the human.
 -}
-id : SelectionSet Normalize.ScalarCodecs.Id Normalize.Object.Human_
+id : Graphql.SelectionSet.SelectionSet Normalize.ScalarCodecs.Id Normalize.Object.Human_
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The name of the human.
 -}
-name : SelectionSet String Normalize.Object.Human_
+name : Graphql.SelectionSet.SelectionSet String Normalize.Object.Human_
 name =
     Object.selectionForField "String" "name" [] Decode.string
 
 
 {-| Which movies they appear in.
 -}
-appearsIn : SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Object.Human_
+appearsIn : Graphql.SelectionSet.SelectionSet (List Normalize.Enum.Episode_.Episode_) Normalize.Object.Human_
 appearsIn =
-    Object.selectionForField "(List Enum.Episode_.Episode_)" "appearsIn" [] (Normalize.Enum.Episode_.decoder |> Decode.list)
+    Object.selectionForField
+        "(List Enum.Episode_.Episode_)"
+        "appearsIn"
+        []
+        (Normalize.Enum.Episode_.decoder |> Decode.list)
 
 
 {-| The friends of the human, or an empty list if they have none.
 -}
 friends :
-    SelectionSet decodesTo Normalize.Interface.Character
-    -> SelectionSet (List decodesTo) Normalize.Object.Human_
+    Graphql.SelectionSet.SelectionSet decodesTo Normalize.Interface.Character
+    -> Graphql.SelectionSet.SelectionSet (List decodesTo) Normalize.Object.Human_
 friends object____ =
-    Object.selectionForCompositeField "friends" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "friends"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)
 
 
 {-| The home planet of the human, or null if unknown.
 -}
-homePlanet : SelectionSet (Maybe String) Normalize.Object.Human_
+homePlanet : Graphql.SelectionSet.SelectionSet (Maybe String) Normalize.Object.Human_
 homePlanet =
-    Object.selectionForField "(Maybe String)" "homePlanet" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "homePlanet"
+        []
+        (Decode.string |> Decode.nullable)

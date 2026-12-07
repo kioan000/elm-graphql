@@ -2,52 +2,62 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ProtectedBranchConnection exposing (..)
+module Github.Object.ProtectedBranchConnection exposing (edges, nodes, pageInfo, totalCount)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs edges, nodes, pageInfo, totalCount
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 {-| A list of edges.
 -}
 edges :
-    SelectionSet decodesTo Github.Object.ProtectedBranchEdge
-    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ProtectedBranchConnection
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProtectedBranchEdge
+    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ProtectedBranchConnection
 edges object____ =
-    Object.selectionForCompositeField "edges" [] object____ (Basics.identity >> Decode.nullable >> Decode.list >> Decode.nullable)
+    Object.selectionForCompositeField
+        "edges"
+        []
+        object____
+        (\decoder ->
+            decoder |> Decode.nullable |> Decode.list |> Decode.nullable
+        )
 
 
 {-| A list of nodes.
 -}
 nodes :
-    SelectionSet decodesTo Github.Object.ProtectedBranch
-    -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ProtectedBranchConnection
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProtectedBranch
+    -> Graphql.SelectionSet.SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ProtectedBranchConnection
 nodes object____ =
-    Object.selectionForCompositeField "nodes" [] object____ (Basics.identity >> Decode.nullable >> Decode.list >> Decode.nullable)
+    Object.selectionForCompositeField
+        "nodes"
+        []
+        object____
+        (\decoder ->
+            decoder |> Decode.nullable |> Decode.list |> Decode.nullable
+        )
 
 
 {-| Information to aid in pagination.
 -}
 pageInfo :
-    SelectionSet decodesTo Github.Object.PageInfo
-    -> SelectionSet decodesTo Github.Object.ProtectedBranchConnection
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.PageInfo
+    -> Graphql.SelectionSet.SelectionSet decodesTo Github.Object.ProtectedBranchConnection
 pageInfo object____ =
     Object.selectionForCompositeField "pageInfo" [] object____ Basics.identity
 
 
 {-| Identifies the total count of items in the connection.
 -}
-totalCount : SelectionSet Int Github.Object.ProtectedBranchConnection
+totalCount : Graphql.SelectionSet.SelectionSet Int Github.Object.ProtectedBranchConnection
 totalCount =
     Object.selectionForField "Int" "totalCount" [] Decode.int

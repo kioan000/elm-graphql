@@ -2,25 +2,27 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.GitActor exposing (..)
+module Github.Object.GitActor exposing (AvatarUrlOptionalArguments, avatarUrl, date, email, name, user)
 
-import Github.InputObject
-import Github.Interface
+{-|
+
+@docs AvatarUrlOptionalArguments, avatarUrl, date, email, name, user
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
+import Graphql.Internal.Encode as Encode
+import Graphql.OptionalArgument
+import Graphql.SelectionSet
 import Json.Decode as Decode
 
 
 type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
+    { size : Graphql.OptionalArgument.OptionalArgument Int }
 
 
 {-| A URL pointing to the author's public avatar.
@@ -30,44 +32,66 @@ type alias AvatarUrlOptionalArguments =
 -}
 avatarUrl :
     (AvatarUrlOptionalArguments -> AvatarUrlOptionalArguments)
-    -> SelectionSet Github.ScalarCodecs.Uri Github.Object.GitActor
+    -> Graphql.SelectionSet.SelectionSet Github.ScalarCodecs.Uri Github.Object.GitActor
 avatarUrl fillInOptionals____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { size = Absent }
+            fillInOptionals____ { size = Graphql.OptionalArgument.Absent }
 
         optionalArgs____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForField "ScalarCodecs.Uri" "avatarUrl" optionalArgs____ (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "avatarUrl"
+        optionalArgs____
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The timestamp of the Git action (authoring or committing).
 -}
-date : SelectionSet (Maybe Github.ScalarCodecs.GitTimestamp) Github.Object.GitActor
+date : Graphql.SelectionSet.SelectionSet (Maybe Github.ScalarCodecs.GitTimestamp) Github.Object.GitActor
 date =
-    Object.selectionForField "(Maybe ScalarCodecs.GitTimestamp)" "date" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecGitTimestamp |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.GitTimestamp)"
+        "date"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitTimestamp.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The email in the Git commit.
 -}
-email : SelectionSet (Maybe String) Github.Object.GitActor
+email : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.GitActor
 email =
-    Object.selectionForField "(Maybe String)" "email" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "email"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The name in the Git commit.
 -}
-name : SelectionSet (Maybe String) Github.Object.GitActor
+name : Graphql.SelectionSet.SelectionSet (Maybe String) Github.Object.GitActor
 name =
-    Object.selectionForField "(Maybe String)" "name" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "name"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The GitHub user corresponding to the email field. Null if no such user exists.
 -}
 user :
-    SelectionSet decodesTo Github.Object.User
-    -> SelectionSet (Maybe decodesTo) Github.Object.GitActor
+    Graphql.SelectionSet.SelectionSet decodesTo Github.Object.User
+    -> Graphql.SelectionSet.SelectionSet (Maybe decodesTo) Github.Object.GitActor
 user object____ =
-    Object.selectionForCompositeField "user" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "user"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
