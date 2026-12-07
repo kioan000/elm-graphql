@@ -72,8 +72,8 @@ An optional argument can be either present, absent, or null, so using a Maybe do
 
 ## Where is the best place to store my queries/mutations, at the page/view level or somewhere higher?
 
-My recommendation is to keep them in their own module. I have an example of this with [ElmReposRequest.elm](https://github.com/dillonkearns/elm-graphql/blob/master/examples/complex/ElmReposRequest.elm).
-That query module is consumed by the [Main.elm](https://github.com/dillonkearns/elm-graphql/blob/master/examples/complex/Main.elm#L23) module.
+My recommendation is to keep them in their own module. I have an example of this with [ElmReposRequest.elm](examples/complex/ElmReposRequest.elm).
+That query module is consumed by the [Main.elm](examples/complex/Main.elm) module.
 
 ## How and why does `dillonkearns/elm-graphql` change some of the names from my GraphQL schema?
 
@@ -123,7 +123,7 @@ As for the type wrappers, like `type Numeric = Numeric String`, the reason for t
 
 There are two ways to turn your Custom Scalars into the data types you want.
 
-1. Use the Custom Scalar Decoders feature of `dillonkearns/elm-graphql`. Look at [this example and mini-tutorial](https://github.com/dillonkearns/elm-graphql/blob/master/examples/src/Example07CustomCodecs.elm) to see how and what the resulting code looks like. There is also an [11-minute demo and tutorial video on setting up and using Custom Scalar Codecs](https://incrementalelm.com/scalar-codecs-tutorial/).
+1. Use the Custom Scalar Decoders feature of `dillonkearns/elm-graphql`. Look at [this example and mini-tutorial](examples/src/Example07CustomCodecs.elm) to see how and what the resulting code looks like. There is also an [11-minute demo and tutorial video on setting up and using Custom Scalar Codecs](https://incrementalelm.com/scalar-codecs-tutorial/).
 
 2. Or you can unwrap the default scalar wrapper type using [`SelectionSet.map`](https://package.elm-lang.org/packages/dillonkearns/elm-graphql/latest/Graphql-SelectionSet#map). The result looks something like this:
 

@@ -8,10 +8,12 @@ I get a lot of issues, which are all appreciated. However, it's not viable for m
 
 This folder contains some tools to help reproduce minimal examples.
 
-After cloning this project, run this from the top-level directory of the `elm-graphql` repo:
+After cloning this project, run this from the top-level directory of the `elm-graphql` repo. It needs Node 24; `corepack enable` turns on the Yarn version of the project.
 
 ```bash
-corepack yarn reproduce-error
+corepack enable
+yarn install
+yarn reproduce-error
 ```
 
 This will build the generator, take the GraphQL schema from the file `reproducing-issues/schema.graphql`, and generate code from it in `reproducing-issues/gen`. From there you can check if you've reproduced the issue. This helps you iterate quickly to create a minimal schema that reproduces the fix.
