@@ -49,7 +49,7 @@ which it leaves out of an alias when the alias does not use it.
 -}
 possibleTypesFuzzer : Fuzzer (List ClassCaseName)
 possibleTypesFuzzer =
-    Fuzz.listOfLengthBetween 1 4 (Fuzz.map ClassCaseName.build GraphqlFuzz.graphqlNameFuzzer)
+    Fuzz.listOfLengthBetween 1 4 typeNameFuzzer
         |> Fuzz.map distinctNames
 
 
@@ -65,3 +65,14 @@ distinctNames =
         )
         ( [], [] )
         >> Tuple.second
+
+
+{-| A name, sometimes the one of the query type of the context, whose scope
+type is `Graphql.Operation.RootQuery`.
+-}
+typeNameFuzzer : Fuzzer ClassCaseName
+typeNameFuzzer =
+    Fuzz.frequency
+        [ ( 4, Fuzz.map ClassCaseName.build GraphqlFuzz.graphqlNameFuzzer )
+        , ( 1, Fuzz.constant (ClassCaseName.build "RootQueryObject") )
+        ]

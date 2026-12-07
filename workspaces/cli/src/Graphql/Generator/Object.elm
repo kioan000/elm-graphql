@@ -14,21 +14,9 @@ import Graphql.Parser.Type as Type
 generate : Context -> ClassCaseName -> List String -> List Type.Field -> String
 generate context name moduleName fields =
     fields
-        |> List.concatMap (Field.forObject context (scope context name))
+        |> List.concatMap (Field.forObject context (GeneratedModule.scopeType (GeneratedModule.object context name)))
         |> Elm.fileWith moduleName { docs = "", aliases = aliases }
         |> .contents
-
-
-{-| The scope type of the object, such as `Api.Object.Human`.
--}
-scope : Context -> ClassCaseName -> ( List String, String )
-scope context name =
-    case List.reverse (GeneratedModule.object context name) of
-        last :: rest ->
-            ( List.reverse rest, last )
-
-        [] ->
-            ( [], "" )
 
 
 aliases : List ( List String, String )

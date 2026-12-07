@@ -298,13 +298,13 @@ compositeScope : Context -> TypeReference -> Maybe ( List String, String )
 compositeScope context (TypeReference referrableType _) =
     case referrableType of
         Type.ObjectRef name ->
-            Just (scopeOf (GeneratedModule.object context (ClassCaseName.build name)))
+            Just (GeneratedModule.scopeType (GeneratedModule.object context (ClassCaseName.build name)))
 
         Type.InterfaceRef name ->
-            Just (scopeOf (GeneratedModule.interface context (ClassCaseName.build name)))
+            Just (GeneratedModule.scopeType (GeneratedModule.interface context (ClassCaseName.build name)))
 
         Type.UnionRef name ->
-            Just (scopeOf (GeneratedModule.union context (ClassCaseName.build name)))
+            Just (GeneratedModule.scopeType (GeneratedModule.union context (ClassCaseName.build name)))
 
         Type.List typeRef ->
             compositeScope context typeRef
@@ -317,18 +317,6 @@ compositeScope context (TypeReference referrableType _) =
 
         Type.InputObjectRef _ ->
             MyDebug.crash "TODO"
-
-
-{-| A path such as `Api.Object.Human`, as a module and a type name.
--}
-scopeOf : List String -> ( List String, String )
-scopeOf path =
-    case List.reverse path of
-        name :: rest ->
-            ( List.reverse rest, name )
-
-        [] ->
-            ( [], "" )
 
 
 when : Bool -> a -> Maybe a

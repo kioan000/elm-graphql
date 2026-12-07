@@ -1,7 +1,7 @@
 module Graphql.Generator.GeneratedImports exposing
     ( Import, file
     , jsonDecode, jsonEncode, builderObject, codec, scalar
-    , builderArgument, internalEncode, optionalArgument, selectionSet
+    , builderArgument, internalEncode, optionalArgument, selectionSet, operation
     )
 
 {-| The imports of the generated code, as the generator wrote them before
@@ -21,7 +21,7 @@ code uses.
 ## Imports
 
 @docs jsonDecode, jsonEncode, builderObject, codec, scalar
-@docs builderArgument, internalEncode, optionalArgument, selectionSet
+@docs builderArgument, internalEncode, optionalArgument, selectionSet, operation
 
 -}
 
@@ -114,6 +114,20 @@ selectionSet =
     { moduleName = [ "Graphql", "SelectionSet" ]
     , alias = Nothing
     , exposing_ = [ { name = "SelectionSet", constructors = [] } ]
+    }
+
+
+{-| `import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)`
+-}
+operation : Import
+operation =
+    { moduleName = [ "Graphql", "Operation" ]
+    , alias = Nothing
+    , exposing_ =
+        [ { name = "RootMutation", constructors = [] }
+        , { name = "RootQuery", constructors = [] }
+        , { name = "RootSubscription", constructors = [] }
+        ]
     }
 
 

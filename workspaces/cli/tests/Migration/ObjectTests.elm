@@ -37,7 +37,7 @@ all =
 
 
 {-| A context with one base module or another, with or without a module of
-codecs.
+codecs. Its query type is `RootQueryObject`, which a field can have.
 -}
 contextFuzzer : Fuzzer Context
 contextFuzzer =
@@ -166,6 +166,7 @@ compositeFuzzer =
         , Type.ObjectRef "pageInfo"
         , Type.InterfaceRef "Character"
         , Type.UnionRef "SearchResult"
+        , Type.ObjectRef "RootQueryObject"
         ]
     ]
 
