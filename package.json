@@ -31,7 +31,7 @@
     "@elm-toolkit/webpack-elm-loader": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-webpack-elm-loader-0.1.0-alpha.4.tgz",
     "@tsconfig/node24": "^24.0.6",
     "@types/elm": "^0",
-    "@types/node": "^24",
+    "@types/node": "^26",
     "elm": "0.19.3-0",
     "elm-format": "^0.8.8",
     "elm-review": "^2.13.5",
@@ -39,14 +39,14 @@
     "html-webpack-plugin": "^5",
     "prettier": "^3.10.1",
     "ts-loader": "^9",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "webpack": "^5",
     "webpack-cli": "^7",
     "webpack-dev-server": "^6"
   },
   "dependencies": {
     "commander": "^15.1.0",
-    "graphql": "^16.10.0"
+    "graphql": "^17.1.0"
   },
   "bin": "dist/cli.js",
   "packageManager": "yarn@4.19.0",
