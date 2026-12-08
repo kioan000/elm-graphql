@@ -2,19 +2,32 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TreeEntry exposing (..)
+module Github.Object.TreeEntry exposing
+    ( mode
+    , name
+    , object
+    , oid
+    , repository
+    , type_
+    )
 
-import Github.InputObject
+{-| The fields of the object `TreeEntry`.
+
+@docs mode
+@docs name
+@docs object
+@docs oid
+@docs repository
+@docs type_
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -39,14 +52,22 @@ object :
     SelectionSet decodesTo Github.Interface.GitObject
     -> SelectionSet (Maybe decodesTo) Github.Object.TreeEntry
 object object____ =
-    Object.selectionForCompositeField "object" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "object"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Entry file Git object ID.
 -}
 oid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.TreeEntry
 oid =
-    Object.selectionForField "ScalarCodecs.GitObjectID" "oid" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecGitObjectID |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.GitObjectID"
+        "oid"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitObjectID.decoder
 
 
 {-| The Repository the tree entry belongs to

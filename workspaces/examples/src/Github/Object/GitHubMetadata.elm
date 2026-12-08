@@ -2,19 +2,29 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.GitHubMetadata exposing (..)
+module Github.Object.GitHubMetadata exposing
+    ( gitHubServicesSha
+    , gitIpAddresses
+    , hookIpAddresses
+    , importerIpAddresses
+    , isPasswordAuthenticationVerifiable
+    , pagesIpAddresses
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `GitHubMetadata`.
+
+@docs gitHubServicesSha
+@docs gitIpAddresses
+@docs hookIpAddresses
+@docs importerIpAddresses
+@docs isPasswordAuthenticationVerifiable
+@docs pagesIpAddresses
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -30,32 +40,52 @@ gitHubServicesSha =
 -}
 gitIpAddresses : SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
 gitIpAddresses =
-    Object.selectionForField "(Maybe (List String))" "gitIpAddresses" [] (Decode.string |> Decode.list |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe (List String))"
+        "gitIpAddresses"
+        []
+        (Decode.string |> Decode.list |> Decode.nullable)
 
 
 {-| IP addresses that service hooks are sent from
 -}
 hookIpAddresses : SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
 hookIpAddresses =
-    Object.selectionForField "(Maybe (List String))" "hookIpAddresses" [] (Decode.string |> Decode.list |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe (List String))"
+        "hookIpAddresses"
+        []
+        (Decode.string |> Decode.list |> Decode.nullable)
 
 
 {-| IP addresses that the importer connects from
 -}
 importerIpAddresses : SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
 importerIpAddresses =
-    Object.selectionForField "(Maybe (List String))" "importerIpAddresses" [] (Decode.string |> Decode.list |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe (List String))"
+        "importerIpAddresses"
+        []
+        (Decode.string |> Decode.list |> Decode.nullable)
 
 
 {-| Whether or not users are verified
 -}
 isPasswordAuthenticationVerifiable : SelectionSet Bool Github.Object.GitHubMetadata
 isPasswordAuthenticationVerifiable =
-    Object.selectionForField "Bool" "isPasswordAuthenticationVerifiable" [] Decode.bool
+    Object.selectionForField
+        "Bool"
+        "isPasswordAuthenticationVerifiable"
+        []
+        Decode.bool
 
 
 {-| IP addresses for GitHub Pages' A records
 -}
 pagesIpAddresses : SelectionSet (Maybe (List String)) Github.Object.GitHubMetadata
 pagesIpAddresses =
-    Object.selectionForField "(Maybe (List String))" "pagesIpAddresses" [] (Decode.string |> Decode.list |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe (List String))"
+        "pagesIpAddresses"
+        []
+        (Decode.string |> Decode.list |> Decode.nullable)

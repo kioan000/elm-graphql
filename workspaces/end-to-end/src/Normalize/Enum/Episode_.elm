@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Enum.Episode_ exposing (Episode_(..), list, decoder, toString, fromString)
+module Normalize.Enum.Episode_ exposing
+    ( Episode_(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs Episode_, list, decoder, toString, fromString
+@docs Episode_, list
+@docs decoder, toString, fromString
 
 -}
 

@@ -2,12 +2,29 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Scalar exposing (Codecs, Id(..), PosixTime(..), defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder)
+module Swapi.Scalar exposing
+    ( Id(..), PosixTime(..)
+    , Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
+    )
+
+{-|
+
+
+# Types
+
+@docs Id, PosixTime
+
+
+# Codecs
+
+@docs Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
+
+-}
 
 import Graphql.Codec exposing (Codec)
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 import Json.Encode as Encode
 
 
@@ -17,6 +34,29 @@ type Id
 
 type PosixTime
     = PosixTime String
+
+
+type Codecs valueId valuePosixTime
+    = Codecs (RawCodecs valueId valuePosixTime)
+
+
+type alias RawCodecs valueId valuePosixTime =
+    { codecId : Codec valueId
+    , codecPosixTime : Codec valuePosixTime
+    }
+
+
+defaultCodecs : RawCodecs Id PosixTime
+defaultCodecs =
+    { codecId =
+        { encoder = \(Id raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map Id
+        }
+    , codecPosixTime =
+        { encoder = \(PosixTime raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map PosixTime
+        }
+    }
 
 
 defineCodecs :
@@ -43,28 +83,5 @@ unwrapEncoder :
     -> Codecs valueId valuePosixTime
     -> getterValue
     -> Graphql.Internal.Encode.Value
-unwrapEncoder getter (Codecs unwrappedCodecs) =
-    (unwrappedCodecs |> getter |> .encoder) >> Graphql.Internal.Encode.fromJson
-
-
-type Codecs valueId valuePosixTime
-    = Codecs (RawCodecs valueId valuePosixTime)
-
-
-type alias RawCodecs valueId valuePosixTime =
-    { codecId : Codec valueId
-    , codecPosixTime : Codec valuePosixTime
-    }
-
-
-defaultCodecs : RawCodecs Id PosixTime
-defaultCodecs =
-    { codecId =
-        { encoder = \(Id raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map Id
-        }
-    , codecPosixTime =
-        { encoder = \(PosixTime raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map PosixTime
-        }
-    }
+unwrapEncoder getter (Codecs unwrappedCodecs) value =
+    Graphql.Internal.Encode.fromJson ((getter unwrappedCodecs).encoder value)

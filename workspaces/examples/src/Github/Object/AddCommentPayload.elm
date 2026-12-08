@@ -2,19 +2,26 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AddCommentPayload exposing (..)
+module Github.Object.AddCommentPayload exposing
+    ( clientMutationId
+    , commentEdge
+    , subject
+    , timelineEdge
+    )
 
-import Github.InputObject
+{-| The fields of the object `AddCommentPayload`.
+
+@docs clientMutationId
+@docs commentEdge
+@docs subject
+@docs timelineEdge
+
+-}
+
 import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +30,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.AddCommentPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The edge from the subject's comment connection.
@@ -32,7 +43,11 @@ commentEdge :
     SelectionSet decodesTo Github.Object.IssueCommentEdge
     -> SelectionSet decodesTo Github.Object.AddCommentPayload
 commentEdge object____ =
-    Object.selectionForCompositeField "commentEdge" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "commentEdge"
+        []
+        object____
+        Basics.identity
 
 
 {-| The subject
@@ -50,4 +65,8 @@ timelineEdge :
     SelectionSet decodesTo Github.Object.IssueTimelineItemEdge
     -> SelectionSet decodesTo Github.Object.AddCommentPayload
 timelineEdge object____ =
-    Object.selectionForCompositeField "timelineEdge" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "timelineEdge"
+        []
+        object____
+        Basics.identity

@@ -2,19 +2,40 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Tag exposing (..)
+module Github.Object.Tag exposing
+    ( abbreviatedOid
+    , commitResourcePath
+    , commitUrl
+    , id
+    , message
+    , name
+    , oid
+    , repository
+    , tagger
+    , target
+    )
 
-import Github.InputObject
+{-| The fields of the object `Tag`.
+
+@docs abbreviatedOid
+@docs commitResourcePath
+@docs commitUrl
+@docs id
+@docs message
+@docs name
+@docs oid
+@docs repository
+@docs tagger
+@docs target
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -30,26 +51,42 @@ abbreviatedOid =
 -}
 commitResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Tag
 commitResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "commitResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "commitResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL for this Git object
 -}
 commitUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Tag
 commitUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "commitUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "commitUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.Tag
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The Git tag message.
 -}
 message : SelectionSet (Maybe String) Github.Object.Tag
 message =
-    Object.selectionForField "(Maybe String)" "message" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "message"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The Git tag name.
@@ -63,7 +100,11 @@ name =
 -}
 oid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.Tag
 oid =
-    Object.selectionForField "ScalarCodecs.GitObjectID" "oid" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecGitObjectID |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.GitObjectID"
+        "oid"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitObjectID.decoder
 
 
 {-| The Repository the Git object belongs to
@@ -81,7 +122,11 @@ tagger :
     SelectionSet decodesTo Github.Object.GitActor
     -> SelectionSet (Maybe decodesTo) Github.Object.Tag
 tagger object____ =
-    Object.selectionForCompositeField "tagger" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "tagger"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The Git object the tag points to.

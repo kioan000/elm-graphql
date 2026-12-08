@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.PullRequestReviewEvent exposing (PullRequestReviewEvent(..), list, decoder, toString, fromString)
+module Github.Enum.PullRequestReviewEvent exposing
+    ( PullRequestReviewEvent(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs PullRequestReviewEvent, list, decoder, toString, fromString
+@docs PullRequestReviewEvent, list
+@docs decoder, toString, fromString
 
 -}
 

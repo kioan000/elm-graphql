@@ -2,7 +2,137 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PullRequest exposing (..)
+module Github.Object.PullRequest exposing
+    ( activeLockReason
+    , additions
+    , assignees, AssigneesOptionalArguments
+    , author
+    , authorAssociation
+    , baseRef
+    , baseRefName
+    , baseRefOid
+    , body
+    , bodyHTML
+    , bodyText
+    , changedFiles
+    , closed
+    , closedAt
+    , comments, CommentsOptionalArguments
+    , commits, CommitsOptionalArguments
+    , createdAt
+    , createdViaEmail
+    , databaseId
+    , deletions
+    , editor
+    , headRef
+    , headRefName
+    , headRefOid
+    , headRepository
+    , headRepositoryOwner
+    , id
+    , isCrossRepository
+    , labels, LabelsOptionalArguments
+    , lastEditedAt
+    , locked
+    , mergeCommit
+    , mergeable
+    , merged
+    , mergedAt
+    , milestone
+    , number
+    , participants, ParticipantsOptionalArguments
+    , potentialMergeCommit
+    , projectCards, ProjectCardsOptionalArguments
+    , publishedAt
+    , reactionGroups
+    , reactions, ReactionsOptionalArguments
+    , repository
+    , resourcePath
+    , revertResourcePath
+    , revertUrl
+    , reviewRequests, ReviewRequestsOptionalArguments
+    , reviews, ReviewsOptionalArguments
+    , state
+    , suggestedReviewers
+    , timeline, TimelineOptionalArguments
+    , title
+    , updatedAt
+    , url
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerCanReact
+    , viewerCanSubscribe
+    , viewerCanUpdate
+    , viewerCannotUpdateReasons
+    , viewerDidAuthor
+    , viewerSubscription
+    )
+
+{-| The fields of the object `PullRequest`.
+
+@docs activeLockReason
+@docs additions
+@docs assignees, AssigneesOptionalArguments
+@docs author
+@docs authorAssociation
+@docs baseRef
+@docs baseRefName
+@docs baseRefOid
+@docs body
+@docs bodyHTML
+@docs bodyText
+@docs changedFiles
+@docs closed
+@docs closedAt
+@docs comments, CommentsOptionalArguments
+@docs commits, CommitsOptionalArguments
+@docs createdAt
+@docs createdViaEmail
+@docs databaseId
+@docs deletions
+@docs editor
+@docs headRef
+@docs headRefName
+@docs headRefOid
+@docs headRepository
+@docs headRepositoryOwner
+@docs id
+@docs isCrossRepository
+@docs labels, LabelsOptionalArguments
+@docs lastEditedAt
+@docs locked
+@docs mergeCommit
+@docs mergeable
+@docs merged
+@docs mergedAt
+@docs milestone
+@docs number
+@docs participants, ParticipantsOptionalArguments
+@docs potentialMergeCommit
+@docs projectCards, ProjectCardsOptionalArguments
+@docs publishedAt
+@docs reactionGroups
+@docs reactions, ReactionsOptionalArguments
+@docs repository
+@docs resourcePath
+@docs revertResourcePath
+@docs revertUrl
+@docs reviewRequests, ReviewRequestsOptionalArguments
+@docs reviews, ReviewsOptionalArguments
+@docs state
+@docs suggestedReviewers
+@docs timeline, TimelineOptionalArguments
+@docs title
+@docs updatedAt
+@docs url
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerCanReact
+@docs viewerCanSubscribe
+@docs viewerCanUpdate
+@docs viewerCannotUpdateReasons
+@docs viewerDidAuthor
+@docs viewerSubscription
+
+-}
 
 import Github.Enum.CommentAuthorAssociation
 import Github.Enum.CommentCannotUpdateReason
@@ -17,11 +147,9 @@ import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
@@ -31,7 +159,11 @@ import Json.Decode as Decode
 -}
 activeLockReason : SelectionSet (Maybe Github.Enum.LockReason.LockReason) Github.Object.PullRequest
 activeLockReason =
-    Object.selectionForField "(Maybe Enum.LockReason.LockReason)" "activeLockReason" [] (Github.Enum.LockReason.decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Enum.LockReason.LockReason)"
+        "activeLockReason"
+        []
+        (Github.Enum.LockReason.decoder |> Decode.nullable)
 
 
 {-| The number of additions in this pull request.
@@ -39,14 +171,6 @@ activeLockReason =
 additions : SelectionSet Int Github.Object.PullRequest
 additions =
     Object.selectionForField "Int" "additions" [] Decode.int
-
-
-type alias AssigneesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of Users assigned to this object.
@@ -64,13 +188,40 @@ assignees :
 assignees fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "assignees" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "assignees"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias AssigneesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The actor who authored the comment.
@@ -79,14 +230,22 @@ author :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 author object____ =
-    Object.selectionForCompositeField "author" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "author"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Author's association with the subject of the comment.
 -}
 authorAssociation : SelectionSet Github.Enum.CommentAuthorAssociation.CommentAuthorAssociation Github.Object.PullRequest
 authorAssociation =
-    Object.selectionForField "Enum.CommentAuthorAssociation.CommentAuthorAssociation" "authorAssociation" [] Github.Enum.CommentAuthorAssociation.decoder
+    Object.selectionForField
+        "Enum.CommentAuthorAssociation.CommentAuthorAssociation"
+        "authorAssociation"
+        []
+        Github.Enum.CommentAuthorAssociation.decoder
 
 
 {-| Identifies the base Ref associated with the pull request.
@@ -95,7 +254,11 @@ baseRef :
     SelectionSet decodesTo Github.Object.Ref
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 baseRef object____ =
-    Object.selectionForCompositeField "baseRef" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "baseRef"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the name of the base Ref associated with the pull request, even if the ref has been deleted.
@@ -109,7 +272,11 @@ baseRefName =
 -}
 baseRefOid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.PullRequest
 baseRefOid =
-    Object.selectionForField "ScalarCodecs.GitObjectID" "baseRefOid" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecGitObjectID |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.GitObjectID"
+        "baseRefOid"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitObjectID.decoder
 
 
 {-| Identifies the body of the pull request.
@@ -123,7 +290,11 @@ body =
 -}
 bodyHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.PullRequest
 bodyHTML =
-    Object.selectionForField "ScalarCodecs.Html" "bodyHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "bodyHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| Identifies the body of the pull request rendered to text.
@@ -151,15 +322,13 @@ closed =
 -}
 closedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
 closedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "closedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
-
-
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "closedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| A list of comments associated with the pull request.
@@ -177,16 +346,35 @@ comments :
 comments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "comments" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "comments"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias CommitsOptionalArguments =
+type alias CommentsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
@@ -209,20 +397,51 @@ commits :
 commits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "commits" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "commits"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias CommitsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.PullRequest
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Check if this comment was created via an email reply.
@@ -237,7 +456,11 @@ createdViaEmail =
 -}
 databaseId : SelectionSet (Maybe Int) Github.Object.PullRequest
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 {-| The number of deletions in this pull request.
@@ -253,7 +476,11 @@ editor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 editor object____ =
-    Object.selectionForCompositeField "editor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "editor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the head Ref associated with the pull request.
@@ -262,7 +489,11 @@ headRef :
     SelectionSet decodesTo Github.Object.Ref
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 headRef object____ =
-    Object.selectionForCompositeField "headRef" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "headRef"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the name of the head Ref associated with the pull request, even if the ref has been deleted.
@@ -276,7 +507,11 @@ headRefName =
 -}
 headRefOid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.PullRequest
 headRefOid =
-    Object.selectionForField "ScalarCodecs.GitObjectID" "headRefOid" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecGitObjectID |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.GitObjectID"
+        "headRefOid"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitObjectID.decoder
 
 
 {-| The repository associated with this pull request's head Ref.
@@ -285,7 +520,11 @@ headRepository :
     SelectionSet decodesTo Github.Object.Repository
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 headRepository object____ =
-    Object.selectionForCompositeField "headRepository" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "headRepository"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The owner of the repository associated with this pull request's head Ref.
@@ -294,12 +533,20 @@ headRepositoryOwner :
     SelectionSet decodesTo Github.Interface.RepositoryOwner
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 headRepositoryOwner object____ =
-    Object.selectionForCompositeField "headRepositoryOwner" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "headRepositoryOwner"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequest
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The head and base repositories are different.
@@ -307,14 +554,6 @@ id =
 isCrossRepository : SelectionSet Bool Github.Object.PullRequest
 isCrossRepository =
     Object.selectionForField "Bool" "isCrossRepository" [] Decode.bool
-
-
-type alias LabelsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of labels associated with the object.
@@ -332,20 +571,53 @@ labels :
 labels fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "labels" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "labels"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias LabelsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The moment the editor made the last edit
 -}
 lastEditedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
 lastEditedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "lastEditedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "lastEditedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| `true` if the pull request is locked
@@ -361,14 +633,22 @@ mergeCommit :
     SelectionSet decodesTo Github.Object.Commit
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 mergeCommit object____ =
-    Object.selectionForCompositeField "mergeCommit" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "mergeCommit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Whether or not the pull request can be merged based on the existence of merge conflicts.
 -}
 mergeable : SelectionSet Github.Enum.MergeableState.MergeableState Github.Object.PullRequest
 mergeable =
-    Object.selectionForField "Enum.MergeableState.MergeableState" "mergeable" [] Github.Enum.MergeableState.decoder
+    Object.selectionForField
+        "Enum.MergeableState.MergeableState"
+        "mergeable"
+        []
+        Github.Enum.MergeableState.decoder
 
 
 {-| Whether or not the pull request was merged.
@@ -382,7 +662,13 @@ merged =
 -}
 mergedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
 mergedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "mergedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "mergedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies the milestone associated with the pull request.
@@ -391,7 +677,11 @@ milestone :
     SelectionSet decodesTo Github.Object.Milestone
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 milestone object____ =
-    Object.selectionForCompositeField "milestone" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "milestone"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the pull request number.
@@ -399,14 +689,6 @@ milestone object____ =
 number : SelectionSet Int Github.Object.PullRequest
 number =
     Object.selectionForField "Int" "number" [] Decode.int
-
-
-type alias ParticipantsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of Users that are participating in the Pull Request conversation.
@@ -424,13 +706,40 @@ participants :
 participants fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "participants" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "participants"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ParticipantsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The commit that GitHub automatically generated to test if this pull request could be merged. This field will not return a value if the pull request is merged, or if the test merge commit is still being generated. See the `mergeable` field for more details on the mergeability of the pull request.
@@ -439,15 +748,11 @@ potentialMergeCommit :
     SelectionSet decodesTo Github.Object.Commit
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequest
 potentialMergeCommit object____ =
-    Object.selectionForCompositeField "potentialMergeCommit" [] object____ (Basics.identity >> Decode.nullable)
-
-
-type alias ProjectCardsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForCompositeField
+        "potentialMergeCommit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| List of project cards associated with this pull request.
@@ -465,20 +770,53 @@ projectCards :
 projectCards fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "projectCards" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "projectCards"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ProjectCardsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies when the comment was published at.
 -}
 publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequest
 publishedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "publishedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "publishedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| A list of reactions grouped by content left on the subject.
@@ -487,17 +825,11 @@ reactionGroups :
     SelectionSet decodesTo Github.Object.ReactionGroup
     -> SelectionSet (Maybe (List decodesTo)) Github.Object.PullRequest
 reactionGroups object____ =
-    Object.selectionForCompositeField "reactionGroups" [] object____ (Basics.identity >> Decode.list >> Decode.nullable)
-
-
-type alias ReactionsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , content : OptionalArgument Github.Enum.ReactionContent.ReactionContent
-    , orderBy : OptionalArgument Github.InputObject.ReactionOrder
-    }
+    Object.selectionForCompositeField
+        "reactionGroups"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list |> Decode.nullable)
 
 
 {-| A list of Reactions left on the Issue.
@@ -517,13 +849,54 @@ reactions :
 reactions fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, content = Absent, orderBy = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , content = Absent
+                , orderBy = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "content" filledInOptionals____.content (Encode.enum Github.Enum.ReactionContent.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeReactionOrder ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "content"
+                filledInOptionals____.content
+                (Encode.enum Github.Enum.ReactionContent.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeReactionOrder
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "reactions" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "reactions"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ReactionsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , content :
+        OptionalArgument Github.Enum.ReactionContent.ReactionContent
+    , orderBy :
+        OptionalArgument Github.InputObject.ReactionOrder
+    }
 
 
 {-| The repository associated with this node.
@@ -539,29 +912,33 @@ repository object____ =
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP path for reverting this pull request.
 -}
 revertResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
 revertResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "revertResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "revertResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL for reverting this pull request.
 -}
 revertUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
 revertUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "revertUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
-
-
-type alias ReviewRequestsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "revertUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| A list of review requests associated with the pull request.
@@ -579,22 +956,39 @@ reviewRequests :
 reviewRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "reviewRequests" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "reviewRequests"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ReviewsOptionalArguments =
+type alias ReviewRequestsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , states : OptionalArgument (List Github.Enum.PullRequestReviewState.PullRequestReviewState)
-    , author : OptionalArgument String
     }
 
 
@@ -615,20 +1009,66 @@ reviews :
 reviews fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, states = Absent, author = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , states = Absent
+                , author = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.PullRequestReviewState.toString |> Encode.list), Argument.optional "author" filledInOptionals____.author Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list
+                    (Encode.enum Github.Enum.PullRequestReviewState.toString)
+                )
+            , Argument.optional
+                "author"
+                filledInOptionals____.author
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "reviews" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "reviews"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias ReviewsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.PullRequestReviewState.PullRequestReviewState)
+    , author : OptionalArgument String
+    }
 
 
 {-| Identifies the state of the pull request.
 -}
 state : SelectionSet Github.Enum.PullRequestState.PullRequestState Github.Object.PullRequest
 state =
-    Object.selectionForField "Enum.PullRequestState.PullRequestState" "state" [] Github.Enum.PullRequestState.decoder
+    Object.selectionForField
+        "Enum.PullRequestState.PullRequestState"
+        "state"
+        []
+        Github.Enum.PullRequestState.decoder
 
 
 {-| A list of reviewer suggestions based on commit history and past review comments.
@@ -637,16 +1077,11 @@ suggestedReviewers :
     SelectionSet decodesTo Github.Object.SuggestedReviewer
     -> SelectionSet (List (Maybe decodesTo)) Github.Object.PullRequest
 suggestedReviewers object____ =
-    Object.selectionForCompositeField "suggestedReviewers" [] object____ (Basics.identity >> Decode.nullable >> Decode.list)
-
-
-type alias TimelineOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , since : OptionalArgument Github.ScalarCodecs.DateTime
-    }
+    Object.selectionForCompositeField
+        "suggestedReviewers"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable |> Decode.list)
 
 
 {-| A list of events, comments, commits, etc. associated with the pull request.
@@ -665,13 +1100,50 @@ timeline :
 timeline fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, since = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , since = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "since" filledInOptionals____.since (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapEncoder .codecDateTime) ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "since"
+                filledInOptionals____.since
+                (Github.ScalarCodecs.codecs
+                    |> Github.Scalar.unwrapEncoder
+                        (\codecs -> codecs.codecDateTime)
+                )
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "timeline" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "timeline"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias TimelineOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , since :
+        OptionalArgument Github.ScalarCodecs.DateTime
+    }
 
 
 {-| Identifies the pull request title.
@@ -686,22 +1158,22 @@ title =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.PullRequest
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The HTTP URL for this pull request.
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequest
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
-
-
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| A list of edits to this content.
@@ -719,13 +1191,40 @@ userContentEdits :
 userContentEdits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "userContentEdits" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "userContentEdits"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Can user react to this subject
@@ -753,7 +1252,11 @@ viewerCanUpdate =
 -}
 viewerCannotUpdateReasons : SelectionSet (List Github.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) Github.Object.PullRequest
 viewerCannotUpdateReasons =
-    Object.selectionForField "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)" "viewerCannotUpdateReasons" [] (Github.Enum.CommentCannotUpdateReason.decoder |> Decode.list)
+    Object.selectionForField
+        "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)"
+        "viewerCannotUpdateReasons"
+        []
+        (Github.Enum.CommentCannotUpdateReason.decoder |> Decode.list)
 
 
 {-| Did the viewer author this comment.
@@ -767,4 +1270,8 @@ viewerDidAuthor =
 -}
 viewerSubscription : SelectionSet Github.Enum.SubscriptionState.SubscriptionState Github.Object.PullRequest
 viewerSubscription =
-    Object.selectionForField "Enum.SubscriptionState.SubscriptionState" "viewerSubscription" [] Github.Enum.SubscriptionState.decoder
+    Object.selectionForField
+        "Enum.SubscriptionState.SubscriptionState"
+        "viewerSubscription"
+        []
+        Github.Enum.SubscriptionState.decoder

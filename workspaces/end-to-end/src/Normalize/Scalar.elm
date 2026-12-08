@@ -2,12 +2,29 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Scalar exposing (CatId(..), Codecs, DogId(..), Id(..), defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder)
+module Normalize.Scalar exposing
+    ( CatId(..), DogId(..), Id(..)
+    , Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
+    )
+
+{-|
+
+
+# Types
+
+@docs CatId, DogId, Id
+
+
+# Codecs
+
+@docs Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
+
+-}
 
 import Graphql.Codec exposing (Codec)
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 import Json.Encode as Encode
 
 
@@ -21,36 +38,6 @@ type DogId
 
 type Id
     = Id String
-
-
-defineCodecs :
-    { codecCatId : Codec valueCatId
-    , codecDogId : Codec valueDogId
-    , codecId : Codec valueId
-    }
-    -> Codecs valueCatId valueDogId valueId
-defineCodecs definitions =
-    Codecs definitions
-
-
-unwrapCodecs :
-    Codecs valueCatId valueDogId valueId
-    ->
-        { codecCatId : Codec valueCatId
-        , codecDogId : Codec valueDogId
-        , codecId : Codec valueId
-        }
-unwrapCodecs (Codecs unwrappedCodecs) =
-    unwrappedCodecs
-
-
-unwrapEncoder :
-    (RawCodecs valueCatId valueDogId valueId -> Codec getterValue)
-    -> Codecs valueCatId valueDogId valueId
-    -> getterValue
-    -> Graphql.Internal.Encode.Value
-unwrapEncoder getter (Codecs unwrappedCodecs) =
-    (unwrappedCodecs |> getter |> .encoder) >> Graphql.Internal.Encode.fromJson
 
 
 type Codecs valueCatId valueDogId valueId
@@ -79,3 +66,33 @@ defaultCodecs =
         , decoder = Object.scalarDecoder |> Decode.map Id
         }
     }
+
+
+defineCodecs :
+    { codecCatId : Codec valueCatId
+    , codecDogId : Codec valueDogId
+    , codecId : Codec valueId
+    }
+    -> Codecs valueCatId valueDogId valueId
+defineCodecs definitions =
+    Codecs definitions
+
+
+unwrapCodecs :
+    Codecs valueCatId valueDogId valueId
+    ->
+        { codecCatId : Codec valueCatId
+        , codecDogId : Codec valueDogId
+        , codecId : Codec valueId
+        }
+unwrapCodecs (Codecs unwrappedCodecs) =
+    unwrappedCodecs
+
+
+unwrapEncoder :
+    (RawCodecs valueCatId valueDogId valueId -> Codec getterValue)
+    -> Codecs valueCatId valueDogId valueId
+    -> getterValue
+    -> Graphql.Internal.Encode.Value
+unwrapEncoder getter (Codecs unwrappedCodecs) value =
+    Graphql.Internal.Encode.fromJson ((getter unwrappedCodecs).encoder value)

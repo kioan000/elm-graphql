@@ -2,27 +2,40 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Lockable exposing (..)
+module Github.Interface.Lockable exposing
+    ( Fragments, fragments, maybeFragments
+    , activeLockReason
+    , locked
+    )
+
+{-| The fragments and the fields of the interface `Lockable`.
+
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs activeLockReason
+@docs locked
+
+-}
 
 import Github.Enum.LockReason
-import Github.InputObject
 import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
     { onIssue : SelectionSet decodesTo Github.Object.Issue
-    , onPullRequest : SelectionSet decodesTo Github.Object.PullRequest
+    , onPullRequest :
+        SelectionSet decodesTo Github.Object.PullRequest
     }
 
 
@@ -43,8 +56,10 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onIssue = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequest = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onIssue =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequest =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -52,7 +67,11 @@ maybeFragments =
 -}
 activeLockReason : SelectionSet (Maybe Github.Enum.LockReason.LockReason) Github.Interface.Lockable
 activeLockReason =
-    Object.selectionForField "(Maybe Enum.LockReason.LockReason)" "activeLockReason" [] (Github.Enum.LockReason.decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Enum.LockReason.LockReason)"
+        "activeLockReason"
+        []
+        (Github.Enum.LockReason.decoder |> Decode.nullable)
 
 
 {-| `true` if the object is locked

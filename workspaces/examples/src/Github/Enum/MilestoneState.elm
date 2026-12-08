@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.MilestoneState exposing (MilestoneState(..), list, decoder, toString, fromString)
+module Github.Enum.MilestoneState exposing
+    ( MilestoneState(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs MilestoneState, list, decoder, toString, fromString
+@docs MilestoneState, list
+@docs decoder, toString, fromString
 
 -}
 

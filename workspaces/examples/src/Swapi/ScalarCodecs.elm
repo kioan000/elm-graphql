@@ -2,9 +2,14 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.ScalarCodecs exposing (..)
+module Swapi.ScalarCodecs exposing (Id, PosixTime, codecs)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs Id, PosixTime, codecs
+
+-}
+
 import Swapi.Scalar exposing (defaultCodecs)
 
 
