@@ -2,18 +2,46 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Release exposing (..)
+module Github.Object.Release exposing
+    ( author
+    , createdAt
+    , description
+    , id
+    , isDraft
+    , isPrerelease
+    , name
+    , publishedAt
+    , releaseAssets, ReleaseAssetsOptionalArguments
+    , resourcePath
+    , tag
+    , updatedAt
+    , url
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `Release`.
+
+@docs author
+@docs createdAt
+@docs description
+@docs id
+@docs isDraft
+@docs isPrerelease
+@docs name
+@docs publishedAt
+@docs releaseAssets, ReleaseAssetsOptionalArguments
+@docs resourcePath
+@docs tag
+@docs updatedAt
+@docs url
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
@@ -25,26 +53,42 @@ author :
     SelectionSet decodesTo Github.Object.User
     -> SelectionSet (Maybe decodesTo) Github.Object.Release
 author object____ =
-    Object.selectionForCompositeField "author" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "author"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Release
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the description of the release.
 -}
 description : SelectionSet (Maybe String) Github.Object.Release
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.Release
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Whether or not the release is a draft
@@ -65,23 +109,24 @@ isPrerelease =
 -}
 name : SelectionSet (Maybe String) Github.Object.Release
 name =
-    Object.selectionForField "(Maybe String)" "name" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "name"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Identifies the date and time when the release was created.
 -}
 publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Release
 publishedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "publishedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
-
-
-type alias ReleaseAssetsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , name : OptionalArgument String
-    }
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "publishedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| List of releases assets which are dependent on this release.
@@ -100,20 +145,54 @@ releaseAssets :
 releaseAssets fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, name = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , name = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "name" filledInOptionals____.name Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional "name" filledInOptionals____.name Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "releaseAssets" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "releaseAssets"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ReleaseAssetsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , name : OptionalArgument String
+    }
 
 
 {-| The HTTP path for this issue
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Release
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The Git tag the release points to
@@ -122,7 +201,11 @@ tag :
     SelectionSet decodesTo Github.Object.Ref
     -> SelectionSet (Maybe decodesTo) Github.Object.Release
 tag object____ =
-    Object.selectionForCompositeField "tag" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "tag"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was last updated.
@@ -130,11 +213,19 @@ tag object____ =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Release
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The HTTP URL for this issue
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.Release
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

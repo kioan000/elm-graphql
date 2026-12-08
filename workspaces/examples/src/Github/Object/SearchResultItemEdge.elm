@@ -2,19 +2,24 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.SearchResultItemEdge exposing (..)
+module Github.Object.SearchResultItemEdge exposing
+    ( cursor
+    , node
+    , textMatches
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `SearchResultItemEdge`.
+
+@docs cursor
+@docs node
+@docs textMatches
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
 import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -32,7 +37,11 @@ node :
     SelectionSet decodesTo Github.Union.SearchResultItem
     -> SelectionSet (Maybe decodesTo) Github.Object.SearchResultItemEdge
 node object____ =
-    Object.selectionForCompositeField "node" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "node"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Text matches on the result found.
@@ -41,4 +50,10 @@ textMatches :
     SelectionSet decodesTo Github.Object.TextMatch
     -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.SearchResultItemEdge
 textMatches object____ =
-    Object.selectionForCompositeField "textMatches" [] object____ (Basics.identity >> Decode.nullable >> Decode.list >> Decode.nullable)
+    Object.selectionForCompositeField
+        "textMatches"
+        []
+        object____
+        (\decoder ->
+            decoder |> Decode.nullable |> Decode.list |> Decode.nullable
+        )

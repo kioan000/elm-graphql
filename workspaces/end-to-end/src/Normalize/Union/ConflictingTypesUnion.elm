@@ -2,28 +2,27 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Union.ConflictingTypesUnion exposing (..)
+module Normalize.Union.ConflictingTypesUnion exposing (Fragments, fragments, maybeFragments)
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-| The fragments of the union `ConflictingTypesUnion`.
+
+@docs Fragments, fragments, maybeFragments
+
+-}
+
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
-import Json.Decode as Decode
-import Normalize.InputObject
-import Normalize.Interface
+import Graphql.SelectionSet exposing (SelectionSet)
 import Normalize.Object
-import Normalize.Scalar
-import Normalize.ScalarCodecs
 import Normalize.Union
 
 
 type alias Fragments decodesTo =
     { onDog : SelectionSet decodesTo Normalize.Object.Dog
     , onCat : SelectionSet decodesTo Normalize.Object.Cat
-    , onMaybeId : SelectionSet decodesTo Normalize.Object.MaybeId
-    , onListId : SelectionSet decodesTo Normalize.Object.ListId
+    , onMaybeId :
+        SelectionSet decodesTo Normalize.Object.MaybeId
+    , onListId :
+        SelectionSet decodesTo Normalize.Object.ListId
     }
 
 
@@ -46,8 +45,12 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onDog = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onCat = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onMaybeId = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onListId = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onDog =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onCat =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onMaybeId =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onListId =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }

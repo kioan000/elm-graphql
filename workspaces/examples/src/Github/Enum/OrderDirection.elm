@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.OrderDirection exposing (OrderDirection(..), list, decoder, toString, fromString)
+module Github.Enum.OrderDirection exposing
+    ( OrderDirection(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs OrderDirection, list, decoder, toString, fromString
+@docs OrderDirection, list
+@docs decoder, toString, fromString
 
 -}
 

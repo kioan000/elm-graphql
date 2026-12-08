@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryOrderField exposing (RepositoryOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.RepositoryOrderField exposing
+    ( RepositoryOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs RepositoryOrderField, list, decoder, toString, fromString
+@docs RepositoryOrderField, list
+@docs decoder, toString, fromString
 
 -}
 

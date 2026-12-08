@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.LanguageOrderField exposing (LanguageOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.LanguageOrderField exposing
+    ( LanguageOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs LanguageOrderField, list, decoder, toString, fromString
+@docs LanguageOrderField, list
+@docs decoder, toString, fromString
 
 -}
 

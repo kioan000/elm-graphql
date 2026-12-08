@@ -2,19 +2,25 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReviewRequestConnection exposing (..)
+module Github.Object.ReviewRequestConnection exposing
+    ( edges
+    , nodes
+    , pageInfo
+    , totalCount
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `ReviewRequestConnection`.
+
+@docs edges
+@docs nodes
+@docs pageInfo
+@docs totalCount
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -25,7 +31,13 @@ edges :
     SelectionSet decodesTo Github.Object.ReviewRequestEdge
     -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ReviewRequestConnection
 edges object____ =
-    Object.selectionForCompositeField "edges" [] object____ (Basics.identity >> Decode.nullable >> Decode.list >> Decode.nullable)
+    Object.selectionForCompositeField
+        "edges"
+        []
+        object____
+        (\decoder ->
+            decoder |> Decode.nullable |> Decode.list |> Decode.nullable
+        )
 
 
 {-| A list of nodes.
@@ -34,7 +46,13 @@ nodes :
     SelectionSet decodesTo Github.Object.ReviewRequest
     -> SelectionSet (Maybe (List (Maybe decodesTo))) Github.Object.ReviewRequestConnection
 nodes object____ =
-    Object.selectionForCompositeField "nodes" [] object____ (Basics.identity >> Decode.nullable >> Decode.list >> Decode.nullable)
+    Object.selectionForCompositeField
+        "nodes"
+        []
+        object____
+        (\decoder ->
+            decoder |> Decode.nullable |> Decode.list |> Decode.nullable
+        )
 
 
 {-| Information to aid in pagination.

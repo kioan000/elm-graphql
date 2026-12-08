@@ -2,19 +2,26 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReviewDismissalAllowance exposing (..)
+module Github.Object.ReviewDismissalAllowance exposing
+    ( actor
+    , id
+    , protectedBranch
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `ReviewDismissalAllowance`.
+
+@docs actor
+@docs id
+@docs protectedBranch
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
 import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -25,12 +32,20 @@ actor :
     SelectionSet decodesTo Github.Union.ReviewDismissalAllowanceActor
     -> SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissalAllowance
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.ReviewDismissalAllowance
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the protected branch associated with the allowed user or team.
@@ -39,4 +54,8 @@ protectedBranch :
     SelectionSet decodesTo Github.Object.ProtectedBranch
     -> SelectionSet decodesTo Github.Object.ReviewDismissalAllowance
 protectedBranch object____ =
-    Object.selectionForCompositeField "protectedBranch" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "protectedBranch"
+        []
+        object____
+        Basics.identity

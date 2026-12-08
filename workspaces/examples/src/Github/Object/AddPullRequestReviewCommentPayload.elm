@@ -2,19 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AddPullRequestReviewCommentPayload exposing (..)
+module Github.Object.AddPullRequestReviewCommentPayload exposing
+    ( clientMutationId
+    , comment
+    , commentEdge
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `AddPullRequestReviewCommentPayload`.
+
+@docs clientMutationId
+@docs comment
+@docs commentEdge
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +27,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.AddPullRequestReviewCommentPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The newly created comment.
@@ -41,4 +49,8 @@ commentEdge :
     SelectionSet decodesTo Github.Object.PullRequestReviewCommentEdge
     -> SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
 commentEdge object____ =
-    Object.selectionForCompositeField "commentEdge" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "commentEdge"
+        []
+        object____
+        Basics.identity

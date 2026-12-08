@@ -2,25 +2,82 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Mutation exposing (..)
+module Github.Mutation exposing
+    ( acceptTopicSuggestion, AcceptTopicSuggestionRequiredArguments
+    , addComment, AddCommentRequiredArguments
+    , addProjectCard, AddProjectCardRequiredArguments
+    , addProjectColumn, AddProjectColumnRequiredArguments
+    , addPullRequestReview, AddPullRequestReviewRequiredArguments
+    , addPullRequestReviewComment, AddPullRequestReviewCommentRequiredArguments
+    , addReaction, AddReactionRequiredArguments
+    , addStar, AddStarRequiredArguments
+    , createProject, CreateProjectRequiredArguments
+    , declineTopicSuggestion, DeclineTopicSuggestionRequiredArguments
+    , deleteProject, DeleteProjectRequiredArguments
+    , deleteProjectCard, DeleteProjectCardRequiredArguments
+    , deleteProjectColumn, DeleteProjectColumnRequiredArguments
+    , deletePullRequestReview, DeletePullRequestReviewRequiredArguments
+    , dismissPullRequestReview, DismissPullRequestReviewRequiredArguments
+    , lockLockable, LockLockableRequiredArguments
+    , moveProjectCard, MoveProjectCardRequiredArguments
+    , moveProjectColumn, MoveProjectColumnRequiredArguments
+    , removeOutsideCollaborator, RemoveOutsideCollaboratorRequiredArguments
+    , removeReaction, RemoveReactionRequiredArguments
+    , removeStar, RemoveStarRequiredArguments
+    , requestReviews, RequestReviewsRequiredArguments
+    , submitPullRequestReview, SubmitPullRequestReviewRequiredArguments
+    , updateProject, UpdateProjectRequiredArguments
+    , updateProjectCard, UpdateProjectCardRequiredArguments
+    , updateProjectColumn, UpdateProjectColumnRequiredArguments
+    , updatePullRequestReview, UpdatePullRequestReviewRequiredArguments
+    , updatePullRequestReviewComment, UpdatePullRequestReviewCommentRequiredArguments
+    , updateSubscription, UpdateSubscriptionRequiredArguments
+    , updateTopics, UpdateTopicsRequiredArguments
+    )
+
+{-| The fields of the mutation type.
+
+@docs acceptTopicSuggestion, AcceptTopicSuggestionRequiredArguments
+@docs addComment, AddCommentRequiredArguments
+@docs addProjectCard, AddProjectCardRequiredArguments
+@docs addProjectColumn, AddProjectColumnRequiredArguments
+@docs addPullRequestReview, AddPullRequestReviewRequiredArguments
+@docs addPullRequestReviewComment, AddPullRequestReviewCommentRequiredArguments
+@docs addReaction, AddReactionRequiredArguments
+@docs addStar, AddStarRequiredArguments
+@docs createProject, CreateProjectRequiredArguments
+@docs declineTopicSuggestion, DeclineTopicSuggestionRequiredArguments
+@docs deleteProject, DeleteProjectRequiredArguments
+@docs deleteProjectCard, DeleteProjectCardRequiredArguments
+@docs deleteProjectColumn, DeleteProjectColumnRequiredArguments
+@docs deletePullRequestReview, DeletePullRequestReviewRequiredArguments
+@docs dismissPullRequestReview, DismissPullRequestReviewRequiredArguments
+@docs lockLockable, LockLockableRequiredArguments
+@docs moveProjectCard, MoveProjectCardRequiredArguments
+@docs moveProjectColumn, MoveProjectColumnRequiredArguments
+@docs removeOutsideCollaborator, RemoveOutsideCollaboratorRequiredArguments
+@docs removeReaction, RemoveReactionRequiredArguments
+@docs removeStar, RemoveStarRequiredArguments
+@docs requestReviews, RequestReviewsRequiredArguments
+@docs submitPullRequestReview, SubmitPullRequestReviewRequiredArguments
+@docs updateProject, UpdateProjectRequiredArguments
+@docs updateProjectCard, UpdateProjectCardRequiredArguments
+@docs updateProjectColumn, UpdateProjectColumnRequiredArguments
+@docs updatePullRequestReview, UpdatePullRequestReviewRequiredArguments
+@docs updatePullRequestReviewComment, UpdatePullRequestReviewCommentRequiredArguments
+@docs updateSubscription, UpdateSubscriptionRequiredArguments
+@docs updateTopics, UpdateTopicsRequiredArguments
+
+-}
 
 import Github.InputObject
-import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.Internal.Encode as Encode
+import Graphql.Operation exposing (RootMutation)
 import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode exposing (Decoder)
-
-
-type alias AcceptTopicSuggestionRequiredArguments =
-    { input : Github.InputObject.AcceptTopicSuggestionInput }
+import Json.Decode as Decode
 
 
 {-| Applies a suggested topic to the repository.
@@ -30,11 +87,19 @@ acceptTopicSuggestion :
     -> SelectionSet decodesTo Github.Object.AcceptTopicSuggestionPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 acceptTopicSuggestion requiredArgs____ object____ =
-    Object.selectionForCompositeField "acceptTopicSuggestion" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeAcceptTopicSuggestionInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "acceptTopicSuggestion"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeAcceptTopicSuggestionInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias AddCommentRequiredArguments =
-    { input : Github.InputObject.AddCommentInput }
+type alias AcceptTopicSuggestionRequiredArguments =
+    { input : Github.InputObject.AcceptTopicSuggestionInput }
 
 
 {-| Adds a comment to an Issue or Pull Request.
@@ -44,11 +109,19 @@ addComment :
     -> SelectionSet decodesTo Github.Object.AddCommentPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 addComment requiredArgs____ object____ =
-    Object.selectionForCompositeField "addComment" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeAddCommentInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "addComment"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeAddCommentInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias AddProjectCardRequiredArguments =
-    { input : Github.InputObject.AddProjectCardInput }
+type alias AddCommentRequiredArguments =
+    { input : Github.InputObject.AddCommentInput }
 
 
 {-| Adds a card to a ProjectColumn. Either `contentId` or `note` must be provided but **not** both.
@@ -58,11 +131,19 @@ addProjectCard :
     -> SelectionSet decodesTo Github.Object.AddProjectCardPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 addProjectCard requiredArgs____ object____ =
-    Object.selectionForCompositeField "addProjectCard" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeAddProjectCardInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "addProjectCard"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeAddProjectCardInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias AddProjectColumnRequiredArguments =
-    { input : Github.InputObject.AddProjectColumnInput }
+type alias AddProjectCardRequiredArguments =
+    { input : Github.InputObject.AddProjectCardInput }
 
 
 {-| Adds a column to a Project.
@@ -72,11 +153,19 @@ addProjectColumn :
     -> SelectionSet decodesTo Github.Object.AddProjectColumnPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 addProjectColumn requiredArgs____ object____ =
-    Object.selectionForCompositeField "addProjectColumn" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeAddProjectColumnInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "addProjectColumn"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeAddProjectColumnInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias AddPullRequestReviewRequiredArguments =
-    { input : Github.InputObject.AddPullRequestReviewInput }
+type alias AddProjectColumnRequiredArguments =
+    { input : Github.InputObject.AddProjectColumnInput }
 
 
 {-| Adds a review to a Pull Request.
@@ -86,11 +175,19 @@ addPullRequestReview :
     -> SelectionSet decodesTo Github.Object.AddPullRequestReviewPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 addPullRequestReview requiredArgs____ object____ =
-    Object.selectionForCompositeField "addPullRequestReview" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeAddPullRequestReviewInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "addPullRequestReview"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeAddPullRequestReviewInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias AddPullRequestReviewCommentRequiredArguments =
-    { input : Github.InputObject.AddPullRequestReviewCommentInput }
+type alias AddPullRequestReviewRequiredArguments =
+    { input : Github.InputObject.AddPullRequestReviewInput }
 
 
 {-| Adds a comment to a review.
@@ -100,11 +197,19 @@ addPullRequestReviewComment :
     -> SelectionSet decodesTo Github.Object.AddPullRequestReviewCommentPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 addPullRequestReviewComment requiredArgs____ object____ =
-    Object.selectionForCompositeField "addPullRequestReviewComment" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeAddPullRequestReviewCommentInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "addPullRequestReviewComment"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeAddPullRequestReviewCommentInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias AddReactionRequiredArguments =
-    { input : Github.InputObject.AddReactionInput }
+type alias AddPullRequestReviewCommentRequiredArguments =
+    { input : Github.InputObject.AddPullRequestReviewCommentInput }
 
 
 {-| Adds a reaction to a subject.
@@ -114,11 +219,19 @@ addReaction :
     -> SelectionSet decodesTo Github.Object.AddReactionPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 addReaction requiredArgs____ object____ =
-    Object.selectionForCompositeField "addReaction" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeAddReactionInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "addReaction"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeAddReactionInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias AddStarRequiredArguments =
-    { input : Github.InputObject.AddStarInput }
+type alias AddReactionRequiredArguments =
+    { input : Github.InputObject.AddReactionInput }
 
 
 {-| Adds a star to a Starrable.
@@ -128,11 +241,19 @@ addStar :
     -> SelectionSet decodesTo Github.Object.AddStarPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 addStar requiredArgs____ object____ =
-    Object.selectionForCompositeField "addStar" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeAddStarInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "addStar"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeAddStarInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias CreateProjectRequiredArguments =
-    { input : Github.InputObject.CreateProjectInput }
+type alias AddStarRequiredArguments =
+    { input : Github.InputObject.AddStarInput }
 
 
 {-| Creates a new project.
@@ -142,11 +263,19 @@ createProject :
     -> SelectionSet decodesTo Github.Object.CreateProjectPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 createProject requiredArgs____ object____ =
-    Object.selectionForCompositeField "createProject" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeCreateProjectInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "createProject"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeCreateProjectInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DeclineTopicSuggestionRequiredArguments =
-    { input : Github.InputObject.DeclineTopicSuggestionInput }
+type alias CreateProjectRequiredArguments =
+    { input : Github.InputObject.CreateProjectInput }
 
 
 {-| Rejects a suggested topic for the repository.
@@ -156,11 +285,19 @@ declineTopicSuggestion :
     -> SelectionSet decodesTo Github.Object.DeclineTopicSuggestionPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 declineTopicSuggestion requiredArgs____ object____ =
-    Object.selectionForCompositeField "declineTopicSuggestion" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeDeclineTopicSuggestionInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "declineTopicSuggestion"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeDeclineTopicSuggestionInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DeleteProjectRequiredArguments =
-    { input : Github.InputObject.DeleteProjectInput }
+type alias DeclineTopicSuggestionRequiredArguments =
+    { input : Github.InputObject.DeclineTopicSuggestionInput }
 
 
 {-| Deletes a project.
@@ -170,11 +307,19 @@ deleteProject :
     -> SelectionSet decodesTo Github.Object.DeleteProjectPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 deleteProject requiredArgs____ object____ =
-    Object.selectionForCompositeField "deleteProject" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeDeleteProjectInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "deleteProject"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeDeleteProjectInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DeleteProjectCardRequiredArguments =
-    { input : Github.InputObject.DeleteProjectCardInput }
+type alias DeleteProjectRequiredArguments =
+    { input : Github.InputObject.DeleteProjectInput }
 
 
 {-| Deletes a project card.
@@ -184,11 +329,19 @@ deleteProjectCard :
     -> SelectionSet decodesTo Github.Object.DeleteProjectCardPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 deleteProjectCard requiredArgs____ object____ =
-    Object.selectionForCompositeField "deleteProjectCard" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeDeleteProjectCardInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "deleteProjectCard"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeDeleteProjectCardInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DeleteProjectColumnRequiredArguments =
-    { input : Github.InputObject.DeleteProjectColumnInput }
+type alias DeleteProjectCardRequiredArguments =
+    { input : Github.InputObject.DeleteProjectCardInput }
 
 
 {-| Deletes a project column.
@@ -198,11 +351,19 @@ deleteProjectColumn :
     -> SelectionSet decodesTo Github.Object.DeleteProjectColumnPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 deleteProjectColumn requiredArgs____ object____ =
-    Object.selectionForCompositeField "deleteProjectColumn" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeDeleteProjectColumnInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "deleteProjectColumn"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeDeleteProjectColumnInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DeletePullRequestReviewRequiredArguments =
-    { input : Github.InputObject.DeletePullRequestReviewInput }
+type alias DeleteProjectColumnRequiredArguments =
+    { input : Github.InputObject.DeleteProjectColumnInput }
 
 
 {-| Deletes a pull request review.
@@ -212,11 +373,19 @@ deletePullRequestReview :
     -> SelectionSet decodesTo Github.Object.DeletePullRequestReviewPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 deletePullRequestReview requiredArgs____ object____ =
-    Object.selectionForCompositeField "deletePullRequestReview" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeDeletePullRequestReviewInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "deletePullRequestReview"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeDeletePullRequestReviewInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DismissPullRequestReviewRequiredArguments =
-    { input : Github.InputObject.DismissPullRequestReviewInput }
+type alias DeletePullRequestReviewRequiredArguments =
+    { input : Github.InputObject.DeletePullRequestReviewInput }
 
 
 {-| Dismisses an approved or rejected pull request review.
@@ -226,11 +395,19 @@ dismissPullRequestReview :
     -> SelectionSet decodesTo Github.Object.DismissPullRequestReviewPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 dismissPullRequestReview requiredArgs____ object____ =
-    Object.selectionForCompositeField "dismissPullRequestReview" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeDismissPullRequestReviewInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "dismissPullRequestReview"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeDismissPullRequestReviewInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias LockLockableRequiredArguments =
-    { input : Github.InputObject.LockLockableInput }
+type alias DismissPullRequestReviewRequiredArguments =
+    { input : Github.InputObject.DismissPullRequestReviewInput }
 
 
 {-| Lock a lockable object
@@ -240,11 +417,19 @@ lockLockable :
     -> SelectionSet decodesTo Github.Object.LockLockablePayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 lockLockable requiredArgs____ object____ =
-    Object.selectionForCompositeField "lockLockable" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeLockLockableInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "lockLockable"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeLockLockableInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias MoveProjectCardRequiredArguments =
-    { input : Github.InputObject.MoveProjectCardInput }
+type alias LockLockableRequiredArguments =
+    { input : Github.InputObject.LockLockableInput }
 
 
 {-| Moves a project card to another place.
@@ -254,11 +439,19 @@ moveProjectCard :
     -> SelectionSet decodesTo Github.Object.MoveProjectCardPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 moveProjectCard requiredArgs____ object____ =
-    Object.selectionForCompositeField "moveProjectCard" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeMoveProjectCardInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "moveProjectCard"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeMoveProjectCardInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias MoveProjectColumnRequiredArguments =
-    { input : Github.InputObject.MoveProjectColumnInput }
+type alias MoveProjectCardRequiredArguments =
+    { input : Github.InputObject.MoveProjectCardInput }
 
 
 {-| Moves a project column to another place.
@@ -268,11 +461,19 @@ moveProjectColumn :
     -> SelectionSet decodesTo Github.Object.MoveProjectColumnPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 moveProjectColumn requiredArgs____ object____ =
-    Object.selectionForCompositeField "moveProjectColumn" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeMoveProjectColumnInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "moveProjectColumn"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeMoveProjectColumnInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias RemoveOutsideCollaboratorRequiredArguments =
-    { input : Github.InputObject.RemoveOutsideCollaboratorInput }
+type alias MoveProjectColumnRequiredArguments =
+    { input : Github.InputObject.MoveProjectColumnInput }
 
 
 {-| Removes outside collaborator from all repositories in an organization.
@@ -282,11 +483,19 @@ removeOutsideCollaborator :
     -> SelectionSet decodesTo Github.Object.RemoveOutsideCollaboratorPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 removeOutsideCollaborator requiredArgs____ object____ =
-    Object.selectionForCompositeField "removeOutsideCollaborator" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeRemoveOutsideCollaboratorInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "removeOutsideCollaborator"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeRemoveOutsideCollaboratorInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias RemoveReactionRequiredArguments =
-    { input : Github.InputObject.RemoveReactionInput }
+type alias RemoveOutsideCollaboratorRequiredArguments =
+    { input : Github.InputObject.RemoveOutsideCollaboratorInput }
 
 
 {-| Removes a reaction from a subject.
@@ -296,11 +505,19 @@ removeReaction :
     -> SelectionSet decodesTo Github.Object.RemoveReactionPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 removeReaction requiredArgs____ object____ =
-    Object.selectionForCompositeField "removeReaction" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeRemoveReactionInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "removeReaction"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeRemoveReactionInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias RemoveStarRequiredArguments =
-    { input : Github.InputObject.RemoveStarInput }
+type alias RemoveReactionRequiredArguments =
+    { input : Github.InputObject.RemoveReactionInput }
 
 
 {-| Removes a star from a Starrable.
@@ -310,11 +527,19 @@ removeStar :
     -> SelectionSet decodesTo Github.Object.RemoveStarPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 removeStar requiredArgs____ object____ =
-    Object.selectionForCompositeField "removeStar" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeRemoveStarInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "removeStar"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeRemoveStarInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias RequestReviewsRequiredArguments =
-    { input : Github.InputObject.RequestReviewsInput }
+type alias RemoveStarRequiredArguments =
+    { input : Github.InputObject.RemoveStarInput }
 
 
 {-| Set review requests on a pull request.
@@ -324,11 +549,19 @@ requestReviews :
     -> SelectionSet decodesTo Github.Object.RequestReviewsPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 requestReviews requiredArgs____ object____ =
-    Object.selectionForCompositeField "requestReviews" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeRequestReviewsInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "requestReviews"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeRequestReviewsInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias SubmitPullRequestReviewRequiredArguments =
-    { input : Github.InputObject.SubmitPullRequestReviewInput }
+type alias RequestReviewsRequiredArguments =
+    { input : Github.InputObject.RequestReviewsInput }
 
 
 {-| Submits a pending pull request review.
@@ -338,11 +571,19 @@ submitPullRequestReview :
     -> SelectionSet decodesTo Github.Object.SubmitPullRequestReviewPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 submitPullRequestReview requiredArgs____ object____ =
-    Object.selectionForCompositeField "submitPullRequestReview" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeSubmitPullRequestReviewInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "submitPullRequestReview"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeSubmitPullRequestReviewInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias UpdateProjectRequiredArguments =
-    { input : Github.InputObject.UpdateProjectInput }
+type alias SubmitPullRequestReviewRequiredArguments =
+    { input : Github.InputObject.SubmitPullRequestReviewInput }
 
 
 {-| Updates an existing project.
@@ -352,11 +593,19 @@ updateProject :
     -> SelectionSet decodesTo Github.Object.UpdateProjectPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 updateProject requiredArgs____ object____ =
-    Object.selectionForCompositeField "updateProject" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeUpdateProjectInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "updateProject"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeUpdateProjectInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias UpdateProjectCardRequiredArguments =
-    { input : Github.InputObject.UpdateProjectCardInput }
+type alias UpdateProjectRequiredArguments =
+    { input : Github.InputObject.UpdateProjectInput }
 
 
 {-| Updates an existing project card.
@@ -366,11 +615,19 @@ updateProjectCard :
     -> SelectionSet decodesTo Github.Object.UpdateProjectCardPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 updateProjectCard requiredArgs____ object____ =
-    Object.selectionForCompositeField "updateProjectCard" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeUpdateProjectCardInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "updateProjectCard"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeUpdateProjectCardInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias UpdateProjectColumnRequiredArguments =
-    { input : Github.InputObject.UpdateProjectColumnInput }
+type alias UpdateProjectCardRequiredArguments =
+    { input : Github.InputObject.UpdateProjectCardInput }
 
 
 {-| Updates an existing project column.
@@ -380,11 +637,19 @@ updateProjectColumn :
     -> SelectionSet decodesTo Github.Object.UpdateProjectColumnPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 updateProjectColumn requiredArgs____ object____ =
-    Object.selectionForCompositeField "updateProjectColumn" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeUpdateProjectColumnInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "updateProjectColumn"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeUpdateProjectColumnInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias UpdatePullRequestReviewRequiredArguments =
-    { input : Github.InputObject.UpdatePullRequestReviewInput }
+type alias UpdateProjectColumnRequiredArguments =
+    { input : Github.InputObject.UpdateProjectColumnInput }
 
 
 {-| Updates the body of a pull request review.
@@ -394,11 +659,19 @@ updatePullRequestReview :
     -> SelectionSet decodesTo Github.Object.UpdatePullRequestReviewPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 updatePullRequestReview requiredArgs____ object____ =
-    Object.selectionForCompositeField "updatePullRequestReview" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeUpdatePullRequestReviewInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "updatePullRequestReview"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeUpdatePullRequestReviewInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias UpdatePullRequestReviewCommentRequiredArguments =
-    { input : Github.InputObject.UpdatePullRequestReviewCommentInput }
+type alias UpdatePullRequestReviewRequiredArguments =
+    { input : Github.InputObject.UpdatePullRequestReviewInput }
 
 
 {-| Updates a pull request review comment.
@@ -408,11 +681,19 @@ updatePullRequestReviewComment :
     -> SelectionSet decodesTo Github.Object.UpdatePullRequestReviewCommentPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 updatePullRequestReviewComment requiredArgs____ object____ =
-    Object.selectionForCompositeField "updatePullRequestReviewComment" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeUpdatePullRequestReviewCommentInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "updatePullRequestReviewComment"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeUpdatePullRequestReviewCommentInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias UpdateSubscriptionRequiredArguments =
-    { input : Github.InputObject.UpdateSubscriptionInput }
+type alias UpdatePullRequestReviewCommentRequiredArguments =
+    { input : Github.InputObject.UpdatePullRequestReviewCommentInput }
 
 
 {-| Updates viewers repository subscription state.
@@ -422,11 +703,19 @@ updateSubscription :
     -> SelectionSet decodesTo Github.Object.UpdateSubscriptionPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 updateSubscription requiredArgs____ object____ =
-    Object.selectionForCompositeField "updateSubscription" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeUpdateSubscriptionInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "updateSubscription"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeUpdateSubscriptionInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias UpdateTopicsRequiredArguments =
-    { input : Github.InputObject.UpdateTopicsInput }
+type alias UpdateSubscriptionRequiredArguments =
+    { input : Github.InputObject.UpdateSubscriptionInput }
 
 
 {-| Replaces the repository's topics with the given topics.
@@ -436,4 +725,16 @@ updateTopics :
     -> SelectionSet decodesTo Github.Object.UpdateTopicsPayload
     -> SelectionSet (Maybe decodesTo) RootMutation
 updateTopics requiredArgs____ object____ =
-    Object.selectionForCompositeField "updateTopics" [ Argument.required "input" requiredArgs____.input Github.InputObject.encodeUpdateTopicsInput ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "updateTopics"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Github.InputObject.encodeUpdateTopicsInput
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UpdateTopicsRequiredArguments =
+    { input : Github.InputObject.UpdateTopicsInput }

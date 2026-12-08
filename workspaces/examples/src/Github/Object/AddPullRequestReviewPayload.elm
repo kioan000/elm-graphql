@@ -2,19 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AddPullRequestReviewPayload exposing (..)
+module Github.Object.AddPullRequestReviewPayload exposing
+    ( clientMutationId
+    , pullRequestReview
+    , reviewEdge
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `AddPullRequestReviewPayload`.
+
+@docs clientMutationId
+@docs pullRequestReview
+@docs reviewEdge
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +27,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.AddPullRequestReviewPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The newly created pull request review.
@@ -32,7 +40,11 @@ pullRequestReview :
     SelectionSet decodesTo Github.Object.PullRequestReview
     -> SelectionSet decodesTo Github.Object.AddPullRequestReviewPayload
 pullRequestReview object____ =
-    Object.selectionForCompositeField "pullRequestReview" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequestReview"
+        []
+        object____
+        Basics.identity
 
 
 {-| The edge from the pull request's review connection.
