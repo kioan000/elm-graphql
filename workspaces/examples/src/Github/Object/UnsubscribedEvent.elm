@@ -2,19 +2,28 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UnsubscribedEvent exposing (..)
+module Github.Object.UnsubscribedEvent exposing
+    ( actor
+    , createdAt
+    , id
+    , subscribable
+    )
 
-import Github.InputObject
+{-| The fields of the object `UnsubscribedEvent`.
+
+@docs actor
+@docs createdAt
+@docs id
+@docs subscribable
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -25,19 +34,31 @@ actor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.UnsubscribedEvent
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.UnsubscribedEvent
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.UnsubscribedEvent
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Object referenced by event.
@@ -46,4 +67,8 @@ subscribable :
     SelectionSet decodesTo Github.Interface.Subscribable
     -> SelectionSet decodesTo Github.Object.UnsubscribedEvent
 subscribable object____ =
-    Object.selectionForCompositeField "subscribable" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "subscribable"
+        []
+        object____
+        Basics.identity

@@ -2,7 +2,32 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Reactable exposing (..)
+module Github.Interface.Reactable exposing
+    ( Fragments, fragments, maybeFragments
+    , databaseId
+    , id
+    , reactionGroups
+    , reactions, ReactionsOptionalArguments
+    , viewerCanReact
+    )
+
+{-| The fragments and the fields of the interface `Reactable`.
+
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs databaseId
+@docs id
+@docs reactionGroups
+@docs reactions, ReactionsOptionalArguments
+@docs viewerCanReact
+
+-}
 
 import Github.Enum.ReactionContent
 import Github.InputObject
@@ -10,22 +35,24 @@ import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
-    { onCommitComment : SelectionSet decodesTo Github.Object.CommitComment
+    { onCommitComment :
+        SelectionSet decodesTo Github.Object.CommitComment
     , onIssue : SelectionSet decodesTo Github.Object.Issue
-    , onIssueComment : SelectionSet decodesTo Github.Object.IssueComment
-    , onPullRequest : SelectionSet decodesTo Github.Object.PullRequest
-    , onPullRequestReviewComment : SelectionSet decodesTo Github.Object.PullRequestReviewComment
+    , onIssueComment :
+        SelectionSet decodesTo Github.Object.IssueComment
+    , onPullRequest :
+        SelectionSet decodesTo Github.Object.PullRequest
+    , onPullRequestReviewComment :
+        SelectionSet decodesTo Github.Object.PullRequestReviewComment
     }
 
 
@@ -40,7 +67,9 @@ fragments selections____ =
         , Object.buildFragment "Issue" selections____.onIssue
         , Object.buildFragment "IssueComment" selections____.onIssueComment
         , Object.buildFragment "PullRequest" selections____.onPullRequest
-        , Object.buildFragment "PullRequestReviewComment" selections____.onPullRequestReviewComment
+        , Object.buildFragment
+            "PullRequestReviewComment"
+            selections____.onPullRequestReviewComment
         ]
 
 
@@ -49,11 +78,16 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onCommitComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onIssue = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onIssueComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequest = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequestReviewComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onCommitComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onIssue =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onIssueComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequest =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequestReviewComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
@@ -62,12 +96,20 @@ maybeFragments =
 -}
 databaseId : SelectionSet (Maybe Int) Github.Interface.Reactable
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Interface.Reactable
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| A list of reactions grouped by content left on the subject.
@@ -76,17 +118,11 @@ reactionGroups :
     SelectionSet decodesTo Github.Object.ReactionGroup
     -> SelectionSet (Maybe (List decodesTo)) Github.Interface.Reactable
 reactionGroups object____ =
-    Object.selectionForCompositeField "reactionGroups" [] object____ (Basics.identity >> Decode.list >> Decode.nullable)
-
-
-type alias ReactionsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , content : OptionalArgument Github.Enum.ReactionContent.ReactionContent
-    , orderBy : OptionalArgument Github.InputObject.ReactionOrder
-    }
+    Object.selectionForCompositeField
+        "reactionGroups"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list |> Decode.nullable)
 
 
 {-| A list of Reactions left on the Issue.
@@ -106,13 +142,54 @@ reactions :
 reactions fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, content = Absent, orderBy = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , content = Absent
+                , orderBy = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "content" filledInOptionals____.content (Encode.enum Github.Enum.ReactionContent.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeReactionOrder ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "content"
+                filledInOptionals____.content
+                (Encode.enum Github.Enum.ReactionContent.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeReactionOrder
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "reactions" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "reactions"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ReactionsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , content :
+        OptionalArgument Github.Enum.ReactionContent.ReactionContent
+    , orderBy :
+        OptionalArgument Github.InputObject.ReactionOrder
+    }
 
 
 {-| Can user react to this subject

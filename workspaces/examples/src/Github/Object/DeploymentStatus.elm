@@ -2,20 +2,39 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeploymentStatus exposing (..)
+module Github.Object.DeploymentStatus exposing
+    ( createdAt
+    , creator
+    , deployment
+    , description
+    , environmentUrl
+    , id
+    , logUrl
+    , state
+    , updatedAt
+    )
+
+{-| The fields of the object `DeploymentStatus`.
+
+@docs createdAt
+@docs creator
+@docs deployment
+@docs description
+@docs environmentUrl
+@docs id
+@docs logUrl
+@docs state
+@docs updatedAt
+
+-}
 
 import Github.Enum.DeploymentStatusState
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -24,7 +43,11 @@ import Json.Decode as Decode
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.DeploymentStatus
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the actor who triggered the deployment.
@@ -33,7 +56,11 @@ creator :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.DeploymentStatus
 creator object____ =
-    Object.selectionForCompositeField "creator" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "creator"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the deployment associated with status.
@@ -49,33 +76,57 @@ deployment object____ =
 -}
 description : SelectionSet (Maybe String) Github.Object.DeploymentStatus
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Identifies the environment URL of the deployment.
 -}
 environmentUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.DeploymentStatus
 environmentUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "environmentUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "environmentUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.DeploymentStatus
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the log URL of the deployment.
 -}
 logUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.DeploymentStatus
 logUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "logUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "logUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies the current state of the deployment.
 -}
 state : SelectionSet Github.Enum.DeploymentStatusState.DeploymentStatusState Github.Object.DeploymentStatus
 state =
-    Object.selectionForField "Enum.DeploymentStatusState.DeploymentStatusState" "state" [] Github.Enum.DeploymentStatusState.decoder
+    Object.selectionForField
+        "Enum.DeploymentStatusState.DeploymentStatusState"
+        "state"
+        []
+        Github.Enum.DeploymentStatusState.decoder
 
 
 {-| Identifies the date and time when the object was last updated.
@@ -83,4 +134,8 @@ state =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.DeploymentStatus
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder

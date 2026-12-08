@@ -1,4 +1,4 @@
-module Graphql.Generator.ModuleName exposing (enum, enumTypeName, generate, inputObject, interface, object, union)
+module Graphql.Generator.ModuleName exposing (enum, enumTypeName, generate, inputObject, interface, object, scopeType, union)
 
 import Graphql.Generator.Context exposing (Context)
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
@@ -50,6 +50,23 @@ object context name =
 
     else
         context.apiSubmodule ++ [ "Object", ClassCaseName.normalized name ]
+
+
+{-| A scope type, such as `Api.Object.Human`, as its module and its name. The
+scope types of the root operations, `RootQuery`, `RootMutation` and
+`RootSubscription`, are in `Graphql.Operation`.
+-}
+scopeType : List String -> ( List String, String )
+scopeType path =
+    case List.reverse path of
+        [ root ] ->
+            ( [ "Graphql", "Operation" ], root )
+
+        name :: rest ->
+            ( List.reverse rest, name )
+
+        [] ->
+            ( [], "" )
 
 
 inputObject : { context | apiSubmodule : List String } -> List String

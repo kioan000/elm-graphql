@@ -1,4 +1,4 @@
-module Graphql.Generator.InputObjectFile.Details exposing (InputObjectDetails)
+module Migration.Legacy.InputObjectFile.Details exposing (InputObjectDetails)
 
 import Graphql.Parser.ClassCaseName exposing (ClassCaseName)
 import Graphql.Parser.Type as Type

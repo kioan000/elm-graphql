@@ -2,36 +2,52 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.InputObject exposing (..)
+module Normalize.InputObject exposing
+    ( CircularOneRaw, CircularOne(..), buildCircularOne, CircularOneOptionalFields, encodeCircularOne
+    , CircularTwoRaw, CircularTwo(..), buildCircularTwo, CircularTwoOptionalFields, encodeCircularTwo
+    , Greeting, buildGreeting, GreetingRequiredFields, GreetingOptionalFields, encodeGreeting
+    , GreetingOptions, buildGreetingOptions, GreetingOptionsOptionalFields, encodeGreetingOptions
+    , RecursiveRaw, Recursive(..), buildRecursive, RecursiveOptionalFields, encodeRecursive
+    , ReservedWord, buildReservedWord, ReservedWordRequiredFields, encodeReservedWord
+    )
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
-import Graphql.Internal.Builder.Object as Object
+{-|
+
+
+# CircularOne
+
+@docs CircularOneRaw, CircularOne, buildCircularOne, CircularOneOptionalFields, encodeCircularOne
+
+
+# CircularTwo
+
+@docs CircularTwoRaw, CircularTwo, buildCircularTwo, CircularTwoOptionalFields, encodeCircularTwo
+
+
+# Greeting
+
+@docs Greeting, buildGreeting, GreetingRequiredFields, GreetingOptionalFields, encodeGreeting
+
+
+# GreetingOptions
+
+@docs GreetingOptions, buildGreetingOptions, GreetingOptionsOptionalFields, encodeGreetingOptions
+
+
+# Recursive
+
+@docs RecursiveRaw, Recursive, buildRecursive, RecursiveOptionalFields, encodeRecursive
+
+
+# ReservedWord
+
+@docs ReservedWord, buildReservedWord, ReservedWordRequiredFields, encodeReservedWord
+
+-}
+
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode
 import Normalize.Enum.Language
-import Normalize.Interface
-import Normalize.Object
-import Normalize.Scalar
-import Normalize.ScalarCodecs
-import Normalize.Union
-
-
-buildCircularOne :
-    (CircularOneOptionalFields -> CircularOneOptionalFields)
-    -> CircularOne
-buildCircularOne fillOptionals____ =
-    let
-        optionals____ =
-            fillOptionals____
-                { circularTwo = Absent }
-    in
-    CircularOne { circularTwo = optionals____.circularTwo }
-
-
-type alias CircularOneOptionalFields =
-    { circularTwo : OptionalArgument CircularTwo }
 
 
 {-| Type alias for the `CircularOne` attributes. Note that this type
@@ -49,28 +65,28 @@ type CircularOne
     = CircularOne CircularOneRaw
 
 
+buildCircularOne : (CircularOneOptionalFields -> CircularOneOptionalFields) -> CircularOne
+buildCircularOne fillOptionals____ =
+    let
+        optionals____ =
+            fillOptionals____ { circularTwo = Absent }
+    in
+    CircularOne { circularTwo = optionals____.circularTwo }
+
+
+type alias CircularOneOptionalFields =
+    { circularTwo : OptionalArgument CircularTwo }
+
+
 {-| Encode a CircularOne into a value that can be used as an argument.
 -}
 encodeCircularOne : CircularOne -> Value
 encodeCircularOne (CircularOne input____) =
     Encode.maybeObject
-        [ ( "circularTwo", encodeCircularTwo |> Encode.optional input____.circularTwo ) ]
-
-
-buildCircularTwo :
-    (CircularTwoOptionalFields -> CircularTwoOptionalFields)
-    -> CircularTwo
-buildCircularTwo fillOptionals____ =
-    let
-        optionals____ =
-            fillOptionals____
-                { circularOne = Absent }
-    in
-    CircularTwo { circularOne = optionals____.circularOne }
-
-
-type alias CircularTwoOptionalFields =
-    { circularOne : OptionalArgument CircularOne }
+        [ ( "circularTwo"
+          , Encode.optional input____.circularTwo encodeCircularTwo
+          )
+        ]
 
 
 {-| Type alias for the `CircularTwo` attributes. Note that this type
@@ -88,12 +104,38 @@ type CircularTwo
     = CircularTwo CircularTwoRaw
 
 
+buildCircularTwo : (CircularTwoOptionalFields -> CircularTwoOptionalFields) -> CircularTwo
+buildCircularTwo fillOptionals____ =
+    let
+        optionals____ =
+            fillOptionals____ { circularOne = Absent }
+    in
+    CircularTwo { circularOne = optionals____.circularOne }
+
+
+type alias CircularTwoOptionalFields =
+    { circularOne : OptionalArgument CircularOne }
+
+
 {-| Encode a CircularTwo into a value that can be used as an argument.
 -}
 encodeCircularTwo : CircularTwo -> Value
 encodeCircularTwo (CircularTwo input____) =
     Encode.maybeObject
-        [ ( "circularOne", encodeCircularOne |> Encode.optional input____.circularOne ) ]
+        [ ( "circularOne"
+          , Encode.optional input____.circularOne encodeCircularOne
+          )
+        ]
+
+
+{-| Type for the Greeting input object.
+-}
+type alias Greeting =
+    { name : String
+    , options : OptionalArgument GreetingOptions
+    , language :
+        OptionalArgument Normalize.Enum.Language.Language
+    }
 
 
 buildGreeting :
@@ -104,9 +146,14 @@ buildGreeting required____ fillOptionals____ =
     let
         optionals____ =
             fillOptionals____
-                { options = Absent, language = Absent }
+                { options = Absent
+                , language = Absent
+                }
     in
-    { name = required____.name, options = optionals____.options, language = optionals____.language }
+    { name = required____.name
+    , options = optionals____.options
+    , language = optionals____.language
+    }
 
 
 type alias GreetingRequiredFields =
@@ -115,16 +162,8 @@ type alias GreetingRequiredFields =
 
 type alias GreetingOptionalFields =
     { options : OptionalArgument GreetingOptions
-    , language : OptionalArgument Normalize.Enum.Language.Language
-    }
-
-
-{-| Type for the Greeting input object.
--}
-type alias Greeting =
-    { name : String
-    , options : OptionalArgument GreetingOptions
-    , language : OptionalArgument Normalize.Enum.Language.Language
+    , language :
+        OptionalArgument Normalize.Enum.Language.Language
     }
 
 
@@ -133,23 +172,14 @@ type alias Greeting =
 encodeGreeting : Greeting -> Value
 encodeGreeting input____ =
     Encode.maybeObject
-        [ ( "name", Encode.string input____.name |> Just ), ( "options", encodeGreetingOptions |> Encode.optional input____.options ), ( "language", Encode.enum Normalize.Enum.Language.toString |> Encode.optional input____.language ) ]
-
-
-buildGreetingOptions :
-    (GreetingOptionsOptionalFields -> GreetingOptionsOptionalFields)
-    -> GreetingOptions
-buildGreetingOptions fillOptionals____ =
-    let
-        optionals____ =
-            fillOptionals____
-                { prefix = Absent }
-    in
-    { prefix = optionals____.prefix }
-
-
-type alias GreetingOptionsOptionalFields =
-    { prefix : OptionalArgument String }
+        [ ( "name", Just (Encode.string input____.name) )
+        , ( "options", Encode.optional input____.options encodeGreetingOptions )
+        , ( "language"
+          , Encode.optional
+                input____.language
+                (Encode.enum Normalize.Enum.Language.toString)
+          )
+        ]
 
 
 {-| Type for the GreetingOptions input object.
@@ -158,28 +188,27 @@ type alias GreetingOptions =
     { prefix : OptionalArgument String }
 
 
+buildGreetingOptions :
+    (GreetingOptionsOptionalFields -> GreetingOptionsOptionalFields)
+    -> GreetingOptions
+buildGreetingOptions fillOptionals____ =
+    let
+        optionals____ =
+            fillOptionals____ { prefix = Absent }
+    in
+    { prefix = optionals____.prefix }
+
+
+type alias GreetingOptionsOptionalFields =
+    { prefix : OptionalArgument String }
+
+
 {-| Encode a GreetingOptions into a value that can be used as an argument.
 -}
 encodeGreetingOptions : GreetingOptions -> Value
 encodeGreetingOptions input____ =
     Encode.maybeObject
-        [ ( "prefix", Encode.string |> Encode.optional input____.prefix ) ]
-
-
-buildRecursive :
-    (RecursiveOptionalFields -> RecursiveOptionalFields)
-    -> Recursive
-buildRecursive fillOptionals____ =
-    let
-        optionals____ =
-            fillOptionals____
-                { recursive = Absent }
-    in
-    Recursive { recursive = optionals____.recursive }
-
-
-type alias RecursiveOptionalFields =
-    { recursive : OptionalArgument Recursive }
+        [ ( "prefix", Encode.optional input____.prefix Encode.string ) ]
 
 
 {-| Type alias for the `Recursive` attributes. Note that this type
@@ -197,23 +226,25 @@ type Recursive
     = Recursive RecursiveRaw
 
 
+buildRecursive : (RecursiveOptionalFields -> RecursiveOptionalFields) -> Recursive
+buildRecursive fillOptionals____ =
+    let
+        optionals____ =
+            fillOptionals____ { recursive = Absent }
+    in
+    Recursive { recursive = optionals____.recursive }
+
+
+type alias RecursiveOptionalFields =
+    { recursive : OptionalArgument Recursive }
+
+
 {-| Encode a Recursive into a value that can be used as an argument.
 -}
 encodeRecursive : Recursive -> Value
 encodeRecursive (Recursive input____) =
     Encode.maybeObject
-        [ ( "recursive", encodeRecursive |> Encode.optional input____.recursive ) ]
-
-
-buildReservedWord :
-    ReservedWordRequiredFields
-    -> ReservedWord
-buildReservedWord required____ =
-    { type_ = required____.type_ }
-
-
-type alias ReservedWordRequiredFields =
-    { type_ : String }
+        [ ( "recursive", Encode.optional input____.recursive encodeRecursive ) ]
 
 
 {-| Type for the ReservedWord input object.
@@ -222,9 +253,17 @@ type alias ReservedWord =
     { type_ : String }
 
 
+buildReservedWord : ReservedWordRequiredFields -> ReservedWord
+buildReservedWord required____ =
+    { type_ = required____.type_ }
+
+
+type alias ReservedWordRequiredFields =
+    { type_ : String }
+
+
 {-| Encode a ReservedWord into a value that can be used as an argument.
 -}
 encodeReservedWord : ReservedWord -> Value
 encodeReservedWord input____ =
-    Encode.maybeObject
-        [ ( "type", Encode.string input____.type_ |> Just ) ]
+    Encode.maybeObject [ ( "type", Just (Encode.string input____.type_) ) ]

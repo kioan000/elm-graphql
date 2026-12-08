@@ -2,20 +2,31 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Status exposing (..)
+module Github.Object.Status exposing
+    ( commit
+    , context, ContextRequiredArguments
+    , contexts
+    , id
+    , state
+    )
+
+{-| The fields of the object `Status`.
+
+@docs commit
+@docs context, ContextRequiredArguments
+@docs contexts
+@docs id
+@docs state
+
+-}
 
 import Github.Enum.StatusState
-import Github.InputObject
-import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.Internal.Encode as Encode
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -26,11 +37,11 @@ commit :
     SelectionSet decodesTo Github.Object.Commit
     -> SelectionSet (Maybe decodesTo) Github.Object.Status
 commit object____ =
-    Object.selectionForCompositeField "commit" [] object____ (Basics.identity >> Decode.nullable)
-
-
-type alias ContextRequiredArguments =
-    { name : String }
+    Object.selectionForCompositeField
+        "commit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Looks up an individual status context by context name.
@@ -43,7 +54,15 @@ context :
     -> SelectionSet decodesTo Github.Object.StatusContext
     -> SelectionSet (Maybe decodesTo) Github.Object.Status
 context requiredArgs____ object____ =
-    Object.selectionForCompositeField "context" [ Argument.required "name" requiredArgs____.name Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "context"
+        [ Argument.required "name" requiredArgs____.name Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias ContextRequiredArguments =
+    { name : String }
 
 
 {-| The individual status contexts for this commit.
@@ -52,16 +71,28 @@ contexts :
     SelectionSet decodesTo Github.Object.StatusContext
     -> SelectionSet (List decodesTo) Github.Object.Status
 contexts object____ =
-    Object.selectionForCompositeField "contexts" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "contexts"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.Status
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The combined commit status.
 -}
 state : SelectionSet Github.Enum.StatusState.StatusState Github.Object.Status
 state =
-    Object.selectionForField "Enum.StatusState.StatusState" "state" [] Github.Enum.StatusState.decoder
+    Object.selectionForField
+        "Enum.StatusState.StatusState"
+        "state"
+        []
+        Github.Enum.StatusState.decoder

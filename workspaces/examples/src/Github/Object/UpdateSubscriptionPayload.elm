@@ -2,19 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UpdateSubscriptionPayload exposing (..)
+module Github.Object.UpdateSubscriptionPayload exposing
+    ( clientMutationId
+    , subscribable
+    )
 
-import Github.InputObject
+{-| The fields of the object `UpdateSubscriptionPayload`.
+
+@docs clientMutationId
+@docs subscribable
+
+-}
+
 import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +26,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.UpdateSubscriptionPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The input subscribable entity.
@@ -32,4 +39,8 @@ subscribable :
     SelectionSet decodesTo Github.Interface.Subscribable
     -> SelectionSet decodesTo Github.Object.UpdateSubscriptionPayload
 subscribable object____ =
-    Object.selectionForCompositeField "subscribable" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "subscribable"
+        []
+        object____
+        Basics.identity

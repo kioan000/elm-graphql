@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ProjectOrderField exposing (ProjectOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.ProjectOrderField exposing
+    ( ProjectOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs ProjectOrderField, list, decoder, toString, fromString
+@docs ProjectOrderField, list
+@docs decoder, toString, fromString
 
 -}
 
