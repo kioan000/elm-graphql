@@ -2,16 +2,40 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Query exposing (..)
+module Swapi.Query exposing
+    ( now
+    , human, HumanRequiredArguments
+    , droid, DroidRequiredArguments
+    , hero, HeroOptionalArguments
+    , heroUnion, HeroUnionOptionalArguments
+    , greet, GreetRequiredArguments
+    , today
+    , hello
+    , forcedError
+    )
+
+{-| The fields of the query type.
+
+@docs now
+@docs human, HumanRequiredArguments
+@docs droid, DroidRequiredArguments
+@docs hero, HeroOptionalArguments
+@docs heroUnion, HeroUnionOptionalArguments
+@docs greet, GreetRequiredArguments
+@docs today
+@docs hello
+@docs forcedError
+
+-}
 
 import CustomScalarCodecs
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
+import Graphql.Operation exposing (RootQuery)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 import Swapi.Enum.Episode
 import Swapi.InputObject
 import Swapi.Interface
@@ -22,11 +46,11 @@ import Swapi.Union
 
 now : SelectionSet CustomScalarCodecs.PosixTime RootQuery
 now =
-    Object.selectionForField "CustomScalarCodecs.PosixTime" "now" [] (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapCodecs |> .codecPosixTime |> .decoder)
-
-
-type alias HumanRequiredArguments =
-    { id : CustomScalarCodecs.Id }
+    Object.selectionForField
+        "CustomScalarCodecs.PosixTime"
+        "now"
+        []
+        (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapCodecs).codecPosixTime.decoder
 
 
 {-|
@@ -39,10 +63,20 @@ human :
     -> SelectionSet decodesTo Swapi.Object.Human
     -> SelectionSet (Maybe decodesTo) RootQuery
 human requiredArgs____ object____ =
-    Object.selectionForCompositeField "human" [ Argument.required "id" requiredArgs____.id (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapEncoder .codecId) ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "human"
+        [ Argument.required
+            "id"
+            requiredArgs____.id
+            (CustomScalarCodecs.codecs
+                |> Swapi.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+            )
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DroidRequiredArguments =
+type alias HumanRequiredArguments =
     { id : CustomScalarCodecs.Id }
 
 
@@ -56,11 +90,21 @@ droid :
     -> SelectionSet decodesTo Swapi.Object.Droid
     -> SelectionSet (Maybe decodesTo) RootQuery
 droid requiredArgs____ object____ =
-    Object.selectionForCompositeField "droid" [ Argument.required "id" requiredArgs____.id (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapEncoder .codecId) ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "droid"
+        [ Argument.required
+            "id"
+            requiredArgs____.id
+            (CustomScalarCodecs.codecs
+                |> Swapi.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+            )
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias HeroOptionalArguments =
-    { episode : OptionalArgument Swapi.Enum.Episode.Episode }
+type alias DroidRequiredArguments =
+    { id : CustomScalarCodecs.Id }
 
 
 {-|
@@ -78,14 +122,24 @@ hero fillInOptionals____ object____ =
             fillInOptionals____ { episode = Absent }
 
         optionalArgs____ =
-            [ Argument.optional "episode" filledInOptionals____.episode (Encode.enum Swapi.Enum.Episode.toString) ]
+            [ Argument.optional
+                "episode"
+                filledInOptionals____.episode
+                (Encode.enum Swapi.Enum.Episode.toString)
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "hero" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "hero"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias HeroUnionOptionalArguments =
-    { episode : OptionalArgument Swapi.Enum.Episode.Episode }
+type alias HeroOptionalArguments =
+    { episode :
+        OptionalArgument Swapi.Enum.Episode.Episode
+    }
 
 
 {-|
@@ -103,21 +157,43 @@ heroUnion fillInOptionals____ object____ =
             fillInOptionals____ { episode = Absent }
 
         optionalArgs____ =
-            [ Argument.optional "episode" filledInOptionals____.episode (Encode.enum Swapi.Enum.Episode.toString) ]
+            [ Argument.optional
+                "episode"
+                filledInOptionals____.episode
+                (Encode.enum Swapi.Enum.Episode.toString)
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "heroUnion" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "heroUnion"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias GreetRequiredArguments =
-    { input : Swapi.InputObject.Greeting }
+type alias HeroUnionOptionalArguments =
+    { episode :
+        OptionalArgument Swapi.Enum.Episode.Episode
+    }
 
 
 greet :
     GreetRequiredArguments
     -> SelectionSet String RootQuery
 greet requiredArgs____ =
-    Object.selectionForField "String" "greet" [ Argument.required "input" requiredArgs____.input Swapi.InputObject.encodeGreeting ] Decode.string
+    Object.selectionForField
+        "String"
+        "greet"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Swapi.InputObject.encodeGreeting
+        ]
+        Decode.string
+
+
+type alias GreetRequiredArguments =
+    { input : Swapi.InputObject.Greeting }
 
 
 today : SelectionSet String RootQuery
@@ -134,4 +210,8 @@ hello =
 -}
 forcedError : SelectionSet (Maybe String) RootQuery
 forcedError =
-    Object.selectionForField "(Maybe String)" "forcedError" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "forcedError"
+        []
+        (Decode.string |> Decode.nullable)

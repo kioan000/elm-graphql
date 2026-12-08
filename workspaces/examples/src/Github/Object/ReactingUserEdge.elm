@@ -2,19 +2,25 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReactingUserEdge exposing (..)
+module Github.Object.ReactingUserEdge exposing
+    ( cursor
+    , node
+    , reactedAt
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `ReactingUserEdge`.
+
+@docs cursor
+@docs node
+@docs reactedAt
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -35,4 +41,8 @@ node object____ =
 -}
 reactedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ReactingUserEdge
 reactedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "reactedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "reactedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder

@@ -2,18 +2,36 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.OrganizationIdentityProvider exposing (..)
+module Github.Object.OrganizationIdentityProvider exposing
+    ( digestMethod
+    , externalIdentities, ExternalIdentitiesOptionalArguments
+    , id
+    , idpCertificate
+    , issuer
+    , organization
+    , signatureMethod
+    , ssoUrl
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `OrganizationIdentityProvider`.
+
+@docs digestMethod
+@docs externalIdentities, ExternalIdentitiesOptionalArguments
+@docs id
+@docs idpCertificate
+@docs issuer
+@docs organization
+@docs signatureMethod
+@docs ssoUrl
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
@@ -23,15 +41,13 @@ import Json.Decode as Decode
 -}
 digestMethod : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.OrganizationIdentityProvider
 digestMethod =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "digestMethod" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
-
-
-type alias ExternalIdentitiesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "digestMethod"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| External Identities provisioned by this Identity Provider
@@ -49,32 +65,73 @@ externalIdentities :
 externalIdentities fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "externalIdentities" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "externalIdentities"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ExternalIdentitiesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.OrganizationIdentityProvider
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The x509 certificate used by the Identity Provder to sign assertions and responses.
 -}
 idpCertificate : SelectionSet (Maybe Github.ScalarCodecs.X509Certificate) Github.Object.OrganizationIdentityProvider
 idpCertificate =
-    Object.selectionForField "(Maybe ScalarCodecs.X509Certificate)" "idpCertificate" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecX509Certificate |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.X509Certificate)"
+        "idpCertificate"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecX509Certificate.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The Issuer Entity ID for the SAML Identity Provider
 -}
 issuer : SelectionSet (Maybe String) Github.Object.OrganizationIdentityProvider
 issuer =
-    Object.selectionForField "(Maybe String)" "issuer" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "issuer"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Organization this Identity Provider belongs to
@@ -83,18 +140,34 @@ organization :
     SelectionSet decodesTo Github.Object.Organization
     -> SelectionSet (Maybe decodesTo) Github.Object.OrganizationIdentityProvider
 organization object____ =
-    Object.selectionForCompositeField "organization" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "organization"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The signature algorithm used to sign SAML requests for the Identity Provider.
 -}
 signatureMethod : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.OrganizationIdentityProvider
 signatureMethod =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "signatureMethod" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "signatureMethod"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The URL endpoint for the Identity Provider's SAML SSO.
 -}
 ssoUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.OrganizationIdentityProvider
 ssoUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "ssoUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "ssoUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )

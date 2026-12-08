@@ -18,7 +18,8 @@ below give the same value, so `==` compares them.
     `f x = …`, `f = \x -> …` and `f = \x -> \y -> …` with `f x y = …` agree;
   - the fields of records are sorted;
   - literals compare by value: `0x10` is `16`, `-1` is the integer -1;
-  - access to a field is the application of its accessor: `r.f` is `.f r`;
+  - access to a field is the application of its accessor: `r.f` is `.f r`, and
+    an accessor alone is its lambda: `.f` is `\x -> x.f`;
   - a composition is a lambda: `f >> g` and `g << f` are `\x -> g (f x)`;
   - `Basics.identity x` is `x`.
 
@@ -314,6 +315,9 @@ expression scope_ node =
         RecordAccess record field ->
             apply (Accessor (Node.value field)) [ expression scope_ record ]
 
+        RecordAccessFunction field ->
+            accessorFunction scope_ (String.replace "." "" field)
+
         LambdaExpression block ->
             lambda scope_ block.args block.expression
 
@@ -338,9 +342,6 @@ simple node =
 
         Expression.Operator operator ->
             OperatorFunction operator
-
-        RecordAccessFunction field ->
-            Accessor (String.replace "." "" field)
 
         GLSLExpression code ->
             Glsl code
@@ -402,6 +403,13 @@ apply head arguments =
         ( Ref (Global ( [ "Basics" ], "identity" )), argument :: rest ) ->
             apply argument rest
 
+        ( Lambda [ PVar variable ] (Apply (Accessor field) [ Ref (Local bound) ]), argument :: rest ) ->
+            if variable == bound then
+                apply (Apply (Accessor field) [ argument ]) rest
+
+            else
+                Apply head arguments
+
         _ ->
             Apply head arguments
 
@@ -426,6 +434,15 @@ operatorApplication scope_ operator left right =
 
         _ ->
             Operator operator (expression scope_ left) (expression scope_ right)
+
+
+{-| An accessor alone, such as `.name`, is the lambda `\x -> x.name`, whose
+variable takes the next number of the scope. Applied, it is the access again:
+`.name r` is `r.name`.
+-}
+accessorFunction : Scope -> String -> Expr
+accessorFunction (Scope s) field =
+    Lambda [ PVar s.next ] (Apply (Accessor field) [ Ref (Local s.next) ])
 
 
 {-| The functions of a chain of compositions, in the order they apply.

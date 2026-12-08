@@ -1,199 +1,345 @@
 module Graphql.Generator.InputObjectFile exposing (generate)
 
-import GenerateSyntax
+{-| The module InputObject under the base module. For each input object of the
+schema: its type, a function that builds it from its required fields and the
+optional ones the user fills, and its encoder. An input object that refers to
+itself, directly or through others, is a custom type that wraps a record,
+since a type alias cannot refer to itself. With no input object, the module
+has a placeholder.
+-}
+
+import Elm
+import Elm.Annotation as Type
+import Elm.Arg
+import Elm.Let
+import Gen.Graphql.Internal.Encode as Encode
+import Gen.Graphql.OptionalArgument as OptionalArgument
 import Graphql.Generator.Context exposing (Context)
-import Graphql.Generator.Decoder as Decoder
-import Graphql.Generator.Imports as Imports
-import Graphql.Generator.InputObjectFile.Constructor as Constructor
-import Graphql.Generator.InputObjectFile.Details exposing (InputObjectDetails)
+import Graphql.Generator.GeneratedImports as GeneratedImports
+import Graphql.Generator.Input as Input
 import Graphql.Generator.InputObjectLoops as InputObjectLoops
+import Graphql.Generator.TypeAnnotation as TypeAnnotation
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
-import ModuleName
-import String.Interpolate exposing (interpolate)
 
 
 generate : Context -> List TypeDefinition -> ( List String, String )
 generate context typeDefinitions =
-    ( moduleName context
-    , generateFileContents context typeDefinitions
-    )
-
-
-moduleName : Context -> List String
-moduleName { apiSubmodule } =
-    apiSubmodule ++ [ "InputObject" ]
-
-
-generateFileContents : Context -> List TypeDefinition -> String
-generateFileContents context typeDefinitions =
     let
-        typesToGenerate =
-            typeDefinitions
-                |> List.filterMap (isInputObject typeDefinitions)
-
-        fields =
-            typesToGenerate
-                |> List.concatMap .fields
+        moduleName : List String
+        moduleName =
+            context.apiSubmodule ++ [ "InputObject" ]
     in
-    if typesToGenerate == [] then
-        interpolate
-            """module {0} exposing (..)
-
-
-placeholder : String
-placeholder =
-    ""
-"""
-            [ moduleName context |> String.join "." ]
-
-    else
-        interpolate
-            """module {0} exposing (..)
-
-
-{1}
-
-
-{2}
-"""
-            [ moduleName context |> String.join "."
-            , generateImports context fields
-            , typesToGenerate
-                |> List.map (generateEncoderAndAlias context)
-                |> String.join "\n\n\n"
+    ( moduleName
+    , typeDefinitions
+        |> List.filterMap (inputObject typeDefinitions)
+        |> declarations context
+        |> GeneratedImports.file moduleName
+            [ GeneratedImports.builderArgument
+            , GeneratedImports.builderObject
+            , GeneratedImports.selectionSet
+            , GeneratedImports.optionalArgument
+            , GeneratedImports.internalEncode
             ]
-
-
-generateEncoderAndAlias : Context -> InputObjectDetails -> String
-generateEncoderAndAlias context inputObjectDetails =
-    [ Constructor.generate context inputObjectDetails
-    , typeAlias context inputObjectDetails
-    , encoder context inputObjectDetails
-    ]
-        |> String.join "\n\n"
-
-
-typeAlias : Context -> InputObjectDetails -> String
-typeAlias context { name, fields, hasLoop } =
-    (if hasLoop then
-        interpolate """{-| Type alias for the `{0}` attributes. Note that this type
-needs to use the `{0}` type (not just a plain type alias) because it has
-references to itself either directly (recursive) or indirectly (circular). See
-<https://github.com/dillonkearns/elm-graphql/issues/33>.
--}
-type alias {0}Raw =
-    {1}
-
-
-{-| Type for the {0} input object.
--}
-type {0}
-    = {0} {0}Raw
-    """
-
-     else
-        interpolate """{-| Type for the {0} input object.
--}
-type alias {0} =
-    {1}
-    """
-    )
-        [ ClassCaseName.normalized name
-        , List.map (aliasEntry context) fields |> GenerateSyntax.typeAlias
-        ]
-
-
-aliasEntry : Context -> Type.Field -> ( String, String )
-aliasEntry context field =
-    ( CamelCaseName.normalized field.name
-    , Decoder.generateTypeForInputObject context field.typeRef
     )
 
 
-encoder : Context -> InputObjectDetails -> String
-encoder context { name, fields, hasLoop } =
-    let
-        parameter =
-            if hasLoop then
-                interpolate "({0} input____)" [ ClassCaseName.normalized name ]
-
-            else
-                "input____"
-    in
-    interpolate """{-| Encode a {0} into a value that can be used as an argument.
--}
-encode{0} : {0} -> Value
-encode{0} {1} =
-    Encode.maybeObject
-        [ {2} ]"""
-        [ ClassCaseName.normalized name
-        , parameter
-        , fields |> List.map (encoderForField context) |> String.join ", "
-        ]
+type alias InputObject =
+    { name : String
+    , fields : List Type.Field
+    , hasLoop : Bool
+    }
 
 
-encoderForField : Context -> Type.Field -> String
-encoderForField context field =
-    interpolate """( "{0}", {1} )"""
-        [ CamelCaseName.raw field.name
-        , encoderFunction context field
-        ]
-
-
-encoderFunction : Context -> Type.Field -> String
-encoderFunction context field =
-    case field.typeRef of
-        Type.TypeReference referrableType isNullable ->
-            let
-                filledOptionalsRecord_ =
-                    case isNullable of
-                        Type.NonNullable ->
-                            interpolate " input____.{0} |> Just" [ CamelCaseName.normalized field.name ]
-
-                        Type.Nullable ->
-                            interpolate " |> Encode.optional input____.{0}" [ CamelCaseName.normalized field.name ]
-            in
-            interpolate "({0}) {1}"
-                [ Decoder.generateEncoderLowLevel context referrableType
-                , filledOptionalsRecord_
-                ]
-
-
-generateImports : Context -> List Type.Field -> String
-generateImports ({ apiSubmodule } as context) fields =
-    interpolate """import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
-import Graphql.Internal.Builder.Object as Object
-import Graphql.SelectionSet exposing (SelectionSet)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import {1}.Object
-import {1}.Interface
-import {1}.Union
-import {1}.Scalar
-import {2}
-import Json.Decode as Decode
-import Graphql.Internal.Encode as Encode exposing (Value)
-{0}
-"""
-        [ Imports.importsString apiSubmodule (moduleName context) fields
-        , apiSubmodule |> String.join "."
-        , context.scalarCodecsModule
-            |> Maybe.withDefault (ModuleName.fromList (context.apiSubmodule ++ [ "ScalarCodecs" ]))
-            |> ModuleName.toString
-        ]
-
-
-isInputObject : List TypeDefinition -> TypeDefinition -> Maybe InputObjectDetails
-isInputObject typeDefs ((TypeDefinition name definableType _) as typeDef) =
+inputObject : List TypeDefinition -> TypeDefinition -> Maybe InputObject
+inputObject typeDefinitions ((TypeDefinition name definableType _) as typeDefinition) =
     case definableType of
         Type.InputObjectType fields ->
             Just
-                { name = name
-                , definableType = definableType
+                { name = ClassCaseName.normalized name
                 , fields = fields
-                , hasLoop = typeDef |> InputObjectLoops.hasLoop typeDefs
+                , hasLoop = InputObjectLoops.hasLoop typeDefinitions typeDefinition
                 }
 
         _ ->
             Nothing
+
+
+declarations : Context -> List InputObject -> List Elm.Declaration
+declarations context inputObjects =
+    case inputObjects of
+        [] ->
+            [ placeholder ]
+
+        _ ->
+            List.concatMap (inputObjectDeclarations context) inputObjects
+
+
+inputObjectDeclarations : Context -> InputObject -> List Elm.Declaration
+inputObjectDeclarations context object =
+    [ Elm.docs ("# " ++ object.name)
+    , [ inputObjectType context object
+      , [ build object ]
+      , fieldsAlias context (object.name ++ "RequiredFields") (requiredFields object)
+      , fieldsAlias context (object.name ++ "OptionalFields") (optionalFields object)
+      , [ encode context object ]
+      ]
+        |> List.concat
+        |> Elm.group
+    ]
+
+
+isNullable : Type.Field -> Bool
+isNullable field =
+    case field.typeRef of
+        Type.TypeReference _ nullable ->
+            nullable == Type.Nullable
+
+
+requiredFields : InputObject -> List Type.Field
+requiredFields object =
+    List.filter (isNullable >> not) object.fields
+
+
+optionalFields : InputObject -> List Type.Field
+optionalFields object =
+    List.filter isNullable object.fields
+
+
+fieldName : Type.Field -> String
+fieldName field =
+    CamelCaseName.normalized field.name
+
+
+{-| The record type of some fields of an input object.
+-}
+fieldsRecord : Context -> List Type.Field -> Type.Annotation
+fieldsRecord context fields =
+    fields
+        |> List.map (\field -> ( fieldName field, TypeAnnotation.inputObjectField context field.typeRef ))
+        |> Type.record
+
+
+{-| `XRequiredFields` or `XOptionalFields`, when there are such fields.
+-}
+fieldsAlias : Context -> String -> List Type.Field -> List Elm.Declaration
+fieldsAlias context aliasName fields =
+    case fields of
+        [] ->
+            []
+
+        _ ->
+            [ fieldsRecord context fields |> Elm.alias aliasName |> Elm.expose ]
+
+
+inputObjectType : Context -> InputObject -> List Elm.Declaration
+inputObjectType context object =
+    if object.hasLoop then
+        [ fieldsRecord context object.fields
+            |> Elm.alias (object.name ++ "Raw")
+            |> Elm.withDocumentation (rawDocumentation object.name)
+            |> Elm.expose
+        , Elm.customType object.name [ Elm.variantWith object.name [ Type.named [] (object.name ++ "Raw") ] ]
+            |> Elm.withDocumentation ("Type for the " ++ object.name ++ " input object.")
+            |> Elm.exposeConstructor
+        ]
+
+    else
+        [ fieldsRecord context object.fields
+            |> Elm.alias object.name
+            |> Elm.withDocumentation ("Type for the " ++ object.name ++ " input object.")
+            |> Elm.expose
+        ]
+
+
+rawDocumentation : String -> String
+rawDocumentation name =
+    "Type alias for the `"
+        ++ name
+        ++ "` attributes. Note that this type\nneeds to use the `"
+        ++ name
+        ++ "` type (not just a plain type alias) because it has\nreferences to itself either directly (recursive) or indirectly (circular). See\n<https://github.com/dillonkearns/elm-graphql/issues/33>."
+
+
+{-| `buildX`: the input object, from its required fields, and a function that
+fills the optional ones, which start `Absent`.
+-}
+build : InputObject -> Elm.Declaration
+build object =
+    let
+        required : Maybe ( Type.Annotation, Elm.Arg Elm.Expression )
+        required =
+            when (requiredFields object /= [])
+                ( Type.named [] (object.name ++ "RequiredFields"), Elm.Arg.var "required____" )
+
+        fillOptionals : Maybe ( Type.Annotation, Elm.Arg Elm.Expression )
+        fillOptionals =
+            when (optionalFields object /= [])
+                ( Type.function [ Type.named [] (object.name ++ "OptionalFields") ] (Type.named [] (object.name ++ "OptionalFields"))
+                , Elm.Arg.var "fillOptionals____"
+                )
+
+        arguments : List ( Type.Annotation, Elm.Arg Elm.Expression )
+        arguments =
+            List.filterMap identity [ required, fillOptionals ]
+    in
+    function arguments (buildBody object (required /= Nothing))
+        |> Elm.withType (Type.function (List.map Tuple.first arguments) (Type.named [] object.name) |> withoutArguments arguments object.name)
+        |> Elm.declaration ("build" ++ object.name)
+        |> Elm.expose
+
+
+{-| A function with no argument is its value.
+-}
+withoutArguments : List a -> String -> Type.Annotation -> Type.Annotation
+withoutArguments arguments name annotation =
+    case arguments of
+        [] ->
+            Type.named [] name
+
+        _ ->
+            annotation
+
+
+{-| A function of the given arguments, zero to two: the body gets the
+expression of each one, in order.
+-}
+function : List ( Type.Annotation, Elm.Arg Elm.Expression ) -> (List Elm.Expression -> Elm.Expression) -> Elm.Expression
+function arguments body =
+    case arguments of
+        [ ( _, first ) ] ->
+            Elm.fn first (\a -> body [ a ])
+
+        [ ( _, first ), ( _, second ) ] ->
+            Elm.fn2 first second (\a b -> body [ a, b ])
+
+        _ ->
+            body []
+
+
+{-| The body of `buildX`: the record of all the fields, each from the required
+ones or from the filled optional ones.
+-}
+buildBody : InputObject -> Bool -> List Elm.Expression -> Elm.Expression
+buildBody object hasRequired arguments =
+    let
+        required : Maybe Elm.Expression
+        required =
+            if hasRequired then
+                List.head arguments
+
+            else
+                Nothing
+
+        fillOptionals : Maybe Elm.Expression
+        fillOptionals =
+            if optionalFields object == [] then
+                Nothing
+
+            else
+                List.head (List.reverse arguments)
+
+        record : Maybe Elm.Expression -> Elm.Expression
+        record optionals =
+            object.fields
+                |> List.map (\field -> ( fieldName field, fieldValue required optionals field ))
+                |> Elm.record
+                |> wrapInLoop object
+    in
+    case fillOptionals of
+        Just fill ->
+            Elm.Let.letIn (\optionals -> record (Just optionals))
+                |> Elm.Let.value "optionals____" (Elm.apply fill [ absentOptionals object ])
+                |> Elm.Let.toExpression
+
+        Nothing ->
+            record Nothing
+
+
+fieldValue : Maybe Elm.Expression -> Maybe Elm.Expression -> Type.Field -> Elm.Expression
+fieldValue required optionals field =
+    (if isNullable field then
+        optionals
+
+     else
+        required
+    )
+        |> Maybe.map (Elm.get (fieldName field))
+        |> Maybe.withDefault Elm.unit
+
+
+{-| The optional fields, all `Absent`.
+-}
+absentOptionals : InputObject -> Elm.Expression
+absentOptionals object =
+    optionalFields object
+        |> List.map (\field -> ( fieldName field, OptionalArgument.make_.absent ))
+        |> Elm.record
+
+
+wrapInLoop : InputObject -> Elm.Expression -> Elm.Expression
+wrapInLoop object record =
+    if object.hasLoop then
+        Elm.apply (Elm.val object.name) [ record ]
+
+    else
+        record
+
+
+{-| `encodeX`: the input object as an argument, an object with a field for each
+field that has a value.
+-}
+encode : Context -> InputObject -> Elm.Declaration
+encode context object =
+    Elm.fn (inputArgument object)
+        (\input ->
+            object.fields
+                |> List.map (\field -> Elm.tuple (Elm.string (CamelCaseName.raw field.name)) (fieldEncoder context input field))
+                |> Encode.maybeObject
+        )
+        |> Elm.withType (Type.function [ Type.named [] object.name ] Encode.annotation_.value)
+        |> Elm.declaration ("encode" ++ object.name)
+        |> Elm.withDocumentation ("Encode a " ++ object.name ++ " into a value that can be used as an argument.")
+        |> Elm.expose
+
+
+inputArgument : InputObject -> Elm.Arg Elm.Expression
+inputArgument object =
+    if object.hasLoop then
+        Elm.Arg.customType object.name identity
+            |> Elm.Arg.item (Elm.Arg.var "input____")
+
+    else
+        Elm.Arg.var "input____"
+
+
+{-| A required field is always `Just` its encoded value; an optional one only
+when it is not `Absent`.
+-}
+fieldEncoder : Context -> Elm.Expression -> Type.Field -> Elm.Expression
+fieldEncoder context input field =
+    case field.typeRef of
+        Type.TypeReference referrableType Type.NonNullable ->
+            Elm.apply (Input.encoder context referrableType) [ Elm.get (fieldName field) input ]
+                |> Elm.just
+
+        Type.TypeReference referrableType Type.Nullable ->
+            Elm.apply Encode.values_.optional [ Elm.get (fieldName field) input, Input.encoder context referrableType ]
+
+
+placeholder : Elm.Declaration
+placeholder =
+    Elm.string ""
+        |> Elm.withType Type.string
+        |> Elm.declaration "placeholder"
+        |> Elm.expose
+
+
+when : Bool -> a -> Maybe a
+when condition value =
+    if condition then
+        Just value
+
+    else
+        Nothing

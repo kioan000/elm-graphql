@@ -1,129 +1,70 @@
 module Graphql.Generator.Interface exposing (generate)
 
+{-| The module of an interface: its fragments, one for each type that implements
+it, then the declarations of each of its fields, as for an object.
+-}
+
 import Dict
+import Elm
 import Graphql.Generator.Context exposing (Context)
-import Graphql.Generator.Field as FieldGenerator
-import Graphql.Generator.Imports as Imports
-import Graphql.Generator.ModuleName as ModuleName
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
-import Graphql.Parser.Type as Type exposing (DefinableType(..), TypeDefinition(..))
-import ModuleName
-import String.Interpolate exposing (interpolate)
+import Graphql.Generator.Field as Field
+import Graphql.Generator.Fragments as Fragments exposing (Fragment)
+import Graphql.Generator.GeneratedImports as GeneratedImports
+import Graphql.Generator.ModuleName as GeneratedModule
+import Graphql.Parser.ClassCaseName as ClassCaseName
+import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
 
 
 generate : Context -> String -> List String -> List Type.Field -> String
 generate context name moduleName fields =
-    prepend context moduleName fields
-        ++ fragmentHelpers context (context.interfaces |> Dict.get name |> Maybe.withDefault []) moduleName
-        ++ (List.map (FieldGenerator.generateForInterface context name) fields |> String.join "\n\n")
-
-
-fragmentHelpers : Context -> List TypeDefinition -> List String -> String
-fragmentHelpers context implementors moduleName =
-    interpolate
-        """
-type alias Fragments decodesTo =
-    {
-    {1}
-    }
-
-
-{-| Build an exhaustive selection of type-specific fragments.
--}
-fragments :
-      Fragments decodesTo
-      -> SelectionSet decodesTo {0}
-fragments selections____ =
-    Object.exhaustiveFragmentSelection
-        [
-         {2}
-        ]
-
-
-{-| Can be used to create a non-exhaustive set of fragments by using the record
-update syntax to add `SelectionSet`s for the types you want to handle.
--}
-maybeFragments : Fragments (Maybe decodesTo)
-maybeFragments =
-    {
-      {3}
-    }
-"""
-        [ moduleName |> String.join "."
-        , implementors
-            |> List.map (aliasFieldForFragment context)
-            |> String.join ",\n "
-        , implementors
-            |> List.map (\(Type.TypeDefinition classCaseName _ _) -> exhaustiveBuildupForFragment classCaseName)
-            |> String.join ",\n "
-        , implementors
-            |> List.map (\(Type.TypeDefinition classCaseName _ _) -> maybeFragmentEntry classCaseName)
-            |> String.join ",\n "
-        ]
-
-
-aliasFieldForFragment : Context -> TypeDefinition -> String
-aliasFieldForFragment context interfaceImplementor =
     let
-        importPath : Maybe ( ClassCaseName, String )
-        importPath =
-            case interfaceImplementor of
-                TypeDefinition m (ObjectType _ _) _ ->
-                    Just ( m, String.join "." <| ModuleName.object context m )
-
-                TypeDefinition m (InterfaceType _ _) _ ->
-                    Just ( m, String.join "." <| ModuleName.interface context m )
-
-                _ ->
-                    Nothing
+        scope : ( List String, String )
+        scope =
+            GeneratedModule.scopeType (GeneratedModule.interface context (ClassCaseName.build name))
     in
-    Maybe.map
-        (\( m, path ) ->
-            interpolate
-                "on{0} : SelectionSet decodesTo {1}"
-                [ ClassCaseName.normalized m, path ]
-        )
-        importPath
-        |> Maybe.withDefault ""
+    [ [ Elm.docs ("The fragments and the fields of the interface `" ++ ClassCaseName.normalized (ClassCaseName.build name) ++ "`.")
+      , Elm.docs "# Fragments"
+      ]
+    , context.interfaces
+        |> Dict.get name
+        |> Maybe.withDefault []
+        |> List.filterMap (fragment context)
+        |> Fragments.declarations
+            { documentation = "Build an exhaustive selection of type-specific fragments."
+            , scope = scope
+            }
+    , if List.isEmpty fields then
+        []
+
+      else
+        Elm.docs "# Fields" :: List.concatMap (Field.forObject context scope) fields
+    ]
+        |> List.concat
+        |> GeneratedImports.file moduleName imports
 
 
-exhaustiveBuildupForFragment : ClassCaseName -> String
-exhaustiveBuildupForFragment interfaceImplementor =
-    interpolate
-        """Object.buildFragment "{1}" selections____.on{0}"""
-        [ ClassCaseName.normalized interfaceImplementor, ClassCaseName.raw interfaceImplementor ]
+{-| A type that implements the interface: an object, or another interface.
+-}
+fragment : Context -> TypeDefinition -> Maybe Fragment
+fragment context (TypeDefinition name definableType _) =
+    case definableType of
+        Type.ObjectType _ _ ->
+            Just { name = name, scope = GeneratedModule.scopeType (GeneratedModule.object context name) }
+
+        Type.InterfaceType _ _ ->
+            Just { name = name, scope = GeneratedModule.scopeType (GeneratedModule.interface context name) }
+
+        _ ->
+            Nothing
 
 
-maybeFragmentEntry : ClassCaseName -> String
-maybeFragmentEntry interfaceImplementor =
-    interpolate
-        """on{0} = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\\_ -> Nothing)"""
-        [ ClassCaseName.normalized interfaceImplementor, ClassCaseName.raw interfaceImplementor ]
-
-
-prepend : Context -> List String -> List Type.Field -> String
-prepend ({ apiSubmodule } as context) moduleName fields =
-    interpolate """module {0} exposing (..)
-
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
-import Graphql.Internal.Builder.Object as Object
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import {2}.Object
-import {2}.Interface
-import {2}.Union
-import {2}.Scalar
-import {2}.InputObject
-import {3}
-import Json.Decode as Decode
-import Graphql.Internal.Encode as Encode exposing (Value)
-{1}
-"""
-        [ moduleName |> String.join "."
-        , Imports.importsString apiSubmodule moduleName fields
-        , apiSubmodule |> String.join "."
-        , context.scalarCodecsModule
-            |> Maybe.withDefault (ModuleName.fromList (context.apiSubmodule ++ [ "ScalarCodecs" ]))
-            |> ModuleName.toString
-        ]
+imports : List GeneratedImports.Import
+imports =
+    [ GeneratedImports.builderArgument
+    , GeneratedImports.builderObject
+    , GeneratedImports.operation
+    , GeneratedImports.selectionSet
+    , GeneratedImports.optionalArgument
+    , GeneratedImports.jsonDecode
+    , GeneratedImports.internalEncode
+    ]

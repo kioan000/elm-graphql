@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.MergeableState exposing (MergeableState(..), list, decoder, toString, fromString)
+module Github.Enum.MergeableState exposing
+    ( MergeableState(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs MergeableState, list, decoder, toString, fromString
+@docs MergeableState, list
+@docs decoder, toString, fromString
 
 -}
 

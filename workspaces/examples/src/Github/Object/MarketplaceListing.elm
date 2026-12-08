@@ -2,18 +2,120 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.MarketplaceListing exposing (..)
+module Github.Object.MarketplaceListing exposing
+    ( companyUrl
+    , configurationResourcePath
+    , configurationUrl
+    , documentationUrl
+    , extendedDescription
+    , extendedDescriptionHTML
+    , fullDescription
+    , fullDescriptionHTML
+    , hasApprovalBeenRequested
+    , hasPublishedFreeTrialPlans
+    , hasTermsOfService
+    , howItWorks
+    , howItWorksHTML
+    , id
+    , installationUrl
+    , installedForViewer
+    , isApproved
+    , isDelisted
+    , isDraft
+    , isPaid
+    , isRejected
+    , logoBackgroundColor
+    , logoUrl, LogoUrlOptionalArguments
+    , name
+    , normalizedShortDescription
+    , pricingUrl
+    , primaryCategory
+    , privacyPolicyUrl
+    , resourcePath
+    , screenshotUrls
+    , secondaryCategory
+    , shortDescription
+    , slug
+    , statusUrl
+    , supportEmail
+    , supportUrl
+    , termsOfServiceUrl
+    , url
+    , viewerCanAddPlans
+    , viewerCanApprove
+    , viewerCanDelist
+    , viewerCanEdit
+    , viewerCanEditCategories
+    , viewerCanEditPlans
+    , viewerCanRedraft
+    , viewerCanReject
+    , viewerCanRequestApproval
+    , viewerHasPurchased
+    , viewerHasPurchasedForAllOrganizations
+    , viewerIsListingAdmin
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `MarketplaceListing`.
+
+@docs companyUrl
+@docs configurationResourcePath
+@docs configurationUrl
+@docs documentationUrl
+@docs extendedDescription
+@docs extendedDescriptionHTML
+@docs fullDescription
+@docs fullDescriptionHTML
+@docs hasApprovalBeenRequested
+@docs hasPublishedFreeTrialPlans
+@docs hasTermsOfService
+@docs howItWorks
+@docs howItWorksHTML
+@docs id
+@docs installationUrl
+@docs installedForViewer
+@docs isApproved
+@docs isDelisted
+@docs isDraft
+@docs isPaid
+@docs isRejected
+@docs logoBackgroundColor
+@docs logoUrl, LogoUrlOptionalArguments
+@docs name
+@docs normalizedShortDescription
+@docs pricingUrl
+@docs primaryCategory
+@docs privacyPolicyUrl
+@docs resourcePath
+@docs screenshotUrls
+@docs secondaryCategory
+@docs shortDescription
+@docs slug
+@docs statusUrl
+@docs supportEmail
+@docs supportUrl
+@docs termsOfServiceUrl
+@docs url
+@docs viewerCanAddPlans
+@docs viewerCanApprove
+@docs viewerCanDelist
+@docs viewerCanEdit
+@docs viewerCanEditCategories
+@docs viewerCanEditPlans
+@docs viewerCanRedraft
+@docs viewerCanReject
+@docs viewerCanRequestApproval
+@docs viewerHasPurchased
+@docs viewerHasPurchasedForAllOrganizations
+@docs viewerIsListingAdmin
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
@@ -23,42 +125,70 @@ import Json.Decode as Decode
 -}
 companyUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.MarketplaceListing
 companyUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "companyUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "companyUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The HTTP path for configuring access to the listing's integration or OAuth app
 -}
 configurationResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceListing
 configurationResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "configurationResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "configurationResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL for configuring access to the listing's integration or OAuth app
 -}
 configurationUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceListing
 configurationUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "configurationUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "configurationUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| URL to the listing's documentation.
 -}
 documentationUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.MarketplaceListing
 documentationUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "documentationUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "documentationUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The listing's detailed description.
 -}
 extendedDescription : SelectionSet (Maybe String) Github.Object.MarketplaceListing
 extendedDescription =
-    Object.selectionForField "(Maybe String)" "extendedDescription" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "extendedDescription"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The listing's detailed description rendered to HTML.
 -}
 extendedDescriptionHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.MarketplaceListing
 extendedDescriptionHTML =
-    Object.selectionForField "ScalarCodecs.Html" "extendedDescriptionHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "extendedDescriptionHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| The listing's introductory description.
@@ -72,7 +202,11 @@ fullDescription =
 -}
 fullDescriptionHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.MarketplaceListing
 fullDescriptionHTML =
-    Object.selectionForField "ScalarCodecs.Html" "fullDescriptionHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "fullDescriptionHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| Whether this listing has been submitted for review from GitHub for approval to be displayed in the Marketplace.
@@ -100,26 +234,44 @@ hasTermsOfService =
 -}
 howItWorks : SelectionSet (Maybe String) Github.Object.MarketplaceListing
 howItWorks =
-    Object.selectionForField "(Maybe String)" "howItWorks" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "howItWorks"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The listing's technical description rendered to HTML.
 -}
 howItWorksHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.MarketplaceListing
 howItWorksHTML =
-    Object.selectionForField "ScalarCodecs.Html" "howItWorksHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "howItWorksHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.MarketplaceListing
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| URL to install the product to the viewer's account or organization.
 -}
 installationUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.MarketplaceListing
 installationUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "installationUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "installationUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Whether this listing's app has been installed for the current viewer
@@ -171,10 +323,6 @@ logoBackgroundColor =
     Object.selectionForField "String" "logoBackgroundColor" [] Decode.string
 
 
-type alias LogoUrlOptionalArguments =
-    { size : OptionalArgument Int }
-
-
 {-| URL for the listing's logo image.
 
   - size - The size in pixels of the resulting square image.
@@ -192,7 +340,17 @@ logoUrl fillInOptionals____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "logoUrl" optionalArgs____ (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "logoUrl"
+        optionalArgs____
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
+
+
+type alias LogoUrlOptionalArguments =
+    { size : OptionalArgument Int }
 
 
 {-| The listing's full name.
@@ -206,14 +364,24 @@ name =
 -}
 normalizedShortDescription : SelectionSet String Github.Object.MarketplaceListing
 normalizedShortDescription =
-    Object.selectionForField "String" "normalizedShortDescription" [] Decode.string
+    Object.selectionForField
+        "String"
+        "normalizedShortDescription"
+        []
+        Decode.string
 
 
 {-| URL to the listing's detailed pricing.
 -}
 pricingUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.MarketplaceListing
 pricingUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "pricingUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "pricingUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The category that best describes the listing.
@@ -222,28 +390,44 @@ primaryCategory :
     SelectionSet decodesTo Github.Object.MarketplaceCategory
     -> SelectionSet decodesTo Github.Object.MarketplaceListing
 primaryCategory object____ =
-    Object.selectionForCompositeField "primaryCategory" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "primaryCategory"
+        []
+        object____
+        Basics.identity
 
 
 {-| URL to the listing's privacy policy.
 -}
 privacyPolicyUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceListing
 privacyPolicyUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "privacyPolicyUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "privacyPolicyUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP path for the Marketplace listing.
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceListing
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The URLs for the listing's screenshots.
 -}
 screenshotUrls : SelectionSet (List (Maybe String)) Github.Object.MarketplaceListing
 screenshotUrls =
-    Object.selectionForField "(List (Maybe String))" "screenshotUrls" [] (Decode.string |> Decode.nullable |> Decode.list)
+    Object.selectionForField
+        "(List (Maybe String))"
+        "screenshotUrls"
+        []
+        (Decode.string |> Decode.nullable |> Decode.list)
 
 
 {-| An alternate category that describes the listing.
@@ -252,7 +436,11 @@ secondaryCategory :
     SelectionSet decodesTo Github.Object.MarketplaceCategory
     -> SelectionSet (Maybe decodesTo) Github.Object.MarketplaceListing
 secondaryCategory object____ =
-    Object.selectionForCompositeField "secondaryCategory" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "secondaryCategory"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The listing's very short description.
@@ -273,35 +461,59 @@ slug =
 -}
 statusUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.MarketplaceListing
 statusUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "statusUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "statusUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| An email address for support for this listing's app.
 -}
 supportEmail : SelectionSet (Maybe String) Github.Object.MarketplaceListing
 supportEmail =
-    Object.selectionForField "(Maybe String)" "supportEmail" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "supportEmail"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Either a URL or an email address for support for this listing's app.
 -}
 supportUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceListing
 supportUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "supportUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "supportUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| URL to the listing's terms of service.
 -}
 termsOfServiceUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.MarketplaceListing
 termsOfServiceUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "termsOfServiceUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "termsOfServiceUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )
 
 
 {-| The HTTP URL for the Marketplace listing.
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceListing
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Can the current viewer add plans for this Marketplace listing.
@@ -383,7 +595,11 @@ for all of the organizations the user owns.
 -}
 viewerHasPurchasedForAllOrganizations : SelectionSet Bool Github.Object.MarketplaceListing
 viewerHasPurchasedForAllOrganizations =
-    Object.selectionForField "Bool" "viewerHasPurchasedForAllOrganizations" [] Decode.bool
+    Object.selectionForField
+        "Bool"
+        "viewerHasPurchasedForAllOrganizations"
+        []
+        Decode.bool
 
 
 {-| Does the current viewer role allow them to administer this Marketplace listing.

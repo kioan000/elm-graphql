@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TopicSuggestionDeclineReason exposing (TopicSuggestionDeclineReason(..), list, decoder, toString, fromString)
+module Github.Enum.TopicSuggestionDeclineReason exposing
+    ( TopicSuggestionDeclineReason(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs TopicSuggestionDeclineReason, list, decoder, toString, fromString
+@docs TopicSuggestionDeclineReason, list
+@docs decoder, toString, fromString
 
 -}
 

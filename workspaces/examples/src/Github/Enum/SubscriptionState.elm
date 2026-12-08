@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.SubscriptionState exposing (SubscriptionState(..), list, decoder, toString, fromString)
+module Github.Enum.SubscriptionState exposing
+    ( SubscriptionState(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs SubscriptionState, list, decoder, toString, fromString
+@docs SubscriptionState, list
+@docs decoder, toString, fromString
 
 -}
 
