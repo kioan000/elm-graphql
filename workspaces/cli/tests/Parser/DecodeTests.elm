@@ -39,7 +39,7 @@ all =
                            ]
                          }
                """
-                    |> Decode.decodeString decoder
+                    |> Decode.decodeString (decoder { oneOf = False })
                     |> Expect.equal
                         (Ok
                             (typeDefinition "Weather"
@@ -64,7 +64,7 @@ all =
                           "enumValues": null
                         }
                               """
-                    |> Decode.decodeString decoder
+                    |> Decode.decodeString (decoder { oneOf = False })
                     |> Expect.equal
                         (Ok
                             (typeDefinition "Date" ScalarType Nothing)
@@ -131,7 +131,7 @@ all =
           "enumValues": null
         }
                         """
-                    |> Decode.decodeString decoder
+                    |> Decode.decodeString (decoder { oneOf = False })
                     |> Expect.equal
                         (Ok
                             (typeDefinition "MenuItem"
@@ -186,7 +186,7 @@ all =
                             }
                             ]}
                                         """
-                    |> Decode.decodeString decoder
+                    |> Decode.decodeString (decoder { oneOf = False })
                     |> Expect.equal
                         (Ok
                             (typeDefinition "MenuItem"
@@ -292,7 +292,7 @@ all =
                         ]
                       }
                                                         """
-                    |> Decode.decodeString (Decode.field "types" (Decode.list decoder))
+                    |> Decode.decodeString (Decode.field "types" (Decode.list (decoder { oneOf = False })))
                     |> Expect.equal
                         (Ok
                             [ typeDefinition "Character"
@@ -372,7 +372,7 @@ all =
                           "enumValues": null
                         }
                                         """
-                    |> Decode.decodeString decoder
+                    |> Decode.decodeString (decoder { oneOf = False })
                     |> Expect.equal
                         (Ok
                             (typeDefinition "Query"
@@ -508,7 +508,7 @@ all =
                         ]
                       }
                 """
-                    |> Decode.decodeString (Decode.field "types" (Decode.list decoder))
+                    |> Decode.decodeString (Decode.field "types" (Decode.list (decoder { oneOf = False })))
                     |> Result.map Group.interfaceImplementorsDict
                     |> Expect.equal
                         (Ok

@@ -46,21 +46,25 @@ main =
 
   - `apiSubmodule`: the modules of `--base`, such as `[ "Api" ]`;
   - `scalarCodecsModule`: the module of `--scalar-codecs`, or `null`;
+  - `oneOf`: whether `--one-of` is on: input objects of `@oneOf` become custom
+    types;
   - `introspection`: the introspection JSON of the schema.
 
 -}
 type alias Flags =
     { apiSubmodule : List String
     , scalarCodecsModule : Maybe (List String)
+    , oneOf : Bool
     , introspection : Decode.Value
     }
 
 
 flagsDecoder : Decoder Flags
 flagsDecoder =
-    Decode.map3 Flags
+    Decode.map4 Flags
         (Decode.field "apiSubmodule" (Decode.list Decode.string))
         (Decode.field "scalarCodecsModule" (Decode.nullable (Decode.list Decode.string)))
+        (Decode.field "oneOf" Decode.bool)
         (Decode.field "introspection" Decode.value)
 
 
@@ -81,6 +85,7 @@ generate flagsJson =
                     Graphql.Parser.decoder
                         { apiSubmodule = flags.apiSubmodule
                         , scalarCodecsModule = Maybe.map ModuleName.fromList flags.scalarCodecsModule
+                        , oneOf = flags.oneOf
                         }
             in
             case Decode.decodeValue decoder flags.introspection of

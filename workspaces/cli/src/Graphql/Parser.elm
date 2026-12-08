@@ -7,14 +7,24 @@ import Json.Decode as Decode exposing (Decoder)
 import ModuleName exposing (ModuleName)
 
 
-decoder : { apiSubmodule : List String, scalarCodecsModule : Maybe ModuleName } -> Decoder (Dict String String)
+decoder :
+    { apiSubmodule : List String
+    , scalarCodecsModule : Maybe ModuleName
+    , oneOf : Bool
+    }
+    -> Decoder (Dict String String)
 decoder options =
     Decode.map4 sortedIntrospectionData
-        (Type.decoder
+        (Type.decoder { oneOf = options.oneOf }
             |> Decode.list
             |> Decode.at [ "__schema", "types" ]
         )
         (Decode.at [ "__schema", "queryType", "name" ] Decode.string)
         (Decode.maybe (Decode.at [ "__schema", "mutationType", "name" ] Decode.string))
         (Decode.maybe (Decode.at [ "__schema", "subscriptionType", "name" ] Decode.string))
-        |> Decode.map (Graphql.Generator.Group.generateFiles options)
+        |> Decode.map
+            (Graphql.Generator.Group.generateFiles
+                { apiSubmodule = options.apiSubmodule
+                , scalarCodecsModule = options.scalarCodecsModule
+                }
+            )

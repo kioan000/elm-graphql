@@ -1,4 +1,4 @@
-module Graphql.Generator.DocComment exposing (enumDocumentation, fieldDocumentation)
+module Graphql.Generator.DocComment exposing (enumDocumentation, fieldDocumentation, oneOfDocumentation)
 
 {-| The text of the documentation comments of the generated code, from the
 descriptions of the schema.
@@ -43,6 +43,17 @@ enumDocumentation description enumValues =
     enumValues
         |> List.map (\enumValue -> { name = enumValue.name |> ClassCaseName.normalized, description = enumValue.description })
         |> documentation description
+
+
+{-| The text of the documentation comment of an input object of `@oneOf`: the
+given main description, and the description of each field, after the name of
+its constructor.
+-}
+oneOfDocumentation : String -> List { constructor : String, description : Maybe String } -> Maybe String
+oneOfDocumentation mainDescription constructors =
+    constructors
+        |> List.map (\{ constructor, description } -> { name = constructor, description = description })
+        |> documentation (Just mainDescription)
 
 
 {-| The text of a documentation comment, without `{-|` and `-}`: the main

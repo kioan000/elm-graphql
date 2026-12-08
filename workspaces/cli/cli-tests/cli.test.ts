@@ -22,6 +22,7 @@ import { root, toolsEnv } from '../../../scripts/tools.ts'
 const cli = resolve(root, 'workspaces/cli/dist/cli.js')
 const starWarsIntrospection = resolve(root, 'workspaces/examples/starwars-schema.json')
 const sdlSchema = resolve(root, 'workspaces/cli/reproducing-issues/schema.graphql')
+const oneOfSchema = resolve(root, 'workspaces/end-to-end/one-of.gql')
 
 type Run = { code: number; stdout: string; stderr: string }
 
@@ -98,6 +99,7 @@ describe('information', { concurrency: true }, () => {
       '--scalar-codecs',
       '--skip-elm-format',
       '--skip-validation',
+      '--one-of',
     ]) {
       assert.ok(result.stdout.includes(option), `--help does not mention ${option}\n${show(result)}`)
     }
@@ -181,8 +183,15 @@ describe('sources of the schema', { concurrency: true }, () => {
       // The value of a header is everything after its first colon.
       assert.equal(request!.headers['x-origin'], 'http://a:8080')
       assert.match(request!.body.query, /__schema/)
+      // Without --one-of, the query does not ask for a field that old servers do not know.
+      assert.doesNotMatch(request!.body.query, /isOneOf/)
       assert.equal(request!.body.variables.includeDeprecated, true)
       assert.ok(existsSync(join(cwd, 'gen/Api/Query.elm')))
+    })
+
+    test('--one-of asks the server which input objects are of @oneOf', async () => {
+      assertSuccess(await run([`${url}/one-of`, '--output', 'gen', '--one-of'], folder()))
+      assert.match(received.get('/one-of')?.[0]?.body.query ?? '', /isOneOf/)
     })
 
     test('--exclude-deprecated asks for the schema without deprecated fields', async () => {
@@ -213,6 +222,22 @@ describe('options', { concurrency: true }, () => {
     )
     assert.match(readFileSync(join(cwd, 'gen/My/Api/Query.elm'), 'utf8'), /^module My\.Api\.Query exposing/m)
     assert.ok(!existsSync(join(cwd, 'src')))
+  })
+
+  test('--one-of writes the input objects of @oneOf as custom types', async () => {
+    const cwd = folder()
+    assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen', '--one-of'], cwd))
+    const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
+    assert.match(inputObject, /^type ShapeFilter\n {4}= ShapeFilterId /m)
+    assert.doesNotMatch(inputObject, /buildShapeFilter/)
+  })
+
+  test('without --one-of, the input objects of @oneOf are records, as before', async () => {
+    const cwd = folder()
+    assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen'], cwd))
+    const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
+    assert.match(inputObject, /^type alias ShapeFilter =/m)
+    assert.match(inputObject, /^buildShapeFilter :/m)
   })
 
   test('--skip-elm-format writes the code without formatting it', async () => {

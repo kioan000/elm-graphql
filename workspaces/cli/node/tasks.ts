@@ -76,6 +76,7 @@ export async function introspectSchemaFromUrl({
   baseModule,
   headers,
   customDecodersModule,
+  oneOf,
 }: {
   graphqlUrl: string
   excludeDeprecated: boolean
@@ -83,6 +84,7 @@ export async function introspectSchemaFromUrl({
   baseModule: string[]
   headers: Record<string, string>
   customDecodersModule: string | null
+  oneOf: boolean
 }) {
   warnAndExitIfContainsNonGenerated({ baseModule, outputPath })
 
@@ -92,7 +94,10 @@ export async function introspectSchemaFromUrl({
     response = await fetch(graphqlUrl, {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json', ...headers },
-      body: JSON.stringify({ query: introspectionQuery, variables: { includeDeprecated: !excludeDeprecated } }),
+      body: JSON.stringify({
+        query: introspectionQuery({ oneOf }),
+        variables: { includeDeprecated: !excludeDeprecated },
+      }),
     })
   } catch (error) {
     const cause = error instanceof Error && error.cause instanceof Error ? `: ${error.cause.message}` : ''
