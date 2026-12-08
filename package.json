@@ -19,8 +19,7 @@
     "examples:build": "yarn workspace examples run build",
     "gen:starwars": "yarn build && cd workspaces/examples && node ../cli/dist/cli.js --schema-file starwars-schema.json --base Swapi --scalar-codecs CustomScalarCodecs --output src",
     "gen:github": "yarn build && cd workspaces/examples && node ../cli/dist/cli.js --introspection-file github-schema.json --base Github --output src",
-    "reproduce-error": "yarn build && cd workspaces/cli/reproducing-issues && node ../dist/cli.js --schema-file schema.graphql --output gen",
-    "api:update": "node scripts/check-generated.ts --update-api"
+    "reproduce-error": "yarn build && cd workspaces/cli/reproducing-issues && node ../dist/cli.js --schema-file schema.graphql --output gen"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.6",
