@@ -129,6 +129,14 @@ function scope_ arguments body =
 -- BINDING
 
 
+{-| Takes the next number for a variable that the code does not name, such as
+the variable of the lambda of a composition.
+-}
+fresh : Scope -> ( Int, Scope )
+fresh (Scope s) =
+    ( s.next, Scope { s | next = s.next + 1 } )
+
+
 {-| Binds a variable name to the next number.
 -}
 bind : String -> Scope -> ( Int, Scope )
@@ -441,14 +449,18 @@ compositionChain node =
 
 
 {-| The lambda that applies the functions one after the other. Its variable
-takes the next number of the scope, as the variable of a lambda written in its
-place would.
+takes the next number of the scope, and the functions are read after it, as in
+a lambda written in its place: a lambda among them takes the number after.
 -}
 composition : Scope -> List (Node Expression) -> Expr
-composition ((Scope s) as scope_) functions =
+composition scope_ functions =
+    let
+        ( variable, inner ) =
+            fresh scope_
+    in
     functions
-        |> List.foldl (\function_ applied -> apply (expression scope_ function_) [ applied ]) (Ref (Local s.next))
-        |> Lambda [ PVar s.next ]
+        |> List.foldl (\function_ applied -> apply (expression inner function_) [ applied ]) (Ref (Local variable))
+        |> Lambda [ PVar variable ]
 
 
 recordFields : Scope -> List (Node Expression.RecordSetter) -> List ( String, Expr )
