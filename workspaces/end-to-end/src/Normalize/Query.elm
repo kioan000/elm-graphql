@@ -2,15 +2,41 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Query exposing (..)
+module Normalize.Query exposing
+    ( type_, TypeOptionalArguments
+    , human, HumanRequiredArguments
+    , droid_, DroidRequiredArguments
+    , conflictingTypesUnion
+    , hero, HeroOptionalArguments
+    , heroUnion, HeroUnionOptionalArguments
+    , circularInput, CircularInputRequiredArguments
+    , recursiveInput, RecursiveInputRequiredArguments
+    , greet, GreetRequiredArguments
+    , greetsimple, GreetsimpleRequiredArguments
+    )
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-| The fields of the query type.
+
+@docs type_, TypeOptionalArguments
+@docs human, HumanRequiredArguments
+@docs droid_, DroidRequiredArguments
+@docs conflictingTypesUnion
+@docs hero, HeroOptionalArguments
+@docs heroUnion, HeroUnionOptionalArguments
+@docs circularInput, CircularInputRequiredArguments
+@docs recursiveInput, RecursiveInputRequiredArguments
+@docs greet, GreetRequiredArguments
+@docs greetsimple, GreetsimpleRequiredArguments
+
+-}
+
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
+import Graphql.Operation exposing (RootQuery)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 import Normalize.Enum.Episode_
 import Normalize.InputObject
 import Normalize.Interface
@@ -18,10 +44,6 @@ import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
 import Normalize.Union
-
-
-type alias TypeOptionalArguments =
-    { input : OptionalArgument Normalize.InputObject.ReservedWord }
 
 
 type_ :
@@ -33,14 +55,20 @@ type_ fillInOptionals____ =
             fillInOptionals____ { input = Absent }
 
         optionalArgs____ =
-            [ Argument.optional "input" filledInOptionals____.input Normalize.InputObject.encodeReservedWord ]
+            [ Argument.optional
+                "input"
+                filledInOptionals____.input
+                Normalize.InputObject.encodeReservedWord
+            ]
                 |> List.filterMap Basics.identity
     in
     Object.selectionForField "String" "type" optionalArgs____ Decode.string
 
 
-type alias HumanRequiredArguments =
-    { id : Normalize.ScalarCodecs.Id }
+type alias TypeOptionalArguments =
+    { input :
+        OptionalArgument Normalize.InputObject.ReservedWord
+    }
 
 
 {-|
@@ -53,11 +81,21 @@ human :
     -> SelectionSet decodesTo Normalize.Object.Human_
     -> SelectionSet (Maybe decodesTo) RootQuery
 human requiredArgs____ object____ =
-    Object.selectionForCompositeField "human" [ Argument.required "id" requiredArgs____.id (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapEncoder .codecId) ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "human"
+        [ Argument.required
+            "id"
+            requiredArgs____.id
+            (Normalize.ScalarCodecs.codecs
+                |> Normalize.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+            )
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DroidRequiredArguments =
-    { iD_ : Normalize.ScalarCodecs.Id }
+type alias HumanRequiredArguments =
+    { id : Normalize.ScalarCodecs.Id }
 
 
 {-|
@@ -70,18 +108,32 @@ droid_ :
     -> SelectionSet decodesTo Normalize.Object.Droid
     -> SelectionSet (Maybe decodesTo) RootQuery
 droid_ requiredArgs____ object____ =
-    Object.selectionForCompositeField "_droid" [ Argument.required "_iD" requiredArgs____.iD_ (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapEncoder .codecId) ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "_droid"
+        [ Argument.required
+            "_iD"
+            requiredArgs____.iD_
+            (Normalize.ScalarCodecs.codecs
+                |> Normalize.Scalar.unwrapEncoder (\codecs -> codecs.codecId)
+            )
+        ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias DroidRequiredArguments =
+    { iD_ : Normalize.ScalarCodecs.Id }
 
 
 conflictingTypesUnion :
     SelectionSet decodesTo Normalize.Union.ConflictingTypesUnion
     -> SelectionSet decodesTo RootQuery
 conflictingTypesUnion object____ =
-    Object.selectionForCompositeField "conflictingTypesUnion" [] object____ Basics.identity
-
-
-type alias HeroOptionalArguments =
-    { episode : OptionalArgument Normalize.Enum.Episode_.Episode_ }
+    Object.selectionForCompositeField
+        "conflictingTypesUnion"
+        []
+        object____
+        Basics.identity
 
 
 {-|
@@ -99,14 +151,24 @@ hero fillInOptionals____ object____ =
             fillInOptionals____ { episode = Absent }
 
         optionalArgs____ =
-            [ Argument.optional "episode" filledInOptionals____.episode (Encode.enum Normalize.Enum.Episode_.toString) ]
+            [ Argument.optional
+                "episode"
+                filledInOptionals____.episode
+                (Encode.enum Normalize.Enum.Episode_.toString)
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "hero" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "hero"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias HeroUnionOptionalArguments =
-    { episode : OptionalArgument Normalize.Enum.Episode_.Episode_ }
+type alias HeroOptionalArguments =
+    { episode :
+        OptionalArgument Normalize.Enum.Episode_.Episode_
+    }
 
 
 {-|
@@ -124,14 +186,24 @@ heroUnion fillInOptionals____ object____ =
             fillInOptionals____ { episode = Absent }
 
         optionalArgs____ =
-            [ Argument.optional "episode" filledInOptionals____.episode (Encode.enum Normalize.Enum.Episode_.toString) ]
+            [ Argument.optional
+                "episode"
+                filledInOptionals____.episode
+                (Encode.enum Normalize.Enum.Episode_.toString)
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "heroUnion" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "heroUnion"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias CircularInputRequiredArguments =
-    { input : Normalize.InputObject.CircularOne }
+type alias HeroUnionOptionalArguments =
+    { episode :
+        OptionalArgument Normalize.Enum.Episode_.Episode_
+    }
 
 
 {-|
@@ -143,11 +215,19 @@ circularInput :
     CircularInputRequiredArguments
     -> SelectionSet (Maybe String) RootQuery
 circularInput requiredArgs____ =
-    Object.selectionForField "(Maybe String)" "circularInput" [ Argument.required "input" requiredArgs____.input Normalize.InputObject.encodeCircularOne ] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "circularInput"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Normalize.InputObject.encodeCircularOne
+        ]
+        (Decode.string |> Decode.nullable)
 
 
-type alias RecursiveInputRequiredArguments =
-    { input : Normalize.InputObject.Recursive }
+type alias CircularInputRequiredArguments =
+    { input : Normalize.InputObject.CircularOne }
 
 
 {-|
@@ -159,21 +239,37 @@ recursiveInput :
     RecursiveInputRequiredArguments
     -> SelectionSet (Maybe String) RootQuery
 recursiveInput requiredArgs____ =
-    Object.selectionForField "(Maybe String)" "recursiveInput" [ Argument.required "input" requiredArgs____.input Normalize.InputObject.encodeRecursive ] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "recursiveInput"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Normalize.InputObject.encodeRecursive
+        ]
+        (Decode.string |> Decode.nullable)
 
 
-type alias GreetRequiredArguments =
-    { input : Normalize.InputObject.Greeting }
+type alias RecursiveInputRequiredArguments =
+    { input : Normalize.InputObject.Recursive }
 
 
 greet :
     GreetRequiredArguments
     -> SelectionSet String RootQuery
 greet requiredArgs____ =
-    Object.selectionForField "String" "greet" [ Argument.required "input" requiredArgs____.input Normalize.InputObject.encodeGreeting ] Decode.string
+    Object.selectionForField
+        "String"
+        "greet"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Normalize.InputObject.encodeGreeting
+        ]
+        Decode.string
 
 
-type alias GreetsimpleRequiredArguments =
+type alias GreetRequiredArguments =
     { input : Normalize.InputObject.Greeting }
 
 
@@ -181,4 +277,16 @@ greetsimple :
     GreetsimpleRequiredArguments
     -> SelectionSet String RootQuery
 greetsimple requiredArgs____ =
-    Object.selectionForField "String" "greetsimple" [ Argument.required "input" requiredArgs____.input Normalize.InputObject.encodeGreeting ] Decode.string
+    Object.selectionForField
+        "String"
+        "greetsimple"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            Normalize.InputObject.encodeGreeting
+        ]
+        Decode.string
+
+
+type alias GreetsimpleRequiredArguments =
+    { input : Normalize.InputObject.Greeting }

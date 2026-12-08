@@ -1,8 +1,8 @@
-module Graphql.Generator.DocComment exposing (enumDocumentation, generate)
+module Graphql.Generator.DocComment exposing (enumDocumentation, fieldDocumentation, generate)
 
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
-import Graphql.Parser.Type exposing (EnumValue, Field)
+import Graphql.Parser.Type exposing (Arg, EnumValue, Field)
 import String.Interpolate exposing (interpolate)
 
 
@@ -24,14 +24,24 @@ hasDocs mainDescription itemDescriptions =
 
 generate : Field -> String
 generate { description, args } =
-    generate_ description (args |> List.map (\arg -> { name = arg.name |> CamelCaseName.normalized, description = arg.description }))
-
-
-generate_ : Maybe String -> List ItemDescription -> String
-generate_ mainDescription itemDescriptions =
-    documentation "  - " mainDescription itemDescriptions
+    fieldItems args
+        |> documentation "  - " description
         |> Maybe.map (\text -> "{-|" ++ text ++ "\n-}\n")
         |> Maybe.withDefault ""
+
+
+{-| The text of the documentation comment of a field: its description, and the
+description of each argument.
+-}
+fieldDocumentation : Field -> Maybe String
+fieldDocumentation { description, args } =
+    fieldItems args
+        |> codegenDocumentation description
+
+
+fieldItems : List Arg -> List ItemDescription
+fieldItems =
+    List.map (\arg -> { name = arg.name |> CamelCaseName.normalized, description = arg.description })
 
 
 {-| The text of a documentation comment, without `{-|` and `-}`: the main

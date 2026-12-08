@@ -1,4 +1,4 @@
-module Graphql.Generator.StaticImports exposing (all)
+module Migration.Legacy.StaticImports exposing (all)
 
 import Graphql.Generator.Context exposing (Context)
 import ModuleName

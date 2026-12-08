@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Enum.Language exposing (Language(..), list, decoder, toString, fromString)
+module Normalize.Enum.Language exposing
+    ( Language(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs Language, list, decoder, toString, fromString
+@docs Language, list
+@docs decoder, toString, fromString
 
 -}
 

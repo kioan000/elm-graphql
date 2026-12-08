@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamOrderField exposing (TeamOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.TeamOrderField exposing
+    ( TeamOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs TeamOrderField, list, decoder, toString, fromString
+@docs TeamOrderField, list
+@docs decoder, toString, fromString
 
 -}
 

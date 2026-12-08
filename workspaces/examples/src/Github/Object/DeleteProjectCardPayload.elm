@@ -2,19 +2,25 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeleteProjectCardPayload exposing (..)
+module Github.Object.DeleteProjectCardPayload exposing
+    ( clientMutationId
+    , column
+    , deletedCardId
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `DeleteProjectCardPayload`.
+
+@docs clientMutationId
+@docs column
+@docs deletedCardId
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +29,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.DeleteProjectCardPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The column the deleted card was in.
@@ -39,4 +49,8 @@ column object____ =
 -}
 deletedCardId : SelectionSet Github.ScalarCodecs.Id Github.Object.DeleteProjectCardPayload
 deletedCardId =
-    Object.selectionForField "ScalarCodecs.Id" "deletedCardId" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "deletedCardId"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder

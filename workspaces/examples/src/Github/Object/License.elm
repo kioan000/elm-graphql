@@ -2,19 +2,47 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.License exposing (..)
+module Github.Object.License exposing
+    ( body
+    , conditions
+    , description
+    , featured
+    , hidden
+    , id
+    , implementation
+    , key
+    , limitations
+    , name
+    , nickname
+    , permissions
+    , spdxId
+    , url
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `License`.
+
+@docs body
+@docs conditions
+@docs description
+@docs featured
+@docs hidden
+@docs id
+@docs implementation
+@docs key
+@docs limitations
+@docs name
+@docs nickname
+@docs permissions
+@docs spdxId
+@docs url
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -32,14 +60,22 @@ conditions :
     SelectionSet decodesTo Github.Object.LicenseRule
     -> SelectionSet (List (Maybe decodesTo)) Github.Object.License
 conditions object____ =
-    Object.selectionForCompositeField "conditions" [] object____ (Basics.identity >> Decode.nullable >> Decode.list)
+    Object.selectionForCompositeField
+        "conditions"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable |> Decode.list)
 
 
 {-| A human-readable description of the license
 -}
 description : SelectionSet (Maybe String) Github.Object.License
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Whether the license should be featured
@@ -58,14 +94,22 @@ hidden =
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.License
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Instructions on how to implement the license
 -}
 implementation : SelectionSet (Maybe String) Github.Object.License
 implementation =
-    Object.selectionForField "(Maybe String)" "implementation" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "implementation"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The lowercased SPDX ID of the license
@@ -81,7 +125,11 @@ limitations :
     SelectionSet decodesTo Github.Object.LicenseRule
     -> SelectionSet (List (Maybe decodesTo)) Github.Object.License
 limitations object____ =
-    Object.selectionForCompositeField "limitations" [] object____ (Basics.identity >> Decode.nullable >> Decode.list)
+    Object.selectionForCompositeField
+        "limitations"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable |> Decode.list)
 
 
 {-| The license full name specified by <https://spdx.org/licenses>
@@ -95,7 +143,11 @@ name =
 -}
 nickname : SelectionSet (Maybe String) Github.Object.License
 nickname =
-    Object.selectionForField "(Maybe String)" "nickname" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "nickname"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The permissions set by the license
@@ -104,18 +156,32 @@ permissions :
     SelectionSet decodesTo Github.Object.LicenseRule
     -> SelectionSet (List (Maybe decodesTo)) Github.Object.License
 permissions object____ =
-    Object.selectionForCompositeField "permissions" [] object____ (Basics.identity >> Decode.nullable >> Decode.list)
+    Object.selectionForCompositeField
+        "permissions"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable |> Decode.list)
 
 
 {-| Short identifier specified by <https://spdx.org/licenses>
 -}
 spdxId : SelectionSet (Maybe String) Github.Object.License
 spdxId =
-    Object.selectionForField "(Maybe String)" "spdxId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "spdxId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| URL to the license on <https://choosealicense.com>
 -}
 url : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.License
 url =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "url"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )

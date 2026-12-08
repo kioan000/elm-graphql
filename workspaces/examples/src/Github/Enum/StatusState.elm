@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.StatusState exposing (StatusState(..), list, decoder, toString, fromString)
+module Github.Enum.StatusState exposing
+    ( StatusState(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs StatusState, list, decoder, toString, fromString
+@docs StatusState, list
+@docs decoder, toString, fromString
 
 -}
 

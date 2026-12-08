@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ReactionContent exposing (ReactionContent(..), list, decoder, toString, fromString)
+module Github.Enum.ReactionContent exposing
+    ( ReactionContent(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs ReactionContent, list, decoder, toString, fromString
+@docs ReactionContent, list
+@docs decoder, toString, fromString
 
 -}
 

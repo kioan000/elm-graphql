@@ -44,9 +44,10 @@ The command has two parts:
 The generator is moving to
 [elm-codegen](https://package.elm-lang.org/packages/mdgriffith/elm-codegen/latest/),
 one kind of module at a time: it builds the code as Elm values instead of text.
-Done: enums, the modules of scopes (`Object`, `Union`, `Interface`),
-`VerifyScalarCodecs`, `ScalarCodecs`, `Scalar` and `InputObject`. The others
-still write text.
+Done: every module. The old generators are in `tests/Migration/Legacy`, word
+for word, and the migration tests compare them with the new ones. The text
+helpers in `src` that only they use, such as `Graphql.Generator.FieldText`, go
+away with them once the move ends.
 
 [`codegen/Gen/`](codegen/Gen) holds what elm-codegen writes for the functions
 that the generated code calls: those of `elm/json`, and those of our Elm

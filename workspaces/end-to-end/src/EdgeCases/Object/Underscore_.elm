@@ -2,23 +2,25 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Object.Underscore_ exposing (..)
+module EdgeCases.Object.Underscore_ exposing (underscore2d_)
 
-import EdgeCases.InputObject
-import EdgeCases.Interface
+{-| The fields of the object `Underscore_`.
+
+@docs underscore2d_
+
+-}
+
 import EdgeCases.Object
-import EdgeCases.Scalar
-import EdgeCases.ScalarCodecs
-import EdgeCases.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 underscore2d_ : SelectionSet (Maybe String) EdgeCases.Object.Underscore_
 underscore2d_ =
-    Object.selectionForField "(Maybe String)" "_2d" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "_2d"
+        []
+        (Decode.string |> Decode.nullable)

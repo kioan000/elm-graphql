@@ -54,14 +54,18 @@ declarations scalars =
             [ placeholder ]
 
         _ ->
-            List.map (.name >> scalarType) scalars
-                ++ [ codecsType scalars
-                   , rawCodecs scalars
-                   , defineCodecs scalars
-                   , unwrapCodecs scalars
-                   , unwrapEncoder scalars
-                   , defaultCodecs scalars
-                   ]
+            [ Elm.docs "# Types"
+            , Elm.group (List.map (.name >> scalarType) scalars)
+            , Elm.docs "# Codecs"
+            , Elm.group
+                [ codecsType scalars
+                , rawCodecs scalars
+                , defaultCodecs scalars
+                , defineCodecs scalars
+                , unwrapCodecs scalars
+                , unwrapEncoder scalars
+                ]
+            ]
 
 
 {-| The type of a scalar, which wraps the string the server sends.
