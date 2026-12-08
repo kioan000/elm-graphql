@@ -1,7 +1,6 @@
 module Graphql.Generator.TypeAnnotation exposing (inputObjectField, scalarCodecsModule, value)
 
-{-| The Elm type of a GraphQL type, written with elm-codegen. The code that still
-writes text has the same in `Graphql.Generator.Decoder`.
+{-| The Elm type of a GraphQL type.
 -}
 
 import Elm.Annotation as Type

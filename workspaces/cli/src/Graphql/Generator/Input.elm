@@ -1,8 +1,7 @@
 module Graphql.Generator.Input exposing (argumentEncoder, encoder)
 
-{-| The encoder of a value that the generated code sends to the server, written
-with elm-codegen: a field of an input object, or an argument. The code that
-still writes text has the same in `Graphql.Generator.Decoder`.
+{-| The encoder of a value that the generated code sends to the server: a field
+of an input object, or an argument.
 -}
 
 import Elm

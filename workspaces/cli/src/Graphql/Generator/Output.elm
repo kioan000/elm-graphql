@@ -1,7 +1,6 @@
 module Graphql.Generator.Output exposing (compositeDecoder, decoder)
 
-{-| The decoder of a value that the server sends, written with elm-codegen. The
-code that still writes text has the same in `Graphql.Generator.Decoder`.
+{-| The decoder of a value that the server sends.
 
 A decoder is a base decoder, then the decoders that wrap it, from the inside
 out: `Decode.nullable` for a nullable value, `Decode.list` for a list.

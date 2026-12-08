@@ -1,9 +1,12 @@
-module Graphql.Generator.DocComment exposing (enumDocumentation, fieldDocumentation, generate)
+module Graphql.Generator.DocComment exposing (enumDocumentation, fieldDocumentation)
+
+{-| The text of the documentation comments of the generated code, from the
+descriptions of the schema.
+-}
 
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
-import Graphql.Parser.Type exposing (Arg, EnumValue, Field)
-import String.Interpolate exposing (interpolate)
+import Graphql.Parser.Type exposing (EnumValue, Field)
 
 
 type alias ItemDescription =
@@ -22,42 +25,14 @@ hasDocs mainDescription itemDescriptions =
                 |> not
 
 
-generate : Field -> String
-generate { description, args } =
-    fieldItems args
-        |> documentation "  - " description
-        |> Maybe.map (\text -> "{-|" ++ text ++ "\n-}\n")
-        |> Maybe.withDefault ""
-
-
 {-| The text of the documentation comment of a field: its description, and the
 description of each argument.
 -}
 fieldDocumentation : Field -> Maybe String
 fieldDocumentation { description, args } =
-    fieldItems args
-        |> codegenDocumentation description
-
-
-fieldItems : List Arg -> List ItemDescription
-fieldItems =
-    List.map (\arg -> { name = arg.name |> CamelCaseName.normalized, description = arg.description })
-
-
-{-| The text of a documentation comment, without `{-|` and `-}`: the main
-description, then one line for each item that has a description, starting with
-the bullet. Nothing when there is no description at all.
--}
-documentation : String -> Maybe String -> List ItemDescription -> Maybe String
-documentation bullet mainDescription itemDescriptions =
-    if hasDocs mainDescription itemDescriptions then
-        Just
-            ((mainDescription |> Maybe.map (\description -> " " ++ escape description) |> Maybe.withDefault "")
-                ++ argsDoc bullet itemDescriptions
-            )
-
-    else
-        Nothing
+    args
+        |> List.map (\arg -> { name = arg.name |> CamelCaseName.normalized, description = arg.description })
+        |> documentation description
 
 
 {-| The text of the documentation comment of an enum: its description, and the
@@ -67,35 +42,46 @@ enumDocumentation : Maybe String -> List EnumValue -> Maybe String
 enumDocumentation description enumValues =
     enumValues
         |> List.map (\enumValue -> { name = enumValue.name |> ClassCaseName.normalized, description = enumValue.description })
-        |> codegenDocumentation description
+        |> documentation description
 
 
-{-| The text of a documentation comment for elm-codegen, whose
-`Elm.withDocumentation` trims the text. With no main description, the first
-item would lose its indentation and the others would keep it, and Markdown would
-read them as a list inside the first item. The items have no indentation, so
-they all start the same way; elm-format indents them.
+{-| The text of a documentation comment, without `{-|` and `-}`: the main
+description, then one line for each item that has a description. Nothing when
+there is no description at all.
+
+The items have no indentation: `Elm.withDocumentation` of elm-codegen trims the
+text, so with no main description the first item would lose its indentation and
+the others would keep it, and Markdown would read them as a list inside the
+first item. elm-format indents them.
+
 -}
-codegenDocumentation : Maybe String -> List ItemDescription -> Maybe String
-codegenDocumentation =
-    documentation "- "
+documentation : Maybe String -> List ItemDescription -> Maybe String
+documentation mainDescription itemDescriptions =
+    if hasDocs mainDescription itemDescriptions then
+        Just
+            ((mainDescription |> Maybe.map (\description -> " " ++ escape description) |> Maybe.withDefault "")
+                ++ argsDoc itemDescriptions
+            )
+
+    else
+        Nothing
 
 
-argsDoc : String -> List ItemDescription -> String
-argsDoc bullet args =
-    case List.filterMap (argDoc bullet) args of
+argsDoc : List ItemDescription -> String
+argsDoc args =
+    case List.filterMap argDoc args of
         [] ->
             ""
 
         argDocs ->
-            interpolate "\n\n{0}\n" [ argDocs |> String.join "\n" ]
+            "\n\n" ++ String.join "\n" argDocs ++ "\n"
 
 
-argDoc : String -> ItemDescription -> Maybe String
-argDoc bullet { name, description } =
+argDoc : ItemDescription -> Maybe String
+argDoc { name, description } =
     Maybe.map
         (\aDescription ->
-            interpolate "{0}{1} - {2}" [ bullet, name, escape aDescription ]
+            "- " ++ name ++ " - " ++ escape aDescription
         )
         description
 

@@ -1,4 +1,4 @@
-module ModuleName exposing (ModuleName, append, fromList, toList, toString)
+module ModuleName exposing (ModuleName, fromList, toList)
 
 
 type ModuleName
@@ -13,16 +13,3 @@ fromList =
 toList : ModuleName -> List String
 toList (ModuleName moduleNameParts) =
     moduleNameParts
-
-
-toString : ModuleName -> String
-toString (ModuleName moduleNameParts) =
-    moduleNameParts
-        |> String.join "."
-
-
-append : String -> ModuleName -> String
-append string (ModuleName moduleNameParts) =
-    moduleNameParts
-        ++ [ string ]
-        |> String.join "."
