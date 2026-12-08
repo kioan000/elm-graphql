@@ -27,20 +27,29 @@ function writeConfig(installed: Record<string, string>): void {
   writeFileSync(config, JSON.stringify(content, null, 4) + '\n')
 }
 
-function install(what: string): void {
-  // yarn is a script on Windows, which needs a shell to start.
-  execFileSync('yarn', ['dlx', elmCodegen, 'install', what], {
+/**
+ * Runs `elm-codegen install` with these arguments: a package and its version,
+ * or the path of a documentation file. Without a version, elm-codegen would
+ * take the latest one of the package.
+ */
+function install(...args: string[]): void {
+  // yarn is a script on Windows, which needs a shell to start. The shell gets
+  // the arguments joined by spaces, so one with a space, such as a temporary
+  // folder under a user name, goes in quotes.
+  const windows = process.platform === 'win32'
+  const quoted = windows ? args.map((arg) => (arg.includes(' ') ? `"${arg}"` : arg)) : args
+  execFileSync('yarn', ['dlx', elmCodegen, 'install', ...quoted], {
     cwd: cli,
     env: toolsEnv,
     stdio: 'inherit',
-    shell: process.platform === 'win32',
+    shell: windows,
   })
 }
 
 rmSync(resolve(cli, 'codegen/Gen'), { recursive: true, force: true })
 writeConfig({})
-for (const name of Object.keys(packages)) {
-  install(name)
+for (const [name, version] of Object.entries(packages)) {
+  install(name, version)
 }
 const hash = withLibraryDocumentation((docs) => {
   install(docs)
