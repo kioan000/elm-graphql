@@ -1,4 +1,4 @@
-module Graphql.Generator.Field exposing (forObject)
+module Graphql.Generator.Field exposing (forObject, typeName)
 
 {-| The declarations of a field of an object, written with elm-codegen: a
 function that gives its `SelectionSet`, and the record types of its required
