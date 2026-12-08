@@ -302,7 +302,7 @@ type DefinableType
     | UnionType (List ClassCaseName)
     | EnumType (List EnumValue)
     | InputObjectType (List Field)
-      -- An input object of `@oneOf`, when the option `--one-of` is on: exactly
+      -- An input object of `@oneOf`, without `--one-of-as-records`: exactly
       -- one of its fields is set.
     | OneOfInputObjectType (List Field)
 

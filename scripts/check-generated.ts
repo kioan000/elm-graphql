@@ -25,7 +25,7 @@ const generatedFolders = [
   'workspaces/end-to-end/src/Normalize',
   'workspaces/end-to-end/src/EdgeCases',
   'workspaces/end-to-end/src/OneOf',
-  'workspaces/end-to-end/src/OneOfDisabled',
+  'workspaces/end-to-end/src/OneOfAsRecords',
   'workspaces/end-to-end/no-format-example',
 ]
 
@@ -80,8 +80,16 @@ elmGraphql('workspaces/end-to-end', [
   '--skip-elm-format',
 ])
 elmGraphql('workspaces/end-to-end', ['--schema-file', 'edge-cases.gql', '--base', 'EdgeCases', '--output', 'src'])
-elmGraphql('workspaces/end-to-end', ['--schema-file', 'one-of.gql', '--base', 'OneOf', '--output', 'src', '--one-of'])
-elmGraphql('workspaces/end-to-end', ['--schema-file', 'one-of.gql', '--base', 'OneOfDisabled', '--output', 'src'])
+elmGraphql('workspaces/end-to-end', ['--schema-file', 'one-of.gql', '--base', 'OneOf', '--output', 'src'])
+elmGraphql('workspaces/end-to-end', [
+  '--schema-file',
+  'one-of.gql',
+  '--base',
+  'OneOfAsRecords',
+  '--output',
+  'src',
+  '--one-of-as-records',
+])
 compileAll('workspaces/end-to-end', ['no-format-example', 'src'])
 
 console.log('Compiling the programs that use the generated code...')

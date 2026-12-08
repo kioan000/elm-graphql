@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDisabled.Mutation exposing
+module OneOfAsRecords.Mutation exposing
     ( createShape, CreateShapeRequiredArguments
     , createShapes, CreateShapesRequiredArguments, CreateShapesOptionalArguments
     )
@@ -21,7 +21,7 @@ import Graphql.Operation exposing (RootMutation)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-import OneOfDisabled.InputObject
+import OneOfAsRecords.InputObject
 
 
 createShape :
@@ -34,13 +34,13 @@ createShape requiredArgs____ =
         [ Argument.required
             "shape"
             requiredArgs____.shape
-            OneOfDisabled.InputObject.encodeShapeInput
+            OneOfAsRecords.InputObject.encodeShapeInput
         ]
         Decode.string
 
 
 type alias CreateShapeRequiredArguments =
-    { shape : OneOfDisabled.InputObject.ShapeInput }
+    { shape : OneOfAsRecords.InputObject.ShapeInput }
 
 
 createShapes :
@@ -56,7 +56,7 @@ createShapes fillInOptionals____ requiredArgs____ =
             [ Argument.optional
                 "filter"
                 filledInOptionals____.filter
-                OneOfDisabled.InputObject.encodeShapeFilter
+                OneOfAsRecords.InputObject.encodeShapeFilter
             ]
                 |> List.filterMap Basics.identity
     in
@@ -67,17 +67,17 @@ createShapes fillInOptionals____ requiredArgs____ =
             ++ [ Argument.required
                     "shapes"
                     requiredArgs____.shapes
-                    (Encode.list OneOfDisabled.InputObject.encodeShapeInput)
+                    (Encode.list OneOfAsRecords.InputObject.encodeShapeInput)
                ]
         )
         Decode.string
 
 
 type alias CreateShapesRequiredArguments =
-    { shapes : List OneOfDisabled.InputObject.ShapeInput }
+    { shapes : List OneOfAsRecords.InputObject.ShapeInput }
 
 
 type alias CreateShapesOptionalArguments =
     { filter :
-        OptionalArgument OneOfDisabled.InputObject.ShapeFilter
+        OptionalArgument OneOfAsRecords.InputObject.ShapeFilter
     }

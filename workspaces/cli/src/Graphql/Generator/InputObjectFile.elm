@@ -7,8 +7,9 @@ itself, directly or through others, is a custom type that wraps a record,
 since a type alias cannot refer to itself. With no input object, the module
 has a placeholder.
 
-With `--one-of`, an input object of `@oneOf` is a custom type instead, with a
-constructor for each field, so that exactly one of them is set.
+An input object of `@oneOf` is a custom type instead, with a constructor for
+each field, so that exactly one of them is set; with `--one-of-as-records`, it
+is a record like the others.
 
 -}
 

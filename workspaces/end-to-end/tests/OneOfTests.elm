@@ -1,7 +1,7 @@
 module OneOfTests exposing (all)
 
-{-| The input objects of `@oneOf`, generated with `--one-of` from
-`one-of.gql`: the document that a mutation sends has the one field that is set.
+{-| The input objects of `@oneOf`, generated from `one-of.gql` as custom types:
+the document that a mutation sends has the one field that is set.
 -}
 
 import Expect

@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDisabled.Query exposing (shapes, ShapesOptionalArguments)
+module OneOfAsRecords.Query exposing (shapes, ShapesOptionalArguments)
 
 {-| The fields of the query type.
 
@@ -17,7 +17,7 @@ import Graphql.Operation exposing (RootQuery)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-import OneOfDisabled.InputObject
+import OneOfAsRecords.InputObject
 
 
 shapes :
@@ -32,7 +32,7 @@ shapes fillInOptionals____ =
             [ Argument.optional
                 "filter"
                 filledInOptionals____.filter
-                OneOfDisabled.InputObject.encodeShapeFilter
+                OneOfAsRecords.InputObject.encodeShapeFilter
             ]
                 |> List.filterMap Basics.identity
     in
@@ -45,5 +45,5 @@ shapes fillInOptionals____ =
 
 type alias ShapesOptionalArguments =
     { filter :
-        OptionalArgument OneOfDisabled.InputObject.ShapeFilter
+        OptionalArgument OneOfAsRecords.InputObject.ShapeFilter
     }

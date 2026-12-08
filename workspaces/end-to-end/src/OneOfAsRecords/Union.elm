@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDisabled.Interface exposing (placeholder)
+module OneOfAsRecords.Union exposing (placeholder)
 
 {-|
 

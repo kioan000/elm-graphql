@@ -89,15 +89,41 @@ export async function introspectSchemaFromUrl({
   warnAndExitIfContainsNonGenerated({ baseModule, outputPath })
 
   console.log('Fetching GraphQL schema...')
+  const ask = (withOneOf: boolean) =>
+    askIntrospection(graphqlUrl, headers, introspectionQuery({ oneOf: withOneOf }), !excludeDeprecated)
+  let answer = await ask(oneOf)
+  if (oneOf && rejectsIsOneOf(answer)) {
+    console.warn(
+      `${graphqlUrl} does not know @oneOf: I ask for the schema again without it, and its input objects of @oneOf, if any, are records.`
+    )
+    answer = await ask(false)
+  }
+  const { status, ok, body } = answer
+  if (!ok || body.errors !== undefined || body.data === undefined) {
+    const hint = oneOf ? '\n\nIf the server does not know @oneOf, try again with --one-of-as-records.' : ''
+    console.error(
+      `${graphqlUrl} answered the introspection query with status ${status} and these errors:\n\n${JSON.stringify(body.errors ?? body, null, 2)}${hint}`
+    )
+    process.exit(1)
+  }
+  return body.data
+}
+
+type IntrospectionAnswer = { status: number; ok: boolean; body: { data?: unknown; errors?: unknown } }
+
+/** Sends an introspection query. Exits when the server cannot be reached or does not answer with JSON. */
+async function askIntrospection(
+  graphqlUrl: string,
+  headers: Record<string, string>,
+  query: string,
+  includeDeprecated: boolean
+): Promise<IntrospectionAnswer> {
   let response: Response
   try {
     response = await fetch(graphqlUrl, {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json', ...headers },
-      body: JSON.stringify({
-        query: introspectionQuery({ oneOf }),
-        variables: { includeDeprecated: !excludeDeprecated },
-      }),
+      body: JSON.stringify({ query, variables: { includeDeprecated } }),
     })
   } catch (error) {
     const cause = error instanceof Error && error.cause instanceof Error ? `: ${error.cause.message}` : ''
@@ -105,20 +131,23 @@ export async function introspectSchemaFromUrl({
     process.exit(1)
   }
   const text = await response.text()
-  let body: { data?: unknown; errors?: unknown }
   try {
-    body = JSON.parse(text) as { data?: unknown; errors?: unknown }
+    const body = JSON.parse(text) as IntrospectionAnswer['body']
+    return { status: response.status, ok: response.ok, body }
   } catch {
     console.error(`${graphqlUrl} answered with status ${response.status}, and not with JSON:\n\n${text.slice(0, 1000)}`)
     process.exit(1)
   }
-  if (!response.ok || body.errors !== undefined || body.data === undefined) {
-    console.error(
-      `${graphqlUrl} answered the introspection query with status ${response.status} and these errors:\n\n${JSON.stringify(body.errors ?? body, null, 2)}`
-    )
-    process.exit(1)
-  }
-  return body.data
+}
+
+/**
+ * The server rejected the query because of the field `isOneOf`, which a server
+ * that does not know `@oneOf` does not have. The specification does not fix the
+ * text of the error, but the servers name the field in it, such as graphql-js:
+ * `Cannot query field "isOneOf" on type "__Type".`
+ */
+function rejectsIsOneOf({ body }: IntrospectionAnswer): boolean {
+  return body.data == null && JSON.stringify(body.errors ?? null).includes('isOneOf')
 }
 
 function makeEmptyDirectories(baseModule: string[], outputPath: string, directoryNames: string[]): void {

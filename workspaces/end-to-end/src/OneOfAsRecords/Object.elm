@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDisabled.VerifyScalarCodecs exposing (placeholder)
+module OneOfAsRecords.Object exposing (placeholder)
 
 {-|
 

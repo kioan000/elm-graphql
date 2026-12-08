@@ -36,7 +36,7 @@ type Options = {
   scalarCodecs?: string[]
   skipElmFormat?: true
   skipValidation?: true
-  oneOf?: true
+  oneOfAsRecords?: true
 }
 
 /** Prints an error with its title in the style of the Elm compiler, and exits with code 1. */
@@ -111,8 +111,8 @@ const program = new Command('elm-graphql')
   .option('--skip-elm-format', 'do not format the generated code with elm-format')
   .option('--skip-validation', 'do not check the module of --scalar-codecs')
   .option(
-    '--one-of',
-    'write the input objects of @oneOf as custom types, with a constructor for each field; with a URL, ask the server for them'
+    '--one-of-as-records',
+    'write the input objects of @oneOf as records with an optional field each, as before, and not as custom types; with a URL, do not ask the server for them'
   )
   .version(
     `npm version ${npmPackageVersion}\nTargeting elm package dillonkearns/elm-graphql@${elmPackageVersion}`,
@@ -142,13 +142,18 @@ const program = new Command('elm-graphql')
             graphqlUrl: url,
             excludeDeprecated: options.excludeDeprecated ?? false,
             headers: options.header ?? {},
-            oneOf: options.oneOf ?? false,
+            oneOf: options.oneOfAsRecords !== true,
           })
         : options.introspectionFile !== undefined
           ? await introspectSchemaFromFile({ ...common, introspectionFilePath: options.introspectionFile })
           : await schemaFromFile({ ...common, schemaFilePath: options.schemaFile! })
 
-    const files = await generate(introspection, options.base, options.scalarCodecs ?? null, options.oneOf ?? false)
+    const files = await generate(
+      introspection,
+      options.base,
+      options.scalarCodecs ?? null,
+      options.oneOfAsRecords !== true
+    )
     await generatedFiles({ ...common, generatedFile: files, skipElmFormat: options.skipElmFormat ?? false })
   })
 

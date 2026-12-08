@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDisabled.Scalar exposing
+module OneOfAsRecords.Scalar exposing
     ( DateTime(..), Id(..)
     , Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
     )
