@@ -2,7 +2,89 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object exposing (..)
+module Github.Object exposing
+    ( AcceptTopicSuggestionPayload(..), AddCommentPayload(..), AddProjectCardPayload(..), AddProjectColumnPayload(..), AddPullRequestReviewCommentPayload(..), AddPullRequestReviewPayload(..)
+    , AddReactionPayload(..), AddStarPayload(..), AddedToProjectEvent(..), AssignedEvent(..), BaseRefChangedEvent(..), BaseRefForcePushedEvent(..)
+    , Blame(..), BlameRange(..), Blob(..), Bot(..), ClosedEvent(..), CodeOfConduct(..)
+    , CommentDeletedEvent(..), Commit(..), CommitComment(..), CommitCommentConnection(..), CommitCommentEdge(..), CommitCommentThread(..)
+    , CommitConnection(..), CommitEdge(..), CommitHistoryConnection(..), ConvertedNoteToIssueEvent(..), CreateProjectPayload(..), CrossReferencedEvent(..)
+    , DeclineTopicSuggestionPayload(..), DeleteProjectCardPayload(..), DeleteProjectColumnPayload(..), DeleteProjectPayload(..), DeletePullRequestReviewPayload(..), DemilestonedEvent(..)
+    , DeployKey(..), DeployKeyConnection(..), DeployKeyEdge(..), DeployedEvent(..), Deployment(..), DeploymentConnection(..)
+    , DeploymentEdge(..), DeploymentStatus(..), DeploymentStatusConnection(..), DeploymentStatusEdge(..), DismissPullRequestReviewPayload(..), ExternalIdentity(..)
+    , ExternalIdentityConnection(..), ExternalIdentityEdge(..), ExternalIdentitySamlAttributes(..), ExternalIdentityScimAttributes(..), FollowerConnection(..), FollowingConnection(..)
+    , Gist(..), GistComment(..), GistCommentConnection(..), GistCommentEdge(..), GistConnection(..), GistEdge(..)
+    , GitActor(..), GitHubMetadata(..), GpgSignature(..), HeadRefDeletedEvent(..), HeadRefForcePushedEvent(..), HeadRefRestoredEvent(..)
+    , Issue(..), IssueComment(..), IssueCommentConnection(..), IssueCommentEdge(..), IssueConnection(..), IssueEdge(..)
+    , IssueTimelineConnection(..), IssueTimelineItemEdge(..), Label(..), LabelConnection(..), LabelEdge(..), LabeledEvent(..)
+    , Language(..), LanguageConnection(..), LanguageEdge(..), License(..), LicenseRule(..), LockLockablePayload(..)
+    , LockedEvent(..), MarketplaceCategory(..), MarketplaceListing(..), MarketplaceListingConnection(..), MarketplaceListingEdge(..), MentionedEvent(..)
+    , MergedEvent(..), Milestone(..), MilestoneConnection(..), MilestoneEdge(..), MilestonedEvent(..), MoveProjectCardPayload(..)
+    , MoveProjectColumnPayload(..), MovedColumnsInProjectEvent(..), Organization(..), OrganizationConnection(..), OrganizationEdge(..), OrganizationIdentityProvider(..)
+    , OrganizationInvitation(..), OrganizationInvitationConnection(..), OrganizationInvitationEdge(..), PageInfo(..), Project(..), ProjectCard(..)
+    , ProjectCardConnection(..), ProjectCardEdge(..), ProjectColumn(..), ProjectColumnConnection(..), ProjectColumnEdge(..), ProjectConnection(..)
+    , ProjectEdge(..), ProtectedBranch(..), ProtectedBranchConnection(..), ProtectedBranchEdge(..), PublicKey(..), PublicKeyConnection(..)
+    , PublicKeyEdge(..), PullRequest(..), PullRequestCommit(..), PullRequestCommitConnection(..), PullRequestCommitEdge(..), PullRequestConnection(..)
+    , PullRequestEdge(..), PullRequestReview(..), PullRequestReviewComment(..), PullRequestReviewCommentConnection(..), PullRequestReviewCommentEdge(..), PullRequestReviewConnection(..)
+    , PullRequestReviewEdge(..), PullRequestReviewThread(..), PullRequestTimelineConnection(..), PullRequestTimelineItemEdge(..), PushAllowance(..), PushAllowanceConnection(..)
+    , PushAllowanceEdge(..), RateLimit(..), ReactingUserConnection(..), ReactingUserEdge(..), Reaction(..), ReactionConnection(..)
+    , ReactionEdge(..), ReactionGroup(..), Ref(..), RefConnection(..), RefEdge(..), ReferencedEvent(..)
+    , Release(..), ReleaseAsset(..), ReleaseAssetConnection(..), ReleaseAssetEdge(..), ReleaseConnection(..), ReleaseEdge(..)
+    , RemoveOutsideCollaboratorPayload(..), RemoveReactionPayload(..), RemoveStarPayload(..), RemovedFromProjectEvent(..), RenamedTitleEvent(..), ReopenedEvent(..)
+    , Repository(..), RepositoryCollaboratorConnection(..), RepositoryCollaboratorEdge(..), RepositoryConnection(..), RepositoryEdge(..), RepositoryInvitation(..)
+    , RepositoryInvitationRepository(..), RepositoryTopic(..), RepositoryTopicConnection(..), RepositoryTopicEdge(..), RequestReviewsPayload(..), ReviewDismissalAllowance(..)
+    , ReviewDismissalAllowanceConnection(..), ReviewDismissalAllowanceEdge(..), ReviewDismissedEvent(..), ReviewRequest(..), ReviewRequestConnection(..), ReviewRequestEdge(..)
+    , ReviewRequestRemovedEvent(..), ReviewRequestedEvent(..), SearchResultItemConnection(..), SearchResultItemEdge(..), SmimeSignature(..), StargazerConnection(..)
+    , StargazerEdge(..), StarredRepositoryConnection(..), StarredRepositoryEdge(..), Status(..), StatusContext(..), SubmitPullRequestReviewPayload(..)
+    , SubscribedEvent(..), SuggestedReviewer(..), Tag(..), Team(..), TeamConnection(..), TeamEdge(..)
+    , TeamMemberConnection(..), TeamMemberEdge(..), TeamRepositoryConnection(..), TeamRepositoryEdge(..), TextMatch(..), TextMatchHighlight(..)
+    , Topic(..), TopicConnection(..), TopicEdge(..), Tree(..), TreeEntry(..), UnassignedEvent(..)
+    , UnknownSignature(..), UnlabeledEvent(..), UnlockedEvent(..), UnsubscribedEvent(..), UpdateProjectCardPayload(..), UpdateProjectColumnPayload(..)
+    , UpdateProjectPayload(..), UpdatePullRequestReviewCommentPayload(..), UpdatePullRequestReviewPayload(..), UpdateSubscriptionPayload(..), UpdateTopicsPayload(..), User(..)
+    , UserConnection(..), UserContentEdit(..), UserContentEditConnection(..), UserContentEditEdge(..), UserEdge(..)
+    )
+
+{-|
+
+@docs AcceptTopicSuggestionPayload, AddCommentPayload, AddProjectCardPayload, AddProjectColumnPayload, AddPullRequestReviewCommentPayload, AddPullRequestReviewPayload
+@docs AddReactionPayload, AddStarPayload, AddedToProjectEvent, AssignedEvent, BaseRefChangedEvent, BaseRefForcePushedEvent
+@docs Blame, BlameRange, Blob, Bot, ClosedEvent, CodeOfConduct
+@docs CommentDeletedEvent, Commit, CommitComment, CommitCommentConnection, CommitCommentEdge, CommitCommentThread
+@docs CommitConnection, CommitEdge, CommitHistoryConnection, ConvertedNoteToIssueEvent, CreateProjectPayload, CrossReferencedEvent
+@docs DeclineTopicSuggestionPayload, DeleteProjectCardPayload, DeleteProjectColumnPayload, DeleteProjectPayload, DeletePullRequestReviewPayload, DemilestonedEvent
+@docs DeployKey, DeployKeyConnection, DeployKeyEdge, DeployedEvent, Deployment, DeploymentConnection
+@docs DeploymentEdge, DeploymentStatus, DeploymentStatusConnection, DeploymentStatusEdge, DismissPullRequestReviewPayload, ExternalIdentity
+@docs ExternalIdentityConnection, ExternalIdentityEdge, ExternalIdentitySamlAttributes, ExternalIdentityScimAttributes, FollowerConnection, FollowingConnection
+@docs Gist, GistComment, GistCommentConnection, GistCommentEdge, GistConnection, GistEdge
+@docs GitActor, GitHubMetadata, GpgSignature, HeadRefDeletedEvent, HeadRefForcePushedEvent, HeadRefRestoredEvent
+@docs Issue, IssueComment, IssueCommentConnection, IssueCommentEdge, IssueConnection, IssueEdge
+@docs IssueTimelineConnection, IssueTimelineItemEdge, Label, LabelConnection, LabelEdge, LabeledEvent
+@docs Language, LanguageConnection, LanguageEdge, License, LicenseRule, LockLockablePayload
+@docs LockedEvent, MarketplaceCategory, MarketplaceListing, MarketplaceListingConnection, MarketplaceListingEdge, MentionedEvent
+@docs MergedEvent, Milestone, MilestoneConnection, MilestoneEdge, MilestonedEvent, MoveProjectCardPayload
+@docs MoveProjectColumnPayload, MovedColumnsInProjectEvent, Organization, OrganizationConnection, OrganizationEdge, OrganizationIdentityProvider
+@docs OrganizationInvitation, OrganizationInvitationConnection, OrganizationInvitationEdge, PageInfo, Project, ProjectCard
+@docs ProjectCardConnection, ProjectCardEdge, ProjectColumn, ProjectColumnConnection, ProjectColumnEdge, ProjectConnection
+@docs ProjectEdge, ProtectedBranch, ProtectedBranchConnection, ProtectedBranchEdge, PublicKey, PublicKeyConnection
+@docs PublicKeyEdge, PullRequest, PullRequestCommit, PullRequestCommitConnection, PullRequestCommitEdge, PullRequestConnection
+@docs PullRequestEdge, PullRequestReview, PullRequestReviewComment, PullRequestReviewCommentConnection, PullRequestReviewCommentEdge, PullRequestReviewConnection
+@docs PullRequestReviewEdge, PullRequestReviewThread, PullRequestTimelineConnection, PullRequestTimelineItemEdge, PushAllowance, PushAllowanceConnection
+@docs PushAllowanceEdge, RateLimit, ReactingUserConnection, ReactingUserEdge, Reaction, ReactionConnection
+@docs ReactionEdge, ReactionGroup, Ref, RefConnection, RefEdge, ReferencedEvent
+@docs Release, ReleaseAsset, ReleaseAssetConnection, ReleaseAssetEdge, ReleaseConnection, ReleaseEdge
+@docs RemoveOutsideCollaboratorPayload, RemoveReactionPayload, RemoveStarPayload, RemovedFromProjectEvent, RenamedTitleEvent, ReopenedEvent
+@docs Repository, RepositoryCollaboratorConnection, RepositoryCollaboratorEdge, RepositoryConnection, RepositoryEdge, RepositoryInvitation
+@docs RepositoryInvitationRepository, RepositoryTopic, RepositoryTopicConnection, RepositoryTopicEdge, RequestReviewsPayload, ReviewDismissalAllowance
+@docs ReviewDismissalAllowanceConnection, ReviewDismissalAllowanceEdge, ReviewDismissedEvent, ReviewRequest, ReviewRequestConnection, ReviewRequestEdge
+@docs ReviewRequestRemovedEvent, ReviewRequestedEvent, SearchResultItemConnection, SearchResultItemEdge, SmimeSignature, StargazerConnection
+@docs StargazerEdge, StarredRepositoryConnection, StarredRepositoryEdge, Status, StatusContext, SubmitPullRequestReviewPayload
+@docs SubscribedEvent, SuggestedReviewer, Tag, Team, TeamConnection, TeamEdge
+@docs TeamMemberConnection, TeamMemberEdge, TeamRepositoryConnection, TeamRepositoryEdge, TextMatch, TextMatchHighlight
+@docs Topic, TopicConnection, TopicEdge, Tree, TreeEntry, UnassignedEvent
+@docs UnknownSignature, UnlabeledEvent, UnlockedEvent, UnsubscribedEvent, UpdateProjectCardPayload, UpdateProjectColumnPayload
+@docs UpdateProjectPayload, UpdatePullRequestReviewCommentPayload, UpdatePullRequestReviewPayload, UpdateSubscriptionPayload, UpdateTopicsPayload, User
+@docs UserConnection, UserContentEdit, UserContentEditConnection, UserContentEditEdge, UserEdge
+
+-}
 
 
 type AcceptTopicSuggestionPayload

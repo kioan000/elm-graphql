@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Union exposing (..)
+module EdgeCases.Union exposing (placeholder)
+
+{-|
+
+@docs placeholder
+
+-}
 
 
 placeholder : String

@@ -2,15 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.VerifyScalarCodecs exposing (..)
+module Swapi.VerifyScalarCodecs exposing (verify)
 
-{-
-   This file is intended to be used to ensure that custom scalar decoder
-   files are valid. It is compiled using `elm make` by the CLI.
+{-|
+
+@docs verify
+
 -}
 
 import CustomScalarCodecs
 import Swapi.Scalar
+
+
+
+{- This file is intended to be used to ensure that custom scalar decoder
+   files are valid. It is compiled using `elm make` by the CLI.
+-}
 
 
 verify : Swapi.Scalar.Codecs CustomScalarCodecs.Id CustomScalarCodecs.PosixTime

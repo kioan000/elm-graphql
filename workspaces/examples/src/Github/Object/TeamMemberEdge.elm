@@ -2,20 +2,30 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TeamMemberEdge exposing (..)
+module Github.Object.TeamMemberEdge exposing
+    ( cursor
+    , memberAccessResourcePath
+    , memberAccessUrl
+    , node
+    , role
+    )
+
+{-| The fields of the object `TeamMemberEdge`.
+
+@docs cursor
+@docs memberAccessResourcePath
+@docs memberAccessUrl
+@docs node
+@docs role
+
+-}
 
 import Github.Enum.TeamMemberRole
-import Github.InputObject
-import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -29,14 +39,22 @@ cursor =
 -}
 memberAccessResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.TeamMemberEdge
 memberAccessResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "memberAccessResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "memberAccessResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL to the organization's member access page.
 -}
 memberAccessUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.TeamMemberEdge
 memberAccessUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "memberAccessUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "memberAccessUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 node :
@@ -50,4 +68,8 @@ node object____ =
 -}
 role : SelectionSet Github.Enum.TeamMemberRole.TeamMemberRole Github.Object.TeamMemberEdge
 role =
-    Object.selectionForField "Enum.TeamMemberRole.TeamMemberRole" "role" [] Github.Enum.TeamMemberRole.decoder
+    Object.selectionForField
+        "Enum.TeamMemberRole.TeamMemberRole"
+        "role"
+        []
+        Github.Enum.TeamMemberRole.decoder

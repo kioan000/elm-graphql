@@ -2,21 +2,76 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PullRequestReview exposing (..)
+module Github.Object.PullRequestReview exposing
+    ( author
+    , authorAssociation
+    , body
+    , bodyHTML
+    , bodyText
+    , comments, CommentsOptionalArguments
+    , commit
+    , createdAt
+    , createdViaEmail
+    , databaseId
+    , editor
+    , id
+    , lastEditedAt
+    , publishedAt
+    , pullRequest
+    , repository
+    , resourcePath
+    , state
+    , submittedAt
+    , updatedAt
+    , url
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerCanDelete
+    , viewerCanUpdate
+    , viewerCannotUpdateReasons
+    , viewerDidAuthor
+    )
+
+{-| The fields of the object `PullRequestReview`.
+
+@docs author
+@docs authorAssociation
+@docs body
+@docs bodyHTML
+@docs bodyText
+@docs comments, CommentsOptionalArguments
+@docs commit
+@docs createdAt
+@docs createdViaEmail
+@docs databaseId
+@docs editor
+@docs id
+@docs lastEditedAt
+@docs publishedAt
+@docs pullRequest
+@docs repository
+@docs resourcePath
+@docs state
+@docs submittedAt
+@docs updatedAt
+@docs url
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerCanDelete
+@docs viewerCanUpdate
+@docs viewerCannotUpdateReasons
+@docs viewerDidAuthor
+
+-}
 
 import Github.Enum.CommentAuthorAssociation
 import Github.Enum.CommentCannotUpdateReason
 import Github.Enum.PullRequestReviewState
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
@@ -28,14 +83,22 @@ author :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequestReview
 author object____ =
-    Object.selectionForCompositeField "author" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "author"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Author's association with the subject of the comment.
 -}
 authorAssociation : SelectionSet Github.Enum.CommentAuthorAssociation.CommentAuthorAssociation Github.Object.PullRequestReview
 authorAssociation =
-    Object.selectionForField "Enum.CommentAuthorAssociation.CommentAuthorAssociation" "authorAssociation" [] Github.Enum.CommentAuthorAssociation.decoder
+    Object.selectionForField
+        "Enum.CommentAuthorAssociation.CommentAuthorAssociation"
+        "authorAssociation"
+        []
+        Github.Enum.CommentAuthorAssociation.decoder
 
 
 {-| Identifies the pull request review body.
@@ -49,7 +112,11 @@ body =
 -}
 bodyHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.PullRequestReview
 bodyHTML =
-    Object.selectionForField "ScalarCodecs.Html" "bodyHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "bodyHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| The body of this review rendered as plain text.
@@ -57,14 +124,6 @@ bodyHTML =
 bodyText : SelectionSet String Github.Object.PullRequestReview
 bodyText =
     Object.selectionForField "String" "bodyText" [] Decode.string
-
-
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of review comments for the current pull request review.
@@ -82,13 +141,40 @@ comments :
 comments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "comments" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "comments"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias CommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies the commit associated with this pull request review.
@@ -97,14 +183,22 @@ commit :
     SelectionSet decodesTo Github.Object.Commit
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequestReview
 commit object____ =
-    Object.selectionForCompositeField "commit" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "commit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.PullRequestReview
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Check if this comment was created via an email reply.
@@ -119,7 +213,11 @@ createdViaEmail =
 -}
 databaseId : SelectionSet (Maybe Int) Github.Object.PullRequestReview
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 {-| The actor who edited the comment.
@@ -128,26 +226,46 @@ editor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.PullRequestReview
 editor object____ =
-    Object.selectionForCompositeField "editor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "editor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequestReview
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The moment the editor made the last edit
 -}
 lastEditedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequestReview
 lastEditedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "lastEditedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "lastEditedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies when the comment was published at.
 -}
 publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequestReview
 publishedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "publishedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "publishedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies the pull request associated with this pull request review.
@@ -156,7 +274,11 @@ pullRequest :
     SelectionSet decodesTo Github.Object.PullRequest
     -> SelectionSet decodesTo Github.Object.PullRequestReview
 pullRequest object____ =
-    Object.selectionForCompositeField "pullRequest" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequest"
+        []
+        object____
+        Basics.identity
 
 
 {-| The repository associated with this node.
@@ -172,21 +294,35 @@ repository object____ =
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestReview
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Identifies the current state of the pull request review.
 -}
 state : SelectionSet Github.Enum.PullRequestReviewState.PullRequestReviewState Github.Object.PullRequestReview
 state =
-    Object.selectionForField "Enum.PullRequestReviewState.PullRequestReviewState" "state" [] Github.Enum.PullRequestReviewState.decoder
+    Object.selectionForField
+        "Enum.PullRequestReviewState.PullRequestReviewState"
+        "state"
+        []
+        Github.Enum.PullRequestReviewState.decoder
 
 
 {-| Identifies when the Pull Request Review was submitted
 -}
 submittedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.PullRequestReview
 submittedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "submittedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "submittedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies the date and time when the object was last updated.
@@ -194,22 +330,22 @@ submittedAt =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.PullRequestReview
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The HTTP URL permalink for this PullRequestReview.
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.PullRequestReview
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
-
-
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| A list of edits to this content.
@@ -227,13 +363,40 @@ userContentEdits :
 userContentEdits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "userContentEdits" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "userContentEdits"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Check if the current viewer can delete this object.
@@ -254,7 +417,11 @@ viewerCanUpdate =
 -}
 viewerCannotUpdateReasons : SelectionSet (List Github.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) Github.Object.PullRequestReview
 viewerCannotUpdateReasons =
-    Object.selectionForField "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)" "viewerCannotUpdateReasons" [] (Github.Enum.CommentCannotUpdateReason.decoder |> Decode.list)
+    Object.selectionForField
+        "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)"
+        "viewerCannotUpdateReasons"
+        []
+        (Github.Enum.CommentCannotUpdateReason.decoder |> Decode.list)
 
 
 {-| Did the viewer author this comment.

@@ -1,27 +1,96 @@
 module Graphql.Generator.ScalarCodecs exposing (generate)
 
+{-| The module ScalarCodecs under the base module: the codecs of the custom
+scalars that the generated code uses when there is no `--scalar-codecs`. Each
+scalar gets a type alias and its default codec. It is also the template of a
+module of codecs written by hand. With no custom scalar, it has a placeholder.
+-}
+
+import Elm
+import Elm.Annotation as Type
 import Graphql.Generator.Context exposing (Context)
+import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
 import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
-import String.Interpolate exposing (interpolate)
 
 
 generate : Context -> List TypeDefinition -> ( List String, String )
 generate context typeDefs =
-    ( context.apiSubmodule ++ [ "ScalarCodecs" ], fileContents context typeDefs )
+    let
+        moduleName : List String
+        moduleName =
+            context.apiSubmodule ++ [ "ScalarCodecs" ]
+    in
+    ( moduleName
+    , typeDefs
+        |> List.filterMap customScalar
+        |> List.map ClassCaseName.normalized
+        |> declarations (context.apiSubmodule ++ [ "Scalar" ])
+        |> GeneratedImports.file moduleName [ GeneratedImports.jsonDecode, GeneratedImports.scalar context.apiSubmodule ]
+    )
 
 
-include : TypeDefinition -> Bool
-include (TypeDefinition name definableType _) =
-    isScalar definableType
-        && not (isBuiltIn name)
+declarations : List String -> List String -> List Elm.Declaration
+declarations scalarModule scalars =
+    case scalars of
+        [] ->
+            [ placeholder ]
+
+        _ ->
+            List.map (typeAlias scalarModule) scalars ++ [ codecs scalarModule scalars ]
 
 
+{-| A scalar, as the module Scalar defines it.
+-}
+typeAlias : List String -> String -> Elm.Declaration
+typeAlias scalarModule scalar =
+    Type.named scalarModule scalar
+        |> Elm.alias scalar
+        |> Elm.expose
 
--- "Boolean", "String", "ID", "Int", "Float",
--- "DateTime", "Date",
--- "URI"
--- "HTML", "GitObjectID", "GitTimestamp", "X509Certificate", "GitSSHRemote"
+
+{-| `codecs`: the default codec of each scalar.
+-}
+codecs : List String -> List String -> Elm.Declaration
+codecs scalarModule scalars =
+    let
+        defaultCodecs : Elm.Expression
+        defaultCodecs =
+            Elm.value { importFrom = scalarModule, name = "defaultCodecs", annotation = Nothing }
+    in
+    scalars
+        |> List.map (\scalar -> ( "codec" ++ scalar, Elm.get ("codec" ++ scalar) defaultCodecs ))
+        |> Elm.record
+        |> List.singleton
+        |> Elm.apply (Elm.value { importFrom = scalarModule, name = "defineCodecs", annotation = Nothing })
+        |> Elm.withType (Type.namedWith scalarModule "Codecs" (List.map (Type.named []) scalars))
+        |> Elm.declaration "codecs"
+        |> Elm.expose
+
+
+placeholder : Elm.Declaration
+placeholder =
+    Elm.string ""
+        |> Elm.withType Type.string
+        |> Elm.declaration "placeholder"
+        |> Elm.expose
+
+
+{-| The name of a scalar of the schema that is not one of the scalars that
+GraphQL defines. `ID` is not left out: it has a codec.
+-}
+customScalar : TypeDefinition -> Maybe ClassCaseName
+customScalar (TypeDefinition name definableType _) =
+    case definableType of
+        Type.ScalarType ->
+            if List.member (ClassCaseName.raw name) builtInNames then
+                Nothing
+
+            else
+                Just name
+
+        _ ->
+            Nothing
 
 
 builtInNames : List String
@@ -30,97 +99,4 @@ builtInNames =
     , "String"
     , "Int"
     , "Float"
-
-    -- , "ID"
     ]
-
-
-isBuiltIn : ClassCaseName -> Bool
-isBuiltIn name =
-    List.member (ClassCaseName.raw name) builtInNames
-
-
-isScalar : Type.DefinableType -> Bool
-isScalar definableType =
-    case definableType of
-        Type.ScalarType ->
-            True
-
-        _ ->
-            False
-
-
-fileContents : Context -> List TypeDefinition -> String
-fileContents context typeDefinitions =
-    let
-        typesToGenerate =
-            typeDefinitions
-                |> List.filter include
-                |> List.map (\(TypeDefinition name _ _) -> name)
-
-        moduleName =
-            context.apiSubmodule ++ [ "ScalarCodecs" ] |> String.join "."
-    in
-    if typesToGenerate == [] then
-        interpolate
-            """module {0} exposing (..)
-
-
-placeholder : String
-placeholder =
-    ""
-"""
-            [ moduleName ]
-
-    else
-        interpolate
-            """module {0} exposing (..)
-
-import Json.Decode as Decode exposing (Decoder)
-import {4}.Scalar exposing (defaultCodecs)
-
-
-{1}
-
-
-codecs : {2}
-codecs =
-    {4}.Scalar.defineCodecs
-        {
-        {3}
-        }
-"""
-            [ moduleName
-            , typesToGenerate
-                |> List.map (generateType context)
-                |> String.join "\n\n\n"
-            , (context.apiSubmodule |> String.join ".")
-                ++ ".Scalar.Codecs "
-                ++ (typesToGenerate
-                        |> List.map
-                            (\classCaseName ->
-                                ClassCaseName.normalized classCaseName
-                            )
-                        |> String.join " "
-                   )
-            , typesToGenerate
-                |> List.map
-                    (\classCaseName ->
-                        interpolate "codec{0} = defaultCodecs.codec{0}"
-                            [ ClassCaseName.normalized classCaseName ]
-                    )
-                |> String.join "    , "
-            , context.apiSubmodule |> String.join "."
-            ]
-
-
-generateType : Context -> ClassCaseName -> String
-generateType context name =
-    interpolate
-        """type alias {0}
-    = {1}"""
-        [ ClassCaseName.normalized name
-        , context.apiSubmodule
-            ++ [ "Scalar", ClassCaseName.normalized name ]
-            |> String.join "."
-        ]

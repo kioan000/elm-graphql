@@ -2,19 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PublicKeyEdge exposing (..)
+module Github.Object.PublicKeyEdge exposing
+    ( cursor
+    , node
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `PublicKeyEdge`.
+
+@docs cursor
+@docs node
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -32,4 +34,8 @@ node :
     SelectionSet decodesTo Github.Object.PublicKey
     -> SelectionSet (Maybe decodesTo) Github.Object.PublicKeyEdge
 node object____ =
-    Object.selectionForCompositeField "node" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "node"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)

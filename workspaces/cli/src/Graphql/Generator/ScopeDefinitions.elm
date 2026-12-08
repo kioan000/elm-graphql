@@ -1,63 +1,76 @@
 module Graphql.Generator.ScopeDefinitions exposing (generate)
 
+{-| The modules of scopes: `Union`, `Object` and `Interface` under the base
+module. Each one has a type for each GraphQL type of its kind. The generated
+code uses those types as phantom types, to tell which selection sets go
+together. A module with no type has a placeholder, so that it still compiles.
+-}
+
+import Elm
+import Elm.Annotation as Type
+import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
 import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
-import String.Interpolate exposing (interpolate)
 
 
 generate : List String -> List TypeDefinition -> List ( List String, String )
 generate apiSubmodule typeDefs =
-    [ generateCommon "Union" unionName apiSubmodule typeDefs
-    , generateCommon "Object" objectName apiSubmodule typeDefs
-    , generateCommon "Interface" interfaceName apiSubmodule typeDefs
+    [ scope "Union" isUnion apiSubmodule typeDefs
+    , scope "Object" isObject apiSubmodule typeDefs
+    , scope "Interface" isInterface apiSubmodule typeDefs
     ]
 
 
-generateCommon : String -> (TypeDefinition -> Bool) -> List String -> List TypeDefinition -> ( List String, String )
-generateCommon typeName includeName apiSubmodule typeDefinitions =
-    (let
-        typesToGenerate =
-            typeDefinitions
-                |> List.filter includeName
-                |> List.map (\(TypeDefinition name _ _) -> name)
-     in
-     if typesToGenerate == [] then
-        interpolate
-            """module {0} exposing (..)
-
-
-placeholder : String
-placeholder =
-    ""
-"""
-            [ apiSubmodule ++ [ typeName ] |> String.join "." ]
-
-     else
-        interpolate
-            """module {0} exposing (..)
-
-
-{1}
-"""
-            [ apiSubmodule ++ [ typeName ] |> String.join "."
-            , typesToGenerate
-                |> List.map generateType
-                |> String.join "\n\n\n"
-            ]
+scope : String -> (Type.DefinableType -> Bool) -> List String -> List TypeDefinition -> ( List String, String )
+scope scopeName isOfKind apiSubmodule typeDefinitions =
+    let
+        moduleName : List String
+        moduleName =
+            apiSubmodule ++ [ scopeName ]
+    in
+    ( moduleName
+    , typeDefinitions
+        |> List.filterMap (\(TypeDefinition name definableType _) -> when (isOfKind definableType) name)
+        |> declarations
+        |> GeneratedImports.file moduleName []
     )
-        |> (\fileContents -> ( apiSubmodule ++ [ typeName ], fileContents ))
 
 
-generateType : ClassCaseName -> String
-generateType name =
-    interpolate
-        """type {0}
-    = {0}"""
-        [ ClassCaseName.normalized name ]
+when : Bool -> a -> Maybe a
+when condition value =
+    if condition then
+        Just value
+
+    else
+        Nothing
 
 
-objectName : TypeDefinition -> Bool
-objectName (TypeDefinition _ definableType _) =
+declarations : List ClassCaseName -> List Elm.Declaration
+declarations names =
+    case names of
+        [] ->
+            [ placeholder ]
+
+        _ ->
+            List.map phantomType names
+
+
+phantomType : ClassCaseName -> Elm.Declaration
+phantomType name =
+    Elm.customType (ClassCaseName.normalized name) [ Elm.variant (ClassCaseName.normalized name) ]
+        |> Elm.exposeConstructor
+
+
+placeholder : Elm.Declaration
+placeholder =
+    Elm.string ""
+        |> Elm.withType Type.string
+        |> Elm.declaration "placeholder"
+        |> Elm.expose
+
+
+isObject : Type.DefinableType -> Bool
+isObject definableType =
     case definableType of
         Type.ObjectType _ _ ->
             True
@@ -66,8 +79,8 @@ objectName (TypeDefinition _ definableType _) =
             False
 
 
-unionName : TypeDefinition -> Bool
-unionName (TypeDefinition _ definableType _) =
+isUnion : Type.DefinableType -> Bool
+isUnion definableType =
     case definableType of
         Type.UnionType _ ->
             True
@@ -76,8 +89,8 @@ unionName (TypeDefinition _ definableType _) =
             False
 
 
-interfaceName : TypeDefinition -> Bool
-interfaceName (TypeDefinition _ definableType _) =
+isInterface : Type.DefinableType -> Bool
+isInterface definableType =
     case definableType of
         Type.InterfaceType _ _ ->
             True

@@ -2,10 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.ScalarCodecs exposing (..)
+module Github.ScalarCodecs exposing
+    ( Date, DateTime, GitObjectID, GitSSHRemote, GitTimestamp, Html
+    , Id, Uri, X509Certificate, codecs
+    )
+
+{-|
+
+@docs Date, DateTime, GitObjectID, GitSSHRemote, GitTimestamp, Html
+@docs Id, Uri, X509Certificate, codecs
+
+-}
 
 import Github.Scalar exposing (defaultCodecs)
-import Json.Decode as Decode exposing (Decoder)
 
 
 type alias Date =
@@ -55,5 +64,6 @@ codecs =
         , codecHtml = defaultCodecs.codecHtml
         , codecId = defaultCodecs.codecId
         , codecUri = defaultCodecs.codecUri
-        , codecX509Certificate = defaultCodecs.codecX509Certificate
+        , codecX509Certificate =
+            defaultCodecs.codecX509Certificate
         }

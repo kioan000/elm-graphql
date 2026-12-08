@@ -2,29 +2,35 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.CommitCommentThread exposing (..)
+module Github.Object.CommitCommentThread exposing
+    ( comments, CommentsOptionalArguments
+    , commit
+    , id
+    , path
+    , position
+    , repository
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `CommitCommentThread`.
+
+@docs comments, CommentsOptionalArguments
+@docs commit
+@docs id
+@docs path
+@docs position
+@docs repository
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| The comments that exist in this thread.
@@ -42,13 +48,40 @@ comments :
 comments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "comments" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "comments"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias CommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The commit the comments were made on.
@@ -62,21 +95,33 @@ commit object____ =
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.CommitCommentThread
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The file the comments were made on.
 -}
 path : SelectionSet (Maybe String) Github.Object.CommitCommentThread
 path =
-    Object.selectionForField "(Maybe String)" "path" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "path"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The position in the diff for the commit that the comment was made on.
 -}
 position : SelectionSet (Maybe Int) Github.Object.CommitCommentThread
 position =
-    Object.selectionForField "(Maybe Int)" "position" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "position"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 {-| The repository associated with this node.

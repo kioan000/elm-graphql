@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.MilestoneOrderField exposing (MilestoneOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.MilestoneOrderField exposing
+    ( MilestoneOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs MilestoneOrderField, list, decoder, toString, fromString
+@docs MilestoneOrderField, list
+@docs decoder, toString, fromString
 
 -}
 

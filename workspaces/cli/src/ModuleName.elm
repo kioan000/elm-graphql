@@ -1,4 +1,4 @@
-module ModuleName exposing (ModuleName, append, fromList, toString)
+module ModuleName exposing (ModuleName, append, fromList, toList, toString)
 
 
 type ModuleName
@@ -8,6 +8,11 @@ type ModuleName
 fromList : List String -> ModuleName
 fromList =
     ModuleName
+
+
+toList : ModuleName -> List String
+toList (ModuleName moduleNameParts) =
+    moduleNameParts
 
 
 toString : ModuleName -> String

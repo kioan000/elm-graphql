@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.CommentCannotUpdateReason exposing (CommentCannotUpdateReason(..), list, decoder, toString, fromString)
+module Github.Enum.CommentCannotUpdateReason exposing
+    ( CommentCannotUpdateReason(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs CommentCannotUpdateReason, list, decoder, toString, fromString
+@docs CommentCannotUpdateReason, list
+@docs decoder, toString, fromString
 
 -}
 

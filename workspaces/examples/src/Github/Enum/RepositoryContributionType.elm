@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryContributionType exposing (RepositoryContributionType(..), list, decoder, toString, fromString)
+module Github.Enum.RepositoryContributionType exposing
+    ( RepositoryContributionType(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs RepositoryContributionType, list, decoder, toString, fromString
+@docs RepositoryContributionType, list
+@docs decoder, toString, fromString
 
 -}
 

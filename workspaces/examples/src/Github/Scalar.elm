@@ -2,12 +2,31 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Scalar exposing (Codecs, Date(..), DateTime(..), GitObjectID(..), GitSSHRemote(..), GitTimestamp(..), Html(..), Id(..), Uri(..), X509Certificate(..), defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder)
+module Github.Scalar exposing
+    ( Date(..), DateTime(..), GitObjectID(..), GitSSHRemote(..), GitTimestamp(..), Html(..)
+    , Id(..), Uri(..), X509Certificate(..)
+    , Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
+    )
+
+{-|
+
+
+# Types
+
+@docs Date, DateTime, GitObjectID, GitSSHRemote, GitTimestamp, Html
+@docs Id, Uri, X509Certificate
+
+
+# Codecs
+
+@docs Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
+
+-}
 
 import Graphql.Codec exposing (Codec)
 import Graphql.Internal.Builder.Object as Object
 import Graphql.Internal.Encode
-import Json.Decode as Decode exposing (Decoder)
+import Json.Decode as Decode
 import Json.Encode as Encode
 
 
@@ -45,48 +64,6 @@ type Uri
 
 type X509Certificate
     = X509Certificate String
-
-
-defineCodecs :
-    { codecDate : Codec valueDate
-    , codecDateTime : Codec valueDateTime
-    , codecGitObjectID : Codec valueGitObjectID
-    , codecGitSSHRemote : Codec valueGitSSHRemote
-    , codecGitTimestamp : Codec valueGitTimestamp
-    , codecHtml : Codec valueHtml
-    , codecId : Codec valueId
-    , codecUri : Codec valueUri
-    , codecX509Certificate : Codec valueX509Certificate
-    }
-    -> Codecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate
-defineCodecs definitions =
-    Codecs definitions
-
-
-unwrapCodecs :
-    Codecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate
-    ->
-        { codecDate : Codec valueDate
-        , codecDateTime : Codec valueDateTime
-        , codecGitObjectID : Codec valueGitObjectID
-        , codecGitSSHRemote : Codec valueGitSSHRemote
-        , codecGitTimestamp : Codec valueGitTimestamp
-        , codecHtml : Codec valueHtml
-        , codecId : Codec valueId
-        , codecUri : Codec valueUri
-        , codecX509Certificate : Codec valueX509Certificate
-        }
-unwrapCodecs (Codecs unwrappedCodecs) =
-    unwrappedCodecs
-
-
-unwrapEncoder :
-    (RawCodecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate -> Codec getterValue)
-    -> Codecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate
-    -> getterValue
-    -> Graphql.Internal.Encode.Value
-unwrapEncoder getter (Codecs unwrappedCodecs) =
-    (unwrappedCodecs |> getter |> .encoder) >> Graphql.Internal.Encode.fromJson
 
 
 type Codecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate
@@ -145,3 +122,47 @@ defaultCodecs =
         , decoder = Object.scalarDecoder |> Decode.map X509Certificate
         }
     }
+
+
+defineCodecs :
+    { codecDate : Codec valueDate
+    , codecDateTime : Codec valueDateTime
+    , codecGitObjectID : Codec valueGitObjectID
+    , codecGitSSHRemote : Codec valueGitSSHRemote
+    , codecGitTimestamp : Codec valueGitTimestamp
+    , codecHtml : Codec valueHtml
+    , codecId : Codec valueId
+    , codecUri : Codec valueUri
+    , codecX509Certificate : Codec valueX509Certificate
+    }
+    -> Codecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate
+defineCodecs definitions =
+    Codecs definitions
+
+
+unwrapCodecs :
+    Codecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate
+    ->
+        { codecDate : Codec valueDate
+        , codecDateTime : Codec valueDateTime
+        , codecGitObjectID : Codec valueGitObjectID
+        , codecGitSSHRemote : Codec valueGitSSHRemote
+        , codecGitTimestamp : Codec valueGitTimestamp
+        , codecHtml : Codec valueHtml
+        , codecId : Codec valueId
+        , codecUri : Codec valueUri
+        , codecX509Certificate : Codec valueX509Certificate
+        }
+unwrapCodecs (Codecs unwrappedCodecs) =
+    unwrappedCodecs
+
+
+unwrapEncoder :
+    (RawCodecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate
+     -> Codec getterValue
+    )
+    -> Codecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote valueGitTimestamp valueHtml valueId valueUri valueX509Certificate
+    -> getterValue
+    -> Graphql.Internal.Encode.Value
+unwrapEncoder getter (Codecs unwrappedCodecs) value =
+    Graphql.Internal.Encode.fromJson ((getter unwrappedCodecs).encoder value)

@@ -1,4 +1,4 @@
-module Migration exposing (expectSameProgram)
+module Migration exposing (expectSameFiles, expectSameProgram)
 
 {-| What the tests of the move to elm-codegen check: the old and the new
 generator write the same program for the same input. `ElmApi.Compare` says what
@@ -27,6 +27,82 @@ expectSameProgram old new =
 
         Err difference ->
             Expect.fail difference
+
+
+{-| Passes when the two sets of generated files are the same programs, module by
+module, written at the same paths. Otherwise the failure lists every difference.
+-}
+expectSameFiles : List ( List String, String ) -> List ( List String, String ) -> Expectation
+expectSameFiles old new =
+    case pathDifferences old new ++ Compare.sameFiles options (List.map Tuple.second old) (List.map Tuple.second new) ++ importDifferences old new of
+        [] ->
+            Expect.pass
+
+        differences ->
+            Expect.fail (String.join "\n\n" differences)
+
+
+{-| The paths that one generator writes and the other does not. The comparison
+of the programs pairs the modules by the name in their text, and would not see a
+file written at the wrong path, or twice.
+-}
+pathDifferences : List ( List String, String ) -> List ( List String, String ) -> List String
+pathDifferences old new =
+    let
+        oldPaths : List (List String)
+        oldPaths =
+            List.map Tuple.first old
+
+        newPaths : List (List String)
+        newPaths =
+            List.map Tuple.first new
+    in
+    List.map (\path -> "The new generator does not write " ++ String.join "." path ++ ".") (removeEach newPaths oldPaths)
+        ++ List.map (\path -> "The new generator writes " ++ String.join "." path ++ ", which the old one did not.") (removeEach oldPaths newPaths)
+
+
+{-| The items of the second list once each item of the first is removed from it,
+one for one: what is left of a path written twice stays.
+-}
+removeEach : List a -> List a -> List a
+removeEach toRemove items =
+    List.foldl removeOne items toRemove
+
+
+removeOne : a -> List a -> List a
+removeOne item items =
+    case items of
+        [] ->
+            []
+
+        first :: rest ->
+            if first == item then
+                rest
+
+            else
+                first :: removeOne item rest
+
+
+{-| The differences in the imports of the files of the same module.
+-}
+importDifferences : List ( List String, String ) -> List ( List String, String ) -> List String
+importDifferences old new =
+    new
+        |> List.filterMap
+            (\( moduleName, newText ) ->
+                old
+                    |> List.filter (Tuple.first >> (==) moduleName)
+                    |> List.head
+                    |> Maybe.andThen
+                        (\( _, oldText ) ->
+                            case sameImports oldText newText of
+                                Ok () ->
+                                    Nothing
+
+                                Err difference ->
+                                    Just (String.join "." moduleName ++ ": " ++ difference)
+                        )
+            )
 
 
 {-| An import, as a line of the text writes it.
@@ -137,7 +213,7 @@ newImportProblems oldImports code import_ =
       else
         [ "The import of " ++ import_.moduleName ++ " has the alias " ++ aliasText import_.alias ++ " instead of " ++ aliasText old.alias ++ "." ]
     , import_.exposing_
-        |> List.filter (\item -> not (List.member item old.exposing_))
+        |> List.filter (\item -> not (List.member item old.exposing_ || List.member (item ++ "(..)") old.exposing_))
         |> List.map (\item -> "The import of " ++ import_.moduleName ++ " exposes " ++ item ++ ", which the old one did not.")
     , import_.exposing_
         |> List.filter (\item -> not (List.any (\name -> Regex.contains (word name) code) (exposedNames item)))

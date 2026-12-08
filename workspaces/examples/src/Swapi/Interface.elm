@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Interface exposing (..)
+module Swapi.Interface exposing (Character(..))
+
+{-|
+
+@docs Character
+
+-}
 
 
 type Character

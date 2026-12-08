@@ -1,21 +1,84 @@
 module Graphql.Generator.VerifyScalarCodecs exposing (generate)
 
+{-| The module VerifyScalarCodecs under the base module. With `--scalar-codecs`,
+it states that the codecs of that module have the type that the generated code
+expects, one for each custom scalar. The command compiles it, so a wrong module
+of codecs fails there, with a message about it. Without custom scalars or
+without `--scalar-codecs`, it has a placeholder.
+-}
+
+import Elm
+import Elm.Annotation as Type
 import Graphql.Generator.Context exposing (Context)
+import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
 import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
 import ModuleName
-import String.Interpolate exposing (interpolate)
 
 
 generate : Context -> List TypeDefinition -> ( List String, String )
 generate context typeDefs =
-    ( context.apiSubmodule ++ [ "VerifyScalarCodecs" ], fileContents context typeDefs )
+    let
+        moduleName : List String
+        moduleName =
+            context.apiSubmodule ++ [ "VerifyScalarCodecs" ]
+    in
+    ( moduleName
+    , declarations context (List.filterMap customScalar typeDefs)
+        |> GeneratedImports.file moduleName []
+    )
 
 
-include : TypeDefinition -> Bool
-include (TypeDefinition name definableType _) =
-    isScalar definableType
-        && not (isBuiltIn name)
+declarations : Context -> List ClassCaseName -> List Elm.Declaration
+declarations context scalars =
+    case ( scalars, context.scalarCodecsModule ) of
+        ( _ :: _, Just scalarCodecsModule ) ->
+            [ Elm.comment "This file is intended to be used to ensure that custom scalar decoder\n  files are valid. It is compiled using `elm make` by the CLI."
+            , verify context.apiSubmodule (ModuleName.toList scalarCodecsModule) scalars
+            ]
+
+        _ ->
+            [ placeholder ]
+
+
+{-| `verify`: the codecs of the module of codecs, with the type of the codecs of
+the generated code, applied to the type of each scalar in the module of codecs.
+-}
+verify : List String -> List String -> List ClassCaseName -> Elm.Declaration
+verify apiSubmodule scalarCodecsModule scalars =
+    Elm.value { importFrom = scalarCodecsModule, name = "codecs", annotation = Nothing }
+        |> Elm.withType
+            (scalars
+                |> List.map (ClassCaseName.normalized >> Type.named scalarCodecsModule)
+                |> Type.namedWith (apiSubmodule ++ [ "Scalar" ]) "Codecs"
+            )
+        |> Elm.declaration "verify"
+        |> Elm.expose
+
+
+placeholder : Elm.Declaration
+placeholder =
+    Elm.string ""
+        |> Elm.withType Type.string
+        |> Elm.declaration "placeholder"
+        |> Elm.expose
+
+
+{-| The name of a scalar of the schema that is not one of the scalars that
+GraphQL defines.
+-}
+customScalar : TypeDefinition -> Maybe ClassCaseName
+customScalar (TypeDefinition name definableType _) =
+    case definableType of
+        Type.ScalarType ->
+            if List.member (ClassCaseName.raw name) builtInNames then
+                Nothing
+
+            else
+                Just name
+
+        _ ->
+            Nothing
 
 
 builtInNames : List String
@@ -25,79 +88,3 @@ builtInNames =
     , "Int"
     , "Float"
     ]
-
-
-isBuiltIn : ClassCaseName -> Bool
-isBuiltIn name =
-    List.member (ClassCaseName.raw name) builtInNames
-
-
-isScalar : Type.DefinableType -> Bool
-isScalar definableType =
-    case definableType of
-        Type.ScalarType ->
-            True
-
-        _ ->
-            False
-
-
-fileContents : Context -> List TypeDefinition -> String
-fileContents context typeDefinitions =
-    let
-        typesToGenerate =
-            typeDefinitions
-                |> List.filter include
-                |> List.map (\(TypeDefinition name _ _) -> name)
-
-        moduleName =
-            context.apiSubmodule ++ [ "VerifyScalarCodecs" ] |> String.join "."
-
-        placeholderCode =
-            interpolate
-                """module {0} exposing (..)
-
-
-placeholder : String
-placeholder =
-    ""
-"""
-                [ moduleName ]
-    in
-    case ( typesToGenerate, context.scalarCodecsModule ) of
-        ( _, Nothing ) ->
-            placeholderCode
-
-        ( [], _ ) ->
-            placeholderCode
-
-        ( _, Just scalarCodecsModule ) ->
-            interpolate
-                """module {0} exposing (..)
-
-
-{-
-  This file is intended to be used to ensure that custom scalar decoder
-  files are valid. It is compiled using `elm make` by the CLI.
--}
-
-import {3}.Scalar
-import {1}
-
-
-verify : {3}.Scalar.Codecs {2}
-verify =
-    {1}.codecs
-"""
-                [ moduleName
-                , scalarCodecsModule |> ModuleName.toString
-                , typesToGenerate
-                    |> List.map
-                        (\classCaseName ->
-                            ModuleName.append
-                                (ClassCaseName.normalized classCaseName)
-                                scalarCodecsModule
-                        )
-                    |> String.join " "
-                , context.apiSubmodule |> String.join "."
-                ]

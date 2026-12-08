@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.SearchType exposing (SearchType(..), list, decoder, toString, fromString)
+module Github.Enum.SearchType exposing
+    ( SearchType(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs SearchType, list, decoder, toString, fromString
+@docs SearchType, list
+@docs decoder, toString, fromString
 
 -}
 
