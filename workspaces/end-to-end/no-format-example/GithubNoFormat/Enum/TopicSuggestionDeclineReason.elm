@@ -14,10 +14,10 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Reason that the suggested topic is declined.
 
-  - NotRelevant - The suggested topic is not relevant to the repository.
-  - TooSpecific - The suggested topic is too specific for the repository (e.g. #ruby-on-rails-version-4-2-1).
-  - PersonalPreference - The viewer does not like the suggested topic.
-  - TooGeneral - The suggested topic is too general for the repository.
+- NotRelevant - The suggested topic is not relevant to the repository.
+- TooSpecific - The suggested topic is too specific for the repository (e.g. #ruby-on-rails-version-4-2-1).
+- PersonalPreference - The viewer does not like the suggested topic.
+- TooGeneral - The suggested topic is too general for the repository.
 -}
 type TopicSuggestionDeclineReason
     = NotRelevant

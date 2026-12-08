@@ -14,10 +14,10 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible organization invitation roles.
 
-  - DirectMember - The user is invited to be a direct member of the organization.
-  - Admin - The user is invited to be an admin of the organization.
-  - BillingManager - The user is invited to be a billing manager of the organization.
-  - Reinstate - The user's previous role will be reinstated.
+- DirectMember - The user is invited to be a direct member of the organization.
+- Admin - The user is invited to be an admin of the organization.
+- BillingManager - The user is invited to be a billing manager of the organization.
+- Reinstate - The user's previous role will be reinstated.
 -}
 type OrganizationInvitationRole
     = DirectMember

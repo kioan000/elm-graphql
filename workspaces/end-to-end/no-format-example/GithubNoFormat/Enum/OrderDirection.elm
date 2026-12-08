@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Possible directions in which to order a list of items when provided an `orderBy` argument.
 
-  - Asc - Specifies an ascending order for a given `orderBy` argument.
-  - Desc - Specifies a descending order for a given `orderBy` argument.
+- Asc - Specifies an ascending order for a given `orderBy` argument.
+- Desc - Specifies a descending order for a given `orderBy` argument.
 -}
 type OrderDirection
     = Asc

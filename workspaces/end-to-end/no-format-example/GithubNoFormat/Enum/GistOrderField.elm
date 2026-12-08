@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Properties by which gist connections can be ordered.
 
-  - CreatedAt - Order gists by creation time
-  - UpdatedAt - Order gists by update time
-  - PushedAt - Order gists by push time
+- CreatedAt - Order gists by creation time
+- UpdatedAt - Order gists by update time
+- PushedAt - Order gists by push time
 -}
 type GistOrderField
     = CreatedAt

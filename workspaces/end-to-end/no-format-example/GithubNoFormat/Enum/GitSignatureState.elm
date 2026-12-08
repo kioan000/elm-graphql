@@ -14,19 +14,19 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The state of a Git signature.
 
-  - Valid - Valid signature and verified by GitHub.
-  - Invalid - Invalid signature.
-  - MalformedSig - Malformed signature.
-  - UnknownKey - Key used for signing not known to GitHub.
-  - BadEmail - Invalid email used for signing.
-  - UnverifiedEmail - Email used for signing unverified on GitHub.
-  - NoUser - Email used for signing not known to GitHub.
-  - UnknownSigType - Unknown signature type.
-  - Unsigned - Unsigned.
-  - GpgverifyUnavailable - Internal error - the GPG verification service is unavailable at the moment.
-  - GpgverifyError - Internal error - the GPG verification service misbehaved.
-  - NotSigningKey - The usage flags for the key that signed this don't allow signing.
-  - ExpiredKey - Signing key expired.
+- Valid - Valid signature and verified by GitHub.
+- Invalid - Invalid signature.
+- MalformedSig - Malformed signature.
+- UnknownKey - Key used for signing not known to GitHub.
+- BadEmail - Invalid email used for signing.
+- UnverifiedEmail - Email used for signing unverified on GitHub.
+- NoUser - Email used for signing not known to GitHub.
+- UnknownSigType - Unknown signature type.
+- Unsigned - Unsigned.
+- GpgverifyUnavailable - Internal error - the GPG verification service is unavailable at the moment.
+- GpgverifyError - Internal error - the GPG verification service misbehaved.
+- NotSigningKey - The usage flags for the key that signed this don't allow signing.
+- ExpiredKey - Signing key expired.
 -}
 type GitSignatureState
     = Valid

@@ -14,10 +14,10 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible reasons that an issue or pull request was locked.
 
-  - OffTopic - The issue or pull request was locked because the conversation was off-topic.
-  - TooHeated - The issue or pull request was locked because the conversation was too heated.
-  - Resolved - The issue or pull request was locked because the conversation was resolved.
-  - Spam - The issue or pull request was locked because the conversation was spam.
+- OffTopic - The issue or pull request was locked because the conversation was off-topic.
+- TooHeated - The issue or pull request was locked because the conversation was too heated.
+- Resolved - The issue or pull request was locked because the conversation was resolved.
+- Spam - The issue or pull request was locked because the conversation was spam.
 -}
 type LockReason
     = OffTopic

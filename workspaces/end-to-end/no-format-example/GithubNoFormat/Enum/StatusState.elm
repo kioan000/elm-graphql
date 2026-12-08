@@ -14,11 +14,11 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible commit status states.
 
-  - Expected - Status is expected.
-  - Error - Status is errored.
-  - Failure - Status is failing.
-  - Pending - Status is pending.
-  - Success - Status is successful.
+- Expected - Status is expected.
+- Error - Status is errored.
+- Failure - Status is failing.
+- Pending - Status is pending.
+- Success - Status is successful.
 -}
 type StatusState
     = Expected

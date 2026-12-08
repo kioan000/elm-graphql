@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The affiliation type between collaborator and repository.
 
-  - All - All collaborators of the repository.
-  - Outside - All outside collaborators of an organization-owned repository.
+- All - All collaborators of the repository.
+- Outside - All outside collaborators of an organization-owned repository.
 -}
 type RepositoryCollaboratorAffiliation
     = All

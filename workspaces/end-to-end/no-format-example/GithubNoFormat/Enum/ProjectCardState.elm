@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Various content states of a ProjectCard
 
-  - ContentOnly - The card has content only.
-  - NoteOnly - The card has a note only.
-  - Redacted - The card is redacted.
+- ContentOnly - The card has content only.
+- NoteOnly - The card has a note only.
+- Redacted - The card is redacted.
 -}
 type ProjectCardState
     = ContentOnly

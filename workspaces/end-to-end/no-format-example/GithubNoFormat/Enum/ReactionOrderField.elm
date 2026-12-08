@@ -14,7 +14,7 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| A list of fields that reactions can be ordered by.
 
-  - CreatedAt - Allows ordering a list of reactions by when they were created.
+- CreatedAt - Allows ordering a list of reactions by when they were created.
 -}
 type ReactionOrderField
     = CreatedAt

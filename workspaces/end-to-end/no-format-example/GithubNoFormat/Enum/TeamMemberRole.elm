@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible team member roles; either 'maintainer' or 'member'.
 
-  - Maintainer - A team maintainer has permission to add and remove team members.
-  - Member - A team member has no administrative permissions on the team.
+- Maintainer - A team maintainer has permission to add and remove team members.
+- Member - A team member has no administrative permissions on the team.
 -}
 type TeamMemberRole
     = Maintainer

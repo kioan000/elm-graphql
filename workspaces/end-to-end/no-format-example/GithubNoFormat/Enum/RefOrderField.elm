@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Properties by which ref connections can be ordered.
 
-  - TagCommitDate - Order refs by underlying commit date if the ref prefix is refs/tags/
-  - Alphabetical - Order refs by their alphanumeric name
+- TagCommitDate - Order refs by underlying commit date if the ref prefix is refs/tags/
+- Alphabetical - Order refs by their alphanumeric name
 -}
 type RefOrderField
     = TagCommitDate

@@ -14,13 +14,13 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| A comment author association with repository.
 
-  - Member - Author is a member of the organization that owns the repository.
-  - Owner - Author is the owner of the repository.
-  - Collaborator - Author has been invited to collaborate on the repository.
-  - Contributor - Author has previously committed to the repository.
-  - FirstTimeContributor - Author has not previously committed to the repository.
-  - FirstTimer - Author has not previously committed to GitHub.
-  - None - Author has no association with the repository.
+- Member - Author is a member of the organization that owns the repository.
+- Owner - Author is the owner of the repository.
+- Collaborator - Author has been invited to collaborate on the repository.
+- Contributor - Author has previously committed to the repository.
+- FirstTimeContributor - Author has not previously committed to the repository.
+- FirstTimer - Author has not previously committed to GitHub.
+- None - Author has no association with the repository.
 -}
 type CommentAuthorAssociation
     = Member

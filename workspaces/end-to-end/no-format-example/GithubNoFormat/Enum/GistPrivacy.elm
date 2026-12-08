@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The privacy of a Gist
 
-  - Public - Public
-  - Secret - Secret
-  - All - Gists that are public and secret
+- Public - Public
+- Secret - Secret
+- All - Gists that are public and secret
 -}
 type GistPrivacy
     = Public

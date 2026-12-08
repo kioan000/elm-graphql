@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible PubSub channels for an issue.
 
-  - Updated - The channel ID for observing issue updates.
-  - Markasread - The channel ID for marking an issue as read.
+- Updated - The channel ID for observing issue updates.
+- Markasread - The channel ID for marking an issue as read.
 -}
 type IssuePubSubTopic
     = Updated

@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Properties by which release connections can be ordered.
 
-  - CreatedAt - Order releases by creation time
-  - Name - Order releases alphabetically by name
+- CreatedAt - Order releases by creation time
+- Name - Order releases alphabetically by name
 -}
 type ReleaseOrderField
     = CreatedAt

@@ -14,13 +14,13 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible states in which a deployment can be.
 
-  - Abandoned - The pending deployment was not updated after 30 minutes.
-  - Active - The deployment is currently active.
-  - Destroyed - An inactive transient deployment.
-  - Error - The deployment experienced an error.
-  - Failure - The deployment has failed.
-  - Inactive - The deployment is inactive.
-  - Pending - The deployment is pending.
+- Abandoned - The pending deployment was not updated after 30 minutes.
+- Active - The deployment is currently active.
+- Destroyed - An inactive transient deployment.
+- Error - The deployment experienced an error.
+- Failure - The deployment has failed.
+- Inactive - The deployment is inactive.
+- Pending - The deployment is pending.
 -}
 type DeploymentState
     = Abandoned

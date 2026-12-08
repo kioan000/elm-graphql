@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The privacy of a repository
 
-  - Public - Public
-  - Private - Private
+- Public - Public
+- Private - Private
 -}
 type RepositoryPrivacy
     = Public

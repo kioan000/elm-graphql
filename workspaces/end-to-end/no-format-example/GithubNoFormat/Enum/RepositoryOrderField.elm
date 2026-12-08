@@ -14,11 +14,11 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Properties by which repository connections can be ordered.
 
-  - CreatedAt - Order repositories by creation time
-  - UpdatedAt - Order repositories by update time
-  - PushedAt - Order repositories by push time
-  - Name - Order repositories by name
-  - Stargazers - Order repositories by number of stargazers
+- CreatedAt - Order repositories by creation time
+- UpdatedAt - Order repositories by update time
+- PushedAt - Order repositories by push time
+- Name - Order repositories by name
+- Stargazers - Order repositories by number of stargazers
 -}
 type RepositoryOrderField
     = CreatedAt

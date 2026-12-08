@@ -14,7 +14,7 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Properties by which star connections can be ordered.
 
-  - StarredAt - Allows ordering a list of stars by when they were created.
+- StarredAt - Allows ordering a list of stars by when they were created.
 -}
 type StarOrderField
     = StarredAt

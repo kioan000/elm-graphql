@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible team privacy values.
 
-  - Secret - A secret team can only be seen by its members.
-  - Visible - A visible team can be seen and @mentioned by every member of the organization.
+- Secret - A secret team can only be seen by its members.
+- Visible - A visible team can be seen and @mentioned by every member of the organization.
 -}
 type TeamPrivacy
     = Secret

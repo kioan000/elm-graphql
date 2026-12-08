@@ -14,10 +14,10 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible states of a subscription.
 
-  - Unsubscribed - The User is only notified when particpating or @mentioned.
-  - Subscribed - The User is notified of all conversations.
-  - Ignored - The User is never notified.
-  - Unavailable - Subscriptions are currently unavailable
+- Unsubscribed - The User is only notified when particpating or @mentioned.
+- Subscribed - The User is notified of all conversations.
+- Ignored - The User is never notified.
+- Unavailable - Subscriptions are currently unavailable
 -}
 type SubscriptionState
     = Unsubscribed

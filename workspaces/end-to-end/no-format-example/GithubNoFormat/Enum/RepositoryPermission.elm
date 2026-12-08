@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The access level to a repository
 
-  - Admin - Can read, clone, push, and add collaborators
-  - Write - Can read, clone and push
-  - Read - Can read and clone
+- Admin - Can read, clone, push, and add collaborators
+- Write - Can read, clone and push
+- Read - Can read and clone
 -}
 type RepositoryPermission
     = Admin

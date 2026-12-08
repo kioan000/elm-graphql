@@ -14,11 +14,11 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible states of a pull request review.
 
-  - Pending - A review that has not yet been submitted.
-  - Commented - An informational review.
-  - Approved - A review allowing the pull request to merge.
-  - ChangesRequested - A review blocking the pull request from merging.
-  - Dismissed - A review that has been dismissed.
+- Pending - A review that has not yet been submitted.
+- Commented - An informational review.
+- Approved - A review allowing the pull request to merge.
+- ChangesRequested - A review blocking the pull request from merging.
+- Dismissed - A review that has been dismissed.
 -}
 type PullRequestReviewState
     = Pending

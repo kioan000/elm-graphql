@@ -16,8 +16,8 @@ import Json.Decode as Decode exposing (Decoder)
 {-|
 
   - No - Norwegian
-      - Es - Spanish
-      - En - English
+  - Es - Spanish
+  - En - English
 
 -}
 type Language

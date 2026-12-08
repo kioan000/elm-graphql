@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible states of an issue.
 
-  - Open - An issue that is still open
-  - Closed - An issue that has been closed
+- Open - An issue that is still open
+- Closed - An issue that has been closed
 -}
 type IssueState
     = Open

@@ -14,12 +14,12 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Emojis that can be attached to Issues, Pull Requests and Comments.
 
-  - ThumbsUp - Represents the 👍 emoji.
-  - ThumbsDown - Represents the 👎 emoji.
-  - Laugh - Represents the 😄 emoji.
-  - Hooray - Represents the 🎉 emoji.
-  - Confused - Represents the 😕 emoji.
-  - Heart - Represents the ❤️ emoji.
+- ThumbsUp - Represents the 👍 emoji.
+- ThumbsDown - Represents the 👎 emoji.
+- Laugh - Represents the 😄 emoji.
+- Hooray - Represents the 🎉 emoji.
+- Confused - Represents the 😕 emoji.
+- Heart - Represents the ❤️ emoji.
 -}
 type ReactionContent
     = ThumbsUp

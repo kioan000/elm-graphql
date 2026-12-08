@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Collaborators affiliation level with a repository.
 
-  - Outside - All outside collaborators of an organization-owned repository.
-  - Direct - All collaborators with permissions to an organization-owned repository, regardless of organization membership status.
-  - All - All collaborators the authenticated user can see.
+- Outside - All outside collaborators of an organization-owned repository.
+- Direct - All collaborators with permissions to an organization-owned repository, regardless of organization membership status.
+- All - All collaborators the authenticated user can see.
 -}
 type CollaboratorAffiliation
     = Outside

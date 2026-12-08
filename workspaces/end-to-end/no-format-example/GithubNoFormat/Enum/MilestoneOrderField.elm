@@ -14,10 +14,10 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Properties by which milestone connections can be ordered.
 
-  - DueDate - Order milestones by when they are due.
-  - CreatedAt - Order milestones by when they were created.
-  - UpdatedAt - Order milestones by when they were last updated.
-  - Number - Order milestones by their number.
+- DueDate - Order milestones by when they are due.
+- CreatedAt - Order milestones by when they were created.
+- UpdatedAt - Order milestones by when they were last updated.
+- Number - Order milestones by their number.
 -}
 type MilestoneOrderField
     = DueDate

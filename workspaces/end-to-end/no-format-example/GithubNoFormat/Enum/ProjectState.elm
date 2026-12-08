@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| State of the project; either 'open' or 'closed'
 
-  - Open - The project is open.
-  - Closed - The project is closed.
+- Open - The project is open.
+- Closed - The project is closed.
 -}
 type ProjectState
     = Open

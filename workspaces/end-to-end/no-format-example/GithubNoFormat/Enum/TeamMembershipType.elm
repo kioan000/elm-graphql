@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Defines which types of team members are included in the returned list. Can be one of IMMEDIATE, CHILD_TEAM or ALL.
 
-  - Immediate - Includes only immediate members of the team.
-  - ChildTeam - Includes only child team members for the team.
-  - All - Includes immediate and child team members for the team.
+- Immediate - Includes only immediate members of the team.
+- ChildTeam - Includes only child team members for the team.
+- All - Includes immediate and child team members for the team.
 -}
 type TeamMembershipType
     = Immediate

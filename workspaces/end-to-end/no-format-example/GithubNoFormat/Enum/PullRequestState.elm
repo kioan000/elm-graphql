@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible states of a pull request.
 
-  - Open - A pull request that is still open.
-  - Closed - A pull request that has been closed without being merged.
-  - Merged - A pull request that has been closed by being merged.
+- Open - A pull request that is still open.
+- Closed - A pull request that has been closed without being merged.
+- Merged - A pull request that has been closed by being merged.
 -}
 type PullRequestState
     = Open

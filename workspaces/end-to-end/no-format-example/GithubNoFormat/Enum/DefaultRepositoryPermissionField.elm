@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible default permissions for organization-owned repositories.
 
-  - Read - Members have read access to org repos by default
-  - Write - Members have read and write access to org repos by default
-  - Admin - Members have read, write, and admin access to org repos by default
+- Read - Members have read access to org repos by default
+- Write - Members have read and write access to org repos by default
+- Admin - Members have read, write, and admin access to org repos by default
 -}
 type DefaultRepositoryPermissionField
     = Read

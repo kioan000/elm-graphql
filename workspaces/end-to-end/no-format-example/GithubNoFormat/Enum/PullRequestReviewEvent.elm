@@ -14,10 +14,10 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible events to perform on a pull request review.
 
-  - Comment - Submit general feedback without explicit approval.
-  - Approve - Submit feedback and approve merging these changes.
-  - RequestChanges - Submit feedback that must be addressed before merging.
-  - Dismiss - Dismiss review so it now longer effects merging.
+- Comment - Submit general feedback without explicit approval.
+- Approve - Submit feedback and approve merging these changes.
+- RequestChanges - Submit feedback that must be addressed before merging.
+- Dismiss - Dismiss review so it now longer effects merging.
 -}
 type PullRequestReviewEvent
     = Comment

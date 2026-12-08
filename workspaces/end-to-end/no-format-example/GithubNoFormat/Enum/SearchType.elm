@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Represents the individual results of a search.
 
-  - Issue - Returns results matching issues in repositories.
-  - Repository - Returns results matching repositories.
-  - User - Returns results matching users and organizations on GitHub.
+- Issue - Returns results matching issues in repositories.
+- Repository - Returns results matching repositories.
+- User - Returns results matching users and organizations on GitHub.
 -}
 type SearchType
     = Issue

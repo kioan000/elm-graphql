@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible PubSub channels for a pull request.
 
-  - Updated - The channel ID for observing pull request updates.
-  - Markasread - The channel ID for marking an pull request as read.
-  - HeadRef - The channel ID for observing head ref updates.
+- Updated - The channel ID for observing pull request updates.
+- Markasread - The channel ID for marking an pull request as read.
+- HeadRef - The channel ID for observing head ref updates.
 -}
 type PullRequestPubSubTopic
     = Updated

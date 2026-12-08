@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Properties by which project connections can be ordered.
 
-  - CreatedAt - Order projects by creation time
-  - UpdatedAt - Order projects by update time
-  - Name - Order projects by name
+- CreatedAt - Order projects by creation time
+- UpdatedAt - Order projects by update time
+- Name - Order projects by name
 -}
 type ProjectOrderField
     = CreatedAt

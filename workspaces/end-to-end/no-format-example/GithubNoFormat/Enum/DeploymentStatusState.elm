@@ -14,11 +14,11 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible states for a deployment status.
 
-  - Pending - The deployment is pending.
-  - Success - The deployment was successful.
-  - Failure - The deployment has failed.
-  - Inactive - The deployment is inactive.
-  - Error - The deployment experienced an error.
+- Pending - The deployment is pending.
+- Success - The deployment was successful.
+- Failure - The deployment has failed.
+- Inactive - The deployment is inactive.
+- Error - The deployment experienced an error.
 -}
 type DeploymentStatusState
     = Pending

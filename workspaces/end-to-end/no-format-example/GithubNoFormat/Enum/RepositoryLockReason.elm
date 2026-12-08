@@ -14,10 +14,10 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible reasons a given repository could be in a locked state.
 
-  - Moving - The repository is locked due to a move.
-  - Billing - The repository is locked due to a billing related reason.
-  - Rename - The repository is locked due to a rename.
-  - Migrating - The repository is locked due to a migration.
+- Moving - The repository is locked due to a move.
+- Billing - The repository is locked due to a billing related reason.
+- Rename - The repository is locked due to a rename.
+- Migrating - The repository is locked due to a migration.
 -}
 type RepositoryLockReason
     = Moving

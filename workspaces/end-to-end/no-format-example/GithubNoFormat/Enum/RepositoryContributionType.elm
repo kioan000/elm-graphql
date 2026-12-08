@@ -14,11 +14,11 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The reason a repository is listed as 'contributed'.
 
-  - Commit - Created a commit
-  - Issue - Created an issue
-  - PullRequest - Created a pull request
-  - Repository - Created the repository
-  - PullRequestReview - Reviewed a pull request
+- Commit - Created a commit
+- Issue - Created an issue
+- PullRequest - Created a pull request
+- Repository - Created the repository
+- PullRequestReview - Reviewed a pull request
 -}
 type RepositoryContributionType
     = Commit

@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The possible states of a milestone.
 
-  - Open - A milestone that is still open.
-  - Closed - A milestone that has been closed.
+- Open - A milestone that is still open.
+- Closed - A milestone that has been closed.
 -}
 type MilestoneState
     = Open

@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Properties by which issue connections can be ordered.
 
-  - CreatedAt - Order issues by creation time
-  - UpdatedAt - Order issues by update time
-  - Comments - Order issues by comment count
+- CreatedAt - Order issues by creation time
+- UpdatedAt - Order issues by update time
+- Comments - Order issues by comment count
 -}
 type IssueOrderField
     = CreatedAt

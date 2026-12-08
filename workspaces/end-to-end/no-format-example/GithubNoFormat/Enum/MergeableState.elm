@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| Whether or not a PullRequest can be merged.
 
-  - Mergeable - The pull request can be merged.
-  - Conflicting - The pull request cannot be merged due to merge conflicts.
-  - Unknown - The mergeability of the pull request is still being calculated.
+- Mergeable - The pull request can be merged.
+- Conflicting - The pull request cannot be merged due to merge conflicts.
+- Unknown - The mergeability of the pull request is still being calculated.
 -}
 type MergeableState
     = Mergeable

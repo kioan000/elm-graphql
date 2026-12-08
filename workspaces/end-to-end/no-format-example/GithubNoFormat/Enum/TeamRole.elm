@@ -14,8 +14,8 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The role of a user on a team.
 
-  - Admin - User has admin rights on the team.
-  - Member - User is a member of the team.
+- Admin - User has admin rights on the team.
+- Member - User is a member of the team.
 -}
 type TeamRole
     = Admin

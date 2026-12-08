@@ -14,9 +14,9 @@ import Json.Decode as Decode exposing (Decoder)
 
 {-| The affiliation of a user to a repository
 
-  - Owner - Repositories that are owned by the authenticated user.
-  - Collaborator - Repositories that the user has been added to as a collaborator.
-  - OrganizationMember - Repositories that the user has access to through being a member of an organization. This includes every repository on every team that the user is on.
+- Owner - Repositories that are owned by the authenticated user.
+- Collaborator - Repositories that the user has been added to as a collaborator.
+- OrganizationMember - Repositories that the user has access to through being a member of an organization. This includes every repository on every team that the user is on.
 -}
 type RepositoryAffiliation
     = Owner
