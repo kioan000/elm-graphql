@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryCollaboratorAffiliation exposing (RepositoryCollaboratorAffiliation(..), list, decoder, toString, fromString)
+module Github.Enum.RepositoryCollaboratorAffiliation exposing
+    ( RepositoryCollaboratorAffiliation(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs RepositoryCollaboratorAffiliation, list, decoder, toString, fromString
+@docs RepositoryCollaboratorAffiliation, list
+@docs decoder, toString, fromString
 
 -}
 

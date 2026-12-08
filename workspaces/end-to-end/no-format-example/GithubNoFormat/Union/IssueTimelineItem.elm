@@ -3,6 +3,8 @@
 module GithubNoFormat.Union.IssueTimelineItem exposing ( Fragments, fragments, maybeFragments )
 
 {-|
+The fragments of the union `IssueTimelineItem`.
+
 @docs Fragments, fragments, maybeFragments
 -}
 

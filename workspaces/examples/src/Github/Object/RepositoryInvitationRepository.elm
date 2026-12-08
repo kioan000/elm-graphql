@@ -3,19 +3,57 @@
 
 
 module Github.Object.RepositoryInvitationRepository exposing
-    ( createdAt, description, descriptionHTML, forkCount, hasIssuesEnabled, hasWikiEnabled
-    , homepageUrl, isArchived, isFork, isLocked, isMirror, isPrivate
-    , license, licenseInfo, lockReason, mirrorUrl, name, nameWithOwner
-    , owner, pushedAt, resourcePath, ShortDescriptionHTMLOptionalArguments, shortDescriptionHTML, updatedAt
+    ( createdAt
+    , description
+    , descriptionHTML
+    , forkCount
+    , hasIssuesEnabled
+    , hasWikiEnabled
+    , homepageUrl
+    , isArchived
+    , isFork
+    , isLocked
+    , isMirror
+    , isPrivate
+    , license
+    , licenseInfo
+    , lockReason
+    , mirrorUrl
+    , name
+    , nameWithOwner
+    , owner
+    , pushedAt
+    , resourcePath
+    , shortDescriptionHTML, ShortDescriptionHTMLOptionalArguments
+    , updatedAt
     , url
     )
 
-{-|
+{-| The fields of the object `RepositoryInvitationRepository`.
 
-@docs createdAt, description, descriptionHTML, forkCount, hasIssuesEnabled, hasWikiEnabled
-@docs homepageUrl, isArchived, isFork, isLocked, isMirror, isPrivate
-@docs license, licenseInfo, lockReason, mirrorUrl, name, nameWithOwner
-@docs owner, pushedAt, resourcePath, ShortDescriptionHTMLOptionalArguments, shortDescriptionHTML, updatedAt
+@docs createdAt
+@docs description
+@docs descriptionHTML
+@docs forkCount
+@docs hasIssuesEnabled
+@docs hasWikiEnabled
+@docs homepageUrl
+@docs isArchived
+@docs isFork
+@docs isLocked
+@docs isMirror
+@docs isPrivate
+@docs license
+@docs licenseInfo
+@docs lockReason
+@docs mirrorUrl
+@docs name
+@docs nameWithOwner
+@docs owner
+@docs pushedAt
+@docs resourcePath
+@docs shortDescriptionHTML, ShortDescriptionHTMLOptionalArguments
+@docs updatedAt
 @docs url
 
 -}
@@ -231,10 +269,6 @@ resourcePath =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
-type alias ShortDescriptionHTMLOptionalArguments =
-    { limit : OptionalArgument Int }
-
-
 {-| A description of the repository, rendered to HTML without any links in it.
 
   - limit - How many characters to return.
@@ -259,6 +293,10 @@ shortDescriptionHTML fillInOptionals____ =
         "shortDescriptionHTML"
         optionalArgs____
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
+
+
+type alias ShortDescriptionHTMLOptionalArguments =
+    { limit : OptionalArgument Int }
 
 
 {-| Identifies the date and time when the object was last updated.

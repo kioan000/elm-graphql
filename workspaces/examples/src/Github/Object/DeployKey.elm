@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeployKey exposing (createdAt, id, key, readOnly, title, verified)
+module Github.Object.DeployKey exposing
+    ( createdAt
+    , id
+    , key
+    , readOnly
+    , title
+    , verified
+    )
 
-{-|
+{-| The fields of the object `DeployKey`.
 
-@docs createdAt, id, key, readOnly, title, verified
+@docs createdAt
+@docs id
+@docs key
+@docs readOnly
+@docs title
+@docs verified
 
 -}
 

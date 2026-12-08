@@ -3,15 +3,35 @@
 
 
 module Github.Object.ProjectCard exposing
-    ( column, content, createdAt, creator, databaseId, id
-    , note, project, projectColumn, resourcePath, state, updatedAt
+    ( column
+    , content
+    , createdAt
+    , creator
+    , databaseId
+    , id
+    , note
+    , project
+    , projectColumn
+    , resourcePath
+    , state
+    , updatedAt
     , url
     )
 
-{-|
+{-| The fields of the object `ProjectCard`.
 
-@docs column, content, createdAt, creator, databaseId, id
-@docs note, project, projectColumn, resourcePath, state, updatedAt
+@docs column
+@docs content
+@docs createdAt
+@docs creator
+@docs databaseId
+@docs id
+@docs note
+@docs project
+@docs projectColumn
+@docs resourcePath
+@docs state
+@docs updatedAt
 @docs url
 
 -}

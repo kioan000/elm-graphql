@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RemoveOutsideCollaboratorPayload exposing (clientMutationId, removedUser)
+module Github.Object.RemoveOutsideCollaboratorPayload exposing
+    ( clientMutationId
+    , removedUser
+    )
 
-{-|
+{-| The fields of the object `RemoveOutsideCollaboratorPayload`.
 
-@docs clientMutationId, removedUser
+@docs clientMutationId
+@docs removedUser
 
 -}
 

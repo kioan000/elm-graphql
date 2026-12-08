@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReviewRequestRemovedEvent exposing (actor, createdAt, id, pullRequest, requestedReviewer, subject)
+module Github.Object.ReviewRequestRemovedEvent exposing
+    ( actor
+    , createdAt
+    , id
+    , pullRequest
+    , requestedReviewer
+    , subject
+    )
 
-{-|
+{-| The fields of the object `ReviewRequestRemovedEvent`.
 
-@docs actor, createdAt, id, pullRequest, requestedReviewer, subject
+@docs actor
+@docs createdAt
+@docs id
+@docs pullRequest
+@docs requestedReviewer
+@docs subject
 
 -}
 

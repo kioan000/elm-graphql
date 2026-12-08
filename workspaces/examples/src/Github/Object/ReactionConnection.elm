@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReactionConnection exposing (edges, nodes, pageInfo, totalCount, viewerHasReacted)
+module Github.Object.ReactionConnection exposing
+    ( edges
+    , nodes
+    , pageInfo
+    , totalCount
+    , viewerHasReacted
+    )
 
-{-|
+{-| The fields of the object `ReactionConnection`.
 
-@docs edges, nodes, pageInfo, totalCount, viewerHasReacted
+@docs edges
+@docs nodes
+@docs pageInfo
+@docs totalCount
+@docs viewerHasReacted
 
 -}
 

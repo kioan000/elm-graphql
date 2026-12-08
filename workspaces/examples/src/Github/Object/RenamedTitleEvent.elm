@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RenamedTitleEvent exposing (actor, createdAt, currentTitle, id, previousTitle, subject)
+module Github.Object.RenamedTitleEvent exposing
+    ( actor
+    , createdAt
+    , currentTitle
+    , id
+    , previousTitle
+    , subject
+    )
 
-{-|
+{-| The fields of the object `RenamedTitleEvent`.
 
-@docs actor, createdAt, currentTitle, id, previousTitle, subject
+@docs actor
+@docs createdAt
+@docs currentTitle
+@docs id
+@docs previousTitle
+@docs subject
 
 -}
 

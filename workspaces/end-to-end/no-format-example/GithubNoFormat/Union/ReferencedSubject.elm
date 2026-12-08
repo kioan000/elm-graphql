@@ -3,6 +3,8 @@
 module GithubNoFormat.Union.ReferencedSubject exposing ( Fragments, fragments, maybeFragments )
 
 {-|
+The fragments of the union `ReferencedSubject`.
+
 @docs Fragments, fragments, maybeFragments
 -}
 

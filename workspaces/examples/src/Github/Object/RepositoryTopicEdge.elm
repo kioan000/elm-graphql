@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RepositoryTopicEdge exposing (cursor, node)
+module Github.Object.RepositoryTopicEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `RepositoryTopicEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

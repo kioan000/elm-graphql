@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ExternalIdentityEdge exposing (cursor, node)
+module Github.Object.ExternalIdentityEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `ExternalIdentityEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

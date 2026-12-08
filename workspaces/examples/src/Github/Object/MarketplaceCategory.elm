@@ -3,14 +3,26 @@
 
 
 module Github.Object.MarketplaceCategory exposing
-    ( description, howItWorks, name, primaryListingCount, resourcePath, secondaryListingCount
-    , slug, url
+    ( description
+    , howItWorks
+    , name
+    , primaryListingCount
+    , resourcePath
+    , secondaryListingCount
+    , slug
+    , url
     )
 
-{-|
+{-| The fields of the object `MarketplaceCategory`.
 
-@docs description, howItWorks, name, primaryListingCount, resourcePath, secondaryListingCount
-@docs slug, url
+@docs description
+@docs howItWorks
+@docs name
+@docs primaryListingCount
+@docs resourcePath
+@docs secondaryListingCount
+@docs slug
+@docs url
 
 -}
 

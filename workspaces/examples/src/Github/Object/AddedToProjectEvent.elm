@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AddedToProjectEvent exposing (actor, createdAt, databaseId, id)
+module Github.Object.AddedToProjectEvent exposing
+    ( actor
+    , createdAt
+    , databaseId
+    , id
+    )
 
-{-|
+{-| The fields of the object `AddedToProjectEvent`.
 
-@docs actor, createdAt, databaseId, id
+@docs actor
+@docs createdAt
+@docs databaseId
+@docs id
 
 -}
 

@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamPrivacy exposing (TeamPrivacy(..), list, decoder, toString, fromString)
+module Github.Enum.TeamPrivacy exposing
+    ( TeamPrivacy(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs TeamPrivacy, list, decoder, toString, fromString
+@docs TeamPrivacy, list
+@docs decoder, toString, fromString
 
 -}
 

@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TextMatchHighlight exposing (beginIndice, endIndice, text)
+module Github.Object.TextMatchHighlight exposing
+    ( beginIndice
+    , endIndice
+    , text
+    )
 
-{-|
+{-| The fields of the object `TextMatchHighlight`.
 
-@docs beginIndice, endIndice, text
+@docs beginIndice
+@docs endIndice
+@docs text
 
 -}
 

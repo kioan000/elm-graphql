@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RemoveReactionPayload exposing (clientMutationId, reaction, subject)
+module Github.Object.RemoveReactionPayload exposing
+    ( clientMutationId
+    , reaction
+    , subject
+    )
 
-{-|
+{-| The fields of the object `RemoveReactionPayload`.
 
-@docs clientMutationId, reaction, subject
+@docs clientMutationId
+@docs reaction
+@docs subject
 
 -}
 

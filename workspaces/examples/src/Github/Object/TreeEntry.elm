@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TreeEntry exposing (mode, name, object, oid, repository, type_)
+module Github.Object.TreeEntry exposing
+    ( mode
+    , name
+    , object
+    , oid
+    , repository
+    , type_
+    )
 
-{-|
+{-| The fields of the object `TreeEntry`.
 
-@docs mode, name, object, oid, repository, type_
+@docs mode
+@docs name
+@docs object
+@docs oid
+@docs repository
+@docs type_
 
 -}
 

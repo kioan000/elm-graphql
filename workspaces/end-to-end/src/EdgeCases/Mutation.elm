@@ -2,11 +2,11 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Mutation exposing (CreatePunchListItemOptionalArguments, createPunchListItem)
+module EdgeCases.Mutation exposing (createPunchListItem, CreatePunchListItemOptionalArguments)
 
-{-|
+{-| The fields of the mutation type.
 
-@docs CreatePunchListItemOptionalArguments, createPunchListItem
+@docs createPunchListItem, CreatePunchListItemOptionalArguments
 
 -}
 
@@ -18,12 +18,6 @@ import Graphql.Operation exposing (RootMutation)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias CreatePunchListItemOptionalArguments =
-    { shapes :
-        OptionalArgument (List (Maybe EdgeCases.InputObject.ShapeInput))
-    }
 
 
 createPunchListItem :
@@ -51,3 +45,9 @@ createPunchListItem fillInOptionals____ =
         "createPunchListItem"
         optionalArgs____
         Decode.string
+
+
+type alias CreatePunchListItemOptionalArguments =
+    { shapes :
+        OptionalArgument (List (Maybe EdgeCases.InputObject.ShapeInput))
+    }

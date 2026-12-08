@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Status exposing (commit, ContextRequiredArguments, context, contexts, id, state)
+module Github.Object.Status exposing
+    ( commit
+    , context, ContextRequiredArguments
+    , contexts
+    , id
+    , state
+    )
 
-{-|
+{-| The fields of the object `Status`.
 
-@docs commit, ContextRequiredArguments, context, contexts, id, state
+@docs commit
+@docs context, ContextRequiredArguments
+@docs contexts
+@docs id
+@docs state
 
 -}
 
@@ -34,10 +44,6 @@ commit object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ContextRequiredArguments =
-    { name : String }
-
-
 {-| Looks up an individual status context by context name.
 
   - name - The context name.
@@ -53,6 +59,10 @@ context requiredArgs____ object____ =
         [ Argument.required "name" requiredArgs____.name Encode.string ]
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias ContextRequiredArguments =
+    { name : String }
 
 
 {-| The individual status contexts for this commit.

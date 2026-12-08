@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.HeadRefDeletedEvent exposing (actor, createdAt, headRef, headRefName, id, pullRequest)
+module Github.Object.HeadRefDeletedEvent exposing
+    ( actor
+    , createdAt
+    , headRef
+    , headRefName
+    , id
+    , pullRequest
+    )
 
-{-|
+{-| The fields of the object `HeadRefDeletedEvent`.
 
-@docs actor, createdAt, headRef, headRefName, id, pullRequest
+@docs actor
+@docs createdAt
+@docs headRef
+@docs headRefName
+@docs id
+@docs pullRequest
 
 -}
 

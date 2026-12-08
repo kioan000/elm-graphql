@@ -4,7 +4,7 @@
 
 module Github.Union.IssueOrPullRequest exposing (Fragments, fragments, maybeFragments)
 
-{-|
+{-| The fragments of the union `IssueOrPullRequest`.
 
 @docs Fragments, fragments, maybeFragments
 

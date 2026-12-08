@@ -4,7 +4,7 @@
 
 module Normalize.Object.MaybeId exposing (id)
 
-{-|
+{-| The fields of the object `MaybeId`.
 
 @docs id
 

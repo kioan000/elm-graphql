@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.SmimeSignature exposing (email, isValid, payload, signature, signer, state)
+module Github.Object.SmimeSignature exposing
+    ( email
+    , isValid
+    , payload
+    , signature
+    , signer
+    , state
+    )
 
-{-|
+{-| The fields of the object `SmimeSignature`.
 
-@docs email, isValid, payload, signature, signer, state
+@docs email
+@docs isValid
+@docs payload
+@docs signature
+@docs signer
+@docs state
 
 -}
 

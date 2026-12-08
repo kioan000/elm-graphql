@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamMembershipType exposing (TeamMembershipType(..), list, decoder, toString, fromString)
+module Github.Enum.TeamMembershipType exposing
+    ( TeamMembershipType(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs TeamMembershipType, list, decoder, toString, fromString
+@docs TeamMembershipType, list
+@docs decoder, toString, fromString
 
 -}
 

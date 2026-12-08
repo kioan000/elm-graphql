@@ -3,14 +3,26 @@
 
 
 module Github.Object.OrganizationIdentityProvider exposing
-    ( digestMethod, ExternalIdentitiesOptionalArguments, externalIdentities, id, idpCertificate, issuer
-    , organization, signatureMethod, ssoUrl
+    ( digestMethod
+    , externalIdentities, ExternalIdentitiesOptionalArguments
+    , id
+    , idpCertificate
+    , issuer
+    , organization
+    , signatureMethod
+    , ssoUrl
     )
 
-{-|
+{-| The fields of the object `OrganizationIdentityProvider`.
 
-@docs digestMethod, ExternalIdentitiesOptionalArguments, externalIdentities, id, idpCertificate, issuer
-@docs organization, signatureMethod, ssoUrl
+@docs digestMethod
+@docs externalIdentities, ExternalIdentitiesOptionalArguments
+@docs id
+@docs idpCertificate
+@docs issuer
+@docs organization
+@docs signatureMethod
+@docs ssoUrl
 
 -}
 
@@ -36,14 +48,6 @@ digestMethod =
         ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
             |> Decode.nullable
         )
-
-
-type alias ExternalIdentitiesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| External Identities provisioned by this Identity Provider
@@ -87,6 +91,14 @@ externalIdentities fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias ExternalIdentitiesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.OrganizationIdentityProvider

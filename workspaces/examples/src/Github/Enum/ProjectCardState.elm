@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ProjectCardState exposing (ProjectCardState(..), list, decoder, toString, fromString)
+module Github.Enum.ProjectCardState exposing
+    ( ProjectCardState(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs ProjectCardState, list, decoder, toString, fromString
+@docs ProjectCardState, list
+@docs decoder, toString, fromString
 
 -}
 

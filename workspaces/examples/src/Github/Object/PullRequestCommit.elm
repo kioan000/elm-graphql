@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PullRequestCommit exposing (commit, id, pullRequest, resourcePath, url)
+module Github.Object.PullRequestCommit exposing
+    ( commit
+    , id
+    , pullRequest
+    , resourcePath
+    , url
+    )
 
-{-|
+{-| The fields of the object `PullRequestCommit`.
 
-@docs commit, id, pullRequest, resourcePath, url
+@docs commit
+@docs id
+@docs pullRequest
+@docs resourcePath
+@docs url
 
 -}
 

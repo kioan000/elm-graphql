@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.LanguageConnection exposing (edges, nodes, pageInfo, totalCount, totalSize)
+module Github.Object.LanguageConnection exposing
+    ( edges
+    , nodes
+    , pageInfo
+    , totalCount
+    , totalSize
+    )
 
-{-|
+{-| The fields of the object `LanguageConnection`.
 
-@docs edges, nodes, pageInfo, totalCount, totalSize
+@docs edges
+@docs nodes
+@docs pageInfo
+@docs totalCount
+@docs totalSize
 
 -}
 

@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RemoveStarPayload exposing (clientMutationId, starrable)
+module Github.Object.RemoveStarPayload exposing
+    ( clientMutationId
+    , starrable
+    )
 
-{-|
+{-| The fields of the object `RemoveStarPayload`.
 
-@docs clientMutationId, starrable
+@docs clientMutationId
+@docs starrable
 
 -}
 

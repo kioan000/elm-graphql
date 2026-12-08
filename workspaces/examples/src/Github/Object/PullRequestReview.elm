@@ -3,20 +3,62 @@
 
 
 module Github.Object.PullRequestReview exposing
-    ( author, authorAssociation, body, bodyHTML, bodyText, CommentsOptionalArguments
-    , comments, commit, createdAt, createdViaEmail, databaseId, editor
-    , id, lastEditedAt, publishedAt, pullRequest, repository, resourcePath
-    , state, submittedAt, updatedAt, url, UserContentEditsOptionalArguments, userContentEdits
-    , viewerCanDelete, viewerCanUpdate, viewerCannotUpdateReasons, viewerDidAuthor
+    ( author
+    , authorAssociation
+    , body
+    , bodyHTML
+    , bodyText
+    , comments, CommentsOptionalArguments
+    , commit
+    , createdAt
+    , createdViaEmail
+    , databaseId
+    , editor
+    , id
+    , lastEditedAt
+    , publishedAt
+    , pullRequest
+    , repository
+    , resourcePath
+    , state
+    , submittedAt
+    , updatedAt
+    , url
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerCanDelete
+    , viewerCanUpdate
+    , viewerCannotUpdateReasons
+    , viewerDidAuthor
     )
 
-{-|
+{-| The fields of the object `PullRequestReview`.
 
-@docs author, authorAssociation, body, bodyHTML, bodyText, CommentsOptionalArguments
-@docs comments, commit, createdAt, createdViaEmail, databaseId, editor
-@docs id, lastEditedAt, publishedAt, pullRequest, repository, resourcePath
-@docs state, submittedAt, updatedAt, url, UserContentEditsOptionalArguments, userContentEdits
-@docs viewerCanDelete, viewerCanUpdate, viewerCannotUpdateReasons, viewerDidAuthor
+@docs author
+@docs authorAssociation
+@docs body
+@docs bodyHTML
+@docs bodyText
+@docs comments, CommentsOptionalArguments
+@docs commit
+@docs createdAt
+@docs createdViaEmail
+@docs databaseId
+@docs editor
+@docs id
+@docs lastEditedAt
+@docs publishedAt
+@docs pullRequest
+@docs repository
+@docs resourcePath
+@docs state
+@docs submittedAt
+@docs updatedAt
+@docs url
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerCanDelete
+@docs viewerCanUpdate
+@docs viewerCannotUpdateReasons
+@docs viewerDidAuthor
 
 -}
 
@@ -84,14 +126,6 @@ bodyText =
     Object.selectionForField "String" "bodyText" [] Decode.string
 
 
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of review comments for the current pull request review.
 
   - first - Returns the first _n_ elements from the list.
@@ -133,6 +167,14 @@ comments fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias CommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies the commit associated with this pull request review.
@@ -306,14 +348,6 @@ url =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of edits to this content.
 
   - first - Returns the first _n_ elements from the list.
@@ -355,6 +389,14 @@ userContentEdits fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Check if the current viewer can delete this object.

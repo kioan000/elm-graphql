@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UserContentEdit exposing (createdAt, editor, id, updatedAt)
+module Github.Object.UserContentEdit exposing
+    ( createdAt
+    , editor
+    , id
+    , updatedAt
+    )
 
-{-|
+{-| The fields of the object `UserContentEdit`.
 
-@docs createdAt, editor, id, updatedAt
+@docs createdAt
+@docs editor
+@docs id
+@docs updatedAt
 
 -}
 

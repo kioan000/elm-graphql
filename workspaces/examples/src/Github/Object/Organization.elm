@@ -3,24 +3,74 @@
 
 
 module Github.Object.Organization exposing
-    ( AvatarUrlOptionalArguments, avatarUrl, databaseId, description, email, id
-    , location, login, MembersOptionalArguments, members, name, newTeamResourcePath
-    , newTeamUrl, organizationBillingEmail, PinnedRepositoriesOptionalArguments, pinnedRepositories, ProjectRequiredArguments, project
-    , ProjectsOptionalArguments, projects, projectsResourcePath, projectsUrl, RepositoriesOptionalArguments, repositories
-    , RepositoryRequiredArguments, repository, resourcePath, samlIdentityProvider, TeamRequiredArguments, team
-    , TeamsOptionalArguments, teams, teamsResourcePath, teamsUrl, url, viewerCanAdminister
-    , viewerCanCreateProjects, viewerCanCreateRepositories, viewerCanCreateTeams, viewerIsAMember, websiteUrl
+    ( avatarUrl, AvatarUrlOptionalArguments
+    , databaseId
+    , description
+    , email
+    , id
+    , location
+    , login
+    , members, MembersOptionalArguments
+    , name
+    , newTeamResourcePath
+    , newTeamUrl
+    , organizationBillingEmail
+    , pinnedRepositories, PinnedRepositoriesOptionalArguments
+    , project, ProjectRequiredArguments
+    , projects, ProjectsOptionalArguments
+    , projectsResourcePath
+    , projectsUrl
+    , repositories, RepositoriesOptionalArguments
+    , repository, RepositoryRequiredArguments
+    , resourcePath
+    , samlIdentityProvider
+    , team, TeamRequiredArguments
+    , teams, TeamsOptionalArguments
+    , teamsResourcePath
+    , teamsUrl
+    , url
+    , viewerCanAdminister
+    , viewerCanCreateProjects
+    , viewerCanCreateRepositories
+    , viewerCanCreateTeams
+    , viewerIsAMember
+    , websiteUrl
     )
 
-{-|
+{-| The fields of the object `Organization`.
 
-@docs AvatarUrlOptionalArguments, avatarUrl, databaseId, description, email, id
-@docs location, login, MembersOptionalArguments, members, name, newTeamResourcePath
-@docs newTeamUrl, organizationBillingEmail, PinnedRepositoriesOptionalArguments, pinnedRepositories, ProjectRequiredArguments, project
-@docs ProjectsOptionalArguments, projects, projectsResourcePath, projectsUrl, RepositoriesOptionalArguments, repositories
-@docs RepositoryRequiredArguments, repository, resourcePath, samlIdentityProvider, TeamRequiredArguments, team
-@docs TeamsOptionalArguments, teams, teamsResourcePath, teamsUrl, url, viewerCanAdminister
-@docs viewerCanCreateProjects, viewerCanCreateRepositories, viewerCanCreateTeams, viewerIsAMember, websiteUrl
+@docs avatarUrl, AvatarUrlOptionalArguments
+@docs databaseId
+@docs description
+@docs email
+@docs id
+@docs location
+@docs login
+@docs members, MembersOptionalArguments
+@docs name
+@docs newTeamResourcePath
+@docs newTeamUrl
+@docs organizationBillingEmail
+@docs pinnedRepositories, PinnedRepositoriesOptionalArguments
+@docs project, ProjectRequiredArguments
+@docs projects, ProjectsOptionalArguments
+@docs projectsResourcePath
+@docs projectsUrl
+@docs repositories, RepositoriesOptionalArguments
+@docs repository, RepositoryRequiredArguments
+@docs resourcePath
+@docs samlIdentityProvider
+@docs team, TeamRequiredArguments
+@docs teams, TeamsOptionalArguments
+@docs teamsResourcePath
+@docs teamsUrl
+@docs url
+@docs viewerCanAdminister
+@docs viewerCanCreateProjects
+@docs viewerCanCreateRepositories
+@docs viewerCanCreateTeams
+@docs viewerIsAMember
+@docs websiteUrl
 
 -}
 
@@ -39,10 +89,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the organization's public avatar.
@@ -67,6 +113,10 @@ avatarUrl fillInOptionals____ =
         "avatarUrl"
         optionalArgs____
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+
+
+type alias AvatarUrlOptionalArguments =
+    { size : OptionalArgument Int }
 
 
 {-| Identifies the primary key from the database.
@@ -130,14 +180,6 @@ login =
     Object.selectionForField "String" "login" [] Decode.string
 
 
-type alias MembersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of users who are members of this organization.
 
   - first - Returns the first _n_ elements from the list.
@@ -179,6 +221,14 @@ members fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias MembersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The organization's public profile name.
@@ -223,21 +273,6 @@ organizationBillingEmail =
         "organizationBillingEmail"
         []
         (Decode.string |> Decode.nullable)
-
-
-type alias PinnedRepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy :
-        OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    }
 
 
 {-| A list of repositories this user has pinned to their profile
@@ -311,8 +346,19 @@ pinnedRepositories fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias ProjectRequiredArguments =
-    { number : Int }
+type alias PinnedRepositoriesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    }
 
 
 {-| Find project by number.
@@ -332,17 +378,8 @@ project requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ProjectsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.ProjectOrder
-    , search : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.ProjectState.ProjectState)
-    }
+type alias ProjectRequiredArguments =
+    { number : Int }
 
 
 {-| A list of projects under the owner.
@@ -406,6 +443,19 @@ projects fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ProjectsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.ProjectOrder
+    , search : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.ProjectState.ProjectState)
+    }
+
+
 {-| The HTTP path listing organization's projects
 -}
 projectsResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Organization
@@ -426,22 +476,6 @@ projectsUrl =
         "projectsUrl"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
-
-
-type alias RepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy :
-        OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    , isFork : OptionalArgument Bool
-    }
 
 
 {-| A list of repositories that the user owns.
@@ -521,8 +555,20 @@ repositories fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias RepositoryRequiredArguments =
-    { name : String }
+type alias RepositoriesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    , isFork : OptionalArgument Bool
+    }
 
 
 {-| Find Repository.
@@ -540,6 +586,10 @@ repository requiredArgs____ object____ =
         [ Argument.required "name" requiredArgs____.name Encode.string ]
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias RepositoryRequiredArguments =
+    { name : String }
 
 
 {-| The HTTP path for this user
@@ -566,10 +616,6 @@ samlIdentityProvider object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias TeamRequiredArguments =
-    { slug : String }
-
-
 {-| Find an organization's team by its slug.
 
   - slug - The name or slug of the team to find.
@@ -587,22 +633,8 @@ team requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias TeamsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.TeamPrivacy.TeamPrivacy
-    , role :
-        OptionalArgument Github.Enum.TeamRole.TeamRole
-    , query : OptionalArgument String
-    , userLogins : OptionalArgument (List String)
-    , orderBy :
-        OptionalArgument Github.InputObject.TeamOrder
-    , ldapMapped : OptionalArgument Bool
-    , rootTeamsOnly : OptionalArgument Bool
-    }
+type alias TeamRequiredArguments =
+    { slug : String }
 
 
 {-| A list of teams in this organization.
@@ -688,6 +720,24 @@ teams fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias TeamsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.TeamPrivacy.TeamPrivacy
+    , role :
+        OptionalArgument Github.Enum.TeamRole.TeamRole
+    , query : OptionalArgument String
+    , userLogins : OptionalArgument (List String)
+    , orderBy :
+        OptionalArgument Github.InputObject.TeamOrder
+    , ldapMapped : OptionalArgument Bool
+    , rootTeamsOnly : OptionalArgument Bool
+    }
 
 
 {-| The HTTP path listing organization's teams

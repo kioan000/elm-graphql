@@ -3,24 +3,52 @@
 
 
 module Github.Query exposing
-    ( CodeOfConductRequiredArguments, codeOfConduct, codesOfConduct, LicenseRequiredArguments, license, licenses
-    , MarketplaceCategoriesOptionalArguments, marketplaceCategories, MarketplaceCategoryRequiredArguments, marketplaceCategory, MarketplaceListingRequiredArguments, marketplaceListing
-    , MarketplaceListingsOptionalArguments, marketplaceListings, meta, NodeRequiredArguments, node, NodesRequiredArguments
-    , nodes, OrganizationRequiredArguments, organization, RateLimitOptionalArguments, rateLimit, relay
-    , RepositoryRequiredArguments, repository, RepositoryOwnerRequiredArguments, repositoryOwner, ResourceRequiredArguments, resource
-    , SearchRequiredArguments, SearchOptionalArguments, search, TopicRequiredArguments, topic, UserRequiredArguments
-    , user, viewer
+    ( codeOfConduct, CodeOfConductRequiredArguments
+    , codesOfConduct
+    , license, LicenseRequiredArguments
+    , licenses
+    , marketplaceCategories, MarketplaceCategoriesOptionalArguments
+    , marketplaceCategory, MarketplaceCategoryRequiredArguments
+    , marketplaceListing, MarketplaceListingRequiredArguments
+    , marketplaceListings, MarketplaceListingsOptionalArguments
+    , meta
+    , node, NodeRequiredArguments
+    , nodes, NodesRequiredArguments
+    , organization, OrganizationRequiredArguments
+    , rateLimit, RateLimitOptionalArguments
+    , relay
+    , repository, RepositoryRequiredArguments
+    , repositoryOwner, RepositoryOwnerRequiredArguments
+    , resource, ResourceRequiredArguments
+    , search, SearchRequiredArguments, SearchOptionalArguments
+    , topic, TopicRequiredArguments
+    , user, UserRequiredArguments
+    , viewer
     )
 
-{-|
+{-| The fields of the query type.
 
-@docs CodeOfConductRequiredArguments, codeOfConduct, codesOfConduct, LicenseRequiredArguments, license, licenses
-@docs MarketplaceCategoriesOptionalArguments, marketplaceCategories, MarketplaceCategoryRequiredArguments, marketplaceCategory, MarketplaceListingRequiredArguments, marketplaceListing
-@docs MarketplaceListingsOptionalArguments, marketplaceListings, meta, NodeRequiredArguments, node, NodesRequiredArguments
-@docs nodes, OrganizationRequiredArguments, organization, RateLimitOptionalArguments, rateLimit, relay
-@docs RepositoryRequiredArguments, repository, RepositoryOwnerRequiredArguments, repositoryOwner, ResourceRequiredArguments, resource
-@docs SearchRequiredArguments, SearchOptionalArguments, search, TopicRequiredArguments, topic, UserRequiredArguments
-@docs user, viewer
+@docs codeOfConduct, CodeOfConductRequiredArguments
+@docs codesOfConduct
+@docs license, LicenseRequiredArguments
+@docs licenses
+@docs marketplaceCategories, MarketplaceCategoriesOptionalArguments
+@docs marketplaceCategory, MarketplaceCategoryRequiredArguments
+@docs marketplaceListing, MarketplaceListingRequiredArguments
+@docs marketplaceListings, MarketplaceListingsOptionalArguments
+@docs meta
+@docs node, NodeRequiredArguments
+@docs nodes, NodesRequiredArguments
+@docs organization, OrganizationRequiredArguments
+@docs rateLimit, RateLimitOptionalArguments
+@docs relay
+@docs repository, RepositoryRequiredArguments
+@docs repositoryOwner, RepositoryOwnerRequiredArguments
+@docs resource, ResourceRequiredArguments
+@docs search, SearchRequiredArguments, SearchOptionalArguments
+@docs topic, TopicRequiredArguments
+@docs user, UserRequiredArguments
+@docs viewer
 
 -}
 
@@ -36,10 +64,6 @@ import Graphql.Operation exposing (RootQuery)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias CodeOfConductRequiredArguments =
-    { key : String }
 
 
 {-| Look up a code of conduct by its key
@@ -59,6 +83,10 @@ codeOfConduct requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias CodeOfConductRequiredArguments =
+    { key : String }
+
+
 {-| Look up a code of conduct by its key
 -}
 codesOfConduct :
@@ -72,10 +100,6 @@ codesOfConduct object____ =
         (\decoder ->
             decoder |> Decode.nullable |> Decode.list |> Decode.nullable
         )
-
-
-type alias LicenseRequiredArguments =
-    { key : String }
 
 
 {-| Look up an open source license by its key
@@ -95,6 +119,10 @@ license requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias LicenseRequiredArguments =
+    { key : String }
+
+
 {-| Return a list of known open source licenses
 -}
 licenses :
@@ -106,10 +134,6 @@ licenses object____ =
         []
         object____
         (\decoder -> decoder |> Decode.nullable |> Decode.list)
-
-
-type alias MarketplaceCategoriesOptionalArguments =
-    { excludeEmpty : OptionalArgument Bool }
 
 
 {-| Get alphabetically sorted list of Marketplace categories
@@ -144,8 +168,8 @@ marketplaceCategories fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.list)
 
 
-type alias MarketplaceCategoryRequiredArguments =
-    { slug : String }
+type alias MarketplaceCategoriesOptionalArguments =
+    { excludeEmpty : OptionalArgument Bool }
 
 
 {-| Look up a Marketplace category by its slug.
@@ -165,7 +189,7 @@ marketplaceCategory requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias MarketplaceListingRequiredArguments =
+type alias MarketplaceCategoryRequiredArguments =
     { slug : String }
 
 
@@ -186,21 +210,8 @@ marketplaceListing requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias MarketplaceListingsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , categorySlug : OptionalArgument String
-    , viewerCanAdmin : OptionalArgument Bool
-    , adminId : OptionalArgument Github.ScalarCodecs.Id
-    , organizationId :
-        OptionalArgument Github.ScalarCodecs.Id
-    , allStates : OptionalArgument Bool
-    , slugs : OptionalArgument (List (Maybe String))
-    , primaryCategoryOnly : OptionalArgument Bool
-    , withFreeTrialsOnly : OptionalArgument Bool
-    }
+type alias MarketplaceListingRequiredArguments =
+    { slug : String }
 
 
 {-| Look up Marketplace listings
@@ -313,6 +324,23 @@ marketplaceListings fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias MarketplaceListingsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , categorySlug : OptionalArgument String
+    , viewerCanAdmin : OptionalArgument Bool
+    , adminId : OptionalArgument Github.ScalarCodecs.Id
+    , organizationId :
+        OptionalArgument Github.ScalarCodecs.Id
+    , allStates : OptionalArgument Bool
+    , slugs : OptionalArgument (List (Maybe String))
+    , primaryCategoryOnly : OptionalArgument Bool
+    , withFreeTrialsOnly : OptionalArgument Bool
+    }
+
+
 {-| Return information about the GitHub instance
 -}
 meta :
@@ -320,10 +348,6 @@ meta :
     -> SelectionSet decodesTo RootQuery
 meta object____ =
     Object.selectionForCompositeField "meta" [] object____ Basics.identity
-
-
-type alias NodeRequiredArguments =
-    { id : Github.ScalarCodecs.Id }
 
 
 {-| Fetches an object given its ID.
@@ -349,8 +373,8 @@ node requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias NodesRequiredArguments =
-    { ids : List Github.ScalarCodecs.Id }
+type alias NodeRequiredArguments =
+    { id : Github.ScalarCodecs.Id }
 
 
 {-| Lookup nodes by a list of IDs.
@@ -378,8 +402,8 @@ nodes requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable |> Decode.list)
 
 
-type alias OrganizationRequiredArguments =
-    { login : String }
+type alias NodesRequiredArguments =
+    { ids : List Github.ScalarCodecs.Id }
 
 
 {-| Lookup a organization by login.
@@ -399,8 +423,8 @@ organization requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias RateLimitOptionalArguments =
-    { dryRun : OptionalArgument Bool }
+type alias OrganizationRequiredArguments =
+    { login : String }
 
 
 {-| The client's rate limit information.
@@ -432,6 +456,10 @@ rateLimit fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias RateLimitOptionalArguments =
+    { dryRun : OptionalArgument Bool }
+
+
 {-| Hack to workaround <https://github.com/facebook/relay/issues/112> re-exposing the root query object
 -}
 relay :
@@ -439,10 +467,6 @@ relay :
     -> SelectionSet decodesTo RootQuery
 relay object____ =
     Object.selectionForCompositeField "relay" [] object____ Basics.identity
-
-
-type alias RepositoryRequiredArguments =
-    { owner : String, name : String }
 
 
 {-| Lookup a given repository by the owner and repository name.
@@ -465,8 +489,8 @@ repository requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias RepositoryOwnerRequiredArguments =
-    { login : String }
+type alias RepositoryRequiredArguments =
+    { owner : String, name : String }
 
 
 {-| Lookup a repository owner (ie. either a User or an Organization) by login.
@@ -486,8 +510,8 @@ repositoryOwner requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ResourceRequiredArguments =
-    { url : Github.ScalarCodecs.Uri }
+type alias RepositoryOwnerRequiredArguments =
+    { login : String }
 
 
 {-| Lookup resource by a URL.
@@ -513,16 +537,8 @@ resource requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias SearchRequiredArguments =
-    { query : String, type_ : Github.Enum.SearchType.SearchType }
-
-
-type alias SearchOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+type alias ResourceRequiredArguments =
+    { url : Github.ScalarCodecs.Uri }
 
 
 {-| Perform a search across resources.
@@ -578,8 +594,16 @@ search fillInOptionals____ requiredArgs____ object____ =
         Basics.identity
 
 
-type alias TopicRequiredArguments =
-    { name : String }
+type alias SearchRequiredArguments =
+    { query : String, type_ : Github.Enum.SearchType.SearchType }
+
+
+type alias SearchOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Look up a topic by name.
@@ -599,8 +623,8 @@ topic requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias UserRequiredArguments =
-    { login : String }
+type alias TopicRequiredArguments =
+    { name : String }
 
 
 {-| Lookup a user by login.
@@ -618,6 +642,10 @@ user requiredArgs____ object____ =
         [ Argument.required "login" requiredArgs____.login Encode.string ]
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserRequiredArguments =
+    { login : String }
 
 
 {-| The currently authenticated user.

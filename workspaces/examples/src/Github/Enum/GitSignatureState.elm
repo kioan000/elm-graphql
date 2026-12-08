@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.GitSignatureState exposing (GitSignatureState(..), list, decoder, toString, fromString)
+module Github.Enum.GitSignatureState exposing
+    ( GitSignatureState(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs GitSignatureState, list, decoder, toString, fromString
+@docs GitSignatureState, list
+@docs decoder, toString, fromString
 
 -}
 
