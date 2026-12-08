@@ -17,17 +17,6 @@ every module here. When the code compiles, the generator handled the case.
 Do not edit the generated code. When a change to the generator changes it on
 purpose, generate it again with `yarn test` and commit it with the change.
 
-## The API snapshots
-
-[`api/`](api) holds one file for each set of generated code: the API that the
-set exposes, one line for each value or type, as
-[`workspaces/elm-api`](../elm-api) reads it. `check-generated` fails when the
-API of the generated code differs from its snapshot, and shows the lines that
-changed. The snapshots do not depend on the formatting, the imports or the
-order of the code: the GitHub code with and without elm-format gives the same
-lines. After a deliberate change to the API, run `yarn api:update` from the root
-and commit the snapshots with the change.
-
 ## The programs
 
 - [`src/NormalizeDemo.elm`](src/NormalizeDemo.elm) builds a query with the

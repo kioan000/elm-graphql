@@ -1,7 +1,8 @@
 module Generator.EnumTests exposing (all)
 
-{-| What the migration tests cannot see: `ElmApi.Compare` ignores the spaces and
-line breaks of documentation, but Markdown reads a list from them.
+{-| The documentation of an enum. Markdown reads a list from its spaces and line
+breaks: `Elm.withDocumentation` of elm-codegen trims the text, and the items of
+the list must still start the same way.
 -}
 
 import Expect

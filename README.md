@@ -25,16 +25,15 @@ notice of its author, in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 The repository is a Yarn workspace. Each folder in `workspaces/` has its own
 `package.json`, with its dependencies and its scripts.
 
-| Folder                                             | What it is                                                                                                                                                                                                                                                                                                                  |
-| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`workspaces/elm-library`](workspaces/elm-library) | The Elm package `dillonkearns/elm-graphql`: the modules that the generated code and your program use. `src/` holds the package and `tests/` its tests. [Its README](workspaces/elm-library/README.md) is the documentation of the package.                                                                                  |
-| [`workspaces/cli`](workspaces/cli)                 | The `elm-graphql` command, the npm package `@dillonkearns/elm-graphql`. It reads a GraphQL schema and writes the Elm code for it. See [its README](workspaces/cli/README.md).                                                                                                                                               |
-| [`workspaces/examples`](workspaces/examples)       | Programs that use the generated code, served with webpack, and a Star Wars server that runs in the browser. See [its README](workspaces/examples/README.md).                                                                                                                                                                |
-| [`workspaces/end-to-end`](workspaces/end-to-end)   | Code generated from schemas with unusual names and edge cases, and the programs that compile it. They check that the generated code compiles and normalizes the names as expected. See [its README](workspaces/end-to-end/README.md).                                                                                       |
-| [`workspaces/elm-api`](workspaces/elm-api)         | Tools for Elm code: the public API of a set of modules, as one line of text for each exposed value or type, which `check-generated` uses for the API of the generated code; and a structural comparison that tells whether two versions of code are the same program, written for the move of the generator to elm-codegen. |
-| [`scripts`](scripts)                               | Scripts for the whole repository, in TypeScript, which Node runs directly. `check-generated.ts` compares the generated code with Git; `tools.ts` gives every script the Elm tools of the repository.                                                                                                                        |
-| [`review`](review)                                 | The elm-review configuration, the same for the library and for the generator.                                                                                                                                                                                                                                               |
-| [`docs`](docs)                                     | The FAQ, the introspection query, and the guides to report a problem with the generated code.                                                                                                                                                                                                                               |
+| Folder                                             | What it is                                                                                                                                                                                                                                 |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`workspaces/elm-library`](workspaces/elm-library) | The Elm package `dillonkearns/elm-graphql`: the modules that the generated code and your program use. `src/` holds the package and `tests/` its tests. [Its README](workspaces/elm-library/README.md) is the documentation of the package. |
+| [`workspaces/cli`](workspaces/cli)                 | The `elm-graphql` command, the npm package `@dillonkearns/elm-graphql`. It reads a GraphQL schema and writes the Elm code for it. See [its README](workspaces/cli/README.md).                                                              |
+| [`workspaces/examples`](workspaces/examples)       | Programs that use the generated code, served with webpack, and a Star Wars server that runs in the browser. See [its README](workspaces/examples/README.md).                                                                               |
+| [`workspaces/end-to-end`](workspaces/end-to-end)   | Code generated from schemas with unusual names and edge cases, and the programs that compile it. They check that the generated code compiles and normalizes the names as expected. See [its README](workspaces/end-to-end/README.md).      |
+| [`scripts`](scripts)                               | Scripts for the whole repository, in TypeScript, which Node runs directly. `check-generated.ts` compares the generated code with Git; `tools.ts` gives every script the Elm tools of the repository.                                       |
+| [`review`](review)                                 | The elm-review configuration, the same for the library and for the generator.                                                                                                                                                              |
+| [`docs`](docs)                                     | The FAQ, the introspection query, and the guides to report a problem with the generated code.                                                                                                                                              |
 
 ## Development
 
@@ -55,7 +54,6 @@ Run these commands from the root of the repository:
 | `yarn prettier --write .` | Formats the TypeScript, the Markdown and the other files that are not Elm, as [`.prettierrc.json`](.prettierrc.json) says |
 | `yarn gen:starwars`       | Generates the code of the Star Wars examples again                                                                        |
 | `yarn gen:github`         | Generates the code of the GitHub examples again                                                                           |
-| `yarn api:update`         | Writes the API snapshots of the generated code again, after a deliberate change to the API                                |
 | `yarn reproduce-error`    | Generates code from `workspaces/cli/reproducing-issues/schema.graphql`                                                    |
 
 To run a command in one workspace only, use `yarn workspace <name> run <script>`.
@@ -69,14 +67,6 @@ keeps it in Git, in `workspaces/examples/src` and `workspaces/end-to-end`.
 generates all of that code again, compiles it, and fails when it differs from
 Git. When a change to the generator changes that code on purpose, commit the new
 generated code with it.
-
-It also checks the API of that code apart from its text. The snapshots in
-[`workspaces/end-to-end/api`](workspaces/end-to-end/api) list what each set of
-generated modules exposes, with every type, as
-[`workspaces/elm-api`](workspaces/elm-api) reads it. They do not depend on the
-formatting or the imports, so a new way of writing the code keeps them. When the
-API changes on purpose, run `yarn api:update` and commit the snapshots with the
-change.
 
 The tests of the command check its options from the outside: which ones it
 accepts, the files it writes, and that it fails with exit code 1, naming the
