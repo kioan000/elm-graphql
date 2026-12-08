@@ -2,21 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Union.CharacterUnion exposing (..)
+module Swapi.Union.CharacterUnion exposing (Fragments, fragments, maybeFragments)
 
-import CustomScalarCodecs
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-| The fragments of the union `CharacterUnion`.
+
+@docs Fragments, fragments, maybeFragments
+
+-}
+
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
-import Json.Decode as Decode
-import Swapi.InputObject
-import Swapi.Interface
+import Graphql.SelectionSet exposing (SelectionSet)
 import Swapi.Object
-import Swapi.Scalar
-import Swapi.ScalarCodecs
 import Swapi.Union
 
 
@@ -43,6 +39,8 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onHuman = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onDroid = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onHuman =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onDroid =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }

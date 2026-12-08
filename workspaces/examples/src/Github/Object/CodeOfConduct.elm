@@ -2,19 +2,27 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.CodeOfConduct exposing (..)
+module Github.Object.CodeOfConduct exposing
+    ( body
+    , key
+    , name
+    , url
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `CodeOfConduct`.
+
+@docs body
+@docs key
+@docs name
+@docs url
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +31,11 @@ import Json.Decode as Decode
 -}
 body : SelectionSet (Maybe String) Github.Object.CodeOfConduct
 body =
-    Object.selectionForField "(Maybe String)" "body" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "body"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The key for the CoC
@@ -44,4 +56,10 @@ name =
 -}
 url : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.CodeOfConduct
 url =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "url"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )

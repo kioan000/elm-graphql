@@ -3,14 +3,21 @@
 
 
 module Swapi.Scalar exposing
-    ( Id(..), PosixTime(..), Codecs, defineCodecs, unwrapCodecs, unwrapEncoder
-    , defaultCodecs
+    ( Id(..), PosixTime(..)
+    , Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
     )
 
 {-|
 
-@docs Id, PosixTime, Codecs, defineCodecs, unwrapCodecs, unwrapEncoder
-@docs defaultCodecs
+
+# Types
+
+@docs Id, PosixTime
+
+
+# Codecs
+
+@docs Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
 
 -}
 
@@ -36,6 +43,19 @@ type Codecs valueId valuePosixTime
 type alias RawCodecs valueId valuePosixTime =
     { codecId : Codec valueId
     , codecPosixTime : Codec valuePosixTime
+    }
+
+
+defaultCodecs : RawCodecs Id PosixTime
+defaultCodecs =
+    { codecId =
+        { encoder = \(Id raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map Id
+        }
+    , codecPosixTime =
+        { encoder = \(PosixTime raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map PosixTime
+        }
     }
 
 
@@ -65,16 +85,3 @@ unwrapEncoder :
     -> Graphql.Internal.Encode.Value
 unwrapEncoder getter (Codecs unwrappedCodecs) value =
     Graphql.Internal.Encode.fromJson ((getter unwrappedCodecs).encoder value)
-
-
-defaultCodecs : RawCodecs Id PosixTime
-defaultCodecs =
-    { codecId =
-        { encoder = \(Id raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map Id
-        }
-    , codecPosixTime =
-        { encoder = \(PosixTime raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map PosixTime
-        }
-    }

@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ReactionOrderField exposing (ReactionOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.ReactionOrderField exposing
+    ( ReactionOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs ReactionOrderField, list, decoder, toString, fromString
+@docs ReactionOrderField, list
+@docs decoder, toString, fromString
 
 -}
 

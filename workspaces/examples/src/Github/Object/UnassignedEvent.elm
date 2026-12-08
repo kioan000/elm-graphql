@@ -2,19 +2,30 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UnassignedEvent exposing (..)
+module Github.Object.UnassignedEvent exposing
+    ( actor
+    , assignable
+    , createdAt
+    , id
+    , user
+    )
 
-import Github.InputObject
+{-| The fields of the object `UnassignedEvent`.
+
+@docs actor
+@docs assignable
+@docs createdAt
+@docs id
+@docs user
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -25,7 +36,11 @@ actor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.UnassignedEvent
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the assignable associated with the event.
@@ -41,12 +56,20 @@ assignable object____ =
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.UnassignedEvent
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.UnassignedEvent
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the subject (user) who was unassigned.
@@ -55,4 +78,8 @@ user :
     SelectionSet decodesTo Github.Object.User
     -> SelectionSet (Maybe decodesTo) Github.Object.UnassignedEvent
 user object____ =
-    Object.selectionForCompositeField "user" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "user"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)

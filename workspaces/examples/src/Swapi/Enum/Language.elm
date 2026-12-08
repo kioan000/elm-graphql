@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Enum.Language exposing (Language(..), list, decoder, toString, fromString)
+module Swapi.Enum.Language exposing
+    ( Language(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs Language, list, decoder, toString, fromString
+@docs Language, list
+@docs decoder, toString, fromString
 
 -}
 

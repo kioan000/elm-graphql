@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryPermission exposing (RepositoryPermission(..), list, decoder, toString, fromString)
+module Github.Enum.RepositoryPermission exposing
+    ( RepositoryPermission(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs RepositoryPermission, list, decoder, toString, fromString
+@docs RepositoryPermission, list
+@docs decoder, toString, fromString
 
 -}
 

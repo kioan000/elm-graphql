@@ -2,19 +2,35 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.MarketplaceCategory exposing (..)
+module Github.Object.MarketplaceCategory exposing
+    ( description
+    , howItWorks
+    , name
+    , primaryListingCount
+    , resourcePath
+    , secondaryListingCount
+    , slug
+    , url
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `MarketplaceCategory`.
+
+@docs description
+@docs howItWorks
+@docs name
+@docs primaryListingCount
+@docs resourcePath
+@docs secondaryListingCount
+@docs slug
+@docs url
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,14 +39,22 @@ import Json.Decode as Decode
 -}
 description : SelectionSet (Maybe String) Github.Object.MarketplaceCategory
 description =
-    Object.selectionForField "(Maybe String)" "description" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "description"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The technical description of how apps listed in this category work with GitHub.
 -}
 howItWorks : SelectionSet (Maybe String) Github.Object.MarketplaceCategory
 howItWorks =
-    Object.selectionForField "(Maybe String)" "howItWorks" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "howItWorks"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The category's name.
@@ -51,7 +75,11 @@ primaryListingCount =
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceCategory
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| How many Marketplace listings have this as their secondary category.
@@ -72,4 +100,8 @@ slug =
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.MarketplaceCategory
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.IssueOrderField exposing (IssueOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.IssueOrderField exposing
+    ( IssueOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs IssueOrderField, list, decoder, toString, fromString
+@docs IssueOrderField, list
+@docs decoder, toString, fromString
 
 -}
 

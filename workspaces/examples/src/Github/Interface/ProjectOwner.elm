@@ -2,7 +2,34 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.ProjectOwner exposing (..)
+module Github.Interface.ProjectOwner exposing
+    ( Fragments, fragments, maybeFragments
+    , id
+    , project, ProjectRequiredArguments
+    , projects, ProjectsOptionalArguments
+    , projectsResourcePath
+    , projectsUrl
+    , viewerCanCreateProjects
+    )
+
+{-| The fragments and the fields of the interface `ProjectOwner`.
+
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs id
+@docs project, ProjectRequiredArguments
+@docs projects, ProjectsOptionalArguments
+@docs projectsResourcePath
+@docs projectsUrl
+@docs viewerCanCreateProjects
+
+-}
 
 import Github.Enum.ProjectState
 import Github.InputObject
@@ -10,19 +37,19 @@ import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
-    { onOrganization : SelectionSet decodesTo Github.Object.Organization
-    , onRepository : SelectionSet decodesTo Github.Object.Repository
+    { onOrganization :
+        SelectionSet decodesTo Github.Object.Organization
+    , onRepository :
+        SelectionSet decodesTo Github.Object.Repository
     }
 
 
@@ -43,18 +70,20 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onOrganization = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onRepository = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onOrganization =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onRepository =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Interface.ProjectOwner
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
-
-
-type alias ProjectRequiredArguments =
-    { number : Int }
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Find project by number.
@@ -67,18 +96,15 @@ project :
     -> SelectionSet decodesTo Github.Object.Project
     -> SelectionSet (Maybe decodesTo) Github.Interface.ProjectOwner
 project requiredArgs____ object____ =
-    Object.selectionForCompositeField "project" [ Argument.required "number" requiredArgs____.number Encode.int ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "project"
+        [ Argument.required "number" requiredArgs____.number Encode.int ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ProjectsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy : OptionalArgument Github.InputObject.ProjectOrder
-    , search : OptionalArgument String
-    , states : OptionalArgument (List Github.Enum.ProjectState.ProjectState)
-    }
+type alias ProjectRequiredArguments =
+    { number : Int }
 
 
 {-| A list of projects under the owner.
@@ -99,27 +125,82 @@ projects :
 projects fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, orderBy = Absent, search = Absent, states = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , orderBy = Absent
+                , search = Absent
+                , states = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeProjectOrder, Argument.optional "search" filledInOptionals____.search Encode.string, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.ProjectState.toString |> Encode.list) ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeProjectOrder
+            , Argument.optional
+                "search"
+                filledInOptionals____.search
+                Encode.string
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list (Encode.enum Github.Enum.ProjectState.toString))
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "projects" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "projects"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ProjectsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.ProjectOrder
+    , search : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.ProjectState.ProjectState)
+    }
 
 
 {-| The HTTP path listing owners projects
 -}
 projectsResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Interface.ProjectOwner
 projectsResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "projectsResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "projectsResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL listing owners projects
 -}
 projectsUrl : SelectionSet Github.ScalarCodecs.Uri Github.Interface.ProjectOwner
 projectsUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "projectsUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "projectsUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Can the current viewer create new projects on this owner.

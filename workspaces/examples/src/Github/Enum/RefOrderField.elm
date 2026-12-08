@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RefOrderField exposing (RefOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.RefOrderField exposing
+    ( RefOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs RefOrderField, list, decoder, toString, fromString
+@docs RefOrderField, list
+@docs decoder, toString, fromString
 
 -}
 
