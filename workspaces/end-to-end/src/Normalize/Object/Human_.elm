@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Object.Human_ exposing (id, name, appearsIn, friends, homePlanet)
+module Normalize.Object.Human_ exposing
+    ( id
+    , name
+    , appearsIn
+    , friends
+    , homePlanet
+    )
 
-{-|
+{-| The fields of the object `Human_`.
 
-@docs id, name, appearsIn, friends, homePlanet
+@docs id
+@docs name
+@docs appearsIn
+@docs friends
+@docs homePlanet
 
 -}
 

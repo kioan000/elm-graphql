@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Language exposing (color, id, name)
+module Github.Object.Language exposing
+    ( color
+    , id
+    , name
+    )
 
-{-|
+{-| The fields of the object `Language`.
 
-@docs color, id, name
+@docs color
+@docs id
+@docs name
 
 -}
 

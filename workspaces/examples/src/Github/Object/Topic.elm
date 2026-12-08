@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Topic exposing (id, name, relatedTopics)
+module Github.Object.Topic exposing
+    ( id
+    , name
+    , relatedTopics
+    )
 
-{-|
+{-| The fields of the object `Topic`.
 
-@docs id, name, relatedTopics
+@docs id
+@docs name
+@docs relatedTopics
 
 -}
 

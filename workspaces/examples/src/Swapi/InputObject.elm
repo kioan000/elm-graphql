@@ -3,20 +3,37 @@
 
 
 module Swapi.InputObject exposing
-    ( buildGreeting, GreetingRequiredFields, GreetingOptionalFields, Greeting, encodeGreeting, buildGreetingOptions
-    , GreetingOptionsOptionalFields, GreetingOptions, encodeGreetingOptions
+    ( Greeting, buildGreeting, GreetingRequiredFields, GreetingOptionalFields, encodeGreeting
+    , GreetingOptions, buildGreetingOptions, GreetingOptionsOptionalFields, encodeGreetingOptions
     )
 
 {-|
 
-@docs buildGreeting, GreetingRequiredFields, GreetingOptionalFields, Greeting, encodeGreeting, buildGreetingOptions
-@docs GreetingOptionsOptionalFields, GreetingOptions, encodeGreetingOptions
+
+# Greeting
+
+@docs Greeting, buildGreeting, GreetingRequiredFields, GreetingOptionalFields, encodeGreeting
+
+
+# GreetingOptions
+
+@docs GreetingOptions, buildGreetingOptions, GreetingOptionsOptionalFields, encodeGreetingOptions
 
 -}
 
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Swapi.Enum.Language
+
+
+{-| Type for the Greeting input object.
+-}
+type alias Greeting =
+    { name : String
+    , options : OptionalArgument GreetingOptions
+    , language :
+        OptionalArgument Swapi.Enum.Language.Language
+    }
 
 
 buildGreeting :
@@ -48,16 +65,6 @@ type alias GreetingOptionalFields =
     }
 
 
-{-| Type for the Greeting input object.
--}
-type alias Greeting =
-    { name : String
-    , options : OptionalArgument GreetingOptions
-    , language :
-        OptionalArgument Swapi.Enum.Language.Language
-    }
-
-
 {-| Encode a Greeting into a value that can be used as an argument.
 -}
 encodeGreeting : Greeting -> Value
@@ -73,6 +80,12 @@ encodeGreeting input____ =
         ]
 
 
+{-| Type for the GreetingOptions input object.
+-}
+type alias GreetingOptions =
+    { prefix : OptionalArgument String }
+
+
 buildGreetingOptions :
     (GreetingOptionsOptionalFields -> GreetingOptionsOptionalFields)
     -> GreetingOptions
@@ -85,12 +98,6 @@ buildGreetingOptions fillOptionals____ =
 
 
 type alias GreetingOptionsOptionalFields =
-    { prefix : OptionalArgument String }
-
-
-{-| Type for the GreetingOptions input object.
--}
-type alias GreetingOptions =
     { prefix : OptionalArgument String }
 
 

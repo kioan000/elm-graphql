@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PullRequestReviewThread exposing (CommentsOptionalArguments, comments, id, pullRequest, repository)
+module Github.Object.PullRequestReviewThread exposing
+    ( comments, CommentsOptionalArguments
+    , id
+    , pullRequest
+    , repository
+    )
 
-{-|
+{-| The fields of the object `PullRequestReviewThread`.
 
-@docs CommentsOptionalArguments, comments, id, pullRequest, repository
+@docs comments, CommentsOptionalArguments
+@docs id
+@docs pullRequest
+@docs repository
 
 -}
 
@@ -19,14 +27,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of pull request comments associated with the thread.
@@ -70,6 +70,14 @@ comments fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias CommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.PullRequestReviewThread

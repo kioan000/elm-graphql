@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ExternalIdentity exposing (guid, id, organizationInvitation, samlIdentity, scimIdentity, user)
+module Github.Object.ExternalIdentity exposing
+    ( guid
+    , id
+    , organizationInvitation
+    , samlIdentity
+    , scimIdentity
+    , user
+    )
 
-{-|
+{-| The fields of the object `ExternalIdentity`.
 
-@docs guid, id, organizationInvitation, samlIdentity, scimIdentity, user
+@docs guid
+@docs id
+@docs organizationInvitation
+@docs samlIdentity
+@docs scimIdentity
+@docs user
 
 -}
 

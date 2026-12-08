@@ -27,11 +27,8 @@ generate enumName moduleName enumValues description =
             , values = List.map value enumValues
             }
     in
-    [ enumType enum (DocComment.enumDocumentation description enumValues)
-    , list enum
-    , decoder enum
-    , toString enum
-    , fromString enum
+    [ Elm.group [ enumType enum (DocComment.enumDocumentation description enumValues), list enum ]
+    , Elm.group [ decoder enum, toString enum, fromString enum ]
     ]
         |> GeneratedImports.file moduleName [ GeneratedImports.jsonDecode ]
 

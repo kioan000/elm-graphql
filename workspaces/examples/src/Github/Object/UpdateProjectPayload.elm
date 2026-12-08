@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UpdateProjectPayload exposing (clientMutationId, project)
+module Github.Object.UpdateProjectPayload exposing
+    ( clientMutationId
+    , project
+    )
 
-{-|
+{-| The fields of the object `UpdateProjectPayload`.
 
-@docs clientMutationId, project
+@docs clientMutationId
+@docs project
 
 -}
 

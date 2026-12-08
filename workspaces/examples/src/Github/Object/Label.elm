@@ -3,14 +3,26 @@
 
 
 module Github.Object.Label exposing
-    ( color, description, id, isDefault, IssuesOptionalArguments, issues
-    , name, PullRequestsOptionalArguments, pullRequests, repository
+    ( color
+    , description
+    , id
+    , isDefault
+    , issues, IssuesOptionalArguments
+    , name
+    , pullRequests, PullRequestsOptionalArguments
+    , repository
     )
 
-{-|
+{-| The fields of the object `Label`.
 
-@docs color, description, id, isDefault, IssuesOptionalArguments, issues
-@docs name, PullRequestsOptionalArguments, pullRequests, repository
+@docs color
+@docs description
+@docs id
+@docs isDefault
+@docs issues, IssuesOptionalArguments
+@docs name
+@docs pullRequests, PullRequestsOptionalArguments
+@docs repository
 
 -}
 
@@ -60,19 +72,6 @@ id =
 isDefault : SelectionSet Bool Github.Object.Label
 isDefault =
     Object.selectionForField "Bool" "isDefault" [] Decode.bool
-
-
-type alias IssuesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , labels : OptionalArgument (List String)
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
-    , states :
-        OptionalArgument (List Github.Enum.IssueState.IssueState)
-    }
 
 
 {-| A list of issues associated with this label.
@@ -136,26 +135,24 @@ issues fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias IssuesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , labels : OptionalArgument (List String)
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    , states :
+        OptionalArgument (List Github.Enum.IssueState.IssueState)
+    }
+
+
 {-| Identifies the label name.
 -}
 name : SelectionSet String Github.Object.Label
 name =
     Object.selectionForField "String" "name" [] Decode.string
-
-
-type alias PullRequestsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : OptionalArgument (List String)
-    , headRefName : OptionalArgument String
-    , baseRefName : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
-    }
 
 
 {-| A list of pull requests associated with this label.
@@ -229,6 +226,21 @@ pullRequests fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias PullRequestsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    }
 
 
 {-| The repository associated with this label.

@@ -2,11 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Updatable exposing (Fragments, fragments, maybeFragments, viewerCanUpdate)
+module Github.Interface.Updatable exposing
+    ( Fragments, fragments, maybeFragments
+    , viewerCanUpdate
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Updatable`.
 
-@docs Fragments, fragments, maybeFragments, viewerCanUpdate
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs viewerCanUpdate
 
 -}
 

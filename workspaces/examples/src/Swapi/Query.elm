@@ -3,16 +3,28 @@
 
 
 module Swapi.Query exposing
-    ( now, HumanRequiredArguments, human, DroidRequiredArguments, droid, HeroOptionalArguments
-    , hero, HeroUnionOptionalArguments, heroUnion, GreetRequiredArguments, greet, today
-    , hello, forcedError
+    ( now
+    , human, HumanRequiredArguments
+    , droid, DroidRequiredArguments
+    , hero, HeroOptionalArguments
+    , heroUnion, HeroUnionOptionalArguments
+    , greet, GreetRequiredArguments
+    , today
+    , hello
+    , forcedError
     )
 
-{-|
+{-| The fields of the query type.
 
-@docs now, HumanRequiredArguments, human, DroidRequiredArguments, droid, HeroOptionalArguments
-@docs hero, HeroUnionOptionalArguments, heroUnion, GreetRequiredArguments, greet, today
-@docs hello, forcedError
+@docs now
+@docs human, HumanRequiredArguments
+@docs droid, DroidRequiredArguments
+@docs hero, HeroOptionalArguments
+@docs heroUnion, HeroUnionOptionalArguments
+@docs greet, GreetRequiredArguments
+@docs today
+@docs hello
+@docs forcedError
 
 -}
 
@@ -41,10 +53,6 @@ now =
         (CustomScalarCodecs.codecs |> Swapi.Scalar.unwrapCodecs).codecPosixTime.decoder
 
 
-type alias HumanRequiredArguments =
-    { id : CustomScalarCodecs.Id }
-
-
 {-|
 
   - id - ID of the human.
@@ -68,7 +76,7 @@ human requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DroidRequiredArguments =
+type alias HumanRequiredArguments =
     { id : CustomScalarCodecs.Id }
 
 
@@ -95,10 +103,8 @@ droid requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias HeroOptionalArguments =
-    { episode :
-        OptionalArgument Swapi.Enum.Episode.Episode
-    }
+type alias DroidRequiredArguments =
+    { id : CustomScalarCodecs.Id }
 
 
 {-|
@@ -130,7 +136,7 @@ hero fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias HeroUnionOptionalArguments =
+type alias HeroOptionalArguments =
     { episode :
         OptionalArgument Swapi.Enum.Episode.Episode
     }
@@ -165,8 +171,10 @@ heroUnion fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias GreetRequiredArguments =
-    { input : Swapi.InputObject.Greeting }
+type alias HeroUnionOptionalArguments =
+    { episode :
+        OptionalArgument Swapi.Enum.Episode.Episode
+    }
 
 
 greet :
@@ -182,6 +190,10 @@ greet requiredArgs____ =
             Swapi.InputObject.encodeGreeting
         ]
         Decode.string
+
+
+type alias GreetRequiredArguments =
+    { input : Swapi.InputObject.Greeting }
 
 
 today : SelectionSet String RootQuery

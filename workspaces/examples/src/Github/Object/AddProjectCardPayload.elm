@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AddProjectCardPayload exposing (cardEdge, clientMutationId, projectColumn)
+module Github.Object.AddProjectCardPayload exposing
+    ( cardEdge
+    , clientMutationId
+    , projectColumn
+    )
 
-{-|
+{-| The fields of the object `AddProjectCardPayload`.
 
-@docs cardEdge, clientMutationId, projectColumn
+@docs cardEdge
+@docs clientMutationId
+@docs projectColumn
 
 -}
 

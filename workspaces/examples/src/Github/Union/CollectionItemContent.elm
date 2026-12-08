@@ -4,7 +4,7 @@
 
 module Github.Union.CollectionItemContent exposing (Fragments, fragments, maybeFragments)
 
-{-|
+{-| The fragments of the union `CollectionItemContent`.
 
 @docs Fragments, fragments, maybeFragments
 

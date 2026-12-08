@@ -3,6 +3,8 @@
 module GithubNoFormat.Union.RenamedTitleSubject exposing ( Fragments, fragments, maybeFragments )
 
 {-|
+The fragments of the union `RenamedTitleSubject`.
+
 @docs Fragments, fragments, maybeFragments
 -}
 

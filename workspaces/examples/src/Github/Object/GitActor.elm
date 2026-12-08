@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.GitActor exposing (AvatarUrlOptionalArguments, avatarUrl, date, email, name, user)
+module Github.Object.GitActor exposing
+    ( avatarUrl, AvatarUrlOptionalArguments
+    , date
+    , email
+    , name
+    , user
+    )
 
-{-|
+{-| The fields of the object `GitActor`.
 
-@docs AvatarUrlOptionalArguments, avatarUrl, date, email, name, user
+@docs avatarUrl, AvatarUrlOptionalArguments
+@docs date
+@docs email
+@docs name
+@docs user
 
 -}
 
@@ -19,10 +29,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the author's public avatar.
@@ -47,6 +53,10 @@ avatarUrl fillInOptionals____ =
         "avatarUrl"
         optionalArgs____
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+
+
+type alias AvatarUrlOptionalArguments =
+    { size : OptionalArgument Int }
 
 
 {-| The timestamp of the Git action (authoring or committing).

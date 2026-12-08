@@ -3,13 +3,23 @@
 
 
 module Github.Object.HeadRefForcePushedEvent exposing
-    ( actor, afterCommit, beforeCommit, createdAt, id, pullRequest
+    ( actor
+    , afterCommit
+    , beforeCommit
+    , createdAt
+    , id
+    , pullRequest
     , ref
     )
 
-{-|
+{-| The fields of the object `HeadRefForcePushedEvent`.
 
-@docs actor, afterCommit, beforeCommit, createdAt, id, pullRequest
+@docs actor
+@docs afterCommit
+@docs beforeCommit
+@docs createdAt
+@docs id
+@docs pullRequest
 @docs ref
 
 -}

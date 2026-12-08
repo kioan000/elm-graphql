@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PullRequestCommitEdge exposing (cursor, node)
+module Github.Object.PullRequestCommitEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `PullRequestCommitEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

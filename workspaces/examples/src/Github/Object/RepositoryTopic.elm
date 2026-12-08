@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RepositoryTopic exposing (id, resourcePath, topic, url)
+module Github.Object.RepositoryTopic exposing
+    ( id
+    , resourcePath
+    , topic
+    , url
+    )
 
-{-|
+{-| The fields of the object `RepositoryTopic`.
 
-@docs id, resourcePath, topic, url
+@docs id
+@docs resourcePath
+@docs topic
+@docs url
 
 -}
 

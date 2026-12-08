@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RequestReviewsPayload exposing (clientMutationId, pullRequest, requestedReviewersEdge)
+module Github.Object.RequestReviewsPayload exposing
+    ( clientMutationId
+    , pullRequest
+    , requestedReviewersEdge
+    )
 
-{-|
+{-| The fields of the object `RequestReviewsPayload`.
 
-@docs clientMutationId, pullRequest, requestedReviewersEdge
+@docs clientMutationId
+@docs pullRequest
+@docs requestedReviewersEdge
 
 -}
 

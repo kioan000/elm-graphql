@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.CommitEdge exposing (cursor, node)
+module Github.Object.CommitEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `CommitEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

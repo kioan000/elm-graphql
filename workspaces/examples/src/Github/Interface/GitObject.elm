@@ -3,14 +3,31 @@
 
 
 module Github.Interface.GitObject exposing
-    ( Fragments, fragments, maybeFragments, abbreviatedOid, commitResourcePath, commitUrl
-    , id, oid, repository
+    ( Fragments, fragments, maybeFragments
+    , abbreviatedOid
+    , commitResourcePath
+    , commitUrl
+    , id
+    , oid
+    , repository
     )
 
-{-|
+{-| The fragments and the fields of the interface `GitObject`.
 
-@docs Fragments, fragments, maybeFragments, abbreviatedOid, commitResourcePath, commitUrl
-@docs id, oid, repository
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs abbreviatedOid
+@docs commitResourcePath
+@docs commitUrl
+@docs id
+@docs oid
+@docs repository
 
 -}
 

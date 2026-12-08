@@ -3,16 +3,42 @@
 
 
 module Github.Object.Milestone exposing
-    ( closed, closedAt, createdAt, creator, description, dueOn
-    , id, IssuesOptionalArguments, issues, number, PullRequestsOptionalArguments, pullRequests
-    , repository, resourcePath, state, title, updatedAt, url
+    ( closed
+    , closedAt
+    , createdAt
+    , creator
+    , description
+    , dueOn
+    , id
+    , issues, IssuesOptionalArguments
+    , number
+    , pullRequests, PullRequestsOptionalArguments
+    , repository
+    , resourcePath
+    , state
+    , title
+    , updatedAt
+    , url
     )
 
-{-|
+{-| The fields of the object `Milestone`.
 
-@docs closed, closedAt, createdAt, creator, description, dueOn
-@docs id, IssuesOptionalArguments, issues, number, PullRequestsOptionalArguments, pullRequests
-@docs repository, resourcePath, state, title, updatedAt, url
+@docs closed
+@docs closedAt
+@docs createdAt
+@docs creator
+@docs description
+@docs dueOn
+@docs id
+@docs issues, IssuesOptionalArguments
+@docs number
+@docs pullRequests, PullRequestsOptionalArguments
+@docs repository
+@docs resourcePath
+@docs state
+@docs title
+@docs updatedAt
+@docs url
 
 -}
 
@@ -109,19 +135,6 @@ id =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
-type alias IssuesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , labels : OptionalArgument (List String)
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
-    , states :
-        OptionalArgument (List Github.Enum.IssueState.IssueState)
-    }
-
-
 {-| A list of issues associated with the milestone.
 
   - first - Returns the first _n_ elements from the list.
@@ -183,26 +196,24 @@ issues fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias IssuesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , labels : OptionalArgument (List String)
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    , states :
+        OptionalArgument (List Github.Enum.IssueState.IssueState)
+    }
+
+
 {-| Identifies the number of the milestone.
 -}
 number : SelectionSet Int Github.Object.Milestone
 number =
     Object.selectionForField "Int" "number" [] Decode.int
-
-
-type alias PullRequestsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : OptionalArgument (List String)
-    , headRefName : OptionalArgument String
-    , baseRefName : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
-    }
 
 
 {-| A list of pull requests associated with the milestone.
@@ -276,6 +287,21 @@ pullRequests fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias PullRequestsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    }
 
 
 {-| The repository associated with this milestone.

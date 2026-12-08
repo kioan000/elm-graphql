@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.BlameRange exposing (age, commit, endingLine, startingLine)
+module Github.Object.BlameRange exposing
+    ( age
+    , commit
+    , endingLine
+    , startingLine
+    )
 
-{-|
+{-| The fields of the object `BlameRange`.
 
-@docs age, commit, endingLine, startingLine
+@docs age
+@docs commit
+@docs endingLine
+@docs startingLine
 
 -}
 

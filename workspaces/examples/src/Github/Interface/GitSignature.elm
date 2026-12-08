@@ -3,14 +3,31 @@
 
 
 module Github.Interface.GitSignature exposing
-    ( Fragments, fragments, maybeFragments, email, isValid, payload
-    , signature, signer, state
+    ( Fragments, fragments, maybeFragments
+    , email
+    , isValid
+    , payload
+    , signature
+    , signer
+    , state
     )
 
-{-|
+{-| The fragments and the fields of the interface `GitSignature`.
 
-@docs Fragments, fragments, maybeFragments, email, isValid, payload
-@docs signature, signer, state
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs email
+@docs isValid
+@docs payload
+@docs signature
+@docs signer
+@docs state
 
 -}
 

@@ -3,18 +3,46 @@
 
 
 module Github.Object.Project exposing
-    ( body, bodyHTML, closed, closedAt, ColumnsOptionalArguments, columns
-    , createdAt, creator, databaseId, id, name, number
-    , owner, PendingCardsOptionalArguments, pendingCards, resourcePath, state, updatedAt
-    , url, viewerCanUpdate
+    ( body
+    , bodyHTML
+    , closed
+    , closedAt
+    , columns, ColumnsOptionalArguments
+    , createdAt
+    , creator
+    , databaseId
+    , id
+    , name
+    , number
+    , owner
+    , pendingCards, PendingCardsOptionalArguments
+    , resourcePath
+    , state
+    , updatedAt
+    , url
+    , viewerCanUpdate
     )
 
-{-|
+{-| The fields of the object `Project`.
 
-@docs body, bodyHTML, closed, closedAt, ColumnsOptionalArguments, columns
-@docs createdAt, creator, databaseId, id, name, number
-@docs owner, PendingCardsOptionalArguments, pendingCards, resourcePath, state, updatedAt
-@docs url, viewerCanUpdate
+@docs body
+@docs bodyHTML
+@docs closed
+@docs closedAt
+@docs columns, ColumnsOptionalArguments
+@docs createdAt
+@docs creator
+@docs databaseId
+@docs id
+@docs name
+@docs number
+@docs owner
+@docs pendingCards, PendingCardsOptionalArguments
+@docs resourcePath
+@docs state
+@docs updatedAt
+@docs url
+@docs viewerCanUpdate
 
 -}
 
@@ -73,14 +101,6 @@ closedAt =
         )
 
 
-type alias ColumnsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| List of columns in the project
 
   - first - Returns the first _n_ elements from the list.
@@ -122,6 +142,14 @@ columns fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias ColumnsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies the date and time when the object was created.
@@ -192,14 +220,6 @@ owner object____ =
     Object.selectionForCompositeField "owner" [] object____ Basics.identity
 
 
-type alias PendingCardsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| List of pending cards in this project
 
   - first - Returns the first _n_ elements from the list.
@@ -241,6 +261,14 @@ pendingCards fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias PendingCardsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The HTTP path for this project

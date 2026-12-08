@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Mutation exposing (increment, SendMessageRequiredArguments, sendMessage)
+module Swapi.Mutation exposing
+    ( increment
+    , sendMessage, SendMessageRequiredArguments
+    )
 
-{-|
+{-| The fields of the mutation type.
 
-@docs increment, SendMessageRequiredArguments, sendMessage
+@docs increment
+@docs sendMessage, SendMessageRequiredArguments
 
 -}
 
@@ -25,10 +29,6 @@ import Swapi.Scalar
 increment : SelectionSet Int RootMutation
 increment =
     Object.selectionForField "Int" "increment" [] Decode.int
-
-
-type alias SendMessageRequiredArguments =
-    { phrase : Swapi.Enum.Phrase.Phrase, characterId : CustomScalarCodecs.Id }
 
 
 sendMessage :
@@ -51,3 +51,7 @@ sendMessage requiredArgs____ object____ =
         ]
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias SendMessageRequiredArguments =
+    { phrase : Swapi.Enum.Phrase.Phrase, characterId : CustomScalarCodecs.Id }

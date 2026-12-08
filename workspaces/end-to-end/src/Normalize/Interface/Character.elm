@@ -3,13 +3,26 @@
 
 
 module Normalize.Interface.Character exposing
-    ( Fragments, fragments, maybeFragments, id, name, appearsIn
+    ( Fragments, fragments, maybeFragments
+    , id
+    , name
+    , appearsIn
     , friends
     )
 
-{-|
+{-| The fragments and the fields of the interface `Character`.
 
-@docs Fragments, fragments, maybeFragments, id, name, appearsIn
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs id
+@docs name
+@docs appearsIn
 @docs friends
 
 -}

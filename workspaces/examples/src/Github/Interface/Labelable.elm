@@ -2,11 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Labelable exposing (Fragments, fragments, maybeFragments, LabelsOptionalArguments, labels)
+module Github.Interface.Labelable exposing
+    ( Fragments, fragments, maybeFragments
+    , labels, LabelsOptionalArguments
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Labelable`.
 
-@docs Fragments, fragments, maybeFragments, LabelsOptionalArguments, labels
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs labels, LabelsOptionalArguments
 
 -}
 
@@ -51,14 +62,6 @@ maybeFragments =
     }
 
 
-type alias LabelsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of labels associated with the object.
 
   - first - Returns the first _n_ elements from the list.
@@ -100,3 +103,11 @@ labels fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias LabelsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }

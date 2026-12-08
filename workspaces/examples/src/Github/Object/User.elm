@@ -3,32 +3,98 @@
 
 
 module Github.Object.User exposing
-    ( AvatarUrlOptionalArguments, avatarUrl, bio, bioHTML, CommitCommentsOptionalArguments, commitComments
-    , company, companyHTML, ContributedRepositoriesOptionalArguments, contributedRepositories, createdAt, databaseId
-    , email, FollowersOptionalArguments, followers, FollowingOptionalArguments, following, GistRequiredArguments
-    , gist, GistCommentsOptionalArguments, gistComments, GistsOptionalArguments, gists, id
-    , isBountyHunter, isCampusExpert, isDeveloperProgramMember, isEmployee, isHireable, isSiteAdmin
-    , isViewer, IssueCommentsOptionalArguments, issueComments, IssuesOptionalArguments, issues, location
-    , login, name, OrganizationRequiredArguments, organization, OrganizationsOptionalArguments, organizations
-    , PinnedRepositoriesOptionalArguments, pinnedRepositories, PublicKeysOptionalArguments, publicKeys, PullRequestsOptionalArguments, pullRequests
-    , RepositoriesOptionalArguments, repositories, RepositoriesContributedToOptionalArguments, repositoriesContributedTo, RepositoryRequiredArguments, repository
-    , resourcePath, StarredRepositoriesOptionalArguments, starredRepositories, updatedAt, url, viewerCanFollow
-    , viewerIsFollowing, WatchingOptionalArguments, watching, websiteUrl
+    ( avatarUrl, AvatarUrlOptionalArguments
+    , bio
+    , bioHTML
+    , commitComments, CommitCommentsOptionalArguments
+    , company
+    , companyHTML
+    , contributedRepositories, ContributedRepositoriesOptionalArguments
+    , createdAt
+    , databaseId
+    , email
+    , followers, FollowersOptionalArguments
+    , following, FollowingOptionalArguments
+    , gist, GistRequiredArguments
+    , gistComments, GistCommentsOptionalArguments
+    , gists, GistsOptionalArguments
+    , id
+    , isBountyHunter
+    , isCampusExpert
+    , isDeveloperProgramMember
+    , isEmployee
+    , isHireable
+    , isSiteAdmin
+    , isViewer
+    , issueComments, IssueCommentsOptionalArguments
+    , issues, IssuesOptionalArguments
+    , location
+    , login
+    , name
+    , organization, OrganizationRequiredArguments
+    , organizations, OrganizationsOptionalArguments
+    , pinnedRepositories, PinnedRepositoriesOptionalArguments
+    , publicKeys, PublicKeysOptionalArguments
+    , pullRequests, PullRequestsOptionalArguments
+    , repositories, RepositoriesOptionalArguments
+    , repositoriesContributedTo, RepositoriesContributedToOptionalArguments
+    , repository, RepositoryRequiredArguments
+    , resourcePath
+    , starredRepositories, StarredRepositoriesOptionalArguments
+    , updatedAt
+    , url
+    , viewerCanFollow
+    , viewerIsFollowing
+    , watching, WatchingOptionalArguments
+    , websiteUrl
     )
 
-{-|
+{-| The fields of the object `User`.
 
-@docs AvatarUrlOptionalArguments, avatarUrl, bio, bioHTML, CommitCommentsOptionalArguments, commitComments
-@docs company, companyHTML, ContributedRepositoriesOptionalArguments, contributedRepositories, createdAt, databaseId
-@docs email, FollowersOptionalArguments, followers, FollowingOptionalArguments, following, GistRequiredArguments
-@docs gist, GistCommentsOptionalArguments, gistComments, GistsOptionalArguments, gists, id
-@docs isBountyHunter, isCampusExpert, isDeveloperProgramMember, isEmployee, isHireable, isSiteAdmin
-@docs isViewer, IssueCommentsOptionalArguments, issueComments, IssuesOptionalArguments, issues, location
-@docs login, name, OrganizationRequiredArguments, organization, OrganizationsOptionalArguments, organizations
-@docs PinnedRepositoriesOptionalArguments, pinnedRepositories, PublicKeysOptionalArguments, publicKeys, PullRequestsOptionalArguments, pullRequests
-@docs RepositoriesOptionalArguments, repositories, RepositoriesContributedToOptionalArguments, repositoriesContributedTo, RepositoryRequiredArguments, repository
-@docs resourcePath, StarredRepositoriesOptionalArguments, starredRepositories, updatedAt, url, viewerCanFollow
-@docs viewerIsFollowing, WatchingOptionalArguments, watching, websiteUrl
+@docs avatarUrl, AvatarUrlOptionalArguments
+@docs bio
+@docs bioHTML
+@docs commitComments, CommitCommentsOptionalArguments
+@docs company
+@docs companyHTML
+@docs contributedRepositories, ContributedRepositoriesOptionalArguments
+@docs createdAt
+@docs databaseId
+@docs email
+@docs followers, FollowersOptionalArguments
+@docs following, FollowingOptionalArguments
+@docs gist, GistRequiredArguments
+@docs gistComments, GistCommentsOptionalArguments
+@docs gists, GistsOptionalArguments
+@docs id
+@docs isBountyHunter
+@docs isCampusExpert
+@docs isDeveloperProgramMember
+@docs isEmployee
+@docs isHireable
+@docs isSiteAdmin
+@docs isViewer
+@docs issueComments, IssueCommentsOptionalArguments
+@docs issues, IssuesOptionalArguments
+@docs location
+@docs login
+@docs name
+@docs organization, OrganizationRequiredArguments
+@docs organizations, OrganizationsOptionalArguments
+@docs pinnedRepositories, PinnedRepositoriesOptionalArguments
+@docs publicKeys, PublicKeysOptionalArguments
+@docs pullRequests, PullRequestsOptionalArguments
+@docs repositories, RepositoriesOptionalArguments
+@docs repositoriesContributedTo, RepositoriesContributedToOptionalArguments
+@docs repository, RepositoryRequiredArguments
+@docs resourcePath
+@docs starredRepositories, StarredRepositoriesOptionalArguments
+@docs updatedAt
+@docs url
+@docs viewerCanFollow
+@docs viewerIsFollowing
+@docs watching, WatchingOptionalArguments
+@docs websiteUrl
 
 -}
 
@@ -48,10 +114,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the user's public avatar.
@@ -78,6 +140,10 @@ avatarUrl fillInOptionals____ =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
+type alias AvatarUrlOptionalArguments =
+    { size : OptionalArgument Int }
+
+
 {-| The user's public profile bio.
 -}
 bio : SelectionSet (Maybe String) Github.Object.User
@@ -98,14 +164,6 @@ bioHTML =
         "bioHTML"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
-
-
-type alias CommitCommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of commit comments made by this user.
@@ -151,6 +209,14 @@ commitComments fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias CommitCommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
+
+
 {-| The user's public profile company.
 -}
 company : SelectionSet (Maybe String) Github.Object.User
@@ -171,21 +237,6 @@ companyHTML =
         "companyHTML"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
-
-
-type alias ContributedRepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy :
-        OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    }
 
 
 {-| A list of repositories that the user recently contributed to.
@@ -262,6 +313,21 @@ contributedRepositories fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ContributedRepositoriesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    }
+
+
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.User
@@ -290,14 +356,6 @@ databaseId =
 email : SelectionSet String Github.Object.User
 email =
     Object.selectionForField "String" "email" [] Decode.string
-
-
-type alias FollowersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of users the given user is followed by.
@@ -343,7 +401,7 @@ followers fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias FollowingOptionalArguments =
+type alias FollowersOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
@@ -394,8 +452,12 @@ following fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias GistRequiredArguments =
-    { name : String }
+type alias FollowingOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Find gist by repo name.
@@ -415,12 +477,8 @@ gist requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias GistCommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+type alias GistRequiredArguments =
+    { name : String }
 
 
 {-| A list of gist comments made by this user.
@@ -466,15 +524,11 @@ gistComments fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias GistsOptionalArguments =
+type alias GistCommentsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.GistPrivacy.GistPrivacy
-    , orderBy :
-        OptionalArgument Github.InputObject.GistOrder
     }
 
 
@@ -531,6 +585,18 @@ gists fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias GistsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.GistPrivacy.GistPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.GistOrder
+    }
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.User
@@ -591,14 +657,6 @@ isViewer =
     Object.selectionForField "Bool" "isViewer" [] Decode.bool
 
 
-type alias IssueCommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of issue comments made by this user.
 
   - first - Returns the first _n_ elements from the list.
@@ -642,16 +700,11 @@ issueComments fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias IssuesOptionalArguments =
+type alias IssueCommentsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , labels : OptionalArgument (List String)
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
-    , states :
-        OptionalArgument (List Github.Enum.IssueState.IssueState)
     }
 
 
@@ -716,6 +769,19 @@ issues fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias IssuesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , labels : OptionalArgument (List String)
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    , states :
+        OptionalArgument (List Github.Enum.IssueState.IssueState)
+    }
+
+
 {-| The user's public profile location.
 -}
 location : SelectionSet (Maybe String) Github.Object.User
@@ -745,10 +811,6 @@ name =
         (Decode.string |> Decode.nullable)
 
 
-type alias OrganizationRequiredArguments =
-    { login : String }
-
-
 {-| Find an organization by its login that the user belongs to.
 
   - login - The login of the organization to find.
@@ -766,12 +828,8 @@ organization requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias OrganizationsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+type alias OrganizationRequiredArguments =
+    { login : String }
 
 
 {-| A list of organizations the user belongs to.
@@ -817,18 +875,11 @@ organizations fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias PinnedRepositoriesOptionalArguments =
+type alias OrganizationsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy :
-        OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
     }
 
 
@@ -903,11 +954,18 @@ pinnedRepositories fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias PublicKeysOptionalArguments =
+type alias PinnedRepositoriesOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
     }
 
 
@@ -954,18 +1012,11 @@ publicKeys fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias PullRequestsOptionalArguments =
+type alias PublicKeysOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : OptionalArgument (List String)
-    , headRefName : OptionalArgument String
-    , baseRefName : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
     }
 
 
@@ -1042,19 +1093,18 @@ pullRequests fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias RepositoriesOptionalArguments =
+type alias PullRequestsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , states :
+        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
     , orderBy :
-        OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    , isFork : OptionalArgument Bool
+        OptionalArgument Github.InputObject.IssueOrder
     }
 
 
@@ -1135,7 +1185,7 @@ repositories fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias RepositoriesContributedToOptionalArguments =
+type alias RepositoriesOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
@@ -1144,10 +1194,10 @@ type alias RepositoriesContributedToOptionalArguments =
         OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
     , orderBy :
         OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
     , isLocked : OptionalArgument Bool
-    , includeUserRepositories : OptionalArgument Bool
-    , contributionTypes :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryContributionType.RepositoryContributionType))
+    , isFork : OptionalArgument Bool
     }
 
 
@@ -1232,8 +1282,20 @@ repositoriesContributedTo fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias RepositoryRequiredArguments =
-    { name : String }
+type alias RepositoriesContributedToOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , isLocked : OptionalArgument Bool
+    , includeUserRepositories : OptionalArgument Bool
+    , contributionTypes :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryContributionType.RepositoryContributionType))
+    }
 
 
 {-| Find Repository.
@@ -1253,6 +1315,10 @@ repository requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias RepositoryRequiredArguments =
+    { name : String }
+
+
 {-| The HTTP path for this user
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.User
@@ -1262,17 +1328,6 @@ resourcePath =
         "resourcePath"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
-
-
-type alias StarredRepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , ownedByViewer : OptionalArgument Bool
-    , orderBy :
-        OptionalArgument Github.InputObject.StarOrder
-    }
 
 
 {-| Repositories the user has starred.
@@ -1332,6 +1387,17 @@ starredRepositories fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias StarredRepositoriesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , ownedByViewer : OptionalArgument Bool
+    , orderBy :
+        OptionalArgument Github.InputObject.StarOrder
+    }
+
+
 {-| Identifies the date and time when the object was last updated.
 @deprecated General type updated timestamps will eventually be replaced by other field specific timestamps. Removal on 2018-07-01 UTC.
 -}
@@ -1367,21 +1433,6 @@ viewerCanFollow =
 viewerIsFollowing : SelectionSet Bool Github.Object.User
 viewerIsFollowing =
     Object.selectionForField "Bool" "viewerIsFollowing" [] Decode.bool
-
-
-type alias WatchingOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy :
-        OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    }
 
 
 {-| A list of repositories the given user is watching.
@@ -1453,6 +1504,21 @@ watching fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias WatchingOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    }
 
 
 {-| A URL pointing to the user's public website/blog.

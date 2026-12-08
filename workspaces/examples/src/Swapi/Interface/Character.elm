@@ -3,14 +3,29 @@
 
 
 module Swapi.Interface.Character exposing
-    ( Fragments, fragments, maybeFragments, id, name, appearsIn
-    , friends, avatarUrl
+    ( Fragments, fragments, maybeFragments
+    , id
+    , name
+    , appearsIn
+    , friends
+    , avatarUrl
     )
 
-{-|
+{-| The fragments and the fields of the interface `Character`.
 
-@docs Fragments, fragments, maybeFragments, id, name, appearsIn
-@docs friends, avatarUrl
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs id
+@docs name
+@docs appearsIn
+@docs friends
+@docs avatarUrl
 
 -}
 

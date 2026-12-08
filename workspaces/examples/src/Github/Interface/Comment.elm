@@ -3,16 +3,45 @@
 
 
 module Github.Interface.Comment exposing
-    ( Fragments, fragments, maybeFragments, author, authorAssociation, body
-    , bodyHTML, createdAt, createdViaEmail, editor, id, lastEditedAt
-    , publishedAt, updatedAt, UserContentEditsOptionalArguments, userContentEdits, viewerDidAuthor
+    ( Fragments, fragments, maybeFragments
+    , author
+    , authorAssociation
+    , body
+    , bodyHTML
+    , createdAt
+    , createdViaEmail
+    , editor
+    , id
+    , lastEditedAt
+    , publishedAt
+    , updatedAt
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerDidAuthor
     )
 
-{-|
+{-| The fragments and the fields of the interface `Comment`.
 
-@docs Fragments, fragments, maybeFragments, author, authorAssociation, body
-@docs bodyHTML, createdAt, createdViaEmail, editor, id, lastEditedAt
-@docs publishedAt, updatedAt, UserContentEditsOptionalArguments, userContentEdits, viewerDidAuthor
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs author
+@docs authorAssociation
+@docs body
+@docs bodyHTML
+@docs createdAt
+@docs createdViaEmail
+@docs editor
+@docs id
+@docs lastEditedAt
+@docs publishedAt
+@docs updatedAt
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerDidAuthor
 
 -}
 
@@ -209,14 +238,6 @@ updatedAt =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of edits to this content.
 
   - first - Returns the first _n_ elements from the list.
@@ -258,6 +279,14 @@ userContentEdits fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Did the viewer author this comment.

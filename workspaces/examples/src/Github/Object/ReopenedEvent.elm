@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReopenedEvent exposing (actor, closable, createdAt, id)
+module Github.Object.ReopenedEvent exposing
+    ( actor
+    , closable
+    , createdAt
+    , id
+    )
 
-{-|
+{-| The fields of the object `ReopenedEvent`.
 
-@docs actor, closable, createdAt, id
+@docs actor
+@docs closable
+@docs createdAt
+@docs id
 
 -}
 

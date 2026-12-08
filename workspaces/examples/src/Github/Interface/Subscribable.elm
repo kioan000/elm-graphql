@@ -2,11 +2,26 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Subscribable exposing (Fragments, fragments, maybeFragments, id, viewerCanSubscribe, viewerSubscription)
+module Github.Interface.Subscribable exposing
+    ( Fragments, fragments, maybeFragments
+    , id
+    , viewerCanSubscribe
+    , viewerSubscription
+    )
 
-{-|
+{-| The fragments and the fields of the interface `Subscribable`.
 
-@docs Fragments, fragments, maybeFragments, id, viewerCanSubscribe, viewerSubscription
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs id
+@docs viewerCanSubscribe
+@docs viewerSubscription
 
 -}
 

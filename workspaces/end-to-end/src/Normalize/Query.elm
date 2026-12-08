@@ -3,18 +3,30 @@
 
 
 module Normalize.Query exposing
-    ( TypeOptionalArguments, type_, HumanRequiredArguments, human, DroidRequiredArguments, droid_
-    , conflictingTypesUnion, HeroOptionalArguments, hero, HeroUnionOptionalArguments, heroUnion, CircularInputRequiredArguments
-    , circularInput, RecursiveInputRequiredArguments, recursiveInput, GreetRequiredArguments, greet, GreetsimpleRequiredArguments
-    , greetsimple
+    ( type_, TypeOptionalArguments
+    , human, HumanRequiredArguments
+    , droid_, DroidRequiredArguments
+    , conflictingTypesUnion
+    , hero, HeroOptionalArguments
+    , heroUnion, HeroUnionOptionalArguments
+    , circularInput, CircularInputRequiredArguments
+    , recursiveInput, RecursiveInputRequiredArguments
+    , greet, GreetRequiredArguments
+    , greetsimple, GreetsimpleRequiredArguments
     )
 
-{-|
+{-| The fields of the query type.
 
-@docs TypeOptionalArguments, type_, HumanRequiredArguments, human, DroidRequiredArguments, droid_
-@docs conflictingTypesUnion, HeroOptionalArguments, hero, HeroUnionOptionalArguments, heroUnion, CircularInputRequiredArguments
-@docs circularInput, RecursiveInputRequiredArguments, recursiveInput, GreetRequiredArguments, greet, GreetsimpleRequiredArguments
-@docs greetsimple
+@docs type_, TypeOptionalArguments
+@docs human, HumanRequiredArguments
+@docs droid_, DroidRequiredArguments
+@docs conflictingTypesUnion
+@docs hero, HeroOptionalArguments
+@docs heroUnion, HeroUnionOptionalArguments
+@docs circularInput, CircularInputRequiredArguments
+@docs recursiveInput, RecursiveInputRequiredArguments
+@docs greet, GreetRequiredArguments
+@docs greetsimple, GreetsimpleRequiredArguments
 
 -}
 
@@ -32,12 +44,6 @@ import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
 import Normalize.Union
-
-
-type alias TypeOptionalArguments =
-    { input :
-        OptionalArgument Normalize.InputObject.ReservedWord
-    }
 
 
 type_ :
@@ -59,8 +65,10 @@ type_ fillInOptionals____ =
     Object.selectionForField "String" "type" optionalArgs____ Decode.string
 
 
-type alias HumanRequiredArguments =
-    { id : Normalize.ScalarCodecs.Id }
+type alias TypeOptionalArguments =
+    { input :
+        OptionalArgument Normalize.InputObject.ReservedWord
+    }
 
 
 {-|
@@ -86,8 +94,8 @@ human requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias DroidRequiredArguments =
-    { iD_ : Normalize.ScalarCodecs.Id }
+type alias HumanRequiredArguments =
+    { id : Normalize.ScalarCodecs.Id }
 
 
 {-|
@@ -113,6 +121,10 @@ droid_ requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias DroidRequiredArguments =
+    { iD_ : Normalize.ScalarCodecs.Id }
+
+
 conflictingTypesUnion :
     SelectionSet decodesTo Normalize.Union.ConflictingTypesUnion
     -> SelectionSet decodesTo RootQuery
@@ -122,12 +134,6 @@ conflictingTypesUnion object____ =
         []
         object____
         Basics.identity
-
-
-type alias HeroOptionalArguments =
-    { episode :
-        OptionalArgument Normalize.Enum.Episode_.Episode_
-    }
 
 
 {-|
@@ -159,7 +165,7 @@ hero fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias HeroUnionOptionalArguments =
+type alias HeroOptionalArguments =
     { episode :
         OptionalArgument Normalize.Enum.Episode_.Episode_
     }
@@ -194,8 +200,10 @@ heroUnion fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias CircularInputRequiredArguments =
-    { input : Normalize.InputObject.CircularOne }
+type alias HeroUnionOptionalArguments =
+    { episode :
+        OptionalArgument Normalize.Enum.Episode_.Episode_
+    }
 
 
 {-|
@@ -218,8 +226,8 @@ circularInput requiredArgs____ =
         (Decode.string |> Decode.nullable)
 
 
-type alias RecursiveInputRequiredArguments =
-    { input : Normalize.InputObject.Recursive }
+type alias CircularInputRequiredArguments =
+    { input : Normalize.InputObject.CircularOne }
 
 
 {-|
@@ -242,8 +250,8 @@ recursiveInput requiredArgs____ =
         (Decode.string |> Decode.nullable)
 
 
-type alias GreetRequiredArguments =
-    { input : Normalize.InputObject.Greeting }
+type alias RecursiveInputRequiredArguments =
+    { input : Normalize.InputObject.Recursive }
 
 
 greet :
@@ -261,7 +269,7 @@ greet requiredArgs____ =
         Decode.string
 
 
-type alias GreetsimpleRequiredArguments =
+type alias GreetRequiredArguments =
     { input : Normalize.InputObject.Greeting }
 
 
@@ -278,3 +286,7 @@ greetsimple requiredArgs____ =
             Normalize.InputObject.encodeGreeting
         ]
         Decode.string
+
+
+type alias GreetsimpleRequiredArguments =
+    { input : Normalize.InputObject.Greeting }

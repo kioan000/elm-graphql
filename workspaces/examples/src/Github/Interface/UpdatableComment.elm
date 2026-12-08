@@ -2,11 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.UpdatableComment exposing (Fragments, fragments, maybeFragments, viewerCannotUpdateReasons)
+module Github.Interface.UpdatableComment exposing
+    ( Fragments, fragments, maybeFragments
+    , viewerCannotUpdateReasons
+    )
 
-{-|
+{-| The fragments and the fields of the interface `UpdatableComment`.
 
-@docs Fragments, fragments, maybeFragments, viewerCannotUpdateReasons
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs viewerCannotUpdateReasons
 
 -}
 

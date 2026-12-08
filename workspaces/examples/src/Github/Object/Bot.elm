@@ -3,14 +3,26 @@
 
 
 module Github.Object.Bot exposing
-    ( AvatarUrlOptionalArguments, avatarUrl, createdAt, databaseId, id, login
-    , resourcePath, updatedAt, url
+    ( avatarUrl, AvatarUrlOptionalArguments
+    , createdAt
+    , databaseId
+    , id
+    , login
+    , resourcePath
+    , updatedAt
+    , url
     )
 
-{-|
+{-| The fields of the object `Bot`.
 
-@docs AvatarUrlOptionalArguments, avatarUrl, createdAt, databaseId, id, login
-@docs resourcePath, updatedAt, url
+@docs avatarUrl, AvatarUrlOptionalArguments
+@docs createdAt
+@docs databaseId
+@docs id
+@docs login
+@docs resourcePath
+@docs updatedAt
+@docs url
 
 -}
 
@@ -23,10 +35,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the GitHub App's public avatar.
@@ -51,6 +59,10 @@ avatarUrl fillInOptionals____ =
         "avatarUrl"
         optionalArgs____
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+
+
+type alias AvatarUrlOptionalArguments =
+    { size : OptionalArgument Int }
 
 
 {-| Identifies the date and time when the object was created.

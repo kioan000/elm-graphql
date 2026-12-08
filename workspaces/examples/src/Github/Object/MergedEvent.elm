@@ -3,14 +3,28 @@
 
 
 module Github.Object.MergedEvent exposing
-    ( actor, commit, createdAt, id, mergeRef, mergeRefName
-    , pullRequest, resourcePath, url
+    ( actor
+    , commit
+    , createdAt
+    , id
+    , mergeRef
+    , mergeRefName
+    , pullRequest
+    , resourcePath
+    , url
     )
 
-{-|
+{-| The fields of the object `MergedEvent`.
 
-@docs actor, commit, createdAt, id, mergeRef, mergeRefName
-@docs pullRequest, resourcePath, url
+@docs actor
+@docs commit
+@docs createdAt
+@docs id
+@docs mergeRef
+@docs mergeRefName
+@docs pullRequest
+@docs resourcePath
+@docs url
 
 -}
 

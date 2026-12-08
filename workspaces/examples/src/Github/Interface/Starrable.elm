@@ -3,13 +3,24 @@
 
 
 module Github.Interface.Starrable exposing
-    ( Fragments, fragments, maybeFragments, id, StargazersOptionalArguments, stargazers
+    ( Fragments, fragments, maybeFragments
+    , id
+    , stargazers, StargazersOptionalArguments
     , viewerHasStarred
     )
 
-{-|
+{-| The fragments and the fields of the interface `Starrable`.
 
-@docs Fragments, fragments, maybeFragments, id, StargazersOptionalArguments, stargazers
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs id
+@docs stargazers, StargazersOptionalArguments
 @docs viewerHasStarred
 
 -}
@@ -67,16 +78,6 @@ id =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
-type alias StargazersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.StarOrder
-    }
-
-
 {-| A list of users who have starred this starrable.
 
   - first - Returns the first _n_ elements from the list.
@@ -124,6 +125,16 @@ stargazers fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias StargazersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.StarOrder
+    }
 
 
 {-| Returns a boolean indicating whether the viewing user has starred this starrable.

@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeleteProjectCardPayload exposing (clientMutationId, column, deletedCardId)
+module Github.Object.DeleteProjectCardPayload exposing
+    ( clientMutationId
+    , column
+    , deletedCardId
+    )
 
-{-|
+{-| The fields of the object `DeleteProjectCardPayload`.
 
-@docs clientMutationId, column, deletedCardId
+@docs clientMutationId
+@docs column
+@docs deletedCardId
 
 -}
 

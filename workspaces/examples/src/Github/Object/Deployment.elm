@@ -3,14 +3,32 @@
 
 
 module Github.Object.Deployment exposing
-    ( commit, createdAt, creator, databaseId, environment, id
-    , latestStatus, payload, repository, state, StatusesOptionalArguments, statuses
+    ( commit
+    , createdAt
+    , creator
+    , databaseId
+    , environment
+    , id
+    , latestStatus
+    , payload
+    , repository
+    , state
+    , statuses, StatusesOptionalArguments
     )
 
-{-|
+{-| The fields of the object `Deployment`.
 
-@docs commit, createdAt, creator, databaseId, environment, id
-@docs latestStatus, payload, repository, state, StatusesOptionalArguments, statuses
+@docs commit
+@docs createdAt
+@docs creator
+@docs databaseId
+@docs environment
+@docs id
+@docs latestStatus
+@docs payload
+@docs repository
+@docs state
+@docs statuses, StatusesOptionalArguments
 
 -}
 
@@ -140,14 +158,6 @@ state =
         (Github.Enum.DeploymentState.decoder |> Decode.nullable)
 
 
-type alias StatusesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of statuses associated with the deployment.
 
   - first - Returns the first _n_ elements from the list.
@@ -189,3 +199,11 @@ statuses fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias StatusesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }

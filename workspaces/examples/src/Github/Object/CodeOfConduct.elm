@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.CodeOfConduct exposing (body, key, name, url)
+module Github.Object.CodeOfConduct exposing
+    ( body
+    , key
+    , name
+    , url
+    )
 
-{-|
+{-| The fields of the object `CodeOfConduct`.
 
-@docs body, key, name, url
+@docs body
+@docs key
+@docs name
+@docs url
 
 -}
 

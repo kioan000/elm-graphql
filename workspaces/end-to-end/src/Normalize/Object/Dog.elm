@@ -4,7 +4,7 @@
 
 module Normalize.Object.Dog exposing (id)
 
-{-|
+{-| The fields of the object `Dog`.
 
 @docs id
 

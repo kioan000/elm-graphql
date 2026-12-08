@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Object.Droid exposing (id, name, appearsIn, friends, avatarUrl, primaryFunction)
+module Swapi.Object.Droid exposing
+    ( id
+    , name
+    , appearsIn
+    , friends
+    , avatarUrl
+    , primaryFunction
+    )
 
-{-|
+{-| The fields of the object `Droid`.
 
-@docs id, name, appearsIn, friends, avatarUrl, primaryFunction
+@docs id
+@docs name
+@docs appearsIn
+@docs friends
+@docs avatarUrl
+@docs primaryFunction
 
 -}
 

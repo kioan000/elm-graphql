@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Query exposing (HelloRequiredArguments, hello, characters, underscore1_, blank)
+module EdgeCases.Query exposing
+    ( hello, HelloRequiredArguments
+    , characters
+    , underscore1_
+    , blank
+    )
 
-{-|
+{-| The fields of the query type.
 
-@docs HelloRequiredArguments, hello, characters, underscore1_, blank
+@docs hello, HelloRequiredArguments
+@docs characters
+@docs underscore1_
+@docs blank
 
 -}
 
@@ -20,10 +28,6 @@ import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
-type alias HelloRequiredArguments =
-    { name : String }
-
-
 {-| A description that closes an Elm comment: -&#125; and opens one: &#123;-
 -}
 hello :
@@ -35,6 +39,10 @@ hello requiredArgs____ =
         "hello"
         [ Argument.required "name" requiredArgs____.name Encode.string ]
         Decode.string
+
+
+type alias HelloRequiredArguments =
+    { name : String }
 
 
 characters :

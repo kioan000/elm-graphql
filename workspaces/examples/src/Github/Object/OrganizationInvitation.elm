@@ -3,14 +3,26 @@
 
 
 module Github.Object.OrganizationInvitation exposing
-    ( createdAt, email, id, invitationType, invitee, inviter
-    , organization, role
+    ( createdAt
+    , email
+    , id
+    , invitationType
+    , invitee
+    , inviter
+    , organization
+    , role
     )
 
-{-|
+{-| The fields of the object `OrganizationInvitation`.
 
-@docs createdAt, email, id, invitationType, invitee, inviter
-@docs organization, role
+@docs createdAt
+@docs email
+@docs id
+@docs invitationType
+@docs invitee
+@docs inviter
+@docs organization
+@docs role
 
 -}
 

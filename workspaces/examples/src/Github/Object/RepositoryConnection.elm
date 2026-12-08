@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RepositoryConnection exposing (edges, nodes, pageInfo, totalCount, totalDiskUsage)
+module Github.Object.RepositoryConnection exposing
+    ( edges
+    , nodes
+    , pageInfo
+    , totalCount
+    , totalDiskUsage
+    )
 
-{-|
+{-| The fields of the object `RepositoryConnection`.
 
-@docs edges, nodes, pageInfo, totalCount, totalDiskUsage
+@docs edges
+@docs nodes
+@docs pageInfo
+@docs totalCount
+@docs totalDiskUsage
 
 -}
 

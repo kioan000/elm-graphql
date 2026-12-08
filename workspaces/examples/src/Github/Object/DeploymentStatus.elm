@@ -3,14 +3,28 @@
 
 
 module Github.Object.DeploymentStatus exposing
-    ( createdAt, creator, deployment, description, environmentUrl, id
-    , logUrl, state, updatedAt
+    ( createdAt
+    , creator
+    , deployment
+    , description
+    , environmentUrl
+    , id
+    , logUrl
+    , state
+    , updatedAt
     )
 
-{-|
+{-| The fields of the object `DeploymentStatus`.
 
-@docs createdAt, creator, deployment, description, environmentUrl, id
-@docs logUrl, state, updatedAt
+@docs createdAt
+@docs creator
+@docs deployment
+@docs description
+@docs environmentUrl
+@docs id
+@docs logUrl
+@docs state
+@docs updatedAt
 
 -}
 

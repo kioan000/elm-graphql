@@ -2,11 +2,24 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.UniformResourceLocatable exposing (Fragments, fragments, maybeFragments, resourcePath, url)
+module Github.Interface.UniformResourceLocatable exposing
+    ( Fragments, fragments, maybeFragments
+    , resourcePath
+    , url
+    )
 
-{-|
+{-| The fragments and the fields of the interface `UniformResourceLocatable`.
 
-@docs Fragments, fragments, maybeFragments, resourcePath, url
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs resourcePath
+@docs url
 
 -}
 

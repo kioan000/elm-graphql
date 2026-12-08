@@ -4,7 +4,7 @@
 
 module Github.Object.Blame exposing (ranges)
 
-{-|
+{-| The fields of the object `Blame`.
 
 @docs ranges
 

@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.LanguageEdge exposing (cursor, node, size)
+module Github.Object.LanguageEdge exposing
+    ( cursor
+    , node
+    , size
+    )
 
-{-|
+{-| The fields of the object `LanguageEdge`.
 
-@docs cursor, node, size
+@docs cursor
+@docs node
+@docs size
 
 -}
 

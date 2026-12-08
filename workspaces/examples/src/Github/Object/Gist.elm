@@ -3,15 +3,31 @@
 
 
 module Github.Object.Gist exposing
-    ( CommentsOptionalArguments, comments, createdAt, description, id, isPublic
-    , name, owner, pushedAt, StargazersOptionalArguments, stargazers, updatedAt
+    ( comments, CommentsOptionalArguments
+    , createdAt
+    , description
+    , id
+    , isPublic
+    , name
+    , owner
+    , pushedAt
+    , stargazers, StargazersOptionalArguments
+    , updatedAt
     , viewerHasStarred
     )
 
-{-|
+{-| The fields of the object `Gist`.
 
-@docs CommentsOptionalArguments, comments, createdAt, description, id, isPublic
-@docs name, owner, pushedAt, StargazersOptionalArguments, stargazers, updatedAt
+@docs comments, CommentsOptionalArguments
+@docs createdAt
+@docs description
+@docs id
+@docs isPublic
+@docs name
+@docs owner
+@docs pushedAt
+@docs stargazers, StargazersOptionalArguments
+@docs updatedAt
 @docs viewerHasStarred
 
 -}
@@ -27,14 +43,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of comments associated with the gist
@@ -78,6 +86,14 @@ comments fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias CommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Identifies the date and time when the object was created.
@@ -151,16 +167,6 @@ pushedAt =
         )
 
 
-type alias StargazersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.StarOrder
-    }
-
-
 {-| A list of users who have starred this starrable.
 
   - first - Returns the first _n_ elements from the list.
@@ -208,6 +214,16 @@ stargazers fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias StargazersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.StarOrder
+    }
 
 
 {-| Identifies the date and time when the object was last updated.

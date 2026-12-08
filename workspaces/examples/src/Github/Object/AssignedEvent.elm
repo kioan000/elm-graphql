@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AssignedEvent exposing (actor, assignable, createdAt, id, user)
+module Github.Object.AssignedEvent exposing
+    ( actor
+    , assignable
+    , createdAt
+    , id
+    , user
+    )
 
-{-|
+{-| The fields of the object `AssignedEvent`.
 
-@docs actor, assignable, createdAt, id, user
+@docs actor
+@docs assignable
+@docs createdAt
+@docs id
+@docs user
 
 -}
 

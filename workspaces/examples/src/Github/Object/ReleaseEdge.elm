@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReleaseEdge exposing (cursor, node)
+module Github.Object.ReleaseEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `ReleaseEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

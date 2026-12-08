@@ -4,7 +4,7 @@
 
 module Github.Union.RequestedReviewer exposing (Fragments, fragments, maybeFragments)
 
-{-|
+{-| The fragments of the union `RequestedReviewer`.
 
 @docs Fragments, fragments, maybeFragments
 

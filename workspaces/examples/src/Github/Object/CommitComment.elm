@@ -3,20 +3,62 @@
 
 
 module Github.Object.CommitComment exposing
-    ( author, authorAssociation, body, bodyHTML, commit, createdAt
-    , createdViaEmail, databaseId, editor, id, lastEditedAt, path
-    , position, publishedAt, reactionGroups, ReactionsOptionalArguments, reactions, repository
-    , resourcePath, updatedAt, url, UserContentEditsOptionalArguments, userContentEdits, viewerCanDelete
-    , viewerCanReact, viewerCanUpdate, viewerCannotUpdateReasons, viewerDidAuthor
+    ( author
+    , authorAssociation
+    , body
+    , bodyHTML
+    , commit
+    , createdAt
+    , createdViaEmail
+    , databaseId
+    , editor
+    , id
+    , lastEditedAt
+    , path
+    , position
+    , publishedAt
+    , reactionGroups
+    , reactions, ReactionsOptionalArguments
+    , repository
+    , resourcePath
+    , updatedAt
+    , url
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerCanDelete
+    , viewerCanReact
+    , viewerCanUpdate
+    , viewerCannotUpdateReasons
+    , viewerDidAuthor
     )
 
-{-|
+{-| The fields of the object `CommitComment`.
 
-@docs author, authorAssociation, body, bodyHTML, commit, createdAt
-@docs createdViaEmail, databaseId, editor, id, lastEditedAt, path
-@docs position, publishedAt, reactionGroups, ReactionsOptionalArguments, reactions, repository
-@docs resourcePath, updatedAt, url, UserContentEditsOptionalArguments, userContentEdits, viewerCanDelete
-@docs viewerCanReact, viewerCanUpdate, viewerCannotUpdateReasons, viewerDidAuthor
+@docs author
+@docs authorAssociation
+@docs body
+@docs bodyHTML
+@docs commit
+@docs createdAt
+@docs createdViaEmail
+@docs databaseId
+@docs editor
+@docs id
+@docs lastEditedAt
+@docs path
+@docs position
+@docs publishedAt
+@docs reactionGroups
+@docs reactions, ReactionsOptionalArguments
+@docs repository
+@docs resourcePath
+@docs updatedAt
+@docs url
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerCanDelete
+@docs viewerCanReact
+@docs viewerCanUpdate
+@docs viewerCannotUpdateReasons
+@docs viewerDidAuthor
 
 -}
 
@@ -204,18 +246,6 @@ reactionGroups object____ =
         (\decoder -> decoder |> Decode.list |> Decode.nullable)
 
 
-type alias ReactionsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , content :
-        OptionalArgument Github.Enum.ReactionContent.ReactionContent
-    , orderBy :
-        OptionalArgument Github.InputObject.ReactionOrder
-    }
-
-
 {-| A list of Reactions left on the Issue.
 
   - first - Returns the first _n_ elements from the list.
@@ -271,6 +301,18 @@ reactions fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ReactionsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , content :
+        OptionalArgument Github.Enum.ReactionContent.ReactionContent
+    , orderBy :
+        OptionalArgument Github.InputObject.ReactionOrder
+    }
+
+
 {-| The repository associated with this node.
 -}
 repository :
@@ -314,14 +356,6 @@ url =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of edits to this content.
 
   - first - Returns the first _n_ elements from the list.
@@ -363,6 +397,14 @@ userContentEdits fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Check if the current viewer can delete this object.

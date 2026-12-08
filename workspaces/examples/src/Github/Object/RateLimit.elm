@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RateLimit exposing (cost, limit, nodeCount, remaining, resetAt)
+module Github.Object.RateLimit exposing
+    ( cost
+    , limit
+    , nodeCount
+    , remaining
+    , resetAt
+    )
 
-{-|
+{-| The fields of the object `RateLimit`.
 
-@docs cost, limit, nodeCount, remaining, resetAt
+@docs cost
+@docs limit
+@docs nodeCount
+@docs remaining
+@docs resetAt
 
 -}
 
