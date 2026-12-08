@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDisabled.Enum.ShapeKind exposing
+module OneOfAsRecords.Enum.ShapeKind exposing
     ( ShapeKind(..), list
     , decoder, toString, fromString
     )

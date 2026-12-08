@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDisabled.Union exposing (placeholder)
+module OneOfAsRecords.VerifyScalarCodecs exposing (placeholder)
 
 {-|
 

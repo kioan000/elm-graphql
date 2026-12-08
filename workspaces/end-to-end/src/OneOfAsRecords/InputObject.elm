@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDisabled.InputObject exposing
+module OneOfAsRecords.InputObject exposing
     ( CircleInputRaw, CircleInput(..), buildCircleInput, CircleInputRequiredFields, CircleInputOptionalFields, encodeCircleInput
     , PointInput, buildPointInput, PointInputRequiredFields, encodePointInput
     , ShapeFilter, buildShapeFilter, ShapeFilterOptionalFields, encodeShapeFilter
@@ -35,9 +35,9 @@ module OneOfDisabled.InputObject exposing
 
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import OneOfDisabled.Enum.ShapeKind
-import OneOfDisabled.Scalar
-import OneOfDisabled.ScalarCodecs
+import OneOfAsRecords.Enum.ShapeKind
+import OneOfAsRecords.Scalar
+import OneOfAsRecords.ScalarCodecs
 
 
 {-| Type alias for the `CircleInput` attributes. Note that this type
@@ -127,10 +127,10 @@ encodePointInput input____ =
 -}
 type alias ShapeFilter =
     { id :
-        OptionalArgument OneOfDisabled.ScalarCodecs.Id
+        OptionalArgument OneOfAsRecords.ScalarCodecs.Id
     , name : OptionalArgument String
     , createdAt :
-        OptionalArgument OneOfDisabled.ScalarCodecs.DateTime
+        OptionalArgument OneOfAsRecords.ScalarCodecs.DateTime
     }
 
 
@@ -152,10 +152,10 @@ buildShapeFilter fillOptionals____ =
 
 type alias ShapeFilterOptionalFields =
     { id :
-        OptionalArgument OneOfDisabled.ScalarCodecs.Id
+        OptionalArgument OneOfAsRecords.ScalarCodecs.Id
     , name : OptionalArgument String
     , createdAt :
-        OptionalArgument OneOfDisabled.ScalarCodecs.DateTime
+        OptionalArgument OneOfAsRecords.ScalarCodecs.DateTime
     }
 
 
@@ -167,8 +167,8 @@ encodeShapeFilter input____ =
         [ ( "id"
           , Encode.optional
                 input____.id
-                (OneOfDisabled.ScalarCodecs.codecs
-                    |> OneOfDisabled.Scalar.unwrapEncoder
+                (OneOfAsRecords.ScalarCodecs.codecs
+                    |> OneOfAsRecords.Scalar.unwrapEncoder
                         (\codecs -> codecs.codecId)
                 )
           )
@@ -176,8 +176,8 @@ encodeShapeFilter input____ =
         , ( "createdAt"
           , Encode.optional
                 input____.createdAt
-                (OneOfDisabled.ScalarCodecs.codecs
-                    |> OneOfDisabled.Scalar.unwrapEncoder
+                (OneOfAsRecords.ScalarCodecs.codecs
+                    |> OneOfAsRecords.Scalar.unwrapEncoder
                         (\codecs -> codecs.codecDateTime)
                 )
           )
@@ -194,7 +194,7 @@ type alias ShapeInputRaw =
     , square : OptionalArgument Float
     , group : OptionalArgument (List ShapeInput)
     , kind :
-        OptionalArgument OneOfDisabled.Enum.ShapeKind.ShapeKind
+        OptionalArgument OneOfAsRecords.Enum.ShapeKind.ShapeKind
     , labels : OptionalArgument (List (Maybe String))
     , type_ : OptionalArgument String
     }
@@ -234,7 +234,7 @@ type alias ShapeInputOptionalFields =
     , square : OptionalArgument Float
     , group : OptionalArgument (List ShapeInput)
     , kind :
-        OptionalArgument OneOfDisabled.Enum.ShapeKind.ShapeKind
+        OptionalArgument OneOfAsRecords.Enum.ShapeKind.ShapeKind
     , labels : OptionalArgument (List (Maybe String))
     , type_ : OptionalArgument String
     }
@@ -253,7 +253,7 @@ encodeShapeInput (ShapeInput input____) =
         , ( "kind"
           , Encode.optional
                 input____.kind
-                (Encode.enum OneOfDisabled.Enum.ShapeKind.toString)
+                (Encode.enum OneOfAsRecords.Enum.ShapeKind.toString)
           )
         , ( "labels"
           , Encode.optional
