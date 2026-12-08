@@ -2,19 +2,28 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReopenedEvent exposing (..)
+module Github.Object.ReopenedEvent exposing
+    ( actor
+    , closable
+    , createdAt
+    , id
+    )
 
-import Github.InputObject
+{-| The fields of the object `ReopenedEvent`.
+
+@docs actor
+@docs closable
+@docs createdAt
+@docs id
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -25,7 +34,11 @@ actor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.ReopenedEvent
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Object that was reopened.
@@ -41,9 +54,17 @@ closable object____ =
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ReopenedEvent
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.ReopenedEvent
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder

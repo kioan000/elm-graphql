@@ -2,19 +2,25 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PageInfo exposing (..)
+module Github.Object.PageInfo exposing
+    ( endCursor
+    , hasNextPage
+    , hasPreviousPage
+    , startCursor
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `PageInfo`.
+
+@docs endCursor
+@docs hasNextPage
+@docs hasPreviousPage
+@docs startCursor
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +29,11 @@ import Json.Decode as Decode
 -}
 endCursor : SelectionSet (Maybe String) Github.Object.PageInfo
 endCursor =
-    Object.selectionForField "(Maybe String)" "endCursor" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "endCursor"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| When paginating forwards, are there more items?
@@ -44,4 +54,8 @@ hasPreviousPage =
 -}
 startCursor : SelectionSet (Maybe String) Github.Object.PageInfo
 startCursor =
-    Object.selectionForField "(Maybe String)" "startCursor" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "startCursor"
+        []
+        (Decode.string |> Decode.nullable)

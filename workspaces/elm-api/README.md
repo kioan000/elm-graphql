@@ -72,6 +72,7 @@ does not depend on:
 | spaces and line breaks of documentation |                                           |
 | an empty documentation comment          | and no documentation                      |
 | access to a field                       | `r.name` and `r \|> .name`                |
+| an accessor alone                       | `.name` and `\r -> r.name`                |
 | composition                             | `f >> g`, `g << f` and `\x -> g (f x)`    |
 | `Basics.identity`                       | `identity x` and `x`                      |
 
@@ -79,7 +80,7 @@ Everything else is a difference, on purpose: the order of the branches of a
 `case` or of the declarations of a `let`, `\x -> f x` against `f`. A new rule of equivalence is a decision: add it here with its
 tests.
 
-The last three rules exist because elm-codegen cannot write `>>`, `<<` or an
+The last four rules exist because elm-codegen cannot write `>>`, `<<` or an
 accessor such as `.name`: the generators written with it use a lambda and
 `record.field` instead, and they are still the same program.
 

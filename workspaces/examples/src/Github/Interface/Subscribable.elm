@@ -2,29 +2,48 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Subscribable exposing (..)
+module Github.Interface.Subscribable exposing
+    ( Fragments, fragments, maybeFragments
+    , id
+    , viewerCanSubscribe
+    , viewerSubscription
+    )
+
+{-| The fragments and the fields of the interface `Subscribable`.
+
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs id
+@docs viewerCanSubscribe
+@docs viewerSubscription
+
+-}
 
 import Github.Enum.SubscriptionState
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
-    { onCommit : SelectionSet decodesTo Github.Object.Commit
+    { onCommit :
+        SelectionSet decodesTo Github.Object.Commit
     , onIssue : SelectionSet decodesTo Github.Object.Issue
-    , onPullRequest : SelectionSet decodesTo Github.Object.PullRequest
-    , onRepository : SelectionSet decodesTo Github.Object.Repository
+    , onPullRequest :
+        SelectionSet decodesTo Github.Object.PullRequest
+    , onRepository :
+        SelectionSet decodesTo Github.Object.Repository
     , onTeam : SelectionSet decodesTo Github.Object.Team
     }
 
@@ -49,17 +68,26 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onCommit = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onIssue = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequest = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onRepository = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onTeam = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onCommit =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onIssue =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequest =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onRepository =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onTeam =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Interface.Subscribable
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Check if the viewer is able to change their subscription status for the repository.
@@ -73,4 +101,8 @@ viewerCanSubscribe =
 -}
 viewerSubscription : SelectionSet Github.Enum.SubscriptionState.SubscriptionState Github.Interface.Subscribable
 viewerSubscription =
-    Object.selectionForField "Enum.SubscriptionState.SubscriptionState" "viewerSubscription" [] Github.Enum.SubscriptionState.decoder
+    Object.selectionForField
+        "Enum.SubscriptionState.SubscriptionState"
+        "viewerSubscription"
+        []
+        Github.Enum.SubscriptionState.decoder

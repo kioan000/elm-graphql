@@ -2,19 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeclineTopicSuggestionPayload exposing (..)
+module Github.Object.DeclineTopicSuggestionPayload exposing
+    ( clientMutationId
+    , topic
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `DeclineTopicSuggestionPayload`.
+
+@docs clientMutationId
+@docs topic
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +25,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.DeclineTopicSuggestionPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The declined topic.

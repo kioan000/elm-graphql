@@ -2,25 +2,30 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Query exposing (..)
+module EdgeCases.Query exposing
+    ( hello, HelloRequiredArguments
+    , characters
+    , underscore1_
+    , blank
+    )
 
-import EdgeCases.InputObject
+{-| The fields of the query type.
+
+@docs hello, HelloRequiredArguments
+@docs characters
+@docs underscore1_
+@docs blank
+
+-}
+
 import EdgeCases.Interface
 import EdgeCases.Object
-import EdgeCases.Scalar
-import EdgeCases.ScalarCodecs
-import EdgeCases.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.Internal.Encode as Encode
+import Graphql.Operation exposing (RootQuery)
 import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode exposing (Decoder)
-
-
-type alias HelloRequiredArguments =
-    { name : String }
+import Json.Decode as Decode
 
 
 {-| A description that closes an Elm comment: -&#125; and opens one: &#123;-
@@ -29,25 +34,45 @@ hello :
     HelloRequiredArguments
     -> SelectionSet String RootQuery
 hello requiredArgs____ =
-    Object.selectionForField "String" "hello" [ Argument.required "name" requiredArgs____.name Encode.string ] Decode.string
+    Object.selectionForField
+        "String"
+        "hello"
+        [ Argument.required "name" requiredArgs____.name Encode.string ]
+        Decode.string
+
+
+type alias HelloRequiredArguments =
+    { name : String }
 
 
 characters :
     SelectionSet decodesTo EdgeCases.Interface.Character
     -> SelectionSet (List decodesTo) RootQuery
 characters object____ =
-    Object.selectionForCompositeField "characters" [] object____ (Basics.identity >> Decode.list)
+    Object.selectionForCompositeField
+        "characters"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list)
 
 
 {-| A name that starts with a digit after its underscore.
 -}
 underscore1_ : SelectionSet (Maybe Int) RootQuery
 underscore1_ =
-    Object.selectionForField "(Maybe Int)" "_1" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "_1"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 blank :
     SelectionSet decodesTo EdgeCases.Object.Underscore_
     -> SelectionSet (Maybe decodesTo) RootQuery
 blank object____ =
-    Object.selectionForCompositeField "blank" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "blank"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)

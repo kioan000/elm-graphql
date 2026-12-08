@@ -2,19 +2,39 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Blob exposing (..)
+module Github.Object.Blob exposing
+    ( abbreviatedOid
+    , byteSize
+    , commitResourcePath
+    , commitUrl
+    , id
+    , isBinary
+    , isTruncated
+    , oid
+    , repository
+    , text
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `Blob`.
+
+@docs abbreviatedOid
+@docs byteSize
+@docs commitResourcePath
+@docs commitUrl
+@docs id
+@docs isBinary
+@docs isTruncated
+@docs oid
+@docs repository
+@docs text
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -37,19 +57,31 @@ byteSize =
 -}
 commitResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Blob
 commitResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "commitResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "commitResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL for this Git object
 -}
 commitUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Blob
 commitUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "commitUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "commitUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.Blob
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Indicates whether the Blob is binary or text
@@ -70,7 +102,11 @@ isTruncated =
 -}
 oid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.Blob
 oid =
-    Object.selectionForField "ScalarCodecs.GitObjectID" "oid" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecGitObjectID |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.GitObjectID"
+        "oid"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitObjectID.decoder
 
 
 {-| The Repository the Git object belongs to
@@ -86,4 +122,8 @@ repository object____ =
 -}
 text : SelectionSet (Maybe String) Github.Object.Blob
 text =
-    Object.selectionForField "(Maybe String)" "text" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "text"
+        []
+        (Decode.string |> Decode.nullable)

@@ -2,32 +2,49 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Interface.Updatable exposing (..)
+module Github.Interface.Updatable exposing
+    ( Fragments, fragments, maybeFragments
+    , viewerCanUpdate
+    )
 
-import Github.InputObject
+{-| The fragments and the fields of the interface `Updatable`.
+
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs viewerCanUpdate
+
+-}
+
 import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
-    { onCommitComment : SelectionSet decodesTo Github.Object.CommitComment
-    , onGistComment : SelectionSet decodesTo Github.Object.GistComment
+    { onCommitComment :
+        SelectionSet decodesTo Github.Object.CommitComment
+    , onGistComment :
+        SelectionSet decodesTo Github.Object.GistComment
     , onIssue : SelectionSet decodesTo Github.Object.Issue
-    , onIssueComment : SelectionSet decodesTo Github.Object.IssueComment
-    , onProject : SelectionSet decodesTo Github.Object.Project
-    , onPullRequest : SelectionSet decodesTo Github.Object.PullRequest
-    , onPullRequestReview : SelectionSet decodesTo Github.Object.PullRequestReview
-    , onPullRequestReviewComment : SelectionSet decodesTo Github.Object.PullRequestReviewComment
+    , onIssueComment :
+        SelectionSet decodesTo Github.Object.IssueComment
+    , onProject :
+        SelectionSet decodesTo Github.Object.Project
+    , onPullRequest :
+        SelectionSet decodesTo Github.Object.PullRequest
+    , onPullRequestReview :
+        SelectionSet decodesTo Github.Object.PullRequestReview
+    , onPullRequestReviewComment :
+        SelectionSet decodesTo Github.Object.PullRequestReviewComment
     }
 
 
@@ -44,8 +61,12 @@ fragments selections____ =
         , Object.buildFragment "IssueComment" selections____.onIssueComment
         , Object.buildFragment "Project" selections____.onProject
         , Object.buildFragment "PullRequest" selections____.onPullRequest
-        , Object.buildFragment "PullRequestReview" selections____.onPullRequestReview
-        , Object.buildFragment "PullRequestReviewComment" selections____.onPullRequestReviewComment
+        , Object.buildFragment
+            "PullRequestReview"
+            selections____.onPullRequestReview
+        , Object.buildFragment
+            "PullRequestReviewComment"
+            selections____.onPullRequestReviewComment
         ]
 
 
@@ -54,14 +75,22 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onCommitComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onGistComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onIssue = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onIssueComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onProject = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequest = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequestReview = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onPullRequestReviewComment = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onCommitComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onGistComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onIssue =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onIssueComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onProject =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequest =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequestReview =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onPullRequestReviewComment =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 

@@ -2,7 +2,101 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.User exposing (..)
+module Github.Object.User exposing
+    ( avatarUrl, AvatarUrlOptionalArguments
+    , bio
+    , bioHTML
+    , commitComments, CommitCommentsOptionalArguments
+    , company
+    , companyHTML
+    , contributedRepositories, ContributedRepositoriesOptionalArguments
+    , createdAt
+    , databaseId
+    , email
+    , followers, FollowersOptionalArguments
+    , following, FollowingOptionalArguments
+    , gist, GistRequiredArguments
+    , gistComments, GistCommentsOptionalArguments
+    , gists, GistsOptionalArguments
+    , id
+    , isBountyHunter
+    , isCampusExpert
+    , isDeveloperProgramMember
+    , isEmployee
+    , isHireable
+    , isSiteAdmin
+    , isViewer
+    , issueComments, IssueCommentsOptionalArguments
+    , issues, IssuesOptionalArguments
+    , location
+    , login
+    , name
+    , organization, OrganizationRequiredArguments
+    , organizations, OrganizationsOptionalArguments
+    , pinnedRepositories, PinnedRepositoriesOptionalArguments
+    , publicKeys, PublicKeysOptionalArguments
+    , pullRequests, PullRequestsOptionalArguments
+    , repositories, RepositoriesOptionalArguments
+    , repositoriesContributedTo, RepositoriesContributedToOptionalArguments
+    , repository, RepositoryRequiredArguments
+    , resourcePath
+    , starredRepositories, StarredRepositoriesOptionalArguments
+    , updatedAt
+    , url
+    , viewerCanFollow
+    , viewerIsFollowing
+    , watching, WatchingOptionalArguments
+    , websiteUrl
+    )
+
+{-| The fields of the object `User`.
+
+@docs avatarUrl, AvatarUrlOptionalArguments
+@docs bio
+@docs bioHTML
+@docs commitComments, CommitCommentsOptionalArguments
+@docs company
+@docs companyHTML
+@docs contributedRepositories, ContributedRepositoriesOptionalArguments
+@docs createdAt
+@docs databaseId
+@docs email
+@docs followers, FollowersOptionalArguments
+@docs following, FollowingOptionalArguments
+@docs gist, GistRequiredArguments
+@docs gistComments, GistCommentsOptionalArguments
+@docs gists, GistsOptionalArguments
+@docs id
+@docs isBountyHunter
+@docs isCampusExpert
+@docs isDeveloperProgramMember
+@docs isEmployee
+@docs isHireable
+@docs isSiteAdmin
+@docs isViewer
+@docs issueComments, IssueCommentsOptionalArguments
+@docs issues, IssuesOptionalArguments
+@docs location
+@docs login
+@docs name
+@docs organization, OrganizationRequiredArguments
+@docs organizations, OrganizationsOptionalArguments
+@docs pinnedRepositories, PinnedRepositoriesOptionalArguments
+@docs publicKeys, PublicKeysOptionalArguments
+@docs pullRequests, PullRequestsOptionalArguments
+@docs repositories, RepositoriesOptionalArguments
+@docs repositoriesContributedTo, RepositoriesContributedToOptionalArguments
+@docs repository, RepositoryRequiredArguments
+@docs resourcePath
+@docs starredRepositories, StarredRepositoriesOptionalArguments
+@docs updatedAt
+@docs url
+@docs viewerCanFollow
+@docs viewerIsFollowing
+@docs watching, WatchingOptionalArguments
+@docs websiteUrl
+
+-}
 
 import Github.Enum.GistPrivacy
 import Github.Enum.IssueState
@@ -11,22 +105,15 @@ import Github.Enum.RepositoryAffiliation
 import Github.Enum.RepositoryContributionType
 import Github.Enum.RepositoryPrivacy
 import Github.InputObject
-import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
 
 
 {-| A URL pointing to the user's public avatar.
@@ -46,29 +133,37 @@ avatarUrl fillInOptionals____ =
             [ Argument.optional "size" filledInOptionals____.size Encode.int ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForField "ScalarCodecs.Uri" "avatarUrl" optionalArgs____ (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "avatarUrl"
+        optionalArgs____
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+
+
+type alias AvatarUrlOptionalArguments =
+    { size : OptionalArgument Int }
 
 
 {-| The user's public profile bio.
 -}
 bio : SelectionSet (Maybe String) Github.Object.User
 bio =
-    Object.selectionForField "(Maybe String)" "bio" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "bio"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The user's public profile bio as HTML.
 -}
 bioHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.User
 bioHTML =
-    Object.selectionForField "ScalarCodecs.Html" "bioHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
-
-
-type alias CommitCommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "bioHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| A list of commit comments made by this user.
@@ -86,39 +181,62 @@ commitComments :
 commitComments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "commitComments" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "commitComments"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias CommitCommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The user's public profile company.
 -}
 company : SelectionSet (Maybe String) Github.Object.User
 company =
-    Object.selectionForField "(Maybe String)" "company" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "company"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The user's public profile company as HTML.
 -}
 companyHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.User
 companyHTML =
-    Object.selectionForField "ScalarCodecs.Html" "companyHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
-
-
-type alias ContributedRepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy : OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations : OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    }
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "companyHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| A list of repositories that the user recently contributed to.
@@ -135,26 +253,90 @@ type alias ContributedRepositoriesOptionalArguments =
 
 -}
 contributedRepositories :
-    (ContributedRepositoriesOptionalArguments -> ContributedRepositoriesOptionalArguments)
+    (ContributedRepositoriesOptionalArguments
+     -> ContributedRepositoriesOptionalArguments
+    )
     -> SelectionSet decodesTo Github.Object.RepositoryConnection
     -> SelectionSet decodesTo Github.Object.User
 contributedRepositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, orderBy = Absent, affiliations = Absent, isLocked = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , affiliations = Absent
+                , isLocked = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.RepositoryPrivacy.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeRepositoryOrder, Argument.optional "affiliations" filledInOptionals____.affiliations (Encode.enum Github.Enum.RepositoryAffiliation.toString |> Encode.maybe |> Encode.list), Argument.optional "isLocked" filledInOptionals____.isLocked Encode.bool ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.RepositoryPrivacy.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeRepositoryOrder
+            , Argument.optional
+                "affiliations"
+                filledInOptionals____.affiliations
+                (Encode.list
+                    (Encode.maybe
+                        (Encode.enum Github.Enum.RepositoryAffiliation.toString)
+                    )
+                )
+            , Argument.optional
+                "isLocked"
+                filledInOptionals____.isLocked
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "contributedRepositories" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "contributedRepositories"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ContributedRepositoriesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    }
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.User
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the primary key from the database.
@@ -162,7 +344,11 @@ createdAt =
 -}
 databaseId : SelectionSet (Maybe Int) Github.Object.User
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 {-| The user's publicly visible profile email.
@@ -170,14 +356,6 @@ databaseId =
 email : SelectionSet String Github.Object.User
 email =
     Object.selectionForField "String" "email" [] Decode.string
-
-
-type alias FollowersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of users the given user is followed by.
@@ -195,16 +373,35 @@ followers :
 followers fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "followers" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "followers"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias FollowingOptionalArguments =
+type alias FollowersOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
@@ -227,17 +424,40 @@ following :
 following fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "following" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "following"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias GistRequiredArguments =
-    { name : String }
+type alias FollowingOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Find gist by repo name.
@@ -250,15 +470,15 @@ gist :
     -> SelectionSet decodesTo Github.Object.Gist
     -> SelectionSet (Maybe decodesTo) Github.Object.User
 gist requiredArgs____ object____ =
-    Object.selectionForCompositeField "gist" [ Argument.required "name" requiredArgs____.name Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "gist"
+        [ Argument.required "name" requiredArgs____.name Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias GistCommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+type alias GistRequiredArguments =
+    { name : String }
 
 
 {-| A list of gist comments made by this user.
@@ -276,22 +496,39 @@ gistComments :
 gistComments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "gistComments" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "gistComments"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias GistsOptionalArguments =
+type alias GistCommentsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.GistPrivacy.GistPrivacy
-    , orderBy : OptionalArgument Github.InputObject.GistOrder
     }
 
 
@@ -312,18 +549,63 @@ gists :
 gists fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, orderBy = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.GistPrivacy.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeGistOrder ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.GistPrivacy.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeGistOrder
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "gists" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "gists"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias GistsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.GistPrivacy.GistPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.GistOrder
+    }
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.User
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Whether or not this user is a participant in the GitHub Security Bug Bounty.
@@ -375,14 +657,6 @@ isViewer =
     Object.selectionForField "Bool" "isViewer" [] Decode.bool
 
 
-type alias IssueCommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of issue comments made by this user.
 
   - first - Returns the first _n_ elements from the list.
@@ -398,23 +672,39 @@ issueComments :
 issueComments fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "issueComments" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "issueComments"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias IssuesOptionalArguments =
+type alias IssueCommentsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , labels : OptionalArgument (List String)
-    , orderBy : OptionalArgument Github.InputObject.IssueOrder
-    , states : OptionalArgument (List Github.Enum.IssueState.IssueState)
     }
 
 
@@ -436,20 +726,71 @@ issues :
 issues fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, labels = Absent, orderBy = Absent, states = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , labels = Absent
+                , orderBy = Absent
+                , states = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "labels" filledInOptionals____.labels (Encode.string |> Encode.list), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeIssueOrder, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.IssueState.toString |> Encode.list) ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "labels"
+                filledInOptionals____.labels
+                (Encode.list Encode.string)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeIssueOrder
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list (Encode.enum Github.Enum.IssueState.toString))
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "issues" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "issues"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias IssuesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , labels : OptionalArgument (List String)
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    , states :
+        OptionalArgument (List Github.Enum.IssueState.IssueState)
+    }
 
 
 {-| The user's public profile location.
 -}
 location : SelectionSet (Maybe String) Github.Object.User
 location =
-    Object.selectionForField "(Maybe String)" "location" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "location"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The username used to login.
@@ -463,11 +804,11 @@ login =
 -}
 name : SelectionSet (Maybe String) Github.Object.User
 name =
-    Object.selectionForField "(Maybe String)" "name" [] (Decode.string |> Decode.nullable)
-
-
-type alias OrganizationRequiredArguments =
-    { login : String }
+    Object.selectionForField
+        "(Maybe String)"
+        "name"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Find an organization by its login that the user belongs to.
@@ -480,15 +821,15 @@ organization :
     -> SelectionSet decodesTo Github.Object.Organization
     -> SelectionSet (Maybe decodesTo) Github.Object.User
 organization requiredArgs____ object____ =
-    Object.selectionForCompositeField "organization" [ Argument.required "login" requiredArgs____.login Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "organization"
+        [ Argument.required "login" requiredArgs____.login Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
-type alias OrganizationsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+type alias OrganizationRequiredArguments =
+    { login : String }
 
 
 {-| A list of organizations the user belongs to.
@@ -506,24 +847,39 @@ organizations :
 organizations fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "organizations" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "organizations"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias PinnedRepositoriesOptionalArguments =
+type alias OrganizationsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy : OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations : OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
     }
 
 
@@ -546,20 +902,70 @@ pinnedRepositories :
 pinnedRepositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, orderBy = Absent, affiliations = Absent, isLocked = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , affiliations = Absent
+                , isLocked = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.RepositoryPrivacy.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeRepositoryOrder, Argument.optional "affiliations" filledInOptionals____.affiliations (Encode.enum Github.Enum.RepositoryAffiliation.toString |> Encode.maybe |> Encode.list), Argument.optional "isLocked" filledInOptionals____.isLocked Encode.bool ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.RepositoryPrivacy.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeRepositoryOrder
+            , Argument.optional
+                "affiliations"
+                filledInOptionals____.affiliations
+                (Encode.list
+                    (Encode.maybe
+                        (Encode.enum Github.Enum.RepositoryAffiliation.toString)
+                    )
+                )
+            , Argument.optional
+                "isLocked"
+                filledInOptionals____.isLocked
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "pinnedRepositories" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "pinnedRepositories"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias PublicKeysOptionalArguments =
+type alias PinnedRepositoriesOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
     }
 
 
@@ -578,25 +984,39 @@ publicKeys :
 publicKeys fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "publicKeys" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "publicKeys"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias PullRequestsOptionalArguments =
+type alias PublicKeysOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , states : OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : OptionalArgument (List String)
-    , headRefName : OptionalArgument String
-    , baseRefName : OptionalArgument String
-    , orderBy : OptionalArgument Github.InputObject.IssueOrder
     }
 
 
@@ -620,25 +1040,71 @@ pullRequests :
 pullRequests fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, states = Absent, labels = Absent, headRefName = Absent, baseRefName = Absent, orderBy = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , states = Absent
+                , labels = Absent
+                , headRefName = Absent
+                , baseRefName = Absent
+                , orderBy = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "states" filledInOptionals____.states (Encode.enum Github.Enum.PullRequestState.toString |> Encode.list), Argument.optional "labels" filledInOptionals____.labels (Encode.string |> Encode.list), Argument.optional "headRefName" filledInOptionals____.headRefName Encode.string, Argument.optional "baseRefName" filledInOptionals____.baseRefName Encode.string, Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeIssueOrder ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "states"
+                filledInOptionals____.states
+                (Encode.list (Encode.enum Github.Enum.PullRequestState.toString))
+            , Argument.optional
+                "labels"
+                filledInOptionals____.labels
+                (Encode.list Encode.string)
+            , Argument.optional
+                "headRefName"
+                filledInOptionals____.headRefName
+                Encode.string
+            , Argument.optional
+                "baseRefName"
+                filledInOptionals____.baseRefName
+                Encode.string
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeIssueOrder
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "pullRequests" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequests"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias RepositoriesOptionalArguments =
+type alias PullRequestsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy : OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations : OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    , isFork : OptionalArgument Bool
+    , states :
+        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
     }
 
 
@@ -662,25 +1128,76 @@ repositories :
 repositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, orderBy = Absent, affiliations = Absent, isLocked = Absent, isFork = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , affiliations = Absent
+                , isLocked = Absent
+                , isFork = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.RepositoryPrivacy.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeRepositoryOrder, Argument.optional "affiliations" filledInOptionals____.affiliations (Encode.enum Github.Enum.RepositoryAffiliation.toString |> Encode.maybe |> Encode.list), Argument.optional "isLocked" filledInOptionals____.isLocked Encode.bool, Argument.optional "isFork" filledInOptionals____.isFork Encode.bool ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.RepositoryPrivacy.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeRepositoryOrder
+            , Argument.optional
+                "affiliations"
+                filledInOptionals____.affiliations
+                (Encode.list
+                    (Encode.maybe
+                        (Encode.enum Github.Enum.RepositoryAffiliation.toString)
+                    )
+                )
+            , Argument.optional
+                "isLocked"
+                filledInOptionals____.isLocked
+                Encode.bool
+            , Argument.optional
+                "isFork"
+                filledInOptionals____.isFork
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "repositories" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "repositories"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias RepositoriesContributedToOptionalArguments =
+type alias RepositoriesOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy : OptionalArgument Github.InputObject.RepositoryOrder
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
     , isLocked : OptionalArgument Bool
-    , includeUserRepositories : OptionalArgument Bool
-    , contributionTypes : OptionalArgument (List (Maybe Github.Enum.RepositoryContributionType.RepositoryContributionType))
+    , isFork : OptionalArgument Bool
     }
 
 
@@ -698,23 +1215,87 @@ type alias RepositoriesContributedToOptionalArguments =
 
 -}
 repositoriesContributedTo :
-    (RepositoriesContributedToOptionalArguments -> RepositoriesContributedToOptionalArguments)
+    (RepositoriesContributedToOptionalArguments
+     -> RepositoriesContributedToOptionalArguments
+    )
     -> SelectionSet decodesTo Github.Object.RepositoryConnection
     -> SelectionSet decodesTo Github.Object.User
 repositoriesContributedTo fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, orderBy = Absent, isLocked = Absent, includeUserRepositories = Absent, contributionTypes = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , isLocked = Absent
+                , includeUserRepositories = Absent
+                , contributionTypes = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.RepositoryPrivacy.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeRepositoryOrder, Argument.optional "isLocked" filledInOptionals____.isLocked Encode.bool, Argument.optional "includeUserRepositories" filledInOptionals____.includeUserRepositories Encode.bool, Argument.optional "contributionTypes" filledInOptionals____.contributionTypes (Encode.enum Github.Enum.RepositoryContributionType.toString |> Encode.maybe |> Encode.list) ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.RepositoryPrivacy.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeRepositoryOrder
+            , Argument.optional
+                "isLocked"
+                filledInOptionals____.isLocked
+                Encode.bool
+            , Argument.optional
+                "includeUserRepositories"
+                filledInOptionals____.includeUserRepositories
+                Encode.bool
+            , Argument.optional
+                "contributionTypes"
+                filledInOptionals____.contributionTypes
+                (Encode.list
+                    (Encode.maybe
+                        (Encode.enum
+                            Github.Enum.RepositoryContributionType.toString
+                        )
+                    )
+                )
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "repositoriesContributedTo" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "repositoriesContributedTo"
+        optionalArgs____
+        object____
+        Basics.identity
 
 
-type alias RepositoryRequiredArguments =
-    { name : String }
+type alias RepositoriesContributedToOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , isLocked : OptionalArgument Bool
+    , includeUserRepositories : OptionalArgument Bool
+    , contributionTypes :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryContributionType.RepositoryContributionType))
+    }
 
 
 {-| Find Repository.
@@ -727,24 +1308,26 @@ repository :
     -> SelectionSet decodesTo Github.Object.Repository
     -> SelectionSet (Maybe decodesTo) Github.Object.User
 repository requiredArgs____ object____ =
-    Object.selectionForCompositeField "repository" [ Argument.required "name" requiredArgs____.name Encode.string ] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "repository"
+        [ Argument.required "name" requiredArgs____.name Encode.string ]
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias RepositoryRequiredArguments =
+    { name : String }
 
 
 {-| The HTTP path for this user
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.User
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
-
-
-type alias StarredRepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , ownedByViewer : OptionalArgument Bool
-    , orderBy : OptionalArgument Github.InputObject.StarOrder
-    }
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Repositories the user has starred.
@@ -758,19 +1341,61 @@ type alias StarredRepositoriesOptionalArguments =
 
 -}
 starredRepositories :
-    (StarredRepositoriesOptionalArguments -> StarredRepositoriesOptionalArguments)
+    (StarredRepositoriesOptionalArguments
+     -> StarredRepositoriesOptionalArguments
+    )
     -> SelectionSet decodesTo Github.Object.StarredRepositoryConnection
     -> SelectionSet decodesTo Github.Object.User
 starredRepositories fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, ownedByViewer = Absent, orderBy = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , ownedByViewer = Absent
+                , orderBy = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "ownedByViewer" filledInOptionals____.ownedByViewer Encode.bool, Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeStarOrder ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "ownedByViewer"
+                filledInOptionals____.ownedByViewer
+                Encode.bool
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeStarOrder
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "starredRepositories" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "starredRepositories"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias StarredRepositoriesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , ownedByViewer : OptionalArgument Bool
+    , orderBy :
+        OptionalArgument Github.InputObject.StarOrder
+    }
 
 
 {-| Identifies the date and time when the object was last updated.
@@ -778,14 +1403,22 @@ starredRepositories fillInOptionals____ object____ =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.User
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The HTTP URL for this user
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.User
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Whether or not the viewer is able to follow the user.
@@ -800,18 +1433,6 @@ viewerCanFollow =
 viewerIsFollowing : SelectionSet Bool Github.Object.User
 viewerIsFollowing =
     Object.selectionForField "Bool" "viewerIsFollowing" [] Decode.bool
-
-
-type alias WatchingOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy : OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy : OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations : OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    }
 
 
 {-| A list of repositories the given user is watching.
@@ -833,17 +1454,81 @@ watching :
 watching fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent, privacy = Absent, orderBy = Absent, affiliations = Absent, isLocked = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                , privacy = Absent
+                , orderBy = Absent
+                , affiliations = Absent
+                , isLocked = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string, Argument.optional "privacy" filledInOptionals____.privacy (Encode.enum Github.Enum.RepositoryPrivacy.toString), Argument.optional "orderBy" filledInOptionals____.orderBy Github.InputObject.encodeRepositoryOrder, Argument.optional "affiliations" filledInOptionals____.affiliations (Encode.enum Github.Enum.RepositoryAffiliation.toString |> Encode.maybe |> Encode.list), Argument.optional "isLocked" filledInOptionals____.isLocked Encode.bool ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            , Argument.optional
+                "privacy"
+                filledInOptionals____.privacy
+                (Encode.enum Github.Enum.RepositoryPrivacy.toString)
+            , Argument.optional
+                "orderBy"
+                filledInOptionals____.orderBy
+                Github.InputObject.encodeRepositoryOrder
+            , Argument.optional
+                "affiliations"
+                filledInOptionals____.affiliations
+                (Encode.list
+                    (Encode.maybe
+                        (Encode.enum Github.Enum.RepositoryAffiliation.toString)
+                    )
+                )
+            , Argument.optional
+                "isLocked"
+                filledInOptionals____.isLocked
+                Encode.bool
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "watching" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "watching"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias WatchingOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    }
 
 
 {-| A URL pointing to the user's public website/blog.
 -}
 websiteUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.User
 websiteUrl =
-    Object.selectionForField "(Maybe ScalarCodecs.Uri)" "websiteUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.Uri)"
+        "websiteUrl"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
+            |> Decode.nullable
+        )

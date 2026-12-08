@@ -2,20 +2,24 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TeamRepositoryEdge exposing (..)
+module Github.Object.TeamRepositoryEdge exposing
+    ( cursor
+    , node
+    , permission
+    )
+
+{-| The fields of the object `TeamRepositoryEdge`.
+
+@docs cursor
+@docs node
+@docs permission
+
+-}
 
 import Github.Enum.RepositoryPermission
-import Github.InputObject
-import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -36,4 +40,8 @@ node object____ =
 -}
 permission : SelectionSet Github.Enum.RepositoryPermission.RepositoryPermission Github.Object.TeamRepositoryEdge
 permission =
-    Object.selectionForField "Enum.RepositoryPermission.RepositoryPermission" "permission" [] Github.Enum.RepositoryPermission.decoder
+    Object.selectionForField
+        "Enum.RepositoryPermission.RepositoryPermission"
+        "permission"
+        []
+        Github.Enum.RepositoryPermission.decoder

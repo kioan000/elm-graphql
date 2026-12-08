@@ -2,19 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RequestReviewsPayload exposing (..)
+module Github.Object.RequestReviewsPayload exposing
+    ( clientMutationId
+    , pullRequest
+    , requestedReviewersEdge
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `RequestReviewsPayload`.
+
+@docs clientMutationId
+@docs pullRequest
+@docs requestedReviewersEdge
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +27,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.RequestReviewsPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The pull request that is getting requests.
@@ -32,7 +40,11 @@ pullRequest :
     SelectionSet decodesTo Github.Object.PullRequest
     -> SelectionSet decodesTo Github.Object.RequestReviewsPayload
 pullRequest object____ =
-    Object.selectionForCompositeField "pullRequest" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequest"
+        []
+        object____
+        Basics.identity
 
 
 {-| The edge from the pull request to the requested reviewers.
@@ -41,4 +53,8 @@ requestedReviewersEdge :
     SelectionSet decodesTo Github.Object.UserEdge
     -> SelectionSet decodesTo Github.Object.RequestReviewsPayload
 requestedReviewersEdge object____ =
-    Object.selectionForCompositeField "requestedReviewersEdge" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "requestedReviewersEdge"
+        []
+        object____
+        Basics.identity

@@ -213,7 +213,7 @@ newImportProblems oldImports code import_ =
       else
         [ "The import of " ++ import_.moduleName ++ " has the alias " ++ aliasText import_.alias ++ " instead of " ++ aliasText old.alias ++ "." ]
     , import_.exposing_
-        |> List.filter (\item -> not (List.member item old.exposing_))
+        |> List.filter (\item -> not (List.member item old.exposing_ || List.member (item ++ "(..)") old.exposing_))
         |> List.map (\item -> "The import of " ++ import_.moduleName ++ " exposes " ++ item ++ ", which the old one did not.")
     , import_.exposing_
         |> List.filter (\item -> not (List.any (\name -> Regex.contains (word name) code) (exposedNames item)))

@@ -2,20 +2,45 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReviewDismissedEvent exposing (..)
+module Github.Object.ReviewDismissedEvent exposing
+    ( actor
+    , createdAt
+    , databaseId
+    , id
+    , message
+    , messageHtml
+    , previousReviewState
+    , pullRequest
+    , pullRequestCommit
+    , resourcePath
+    , review
+    , url
+    )
+
+{-| The fields of the object `ReviewDismissedEvent`.
+
+@docs actor
+@docs createdAt
+@docs databaseId
+@docs id
+@docs message
+@docs messageHtml
+@docs previousReviewState
+@docs pullRequest
+@docs pullRequestCommit
+@docs resourcePath
+@docs review
+@docs url
+
+-}
 
 import Github.Enum.PullRequestReviewState
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -26,14 +51,22 @@ actor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ReviewDismissedEvent
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the primary key from the database.
@@ -41,12 +74,20 @@ createdAt =
 -}
 databaseId : SelectionSet (Maybe Int) Github.Object.ReviewDismissedEvent
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.ReviewDismissedEvent
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the message associated with the 'review\_dismissed' event.
@@ -60,14 +101,22 @@ message =
 -}
 messageHtml : SelectionSet Github.ScalarCodecs.Html Github.Object.ReviewDismissedEvent
 messageHtml =
-    Object.selectionForField "ScalarCodecs.Html" "messageHtml" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "messageHtml"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| Identifies the previous state of the review with the 'review\_dismissed' event.
 -}
 previousReviewState : SelectionSet Github.Enum.PullRequestReviewState.PullRequestReviewState Github.Object.ReviewDismissedEvent
 previousReviewState =
-    Object.selectionForField "Enum.PullRequestReviewState.PullRequestReviewState" "previousReviewState" [] Github.Enum.PullRequestReviewState.decoder
+    Object.selectionForField
+        "Enum.PullRequestReviewState.PullRequestReviewState"
+        "previousReviewState"
+        []
+        Github.Enum.PullRequestReviewState.decoder
 
 
 {-| PullRequest referenced by event.
@@ -76,7 +125,11 @@ pullRequest :
     SelectionSet decodesTo Github.Object.PullRequest
     -> SelectionSet decodesTo Github.Object.ReviewDismissedEvent
 pullRequest object____ =
-    Object.selectionForCompositeField "pullRequest" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequest"
+        []
+        object____
+        Basics.identity
 
 
 {-| Identifies the commit which caused the review to become stale.
@@ -85,14 +138,22 @@ pullRequestCommit :
     SelectionSet decodesTo Github.Object.PullRequestCommit
     -> SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
 pullRequestCommit object____ =
-    Object.selectionForCompositeField "pullRequestCommit" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "pullRequestCommit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The HTTP path for this review dismissed event.
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.ReviewDismissedEvent
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| Identifies the review associated with the 'review\_dismissed' event.
@@ -101,11 +162,19 @@ review :
     SelectionSet decodesTo Github.Object.PullRequestReview
     -> SelectionSet (Maybe decodesTo) Github.Object.ReviewDismissedEvent
 review object____ =
-    Object.selectionForCompositeField "review" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "review"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The HTTP URL for this review dismissed event.
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.ReviewDismissedEvent
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

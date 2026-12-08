@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.PullRequestReviewState exposing (PullRequestReviewState(..), list, decoder, toString, fromString)
+module Github.Enum.PullRequestReviewState exposing
+    ( PullRequestReviewState(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs PullRequestReviewState, list, decoder, toString, fromString
+@docs PullRequestReviewState, list
+@docs decoder, toString, fromString
 
 -}
 
