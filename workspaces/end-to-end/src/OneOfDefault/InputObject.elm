@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOf.InputObject exposing
+module OneOfDefault.InputObject exposing
     ( CircleInput, buildCircleInput, CircleInputRequiredFields, CircleInputOptionalFields, encodeCircleInput
     , PointInput, buildPointInput, PointInputRequiredFields, encodePointInput
     , ShapeFilter(..), encodeShapeFilter
@@ -35,9 +35,9 @@ module OneOf.InputObject exposing
 
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import OneOf.Enum.ShapeKind
-import OneOf.Scalar
-import OneOf.ScalarCodecs
+import OneOfDefault.Enum.ShapeKind
+import OneOfDefault.Scalar
+import OneOfDefault.ScalarCodecs
 
 
 {-| Type for the CircleInput input object.
@@ -117,9 +117,9 @@ encodePointInput input____ =
 exactly one of its fields is set, the one of the constructor.
 -}
 type ShapeFilter
-    = ShapeFilterId OneOf.ScalarCodecs.Id
+    = ShapeFilterId OneOfDefault.ScalarCodecs.Id
     | ShapeFilterName String
-    | ShapeFilterCreatedAt OneOf.ScalarCodecs.DateTime
+    | ShapeFilterCreatedAt OneOfDefault.ScalarCodecs.DateTime
 
 
 {-| Encode a ShapeFilter into a value that can be used as an argument.
@@ -130,8 +130,8 @@ encodeShapeFilter input____ =
         ShapeFilterId value____ ->
             Encode.object
                 [ ( "id"
-                  , (OneOf.ScalarCodecs.codecs
-                        |> OneOf.Scalar.unwrapEncoder
+                  , (OneOfDefault.ScalarCodecs.codecs
+                        |> OneOfDefault.Scalar.unwrapEncoder
                             (\codecs -> codecs.codecId)
                     )
                         value____
@@ -144,8 +144,8 @@ encodeShapeFilter input____ =
         ShapeFilterCreatedAt value____ ->
             Encode.object
                 [ ( "createdAt"
-                  , (OneOf.ScalarCodecs.codecs
-                        |> OneOf.Scalar.unwrapEncoder
+                  , (OneOfDefault.ScalarCodecs.codecs
+                        |> OneOfDefault.Scalar.unwrapEncoder
                             (\codecs -> codecs.codecDateTime)
                     )
                         value____
@@ -166,7 +166,7 @@ type ShapeInput
     = ShapeInputCircle CircleInput
     | ShapeInputSquare Float
     | ShapeInputGroup (List ShapeInput)
-    | ShapeInputKind OneOf.Enum.ShapeKind.ShapeKind
+    | ShapeInputKind OneOfDefault.Enum.ShapeKind.ShapeKind
     | ShapeInputLabels (List (Maybe String))
     | ShapeInputType String
 
@@ -189,7 +189,7 @@ encodeShapeInput input____ =
         ShapeInputKind value____ ->
             Encode.object
                 [ ( "kind"
-                  , Encode.enum OneOf.Enum.ShapeKind.toString value____
+                  , Encode.enum OneOfDefault.Enum.ShapeKind.toString value____
                   )
                 ]
 

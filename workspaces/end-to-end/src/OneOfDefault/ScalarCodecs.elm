@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOf.ScalarCodecs exposing (DateTime, Id, codecs)
+module OneOfDefault.ScalarCodecs exposing (DateTime, Id, codecs)
 
 {-|
 
@@ -10,20 +10,20 @@ module OneOf.ScalarCodecs exposing (DateTime, Id, codecs)
 
 -}
 
-import OneOf.Scalar exposing (defaultCodecs)
+import OneOfDefault.Scalar exposing (defaultCodecs)
 
 
 type alias DateTime =
-    OneOf.Scalar.DateTime
+    OneOfDefault.Scalar.DateTime
 
 
 type alias Id =
-    OneOf.Scalar.Id
+    OneOfDefault.Scalar.Id
 
 
-codecs : OneOf.Scalar.Codecs DateTime Id
+codecs : OneOfDefault.Scalar.Codecs DateTime Id
 codecs =
-    OneOf.Scalar.defineCodecs
+    OneOfDefault.Scalar.defineCodecs
         { codecDateTime = defaultCodecs.codecDateTime
         , codecId = defaultCodecs.codecId
         }

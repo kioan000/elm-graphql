@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOf.Mutation exposing
+module OneOfDefault.Mutation exposing
     ( createShape, CreateShapeRequiredArguments
     , createShapes, CreateShapesRequiredArguments, CreateShapesOptionalArguments
     )
@@ -21,7 +21,7 @@ import Graphql.Operation exposing (RootMutation)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-import OneOf.InputObject
+import OneOfDefault.InputObject
 
 
 createShape :
@@ -34,13 +34,13 @@ createShape requiredArgs____ =
         [ Argument.required
             "shape"
             requiredArgs____.shape
-            OneOf.InputObject.encodeShapeInput
+            OneOfDefault.InputObject.encodeShapeInput
         ]
         Decode.string
 
 
 type alias CreateShapeRequiredArguments =
-    { shape : OneOf.InputObject.ShapeInput }
+    { shape : OneOfDefault.InputObject.ShapeInput }
 
 
 createShapes :
@@ -56,7 +56,7 @@ createShapes fillInOptionals____ requiredArgs____ =
             [ Argument.optional
                 "filter"
                 filledInOptionals____.filter
-                OneOf.InputObject.encodeShapeFilter
+                OneOfDefault.InputObject.encodeShapeFilter
             ]
                 |> List.filterMap Basics.identity
     in
@@ -67,17 +67,17 @@ createShapes fillInOptionals____ requiredArgs____ =
             ++ [ Argument.required
                     "shapes"
                     requiredArgs____.shapes
-                    (Encode.list OneOf.InputObject.encodeShapeInput)
+                    (Encode.list OneOfDefault.InputObject.encodeShapeInput)
                ]
         )
         Decode.string
 
 
 type alias CreateShapesRequiredArguments =
-    { shapes : List OneOf.InputObject.ShapeInput }
+    { shapes : List OneOfDefault.InputObject.ShapeInput }
 
 
 type alias CreateShapesOptionalArguments =
     { filter :
-        OptionalArgument OneOf.InputObject.ShapeFilter
+        OptionalArgument OneOfDefault.InputObject.ShapeFilter
     }

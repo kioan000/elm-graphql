@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOf.Object exposing (placeholder)
+module OneOfDefault.Union exposing (placeholder)
 
 {-|
 

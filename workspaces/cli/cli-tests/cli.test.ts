@@ -22,7 +22,7 @@ import { root, toolsEnv } from '../../../scripts/tools.ts'
 const cli = resolve(root, 'workspaces/cli/dist/cli.js')
 const starWarsIntrospection = resolve(root, 'workspaces/examples/starwars-schema.json')
 const sdlSchema = resolve(root, 'workspaces/cli/reproducing-issues/schema.graphql')
-const oneOfSchema = resolve(root, 'workspaces/end-to-end/one-of.gql')
+const oneOfSchema = resolve(root, 'workspaces/end-to-end/schemas/one-of.gql')
 
 type Run = { code: number; stdout: string; stderr: string }
 
