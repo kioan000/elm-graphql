@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.PullRequestPubSubTopic exposing (PullRequestPubSubTopic(..), list, decoder, toString, fromString)
+module Github.Enum.PullRequestPubSubTopic exposing
+    ( PullRequestPubSubTopic(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs PullRequestPubSubTopic, list, decoder, toString, fromString
+@docs PullRequestPubSubTopic, list
+@docs decoder, toString, fromString
 
 -}
 

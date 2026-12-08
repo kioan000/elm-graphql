@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReviewRequestEdge exposing (cursor, node)
+module Github.Object.ReviewRequestEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `ReviewRequestEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

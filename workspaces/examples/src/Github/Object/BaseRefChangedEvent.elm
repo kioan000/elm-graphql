@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.BaseRefChangedEvent exposing (actor, createdAt, databaseId, id)
+module Github.Object.BaseRefChangedEvent exposing
+    ( actor
+    , createdAt
+    , databaseId
+    , id
+    )
 
-{-|
+{-| The fields of the object `BaseRefChangedEvent`.
 
-@docs actor, createdAt, databaseId, id
+@docs actor
+@docs createdAt
+@docs databaseId
+@docs id
 
 -}
 

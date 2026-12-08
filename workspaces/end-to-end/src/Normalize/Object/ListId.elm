@@ -4,7 +4,7 @@
 
 module Normalize.Object.ListId exposing (id)
 
-{-|
+{-| The fields of the object `ListId`.
 
 @docs id
 

@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ClosedEvent exposing (actor, closable, closer, commit, createdAt, id)
+module Github.Object.ClosedEvent exposing
+    ( actor
+    , closable
+    , closer
+    , commit
+    , createdAt
+    , id
+    )
 
-{-|
+{-| The fields of the object `ClosedEvent`.
 
-@docs actor, closable, closer, commit, createdAt, id
+@docs actor
+@docs closable
+@docs closer
+@docs commit
+@docs createdAt
+@docs id
 
 -}
 

@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.HeadRefRestoredEvent exposing (actor, createdAt, id, pullRequest)
+module Github.Object.HeadRefRestoredEvent exposing
+    ( actor
+    , createdAt
+    , id
+    , pullRequest
+    )
 
-{-|
+{-| The fields of the object `HeadRefRestoredEvent`.
 
-@docs actor, createdAt, id, pullRequest
+@docs actor
+@docs createdAt
+@docs id
+@docs pullRequest
 
 -}
 

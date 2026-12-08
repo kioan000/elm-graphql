@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TeamEdge exposing (cursor, node)
+module Github.Object.TeamEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `TeamEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

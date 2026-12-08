@@ -4,7 +4,7 @@
 
 module Github.Object.ExternalIdentityScimAttributes exposing (username)
 
-{-|
+{-| The fields of the object `ExternalIdentityScimAttributes`.
 
 @docs username
 

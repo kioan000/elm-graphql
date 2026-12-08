@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TextMatch exposing (fragment, highlights, property)
+module Github.Object.TextMatch exposing
+    ( fragment
+    , highlights
+    , property
+    )
 
-{-|
+{-| The fields of the object `TextMatch`.
 
-@docs fragment, highlights, property
+@docs fragment
+@docs highlights
+@docs property
 
 -}
 

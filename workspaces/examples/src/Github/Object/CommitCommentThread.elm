@@ -3,13 +3,21 @@
 
 
 module Github.Object.CommitCommentThread exposing
-    ( CommentsOptionalArguments, comments, commit, id, path, position
+    ( comments, CommentsOptionalArguments
+    , commit
+    , id
+    , path
+    , position
     , repository
     )
 
-{-|
+{-| The fields of the object `CommitCommentThread`.
 
-@docs CommentsOptionalArguments, comments, commit, id, path, position
+@docs comments, CommentsOptionalArguments
+@docs commit
+@docs id
+@docs path
+@docs position
 @docs repository
 
 -}
@@ -23,14 +31,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias CommentsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| The comments that exist in this thread.
@@ -74,6 +74,14 @@ comments fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias CommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The commit the comments were made on.

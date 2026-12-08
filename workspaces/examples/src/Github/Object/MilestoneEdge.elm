@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.MilestoneEdge exposing (cursor, node)
+module Github.Object.MilestoneEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `MilestoneEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

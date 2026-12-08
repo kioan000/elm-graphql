@@ -4,7 +4,7 @@
 
 module Github.Union.PullRequestTimelineItem exposing (Fragments, fragments, maybeFragments)
 
-{-|
+{-| The fragments of the union `PullRequestTimelineItem`.
 
 @docs Fragments, fragments, maybeFragments
 

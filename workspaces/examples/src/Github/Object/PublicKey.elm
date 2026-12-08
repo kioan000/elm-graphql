@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PublicKey exposing (id, key)
+module Github.Object.PublicKey exposing
+    ( id
+    , key
+    )
 
-{-|
+{-| The fields of the object `PublicKey`.
 
-@docs id, key
+@docs id
+@docs key
 
 -}
 

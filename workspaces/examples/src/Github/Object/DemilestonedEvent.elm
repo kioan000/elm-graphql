@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DemilestonedEvent exposing (actor, createdAt, id, milestoneTitle, subject)
+module Github.Object.DemilestonedEvent exposing
+    ( actor
+    , createdAt
+    , id
+    , milestoneTitle
+    , subject
+    )
 
-{-|
+{-| The fields of the object `DemilestonedEvent`.
 
-@docs actor, createdAt, id, milestoneTitle, subject
+@docs actor
+@docs createdAt
+@docs id
+@docs milestoneTitle
+@docs subject
 
 -}
 

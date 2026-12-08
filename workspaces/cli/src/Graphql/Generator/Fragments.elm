@@ -23,14 +23,17 @@ type alias Fragment =
     }
 
 
-{-| The declarations of the fragments. `documentation` is the one of
-`fragments`, and `scope` the scope type of the union or the interface itself.
+{-| The declarations of the fragments, in one group of the documentation of the
+module. `documentation` is the one of `fragments`, and `scope` the scope type
+of the union or the interface itself.
 -}
 declarations : { documentation : String, scope : ( List String, String ) } -> List Fragment -> List Elm.Declaration
 declarations { documentation, scope } fragments_ =
-    [ fragmentsAlias fragments_
-    , fragments documentation scope fragments_
-    , maybeFragments fragments_
+    [ Elm.group
+        [ fragmentsAlias fragments_
+        , fragments documentation scope fragments_
+        , maybeFragments fragments_
+        ]
     ]
 
 

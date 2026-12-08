@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.GitHubMetadata exposing (gitHubServicesSha, gitIpAddresses, hookIpAddresses, importerIpAddresses, isPasswordAuthenticationVerifiable, pagesIpAddresses)
+module Github.Object.GitHubMetadata exposing
+    ( gitHubServicesSha
+    , gitIpAddresses
+    , hookIpAddresses
+    , importerIpAddresses
+    , isPasswordAuthenticationVerifiable
+    , pagesIpAddresses
+    )
 
-{-|
+{-| The fields of the object `GitHubMetadata`.
 
-@docs gitHubServicesSha, gitIpAddresses, hookIpAddresses, importerIpAddresses, isPasswordAuthenticationVerifiable, pagesIpAddresses
+@docs gitHubServicesSha
+@docs gitIpAddresses
+@docs hookIpAddresses
+@docs importerIpAddresses
+@docs isPasswordAuthenticationVerifiable
+@docs pagesIpAddresses
 
 -}
 

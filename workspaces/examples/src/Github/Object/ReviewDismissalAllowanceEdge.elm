@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReviewDismissalAllowanceEdge exposing (cursor, node)
+module Github.Object.ReviewDismissalAllowanceEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `ReviewDismissalAllowanceEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

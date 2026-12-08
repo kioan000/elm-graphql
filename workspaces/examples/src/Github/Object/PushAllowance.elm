@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PushAllowance exposing (actor, id, protectedBranch)
+module Github.Object.PushAllowance exposing
+    ( actor
+    , id
+    , protectedBranch
+    )
 
-{-|
+{-| The fields of the object `PushAllowance`.
 
-@docs actor, id, protectedBranch
+@docs actor
+@docs id
+@docs protectedBranch
 
 -}
 

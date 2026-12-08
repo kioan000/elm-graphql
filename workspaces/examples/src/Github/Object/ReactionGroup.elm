@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReactionGroup exposing (content, createdAt, subject, UsersOptionalArguments, users, viewerHasReacted)
+module Github.Object.ReactionGroup exposing
+    ( content
+    , createdAt
+    , subject
+    , users, UsersOptionalArguments
+    , viewerHasReacted
+    )
 
-{-|
+{-| The fields of the object `ReactionGroup`.
 
-@docs content, createdAt, subject, UsersOptionalArguments, users, viewerHasReacted
+@docs content
+@docs createdAt
+@docs subject
+@docs users, UsersOptionalArguments
+@docs viewerHasReacted
 
 -}
 
@@ -56,14 +66,6 @@ subject object____ =
     Object.selectionForCompositeField "subject" [] object____ Basics.identity
 
 
-type alias UsersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| Users who have reacted to the reaction subject with the emotion represented by this reaction group
 
   - first - Returns the first _n_ elements from the list.
@@ -105,6 +107,14 @@ users fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias UsersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Whether or not the authenticated user has left a reaction on the subject.

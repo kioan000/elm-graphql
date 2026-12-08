@@ -2,11 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Object.Human exposing (id, name, appearsIn, friends, avatarUrl, homePlanet)
+module Swapi.Object.Human exposing
+    ( id
+    , name
+    , appearsIn
+    , friends
+    , avatarUrl
+    , homePlanet
+    )
 
-{-|
+{-| The fields of the object `Human`.
 
-@docs id, name, appearsIn, friends, avatarUrl, homePlanet
+@docs id
+@docs name
+@docs appearsIn
+@docs friends
+@docs avatarUrl
+@docs homePlanet
 
 -}
 

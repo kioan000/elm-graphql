@@ -3,13 +3,21 @@
 
 
 module Github.Object.Ref exposing
-    ( AssociatedPullRequestsOptionalArguments, associatedPullRequests, id, name, prefix, repository
+    ( associatedPullRequests, AssociatedPullRequestsOptionalArguments
+    , id
+    , name
+    , prefix
+    , repository
     , target
     )
 
-{-|
+{-| The fields of the object `Ref`.
 
-@docs AssociatedPullRequestsOptionalArguments, associatedPullRequests, id, name, prefix, repository
+@docs associatedPullRequests, AssociatedPullRequestsOptionalArguments
+@docs id
+@docs name
+@docs prefix
+@docs repository
 @docs target
 
 -}
@@ -26,21 +34,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias AssociatedPullRequestsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : OptionalArgument (List String)
-    , headRefName : OptionalArgument String
-    , baseRefName : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
-    }
 
 
 {-| A list of pull requests with this ref as the head ref.
@@ -116,6 +109,21 @@ associatedPullRequests fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias AssociatedPullRequestsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    }
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.Ref

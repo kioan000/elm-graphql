@@ -3,14 +3,26 @@
 
 
 module Github.Object.SearchResultItemConnection exposing
-    ( codeCount, edges, issueCount, nodes, pageInfo, repositoryCount
-    , userCount, wikiCount
+    ( codeCount
+    , edges
+    , issueCount
+    , nodes
+    , pageInfo
+    , repositoryCount
+    , userCount
+    , wikiCount
     )
 
-{-|
+{-| The fields of the object `SearchResultItemConnection`.
 
-@docs codeCount, edges, issueCount, nodes, pageInfo, repositoryCount
-@docs userCount, wikiCount
+@docs codeCount
+@docs edges
+@docs issueCount
+@docs nodes
+@docs pageInfo
+@docs repositoryCount
+@docs userCount
+@docs wikiCount
 
 -}
 

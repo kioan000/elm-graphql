@@ -1,8 +1,8 @@
 module Graphql.Generator.FieldText exposing (generateForInterface, generateForObject)
 
 {-| The fields of objects and interfaces, written as text: the generator before
-elm-codegen. The modules that still write text use it, until they move to
-`Graphql.Generator.Field`.
+elm-codegen. Only the old generators of `tests/Migration/Legacy` use it, and it
+goes away with them.
 -}
 
 import Graphql.Generator.Context exposing (Context)

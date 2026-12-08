@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UserContentEditEdge exposing (cursor, node)
+module Github.Object.UserContentEditEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `UserContentEditEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

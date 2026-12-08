@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.OrganizationInvitationEdge exposing (cursor, node)
+module Github.Object.OrganizationInvitationEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `OrganizationInvitationEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

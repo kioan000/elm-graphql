@@ -3,6 +3,8 @@
 module GithubNoFormat.Object.ExternalIdentitySamlAttributes exposing ( nameId )
 
 {-|
+The fields of the object `ExternalIdentitySamlAttributes`.
+
 @docs nameId
 -}
 

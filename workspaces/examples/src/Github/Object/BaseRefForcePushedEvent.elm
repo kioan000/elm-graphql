@@ -3,13 +3,23 @@
 
 
 module Github.Object.BaseRefForcePushedEvent exposing
-    ( actor, afterCommit, beforeCommit, createdAt, id, pullRequest
+    ( actor
+    , afterCommit
+    , beforeCommit
+    , createdAt
+    , id
+    , pullRequest
     , ref
     )
 
-{-|
+{-| The fields of the object `BaseRefForcePushedEvent`.
 
-@docs actor, afterCommit, beforeCommit, createdAt, id, pullRequest
+@docs actor
+@docs afterCommit
+@docs beforeCommit
+@docs createdAt
+@docs id
+@docs pullRequest
 @docs ref
 
 -}

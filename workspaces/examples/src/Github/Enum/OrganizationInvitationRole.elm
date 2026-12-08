@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.OrganizationInvitationRole exposing (OrganizationInvitationRole(..), list, decoder, toString, fromString)
+module Github.Enum.OrganizationInvitationRole exposing
+    ( OrganizationInvitationRole(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs OrganizationInvitationRole, list, decoder, toString, fromString
+@docs OrganizationInvitationRole, list
+@docs decoder, toString, fromString
 
 -}
 

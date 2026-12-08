@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AcceptTopicSuggestionPayload exposing (clientMutationId, topic)
+module Github.Object.AcceptTopicSuggestionPayload exposing
+    ( clientMutationId
+    , topic
+    )
 
-{-|
+{-| The fields of the object `AcceptTopicSuggestionPayload`.
 
-@docs clientMutationId, topic
+@docs clientMutationId
+@docs topic
 
 -}
 

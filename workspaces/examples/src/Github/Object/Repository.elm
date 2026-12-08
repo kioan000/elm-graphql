@@ -3,44 +3,148 @@
 
 
 module Github.Object.Repository exposing
-    ( AssignableUsersOptionalArguments, assignableUsers, codeOfConduct, CollaboratorsOptionalArguments, collaborators, CommitCommentsOptionalArguments
-    , commitComments, createdAt, databaseId, defaultBranchRef, DeployKeysOptionalArguments, deployKeys
-    , DeploymentsOptionalArguments, deployments, description, descriptionHTML, diskUsage, forkCount
-    , ForksOptionalArguments, forks, hasIssuesEnabled, hasWikiEnabled, homepageUrl, id
-    , isArchived, isFork, isLocked, isMirror, isPrivate, IssueRequiredArguments
-    , issue, IssueOrPullRequestRequiredArguments, issueOrPullRequest, IssuesOptionalArguments, issues, LabelRequiredArguments
-    , label, LabelsOptionalArguments, labels, LanguagesOptionalArguments, languages, license
-    , licenseInfo, lockReason, MentionableUsersOptionalArguments, mentionableUsers, MilestoneRequiredArguments, milestone
-    , MilestonesOptionalArguments, milestones, mirrorUrl, name, nameWithOwner, ObjectOptionalArguments
-    , object, owner, parent, primaryLanguage, ProjectRequiredArguments, project
-    , ProjectsOptionalArguments, projects, projectsResourcePath, projectsUrl, ProtectedBranchesOptionalArguments, protectedBranches
-    , PullRequestRequiredArguments, pullRequest, PullRequestsOptionalArguments, pullRequests, pushedAt, RefRequiredArguments
-    , ref, RefsRequiredArguments, RefsOptionalArguments, refs, ReleaseRequiredArguments, release
-    , ReleasesOptionalArguments, releases, RepositoryTopicsOptionalArguments, repositoryTopics, resourcePath, ShortDescriptionHTMLOptionalArguments
-    , shortDescriptionHTML, sshUrl, StargazersOptionalArguments, stargazers, updatedAt, url
-    , viewerCanAdminister, viewerCanCreateProjects, viewerCanSubscribe, viewerCanUpdateTopics, viewerHasStarred, viewerPermission
-    , viewerSubscription, WatchersOptionalArguments, watchers
+    ( assignableUsers, AssignableUsersOptionalArguments
+    , codeOfConduct
+    , collaborators, CollaboratorsOptionalArguments
+    , commitComments, CommitCommentsOptionalArguments
+    , createdAt
+    , databaseId
+    , defaultBranchRef
+    , deployKeys, DeployKeysOptionalArguments
+    , deployments, DeploymentsOptionalArguments
+    , description
+    , descriptionHTML
+    , diskUsage
+    , forkCount
+    , forks, ForksOptionalArguments
+    , hasIssuesEnabled
+    , hasWikiEnabled
+    , homepageUrl
+    , id
+    , isArchived
+    , isFork
+    , isLocked
+    , isMirror
+    , isPrivate
+    , issue, IssueRequiredArguments
+    , issueOrPullRequest, IssueOrPullRequestRequiredArguments
+    , issues, IssuesOptionalArguments
+    , label, LabelRequiredArguments
+    , labels, LabelsOptionalArguments
+    , languages, LanguagesOptionalArguments
+    , license
+    , licenseInfo
+    , lockReason
+    , mentionableUsers, MentionableUsersOptionalArguments
+    , milestone, MilestoneRequiredArguments
+    , milestones, MilestonesOptionalArguments
+    , mirrorUrl
+    , name
+    , nameWithOwner
+    , object, ObjectOptionalArguments
+    , owner
+    , parent
+    , primaryLanguage
+    , project, ProjectRequiredArguments
+    , projects, ProjectsOptionalArguments
+    , projectsResourcePath
+    , projectsUrl
+    , protectedBranches, ProtectedBranchesOptionalArguments
+    , pullRequest, PullRequestRequiredArguments
+    , pullRequests, PullRequestsOptionalArguments
+    , pushedAt
+    , ref, RefRequiredArguments
+    , refs, RefsRequiredArguments, RefsOptionalArguments
+    , release, ReleaseRequiredArguments
+    , releases, ReleasesOptionalArguments
+    , repositoryTopics, RepositoryTopicsOptionalArguments
+    , resourcePath
+    , shortDescriptionHTML, ShortDescriptionHTMLOptionalArguments
+    , sshUrl
+    , stargazers, StargazersOptionalArguments
+    , updatedAt
+    , url
+    , viewerCanAdminister
+    , viewerCanCreateProjects
+    , viewerCanSubscribe
+    , viewerCanUpdateTopics
+    , viewerHasStarred
+    , viewerPermission
+    , viewerSubscription
+    , watchers, WatchersOptionalArguments
     )
 
-{-|
+{-| The fields of the object `Repository`.
 
-@docs AssignableUsersOptionalArguments, assignableUsers, codeOfConduct, CollaboratorsOptionalArguments, collaborators, CommitCommentsOptionalArguments
-@docs commitComments, createdAt, databaseId, defaultBranchRef, DeployKeysOptionalArguments, deployKeys
-@docs DeploymentsOptionalArguments, deployments, description, descriptionHTML, diskUsage, forkCount
-@docs ForksOptionalArguments, forks, hasIssuesEnabled, hasWikiEnabled, homepageUrl, id
-@docs isArchived, isFork, isLocked, isMirror, isPrivate, IssueRequiredArguments
-@docs issue, IssueOrPullRequestRequiredArguments, issueOrPullRequest, IssuesOptionalArguments, issues, LabelRequiredArguments
-@docs label, LabelsOptionalArguments, labels, LanguagesOptionalArguments, languages, license
-@docs licenseInfo, lockReason, MentionableUsersOptionalArguments, mentionableUsers, MilestoneRequiredArguments, milestone
-@docs MilestonesOptionalArguments, milestones, mirrorUrl, name, nameWithOwner, ObjectOptionalArguments
-@docs object, owner, parent, primaryLanguage, ProjectRequiredArguments, project
-@docs ProjectsOptionalArguments, projects, projectsResourcePath, projectsUrl, ProtectedBranchesOptionalArguments, protectedBranches
-@docs PullRequestRequiredArguments, pullRequest, PullRequestsOptionalArguments, pullRequests, pushedAt, RefRequiredArguments
-@docs ref, RefsRequiredArguments, RefsOptionalArguments, refs, ReleaseRequiredArguments, release
-@docs ReleasesOptionalArguments, releases, RepositoryTopicsOptionalArguments, repositoryTopics, resourcePath, ShortDescriptionHTMLOptionalArguments
-@docs shortDescriptionHTML, sshUrl, StargazersOptionalArguments, stargazers, updatedAt, url
-@docs viewerCanAdminister, viewerCanCreateProjects, viewerCanSubscribe, viewerCanUpdateTopics, viewerHasStarred, viewerPermission
-@docs viewerSubscription, WatchersOptionalArguments, watchers
+@docs assignableUsers, AssignableUsersOptionalArguments
+@docs codeOfConduct
+@docs collaborators, CollaboratorsOptionalArguments
+@docs commitComments, CommitCommentsOptionalArguments
+@docs createdAt
+@docs databaseId
+@docs defaultBranchRef
+@docs deployKeys, DeployKeysOptionalArguments
+@docs deployments, DeploymentsOptionalArguments
+@docs description
+@docs descriptionHTML
+@docs diskUsage
+@docs forkCount
+@docs forks, ForksOptionalArguments
+@docs hasIssuesEnabled
+@docs hasWikiEnabled
+@docs homepageUrl
+@docs id
+@docs isArchived
+@docs isFork
+@docs isLocked
+@docs isMirror
+@docs isPrivate
+@docs issue, IssueRequiredArguments
+@docs issueOrPullRequest, IssueOrPullRequestRequiredArguments
+@docs issues, IssuesOptionalArguments
+@docs label, LabelRequiredArguments
+@docs labels, LabelsOptionalArguments
+@docs languages, LanguagesOptionalArguments
+@docs license
+@docs licenseInfo
+@docs lockReason
+@docs mentionableUsers, MentionableUsersOptionalArguments
+@docs milestone, MilestoneRequiredArguments
+@docs milestones, MilestonesOptionalArguments
+@docs mirrorUrl
+@docs name
+@docs nameWithOwner
+@docs object, ObjectOptionalArguments
+@docs owner
+@docs parent
+@docs primaryLanguage
+@docs project, ProjectRequiredArguments
+@docs projects, ProjectsOptionalArguments
+@docs projectsResourcePath
+@docs projectsUrl
+@docs protectedBranches, ProtectedBranchesOptionalArguments
+@docs pullRequest, PullRequestRequiredArguments
+@docs pullRequests, PullRequestsOptionalArguments
+@docs pushedAt
+@docs ref, RefRequiredArguments
+@docs refs, RefsRequiredArguments, RefsOptionalArguments
+@docs release, ReleaseRequiredArguments
+@docs releases, ReleasesOptionalArguments
+@docs repositoryTopics, RepositoryTopicsOptionalArguments
+@docs resourcePath
+@docs shortDescriptionHTML, ShortDescriptionHTMLOptionalArguments
+@docs sshUrl
+@docs stargazers, StargazersOptionalArguments
+@docs updatedAt
+@docs url
+@docs viewerCanAdminister
+@docs viewerCanCreateProjects
+@docs viewerCanSubscribe
+@docs viewerCanUpdateTopics
+@docs viewerHasStarred
+@docs viewerPermission
+@docs viewerSubscription
+@docs watchers, WatchersOptionalArguments
 
 -}
 
@@ -67,14 +171,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias AssignableUsersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of users that can be assigned to issues in this repository.
@@ -120,6 +216,14 @@ assignableUsers fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias AssignableUsersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
+
+
 {-| Returns the code of conduct for this repository
 -}
 codeOfConduct :
@@ -131,16 +235,6 @@ codeOfConduct object____ =
         []
         object____
         (\decoder -> decoder |> Decode.nullable)
-
-
-type alias CollaboratorsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , affiliation :
-        OptionalArgument Github.Enum.CollaboratorAffiliation.CollaboratorAffiliation
-    }
 
 
 {-| A list of collaborators associated with the repository.
@@ -192,11 +286,13 @@ collaborators fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias CommitCommentsOptionalArguments =
+type alias CollaboratorsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
+    , affiliation :
+        OptionalArgument Github.Enum.CollaboratorAffiliation.CollaboratorAffiliation
     }
 
 
@@ -243,6 +339,14 @@ commitComments fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias CommitCommentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
+
+
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Repository
@@ -277,14 +381,6 @@ defaultBranchRef object____ =
         []
         object____
         (\decoder -> decoder |> Decode.nullable)
-
-
-type alias DeployKeysOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of deploy keys that are on this repository.
@@ -330,12 +426,11 @@ deployKeys fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias DeploymentsOptionalArguments =
+type alias DeployKeysOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , environments : OptionalArgument (List String)
     }
 
 
@@ -388,6 +483,15 @@ deployments fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias DeploymentsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , environments : OptionalArgument (List String)
+    }
+
+
 {-| The description of the repository.
 -}
 description : SelectionSet (Maybe String) Github.Object.Repository
@@ -426,21 +530,6 @@ diskUsage =
 forkCount : SelectionSet Int Github.Object.Repository
 forkCount =
     Object.selectionForField "Int" "forkCount" [] Decode.int
-
-
-type alias ForksOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , privacy :
-        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
-    , orderBy :
-        OptionalArgument Github.InputObject.RepositoryOrder
-    , affiliations :
-        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
-    , isLocked : OptionalArgument Bool
-    }
 
 
 {-| A list of direct forked repositories.
@@ -514,6 +603,21 @@ forks fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ForksOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , privacy :
+        OptionalArgument Github.Enum.RepositoryPrivacy.RepositoryPrivacy
+    , orderBy :
+        OptionalArgument Github.InputObject.RepositoryOrder
+    , affiliations :
+        OptionalArgument (List (Maybe Github.Enum.RepositoryAffiliation.RepositoryAffiliation))
+    , isLocked : OptionalArgument Bool
+    }
+
+
 {-| Indicates if the repository has issues feature enabled.
 -}
 hasIssuesEnabled : SelectionSet Bool Github.Object.Repository
@@ -585,10 +689,6 @@ isPrivate =
     Object.selectionForField "Bool" "isPrivate" [] Decode.bool
 
 
-type alias IssueRequiredArguments =
-    { number : Int }
-
-
 {-| Returns a single issue from the current repository by number.
 
   - number - The number for the issue to be returned.
@@ -606,7 +706,7 @@ issue requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias IssueOrPullRequestRequiredArguments =
+type alias IssueRequiredArguments =
     { number : Int }
 
 
@@ -627,17 +727,8 @@ issueOrPullRequest requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias IssuesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , labels : OptionalArgument (List String)
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
-    , states :
-        OptionalArgument (List Github.Enum.IssueState.IssueState)
-    }
+type alias IssueOrPullRequestRequiredArguments =
+    { number : Int }
 
 
 {-| A list of issues that have been opened in the repository.
@@ -701,8 +792,17 @@ issues fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias LabelRequiredArguments =
-    { name : String }
+type alias IssuesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , labels : OptionalArgument (List String)
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    , states :
+        OptionalArgument (List Github.Enum.IssueState.IssueState)
+    }
 
 
 {-| Returns a single label by name
@@ -722,13 +822,8 @@ label requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias LabelsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , query : OptionalArgument String
-    }
+type alias LabelRequiredArguments =
+    { name : String }
 
 
 {-| A list of labels associated with the repository.
@@ -780,13 +875,12 @@ labels fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias LanguagesOptionalArguments =
+type alias LabelsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.LanguageOrder
+    , query : OptionalArgument String
     }
 
 
@@ -839,6 +933,16 @@ languages fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias LanguagesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.LanguageOrder
+    }
+
+
 {-| The license associated with the repository
 @deprecated Field `license` will be replaced by a more detailed license object. Use `Repository.licenseInfo` instead. Removal on 2018-07-01 UTC.
 -}
@@ -873,14 +977,6 @@ lockReason =
         "lockReason"
         []
         (Github.Enum.RepositoryLockReason.decoder |> Decode.nullable)
-
-
-type alias MentionableUsersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of Users that can be mentioned in the context of the repository.
@@ -926,8 +1022,12 @@ mentionableUsers fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias MilestoneRequiredArguments =
-    { number : Int }
+type alias MentionableUsersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Returns a single milestone from the current repository by number.
@@ -947,16 +1047,8 @@ milestone requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias MilestonesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.MilestoneState.MilestoneState)
-    , orderBy :
-        OptionalArgument Github.InputObject.MilestoneOrder
-    }
+type alias MilestoneRequiredArguments =
+    { number : Int }
 
 
 {-| A list of milestones associated with the repository.
@@ -1014,6 +1106,18 @@ milestones fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias MilestonesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.MilestoneState.MilestoneState)
+    , orderBy :
+        OptionalArgument Github.InputObject.MilestoneOrder
+    }
+
+
 {-| The repository's original mirror URL.
 -}
 mirrorUrl : SelectionSet (Maybe Github.ScalarCodecs.Uri) Github.Object.Repository
@@ -1039,13 +1143,6 @@ name =
 nameWithOwner : SelectionSet String Github.Object.Repository
 nameWithOwner =
     Object.selectionForField "String" "nameWithOwner" [] Decode.string
-
-
-type alias ObjectOptionalArguments =
-    { oid :
-        OptionalArgument Github.ScalarCodecs.GitObjectID
-    , expression : OptionalArgument String
-    }
 
 
 {-| A Git object in the repository
@@ -1088,6 +1185,13 @@ object fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
+type alias ObjectOptionalArguments =
+    { oid :
+        OptionalArgument Github.ScalarCodecs.GitObjectID
+    , expression : OptionalArgument String
+    }
+
+
 {-| The User owner of the repository.
 -}
 owner :
@@ -1123,10 +1227,6 @@ primaryLanguage object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ProjectRequiredArguments =
-    { number : Int }
-
-
 {-| Find project by number.
 
   - number - The project number to find.
@@ -1144,17 +1244,8 @@ project requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ProjectsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.ProjectOrder
-    , search : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.ProjectState.ProjectState)
-    }
+type alias ProjectRequiredArguments =
+    { number : Int }
 
 
 {-| A list of projects under the owner.
@@ -1218,6 +1309,19 @@ projects fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ProjectsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.ProjectOrder
+    , search : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.ProjectState.ProjectState)
+    }
+
+
 {-| The HTTP path listing repository's projects
 -}
 projectsResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Repository
@@ -1238,14 +1342,6 @@ projectsUrl =
         "projectsUrl"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
-
-
-type alias ProtectedBranchesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of protected branches that are on this repository.
@@ -1291,8 +1387,12 @@ protectedBranches fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias PullRequestRequiredArguments =
-    { number : Int }
+type alias ProtectedBranchesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Returns a single pull request from the current repository by number.
@@ -1312,19 +1412,8 @@ pullRequest requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias PullRequestsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , states :
-        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
-    , labels : OptionalArgument (List String)
-    , headRefName : OptionalArgument String
-    , baseRefName : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.IssueOrder
-    }
+type alias PullRequestRequiredArguments =
+    { number : Int }
 
 
 {-| A list of pull requests that have been opened in the repository.
@@ -1400,6 +1489,21 @@ pullRequests fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias PullRequestsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , states :
+        OptionalArgument (List Github.Enum.PullRequestState.PullRequestState)
+    , labels : OptionalArgument (List String)
+    , headRefName : OptionalArgument String
+    , baseRefName : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.IssueOrder
+    }
+
+
 {-| Identifies when the repository was last pushed to.
 -}
 pushedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.Repository
@@ -1411,10 +1515,6 @@ pushedAt =
         ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
             |> Decode.nullable
         )
-
-
-type alias RefRequiredArguments =
-    { qualifiedName : String }
 
 
 {-| Fetch a given ref from the repository
@@ -1438,20 +1538,8 @@ ref requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias RefsRequiredArguments =
-    { refPrefix : String }
-
-
-type alias RefsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , direction :
-        OptionalArgument Github.Enum.OrderDirection.OrderDirection
-    , orderBy :
-        OptionalArgument Github.InputObject.RefOrder
-    }
+type alias RefRequiredArguments =
+    { qualifiedName : String }
 
 
 {-| Fetch a list of refs from the repository
@@ -1517,8 +1605,20 @@ refs fillInOptionals____ requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ReleaseRequiredArguments =
-    { tagName : String }
+type alias RefsRequiredArguments =
+    { refPrefix : String }
+
+
+type alias RefsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , direction :
+        OptionalArgument Github.Enum.OrderDirection.OrderDirection
+    , orderBy :
+        OptionalArgument Github.InputObject.RefOrder
+    }
 
 
 {-| Lookup a single release given various criteria.
@@ -1538,14 +1638,8 @@ release requiredArgs____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias ReleasesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.ReleaseOrder
-    }
+type alias ReleaseRequiredArguments =
+    { tagName : String }
 
 
 {-| List of releases which are dependent on this repository.
@@ -1597,11 +1691,13 @@ releases fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias RepositoryTopicsOptionalArguments =
+type alias ReleasesOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.ReleaseOrder
     }
 
 
@@ -1648,6 +1744,14 @@ repositoryTopics fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias RepositoryTopicsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
+
+
 {-| The HTTP path for this repository
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Repository
@@ -1657,10 +1761,6 @@ resourcePath =
         "resourcePath"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
-
-
-type alias ShortDescriptionHTMLOptionalArguments =
-    { limit : OptionalArgument Int }
 
 
 {-| A description of the repository, rendered to HTML without any links in it.
@@ -1689,6 +1789,10 @@ shortDescriptionHTML fillInOptionals____ =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
+type alias ShortDescriptionHTMLOptionalArguments =
+    { limit : OptionalArgument Int }
+
+
 {-| The SSH URL to clone this repository
 -}
 sshUrl : SelectionSet Github.ScalarCodecs.GitSSHRemote Github.Object.Repository
@@ -1698,16 +1802,6 @@ sshUrl =
         "sshUrl"
         []
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitSSHRemote.decoder
-
-
-type alias StargazersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.StarOrder
-    }
 
 
 {-| A list of users who have starred this starrable.
@@ -1757,6 +1851,16 @@ stargazers fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias StargazersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.StarOrder
+    }
 
 
 {-| Identifies the date and time when the object was last updated.
@@ -1839,14 +1943,6 @@ viewerSubscription =
         Github.Enum.SubscriptionState.decoder
 
 
-type alias WatchersOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of users watching the repository.
 
   - first - Returns the first _n_ elements from the list.
@@ -1888,3 +1984,11 @@ watchers fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias WatchersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }

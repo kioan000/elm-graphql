@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.TeamMemberEdge exposing (cursor, memberAccessResourcePath, memberAccessUrl, node, role)
+module Github.Object.TeamMemberEdge exposing
+    ( cursor
+    , memberAccessResourcePath
+    , memberAccessUrl
+    , node
+    , role
+    )
 
-{-|
+{-| The fields of the object `TeamMemberEdge`.
 
-@docs cursor, memberAccessResourcePath, memberAccessUrl, node, role
+@docs cursor
+@docs memberAccessResourcePath
+@docs memberAccessUrl
+@docs node
+@docs role
 
 -}
 

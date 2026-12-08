@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RefEdge exposing (cursor, node)
+module Github.Object.RefEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `RefEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

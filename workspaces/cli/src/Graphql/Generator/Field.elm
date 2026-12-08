@@ -33,12 +33,13 @@ import MyDebug
 import String.Extra
 
 
-{-| The declarations of a field of the object with the given scope type, such
-as `Api.Object.Human`.
+{-| The declarations of a field of the object or the interface with the given
+scope type, such as `Api.Object.Human`: its function, then the types of its
+arguments, in one group of the documentation of the module.
 -}
 forObject : Context -> ( List String, String ) -> Type.Field -> List Elm.Declaration
 forObject context scope field =
-    argumentAliases context field ++ [ selection context scope field ]
+    [ Elm.group (selection context scope field :: argumentAliases context field) ]
 
 
 {-| An argument of the function of a field: its type and its pattern.

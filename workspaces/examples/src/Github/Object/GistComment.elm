@@ -3,17 +3,45 @@
 
 
 module Github.Object.GistComment exposing
-    ( author, authorAssociation, body, bodyHTML, createdAt, createdViaEmail
-    , databaseId, editor, gist, id, lastEditedAt, publishedAt
-    , updatedAt, UserContentEditsOptionalArguments, userContentEdits, viewerCanDelete, viewerCanUpdate, viewerCannotUpdateReasons
+    ( author
+    , authorAssociation
+    , body
+    , bodyHTML
+    , createdAt
+    , createdViaEmail
+    , databaseId
+    , editor
+    , gist
+    , id
+    , lastEditedAt
+    , publishedAt
+    , updatedAt
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerCanDelete
+    , viewerCanUpdate
+    , viewerCannotUpdateReasons
     , viewerDidAuthor
     )
 
-{-|
+{-| The fields of the object `GistComment`.
 
-@docs author, authorAssociation, body, bodyHTML, createdAt, createdViaEmail
-@docs databaseId, editor, gist, id, lastEditedAt, publishedAt
-@docs updatedAt, UserContentEditsOptionalArguments, userContentEdits, viewerCanDelete, viewerCanUpdate, viewerCannotUpdateReasons
+@docs author
+@docs authorAssociation
+@docs body
+@docs bodyHTML
+@docs createdAt
+@docs createdViaEmail
+@docs databaseId
+@docs editor
+@docs gist
+@docs id
+@docs lastEditedAt
+@docs publishedAt
+@docs updatedAt
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerCanDelete
+@docs viewerCanUpdate
+@docs viewerCannotUpdateReasons
 @docs viewerDidAuthor
 
 -}
@@ -173,14 +201,6 @@ updatedAt =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of edits to this content.
 
   - first - Returns the first _n_ elements from the list.
@@ -222,6 +242,14 @@ userContentEdits fillInOptionals____ object____ =
         optionalArgs____
         object____
         (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Check if the current viewer can delete this object.

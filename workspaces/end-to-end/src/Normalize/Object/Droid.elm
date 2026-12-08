@@ -2,11 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Object.Droid exposing (id, name, appearsIn, friends, primaryFunction)
+module Normalize.Object.Droid exposing
+    ( id
+    , name
+    , appearsIn
+    , friends
+    , primaryFunction
+    )
 
-{-|
+{-| The fields of the object `Droid`.
 
-@docs id, name, appearsIn, friends, primaryFunction
+@docs id
+@docs name
+@docs appearsIn
+@docs friends
+@docs primaryFunction
 
 -}
 

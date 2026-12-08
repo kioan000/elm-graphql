@@ -3,6 +3,8 @@
 module GithubNoFormat.Union.MilestoneItem exposing ( Fragments, fragments, maybeFragments )
 
 {-|
+The fragments of the union `MilestoneItem`.
+
 @docs Fragments, fragments, maybeFragments
 -}
 

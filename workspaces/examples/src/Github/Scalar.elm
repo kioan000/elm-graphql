@@ -4,15 +4,22 @@
 
 module Github.Scalar exposing
     ( Date(..), DateTime(..), GitObjectID(..), GitSSHRemote(..), GitTimestamp(..), Html(..)
-    , Id(..), Uri(..), X509Certificate(..), Codecs, defineCodecs, unwrapCodecs
-    , unwrapEncoder, defaultCodecs
+    , Id(..), Uri(..), X509Certificate(..)
+    , Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
     )
 
 {-|
 
+
+# Types
+
 @docs Date, DateTime, GitObjectID, GitSSHRemote, GitTimestamp, Html
-@docs Id, Uri, X509Certificate, Codecs, defineCodecs, unwrapCodecs
-@docs unwrapEncoder, defaultCodecs
+@docs Id, Uri, X509Certificate
+
+
+# Codecs
+
+@docs Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
 
 -}
 
@@ -76,6 +83,47 @@ type alias RawCodecs valueDate valueDateTime valueGitObjectID valueGitSSHRemote 
     }
 
 
+defaultCodecs : RawCodecs Date DateTime GitObjectID GitSSHRemote GitTimestamp Html Id Uri X509Certificate
+defaultCodecs =
+    { codecDate =
+        { encoder = \(Date raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map Date
+        }
+    , codecDateTime =
+        { encoder = \(DateTime raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map DateTime
+        }
+    , codecGitObjectID =
+        { encoder = \(GitObjectID raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map GitObjectID
+        }
+    , codecGitSSHRemote =
+        { encoder = \(GitSSHRemote raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map GitSSHRemote
+        }
+    , codecGitTimestamp =
+        { encoder = \(GitTimestamp raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map GitTimestamp
+        }
+    , codecHtml =
+        { encoder = \(Html raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map Html
+        }
+    , codecId =
+        { encoder = \(Id raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map Id
+        }
+    , codecUri =
+        { encoder = \(Uri raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map Uri
+        }
+    , codecX509Certificate =
+        { encoder = \(X509Certificate raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map X509Certificate
+        }
+    }
+
+
 defineCodecs :
     { codecDate : Codec valueDate
     , codecDateTime : Codec valueDateTime
@@ -118,44 +166,3 @@ unwrapEncoder :
     -> Graphql.Internal.Encode.Value
 unwrapEncoder getter (Codecs unwrappedCodecs) value =
     Graphql.Internal.Encode.fromJson ((getter unwrappedCodecs).encoder value)
-
-
-defaultCodecs : RawCodecs Date DateTime GitObjectID GitSSHRemote GitTimestamp Html Id Uri X509Certificate
-defaultCodecs =
-    { codecDate =
-        { encoder = \(Date raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map Date
-        }
-    , codecDateTime =
-        { encoder = \(DateTime raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map DateTime
-        }
-    , codecGitObjectID =
-        { encoder = \(GitObjectID raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map GitObjectID
-        }
-    , codecGitSSHRemote =
-        { encoder = \(GitSSHRemote raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map GitSSHRemote
-        }
-    , codecGitTimestamp =
-        { encoder = \(GitTimestamp raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map GitTimestamp
-        }
-    , codecHtml =
-        { encoder = \(Html raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map Html
-        }
-    , codecId =
-        { encoder = \(Id raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map Id
-        }
-    , codecUri =
-        { encoder = \(Uri raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map Uri
-        }
-    , codecX509Certificate =
-        { encoder = \(X509Certificate raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map X509Certificate
-        }
-    }

@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.SubscribedEvent exposing (actor, createdAt, id, subscribable)
+module Github.Object.SubscribedEvent exposing
+    ( actor
+    , createdAt
+    , id
+    , subscribable
+    )
 
-{-|
+{-| The fields of the object `SubscribedEvent`.
 
-@docs actor, createdAt, id, subscribable
+@docs actor
+@docs createdAt
+@docs id
+@docs subscribable
 
 -}
 

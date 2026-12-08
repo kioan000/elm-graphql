@@ -3,16 +3,36 @@
 
 
 module Github.Object.Release exposing
-    ( author, createdAt, description, id, isDraft, isPrerelease
-    , name, publishedAt, ReleaseAssetsOptionalArguments, releaseAssets, resourcePath, tag
-    , updatedAt, url
+    ( author
+    , createdAt
+    , description
+    , id
+    , isDraft
+    , isPrerelease
+    , name
+    , publishedAt
+    , releaseAssets, ReleaseAssetsOptionalArguments
+    , resourcePath
+    , tag
+    , updatedAt
+    , url
     )
 
-{-|
+{-| The fields of the object `Release`.
 
-@docs author, createdAt, description, id, isDraft, isPrerelease
-@docs name, publishedAt, ReleaseAssetsOptionalArguments, releaseAssets, resourcePath, tag
-@docs updatedAt, url
+@docs author
+@docs createdAt
+@docs description
+@docs id
+@docs isDraft
+@docs isPrerelease
+@docs name
+@docs publishedAt
+@docs releaseAssets, ReleaseAssetsOptionalArguments
+@docs resourcePath
+@docs tag
+@docs updatedAt
+@docs url
 
 -}
 
@@ -109,15 +129,6 @@ publishedAt =
         )
 
 
-type alias ReleaseAssetsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , name : OptionalArgument String
-    }
-
-
 {-| List of releases assets which are dependent on this release.
 
   - first - Returns the first _n_ elements from the list.
@@ -162,6 +173,15 @@ releaseAssets fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias ReleaseAssetsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , name : OptionalArgument String
+    }
 
 
 {-| The HTTP path for this issue

@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeclineTopicSuggestionPayload exposing (clientMutationId, topic)
+module Github.Object.DeclineTopicSuggestionPayload exposing
+    ( clientMutationId
+    , topic
+    )
 
-{-|
+{-| The fields of the object `DeclineTopicSuggestionPayload`.
 
-@docs clientMutationId, topic
+@docs clientMutationId
+@docs topic
 
 -}
 

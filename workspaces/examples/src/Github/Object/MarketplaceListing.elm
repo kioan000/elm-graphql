@@ -3,28 +3,110 @@
 
 
 module Github.Object.MarketplaceListing exposing
-    ( companyUrl, configurationResourcePath, configurationUrl, documentationUrl, extendedDescription, extendedDescriptionHTML
-    , fullDescription, fullDescriptionHTML, hasApprovalBeenRequested, hasPublishedFreeTrialPlans, hasTermsOfService, howItWorks
-    , howItWorksHTML, id, installationUrl, installedForViewer, isApproved, isDelisted
-    , isDraft, isPaid, isRejected, logoBackgroundColor, LogoUrlOptionalArguments, logoUrl
-    , name, normalizedShortDescription, pricingUrl, primaryCategory, privacyPolicyUrl, resourcePath
-    , screenshotUrls, secondaryCategory, shortDescription, slug, statusUrl, supportEmail
-    , supportUrl, termsOfServiceUrl, url, viewerCanAddPlans, viewerCanApprove, viewerCanDelist
-    , viewerCanEdit, viewerCanEditCategories, viewerCanEditPlans, viewerCanRedraft, viewerCanReject, viewerCanRequestApproval
-    , viewerHasPurchased, viewerHasPurchasedForAllOrganizations, viewerIsListingAdmin
+    ( companyUrl
+    , configurationResourcePath
+    , configurationUrl
+    , documentationUrl
+    , extendedDescription
+    , extendedDescriptionHTML
+    , fullDescription
+    , fullDescriptionHTML
+    , hasApprovalBeenRequested
+    , hasPublishedFreeTrialPlans
+    , hasTermsOfService
+    , howItWorks
+    , howItWorksHTML
+    , id
+    , installationUrl
+    , installedForViewer
+    , isApproved
+    , isDelisted
+    , isDraft
+    , isPaid
+    , isRejected
+    , logoBackgroundColor
+    , logoUrl, LogoUrlOptionalArguments
+    , name
+    , normalizedShortDescription
+    , pricingUrl
+    , primaryCategory
+    , privacyPolicyUrl
+    , resourcePath
+    , screenshotUrls
+    , secondaryCategory
+    , shortDescription
+    , slug
+    , statusUrl
+    , supportEmail
+    , supportUrl
+    , termsOfServiceUrl
+    , url
+    , viewerCanAddPlans
+    , viewerCanApprove
+    , viewerCanDelist
+    , viewerCanEdit
+    , viewerCanEditCategories
+    , viewerCanEditPlans
+    , viewerCanRedraft
+    , viewerCanReject
+    , viewerCanRequestApproval
+    , viewerHasPurchased
+    , viewerHasPurchasedForAllOrganizations
+    , viewerIsListingAdmin
     )
 
-{-|
+{-| The fields of the object `MarketplaceListing`.
 
-@docs companyUrl, configurationResourcePath, configurationUrl, documentationUrl, extendedDescription, extendedDescriptionHTML
-@docs fullDescription, fullDescriptionHTML, hasApprovalBeenRequested, hasPublishedFreeTrialPlans, hasTermsOfService, howItWorks
-@docs howItWorksHTML, id, installationUrl, installedForViewer, isApproved, isDelisted
-@docs isDraft, isPaid, isRejected, logoBackgroundColor, LogoUrlOptionalArguments, logoUrl
-@docs name, normalizedShortDescription, pricingUrl, primaryCategory, privacyPolicyUrl, resourcePath
-@docs screenshotUrls, secondaryCategory, shortDescription, slug, statusUrl, supportEmail
-@docs supportUrl, termsOfServiceUrl, url, viewerCanAddPlans, viewerCanApprove, viewerCanDelist
-@docs viewerCanEdit, viewerCanEditCategories, viewerCanEditPlans, viewerCanRedraft, viewerCanReject, viewerCanRequestApproval
-@docs viewerHasPurchased, viewerHasPurchasedForAllOrganizations, viewerIsListingAdmin
+@docs companyUrl
+@docs configurationResourcePath
+@docs configurationUrl
+@docs documentationUrl
+@docs extendedDescription
+@docs extendedDescriptionHTML
+@docs fullDescription
+@docs fullDescriptionHTML
+@docs hasApprovalBeenRequested
+@docs hasPublishedFreeTrialPlans
+@docs hasTermsOfService
+@docs howItWorks
+@docs howItWorksHTML
+@docs id
+@docs installationUrl
+@docs installedForViewer
+@docs isApproved
+@docs isDelisted
+@docs isDraft
+@docs isPaid
+@docs isRejected
+@docs logoBackgroundColor
+@docs logoUrl, LogoUrlOptionalArguments
+@docs name
+@docs normalizedShortDescription
+@docs pricingUrl
+@docs primaryCategory
+@docs privacyPolicyUrl
+@docs resourcePath
+@docs screenshotUrls
+@docs secondaryCategory
+@docs shortDescription
+@docs slug
+@docs statusUrl
+@docs supportEmail
+@docs supportUrl
+@docs termsOfServiceUrl
+@docs url
+@docs viewerCanAddPlans
+@docs viewerCanApprove
+@docs viewerCanDelist
+@docs viewerCanEdit
+@docs viewerCanEditCategories
+@docs viewerCanEditPlans
+@docs viewerCanRedraft
+@docs viewerCanReject
+@docs viewerCanRequestApproval
+@docs viewerHasPurchased
+@docs viewerHasPurchasedForAllOrganizations
+@docs viewerIsListingAdmin
 
 -}
 
@@ -241,10 +323,6 @@ logoBackgroundColor =
     Object.selectionForField "String" "logoBackgroundColor" [] Decode.string
 
 
-type alias LogoUrlOptionalArguments =
-    { size : OptionalArgument Int }
-
-
 {-| URL for the listing's logo image.
 
   - size - The size in pixels of the resulting square image.
@@ -269,6 +347,10 @@ logoUrl fillInOptionals____ =
         ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
             |> Decode.nullable
         )
+
+
+type alias LogoUrlOptionalArguments =
+    { size : OptionalArgument Int }
 
 
 {-| The listing's full name.

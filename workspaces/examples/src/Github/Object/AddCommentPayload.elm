@@ -2,11 +2,19 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.AddCommentPayload exposing (clientMutationId, commentEdge, subject, timelineEdge)
+module Github.Object.AddCommentPayload exposing
+    ( clientMutationId
+    , commentEdge
+    , subject
+    , timelineEdge
+    )
 
-{-|
+{-| The fields of the object `AddCommentPayload`.
 
-@docs clientMutationId, commentEdge, subject, timelineEdge
+@docs clientMutationId
+@docs commentEdge
+@docs subject
+@docs timelineEdge
 
 -}
 

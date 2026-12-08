@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.SuggestedReviewer exposing (isAuthor, isCommenter, reviewer)
+module Github.Object.SuggestedReviewer exposing
+    ( isAuthor
+    , isCommenter
+    , reviewer
+    )
 
-{-|
+{-| The fields of the object `SuggestedReviewer`.
 
-@docs isAuthor, isCommenter, reviewer
+@docs isAuthor
+@docs isCommenter
+@docs reviewer
 
 -}
 

@@ -2,11 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.LicenseRule exposing (description, key, label)
+module Github.Object.LicenseRule exposing
+    ( description
+    , key
+    , label
+    )
 
-{-|
+{-| The fields of the object `LicenseRule`.
 
-@docs description, key, label
+@docs description
+@docs key
+@docs label
 
 -}
 

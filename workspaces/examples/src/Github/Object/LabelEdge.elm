@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.LabelEdge exposing (cursor, node)
+module Github.Object.LabelEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `LabelEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

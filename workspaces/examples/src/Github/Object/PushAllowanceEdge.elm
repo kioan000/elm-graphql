@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.PushAllowanceEdge exposing (cursor, node)
+module Github.Object.PushAllowanceEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `PushAllowanceEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

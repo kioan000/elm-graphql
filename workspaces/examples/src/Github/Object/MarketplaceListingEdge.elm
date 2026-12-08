@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.MarketplaceListingEdge exposing (cursor, node)
+module Github.Object.MarketplaceListingEdge exposing
+    ( cursor
+    , node
+    )
 
-{-|
+{-| The fields of the object `MarketplaceListingEdge`.
 
-@docs cursor, node
+@docs cursor
+@docs node
 
 -}
 

@@ -3,14 +3,30 @@
 
 
 module Github.Object.Tag exposing
-    ( abbreviatedOid, commitResourcePath, commitUrl, id, message, name
-    , oid, repository, tagger, target
+    ( abbreviatedOid
+    , commitResourcePath
+    , commitUrl
+    , id
+    , message
+    , name
+    , oid
+    , repository
+    , tagger
+    , target
     )
 
-{-|
+{-| The fields of the object `Tag`.
 
-@docs abbreviatedOid, commitResourcePath, commitUrl, id, message, name
-@docs oid, repository, tagger, target
+@docs abbreviatedOid
+@docs commitResourcePath
+@docs commitUrl
+@docs id
+@docs message
+@docs name
+@docs oid
+@docs repository
+@docs tagger
+@docs target
 
 -}
 

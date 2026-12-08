@@ -3,23 +3,71 @@
 
 
 module Github.Object.Team exposing
-    ( AncestorsOptionalArguments, ancestors, AvatarUrlOptionalArguments, avatarUrl, ChildTeamsOptionalArguments, childTeams
-    , combinedSlug, createdAt, description, editTeamResourcePath, editTeamUrl, id
-    , InvitationsOptionalArguments, invitations, MembersOptionalArguments, members, membersResourcePath, membersUrl
-    , name, newTeamResourcePath, newTeamUrl, organization, parentTeam, privacy
-    , RepositoriesOptionalArguments, repositories, repositoriesResourcePath, repositoriesUrl, resourcePath, slug
-    , teamsResourcePath, teamsUrl, updatedAt, url, viewerCanAdminister, viewerCanSubscribe
+    ( ancestors, AncestorsOptionalArguments
+    , avatarUrl, AvatarUrlOptionalArguments
+    , childTeams, ChildTeamsOptionalArguments
+    , combinedSlug
+    , createdAt
+    , description
+    , editTeamResourcePath
+    , editTeamUrl
+    , id
+    , invitations, InvitationsOptionalArguments
+    , members, MembersOptionalArguments
+    , membersResourcePath
+    , membersUrl
+    , name
+    , newTeamResourcePath
+    , newTeamUrl
+    , organization
+    , parentTeam
+    , privacy
+    , repositories, RepositoriesOptionalArguments
+    , repositoriesResourcePath
+    , repositoriesUrl
+    , resourcePath
+    , slug
+    , teamsResourcePath
+    , teamsUrl
+    , updatedAt
+    , url
+    , viewerCanAdminister
+    , viewerCanSubscribe
     , viewerSubscription
     )
 
-{-|
+{-| The fields of the object `Team`.
 
-@docs AncestorsOptionalArguments, ancestors, AvatarUrlOptionalArguments, avatarUrl, ChildTeamsOptionalArguments, childTeams
-@docs combinedSlug, createdAt, description, editTeamResourcePath, editTeamUrl, id
-@docs InvitationsOptionalArguments, invitations, MembersOptionalArguments, members, membersResourcePath, membersUrl
-@docs name, newTeamResourcePath, newTeamUrl, organization, parentTeam, privacy
-@docs RepositoriesOptionalArguments, repositories, repositoriesResourcePath, repositoriesUrl, resourcePath, slug
-@docs teamsResourcePath, teamsUrl, updatedAt, url, viewerCanAdminister, viewerCanSubscribe
+@docs ancestors, AncestorsOptionalArguments
+@docs avatarUrl, AvatarUrlOptionalArguments
+@docs childTeams, ChildTeamsOptionalArguments
+@docs combinedSlug
+@docs createdAt
+@docs description
+@docs editTeamResourcePath
+@docs editTeamUrl
+@docs id
+@docs invitations, InvitationsOptionalArguments
+@docs members, MembersOptionalArguments
+@docs membersResourcePath
+@docs membersUrl
+@docs name
+@docs newTeamResourcePath
+@docs newTeamUrl
+@docs organization
+@docs parentTeam
+@docs privacy
+@docs repositories, RepositoriesOptionalArguments
+@docs repositoriesResourcePath
+@docs repositoriesUrl
+@docs resourcePath
+@docs slug
+@docs teamsResourcePath
+@docs teamsUrl
+@docs updatedAt
+@docs url
+@docs viewerCanAdminister
+@docs viewerCanSubscribe
 @docs viewerSubscription
 
 -}
@@ -38,14 +86,6 @@ import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-
-
-type alias AncestorsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list of teams that are ancestors of this team.
@@ -91,8 +131,12 @@ ancestors fillInOptionals____ object____ =
         Basics.identity
 
 
-type alias AvatarUrlOptionalArguments =
-    { size : OptionalArgument Int }
+type alias AncestorsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| A URL pointing to the team's avatar.
@@ -121,16 +165,8 @@ avatarUrl fillInOptionals____ =
         )
 
 
-type alias ChildTeamsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.TeamOrder
-    , userLogins : OptionalArgument (List String)
-    , immediateOnly : OptionalArgument Bool
-    }
+type alias AvatarUrlOptionalArguments =
+    { size : OptionalArgument Int }
 
 
 {-| List of child teams belonging to this team
@@ -194,6 +230,18 @@ childTeams fillInOptionals____ object____ =
         Basics.identity
 
 
+type alias ChildTeamsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.TeamOrder
+    , userLogins : OptionalArgument (List String)
+    , immediateOnly : OptionalArgument Bool
+    }
+
+
 {-| The slug corresponding to the organization and team.
 -}
 combinedSlug : SelectionSet String Github.Object.Team
@@ -254,14 +302,6 @@ id =
         (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
-type alias InvitationsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
-
-
 {-| A list of pending invitations for users to this team
 
   - first - Returns the first _n_ elements from the list.
@@ -305,16 +345,11 @@ invitations fillInOptionals____ object____ =
         (\decoder -> decoder |> Decode.nullable)
 
 
-type alias MembersOptionalArguments =
+type alias InvitationsOptionalArguments =
     { first : OptionalArgument Int
     , after : OptionalArgument String
     , last : OptionalArgument Int
     , before : OptionalArgument String
-    , query : OptionalArgument String
-    , membership :
-        OptionalArgument Github.Enum.TeamMembershipType.TeamMembershipType
-    , role :
-        OptionalArgument Github.Enum.TeamMemberRole.TeamMemberRole
     }
 
 
@@ -377,6 +412,19 @@ members fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias MembersOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , query : OptionalArgument String
+    , membership :
+        OptionalArgument Github.Enum.TeamMembershipType.TeamMembershipType
+    , role :
+        OptionalArgument Github.Enum.TeamMemberRole.TeamMemberRole
+    }
 
 
 {-| The HTTP path for the team' members
@@ -467,17 +515,6 @@ privacy =
         Github.Enum.TeamPrivacy.decoder
 
 
-type alias RepositoriesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    , query : OptionalArgument String
-    , orderBy :
-        OptionalArgument Github.InputObject.TeamRepositoryOrder
-    }
-
-
 {-| A list of repositories this team has access to.
 
   - first - Returns the first _n_ elements from the list.
@@ -531,6 +568,17 @@ repositories fillInOptionals____ object____ =
         optionalArgs____
         object____
         Basics.identity
+
+
+type alias RepositoriesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    , query : OptionalArgument String
+    , orderBy :
+        OptionalArgument Github.InputObject.TeamRepositoryOrder
+    }
 
 
 {-| The HTTP path for this team's repositories

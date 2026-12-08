@@ -3,16 +3,38 @@
 
 
 module Github.Object.License exposing
-    ( body, conditions, description, featured, hidden, id
-    , implementation, key, limitations, name, nickname, permissions
-    , spdxId, url
+    ( body
+    , conditions
+    , description
+    , featured
+    , hidden
+    , id
+    , implementation
+    , key
+    , limitations
+    , name
+    , nickname
+    , permissions
+    , spdxId
+    , url
     )
 
-{-|
+{-| The fields of the object `License`.
 
-@docs body, conditions, description, featured, hidden, id
-@docs implementation, key, limitations, name, nickname, permissions
-@docs spdxId, url
+@docs body
+@docs conditions
+@docs description
+@docs featured
+@docs hidden
+@docs id
+@docs implementation
+@docs key
+@docs limitations
+@docs name
+@docs nickname
+@docs permissions
+@docs spdxId
+@docs url
 
 -}
 

@@ -3,13 +3,23 @@
 
 
 module Github.Object.Tree exposing
-    ( abbreviatedOid, commitResourcePath, commitUrl, entries, id, oid
+    ( abbreviatedOid
+    , commitResourcePath
+    , commitUrl
+    , entries
+    , id
+    , oid
     , repository
     )
 
-{-|
+{-| The fields of the object `Tree`.
 
-@docs abbreviatedOid, commitResourcePath, commitUrl, entries, id, oid
+@docs abbreviatedOid
+@docs commitResourcePath
+@docs commitUrl
+@docs entries
+@docs id
+@docs oid
 @docs repository
 
 -}
