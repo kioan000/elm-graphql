@@ -3,7 +3,7 @@ module Generator.FieldTests exposing (all)
 import Dict
 import Expect
 import Graphql.Generator.Context exposing (Context, stub)
-import Graphql.Generator.Field as Field
+import Graphql.Generator.FieldText as Field
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Scalar as Scalar

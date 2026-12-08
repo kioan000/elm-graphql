@@ -483,9 +483,6 @@ parts expr =
         Update record fields ->
             ( Update record (holeFields fields), List.map Tuple.second fields )
 
-        Access record field ->
-            ( Access hole field, [ record ] )
-
         Lambda arguments body ->
             ( Lambda arguments hole, [ body ] )
 
@@ -583,9 +580,6 @@ showAtom expr =
 
         Accessor field ->
             "." ++ field
-
-        Access record field ->
-            showAtom record ++ "." ++ field
 
         Negate inner ->
             "-" ++ showAtom inner

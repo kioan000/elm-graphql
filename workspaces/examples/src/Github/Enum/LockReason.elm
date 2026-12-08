@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.LockReason exposing (LockReason(..), list, decoder, toString, fromString)
+module Github.Enum.LockReason exposing
+    ( LockReason(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs LockReason, list, decoder, toString, fromString
+@docs LockReason, list
+@docs decoder, toString, fromString
 
 -}
 

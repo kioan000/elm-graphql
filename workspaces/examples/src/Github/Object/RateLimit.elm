@@ -2,19 +2,29 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RateLimit exposing (..)
+module Github.Object.RateLimit exposing
+    ( cost
+    , limit
+    , nodeCount
+    , remaining
+    , resetAt
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `RateLimit`.
+
+@docs cost
+@docs limit
+@docs nodeCount
+@docs remaining
+@docs resetAt
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -51,4 +61,8 @@ remaining =
 -}
 resetAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.RateLimit
 resetAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "resetAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "resetAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder

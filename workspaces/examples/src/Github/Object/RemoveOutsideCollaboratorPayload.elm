@@ -2,19 +2,21 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RemoveOutsideCollaboratorPayload exposing (..)
+module Github.Object.RemoveOutsideCollaboratorPayload exposing
+    ( clientMutationId
+    , removedUser
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `RemoveOutsideCollaboratorPayload`.
+
+@docs clientMutationId
+@docs removedUser
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +25,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.RemoveOutsideCollaboratorPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The user that was removed as an outside collaborator.
@@ -32,4 +38,8 @@ removedUser :
     SelectionSet decodesTo Github.Object.User
     -> SelectionSet decodesTo Github.Object.RemoveOutsideCollaboratorPayload
 removedUser object____ =
-    Object.selectionForCompositeField "removedUser" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "removedUser"
+        []
+        object____
+        Basics.identity

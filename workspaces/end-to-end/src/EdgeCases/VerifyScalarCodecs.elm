@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.VerifyScalarCodecs exposing (..)
+module EdgeCases.VerifyScalarCodecs exposing (placeholder)
+
+{-|
+
+@docs placeholder
+
+-}
 
 
 placeholder : String

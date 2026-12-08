@@ -2,20 +2,59 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.GistComment exposing (..)
+module Github.Object.GistComment exposing
+    ( author
+    , authorAssociation
+    , body
+    , bodyHTML
+    , createdAt
+    , createdViaEmail
+    , databaseId
+    , editor
+    , gist
+    , id
+    , lastEditedAt
+    , publishedAt
+    , updatedAt
+    , userContentEdits, UserContentEditsOptionalArguments
+    , viewerCanDelete
+    , viewerCanUpdate
+    , viewerCannotUpdateReasons
+    , viewerDidAuthor
+    )
+
+{-| The fields of the object `GistComment`.
+
+@docs author
+@docs authorAssociation
+@docs body
+@docs bodyHTML
+@docs createdAt
+@docs createdViaEmail
+@docs databaseId
+@docs editor
+@docs gist
+@docs id
+@docs lastEditedAt
+@docs publishedAt
+@docs updatedAt
+@docs userContentEdits, UserContentEditsOptionalArguments
+@docs viewerCanDelete
+@docs viewerCanUpdate
+@docs viewerCannotUpdateReasons
+@docs viewerDidAuthor
+
+-}
 
 import Github.Enum.CommentAuthorAssociation
 import Github.Enum.CommentCannotUpdateReason
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
@@ -27,14 +66,22 @@ author :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.GistComment
 author object____ =
-    Object.selectionForCompositeField "author" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "author"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Author's association with the gist.
 -}
 authorAssociation : SelectionSet Github.Enum.CommentAuthorAssociation.CommentAuthorAssociation Github.Object.GistComment
 authorAssociation =
-    Object.selectionForField "Enum.CommentAuthorAssociation.CommentAuthorAssociation" "authorAssociation" [] Github.Enum.CommentAuthorAssociation.decoder
+    Object.selectionForField
+        "Enum.CommentAuthorAssociation.CommentAuthorAssociation"
+        "authorAssociation"
+        []
+        Github.Enum.CommentAuthorAssociation.decoder
 
 
 {-| Identifies the comment body.
@@ -48,14 +95,22 @@ body =
 -}
 bodyHTML : SelectionSet Github.ScalarCodecs.Html Github.Object.GistComment
 bodyHTML =
-    Object.selectionForField "ScalarCodecs.Html" "bodyHTML" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecHtml |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Html"
+        "bodyHTML"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecHtml.decoder
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.GistComment
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Check if this comment was created via an email reply.
@@ -70,7 +125,11 @@ createdViaEmail =
 -}
 databaseId : SelectionSet (Maybe Int) Github.Object.GistComment
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 {-| The actor who edited the comment.
@@ -79,7 +138,11 @@ editor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.GistComment
 editor object____ =
-    Object.selectionForCompositeField "editor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "editor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The associated gist.
@@ -93,21 +156,37 @@ gist object____ =
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.GistComment
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The moment the editor made the last edit
 -}
 lastEditedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.GistComment
 lastEditedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "lastEditedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "lastEditedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies when the comment was published at.
 -}
 publishedAt : SelectionSet (Maybe Github.ScalarCodecs.DateTime) Github.Object.GistComment
 publishedAt =
-    Object.selectionForField "(Maybe ScalarCodecs.DateTime)" "publishedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe ScalarCodecs.DateTime)"
+        "publishedAt"
+        []
+        ((Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
+            |> Decode.nullable
+        )
 
 
 {-| Identifies the date and time when the object was last updated.
@@ -115,15 +194,11 @@ publishedAt =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.GistComment
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
-
-
-type alias UserContentEditsOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| A list of edits to this content.
@@ -141,13 +216,40 @@ userContentEdits :
 userContentEdits fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "userContentEdits" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "userContentEdits"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias UserContentEditsOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| Check if the current viewer can delete this object.
@@ -168,7 +270,11 @@ viewerCanUpdate =
 -}
 viewerCannotUpdateReasons : SelectionSet (List Github.Enum.CommentCannotUpdateReason.CommentCannotUpdateReason) Github.Object.GistComment
 viewerCannotUpdateReasons =
-    Object.selectionForField "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)" "viewerCannotUpdateReasons" [] (Github.Enum.CommentCannotUpdateReason.decoder |> Decode.list)
+    Object.selectionForField
+        "(List Enum.CommentCannotUpdateReason.CommentCannotUpdateReason)"
+        "viewerCannotUpdateReasons"
+        []
+        (Github.Enum.CommentCannotUpdateReason.decoder |> Decode.list)
 
 
 {-| Did the viewer author this comment.

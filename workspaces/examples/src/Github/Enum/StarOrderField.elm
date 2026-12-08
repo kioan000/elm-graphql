@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.StarOrderField exposing (StarOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.StarOrderField exposing
+    ( StarOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs StarOrderField, list, decoder, toString, fromString
+@docs StarOrderField, list
+@docs decoder, toString, fromString
 
 -}
 

@@ -2,9 +2,14 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.ScalarCodecs exposing (..)
+module Normalize.ScalarCodecs exposing (CatId, DogId, Id, codecs)
 
-import Json.Decode as Decode exposing (Decoder)
+{-|
+
+@docs CatId, DogId, Id, codecs
+
+-}
+
 import Normalize.Scalar exposing (defaultCodecs)
 
 

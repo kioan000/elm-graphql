@@ -1,14 +1,14 @@
-module Graphql.Generator.InputObjectFile.Constructor exposing (generate)
+module Migration.Legacy.InputObjectFile.Constructor exposing (generate)
 
 import GenerateSyntax
 import Graphql.Generator.AnnotatedArg as AnnotatedArg
 import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.Decoder as Decoder
-import Graphql.Generator.InputObjectFile.Details exposing (InputObjectDetails)
 import Graphql.Generator.Let as Let
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Type as Type
+import Migration.Legacy.InputObjectFile.Details exposing (InputObjectDetails)
 import String.Interpolate exposing (interpolate)
 
 

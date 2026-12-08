@@ -2,19 +2,30 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReviewRequest exposing (..)
+module Github.Object.ReviewRequest exposing
+    ( databaseId
+    , id
+    , pullRequest
+    , requestedReviewer
+    , reviewer
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `ReviewRequest`.
+
+@docs databaseId
+@docs id
+@docs pullRequest
+@docs requestedReviewer
+@docs reviewer
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
 import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -24,12 +35,20 @@ import Json.Decode as Decode
 -}
 databaseId : SelectionSet (Maybe Int) Github.Object.ReviewRequest
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.ReviewRequest
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the pull request associated with this review request.
@@ -38,7 +57,11 @@ pullRequest :
     SelectionSet decodesTo Github.Object.PullRequest
     -> SelectionSet decodesTo Github.Object.ReviewRequest
 pullRequest object____ =
-    Object.selectionForCompositeField "pullRequest" [] object____ Basics.identity
+    Object.selectionForCompositeField
+        "pullRequest"
+        []
+        object____
+        Basics.identity
 
 
 {-| The reviewer that is requested.
@@ -47,7 +70,11 @@ requestedReviewer :
     SelectionSet decodesTo Github.Union.RequestedReviewer
     -> SelectionSet (Maybe decodesTo) Github.Object.ReviewRequest
 requestedReviewer object____ =
-    Object.selectionForCompositeField "requestedReviewer" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "requestedReviewer"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the author associated with this review request.
@@ -57,4 +84,8 @@ reviewer :
     SelectionSet decodesTo Github.Object.User
     -> SelectionSet (Maybe decodesTo) Github.Object.ReviewRequest
 reviewer object____ =
-    Object.selectionForCompositeField "reviewer" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "reviewer"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)

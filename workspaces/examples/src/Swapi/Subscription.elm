@@ -2,21 +2,18 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Subscription exposing (..)
+module Swapi.Subscription exposing (newMessage)
 
-import CustomScalarCodecs
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-| The fields of the subscription type.
+
+@docs newMessage
+
+-}
+
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
+import Graphql.Operation exposing (RootSubscription)
 import Graphql.SelectionSet exposing (SelectionSet)
-import Json.Decode as Decode exposing (Decoder)
-import Swapi.InputObject
-import Swapi.Interface
 import Swapi.Object
-import Swapi.Scalar
-import Swapi.Union
 
 
 newMessage :
