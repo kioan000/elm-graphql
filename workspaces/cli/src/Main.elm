@@ -46,8 +46,8 @@ main =
 
   - `apiSubmodule`: the modules of `--base`, such as `[ "Api" ]`;
   - `scalarCodecsModule`: the module of `--scalar-codecs`, or `null`;
-  - `oneOf`: whether input objects of `@oneOf` become custom types, unless
-    `--one-of-as-records`;
+  - `oneOf`: true unless `--one-of-as-records`: input objects of `@oneOf`
+    become custom types;
   - `introspection`: the introspection JSON of the schema.
 
 -}

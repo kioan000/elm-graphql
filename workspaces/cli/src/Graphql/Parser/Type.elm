@@ -27,8 +27,8 @@ import Result.Extra
 
 
 {-| The decoder of a type of the introspection result. With `oneOf`, an input
-object whose `isOneOf` is true is a `OneOfInputObjectType`; without it, it is an
-input object like the others, as before the option existed.
+object whose `isOneOf` is true is a `OneOfInputObjectType`. Without it, with
+`--one-of-as-records`, it is an input object like the others.
 -}
 decoder : { oneOf : Bool } -> Decoder TypeDefinition
 decoder options =

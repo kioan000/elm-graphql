@@ -1,6 +1,7 @@
 module Parser.OneOfTests exposing (all)
 
-{-| `isOneOf` of an input object, with and without the option `--one-of`.
+{-| `isOneOf` of an input object, with `oneOf` on, the default, and off, with
+`--one-of-as-records`.
 -}
 
 import Expect
@@ -14,17 +15,17 @@ import Test exposing (Test, describe, test)
 all : Test
 all =
     describe "isOneOf"
-        [ test "with the option, an input object of @oneOf is a OneOfInputObjectType" <|
+        [ test "with oneOf, an input object of @oneOf is a OneOfInputObjectType" <|
             \() ->
                 inputObject "true"
                     |> decode { oneOf = True }
                     |> Expect.equal (Ok (OneOfInputObjectType fields))
-        , test "without the option, it is an input object like the others" <|
+        , test "with oneOf off (--one-of-as-records), it is an input object like the others" <|
             \() ->
                 inputObject "true"
                     |> decode { oneOf = False }
                     |> Expect.equal (Ok (InputObjectType fields))
-        , test "with the option, an input object that is not of @oneOf stays one" <|
+        , test "with oneOf, an input object that is not of @oneOf stays one" <|
             \() ->
                 inputObject "false"
                     |> decode { oneOf = True }

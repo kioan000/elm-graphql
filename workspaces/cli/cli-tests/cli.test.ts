@@ -155,7 +155,16 @@ describe('sources of the schema', { concurrency: true }, () => {
           response
             .writeHead(400, { 'content-type': 'application/json' })
             .end(JSON.stringify({ errors: [{ message: 'Cannot query field "isOneOf" on type "__Type".' }] }))
-        } else if (path === '/no-introspection') {
+        } else if (path === '/plain-text-old-server' && query.includes('isOneOf')) {
+          // The same server behind a proxy that answers errors with plain text.
+          response
+            .writeHead(400, { 'content-type': 'text/plain' })
+            .end('Cannot query field "isOneOf" on type "__Type".')
+        } else if (path === '/old-server-no-introspection' && query.includes('isOneOf')) {
+          response
+            .writeHead(400, { 'content-type': 'application/json' })
+            .end(JSON.stringify({ errors: [{ message: 'Cannot query field "isOneOf" on type "__Type".' }] }))
+        } else if (path === '/no-introspection' || path === '/old-server-no-introspection') {
           response
             .writeHead(200, { 'content-type': 'application/json' })
             .end(JSON.stringify({ errors: [{ message: 'Introspection is disabled.' }] }))
@@ -216,6 +225,21 @@ describe('sources of the schema', { concurrency: true }, () => {
       assert.doesNotMatch(queries[1]!, /isOneOf/)
       assert.match(result.stderr, /does not know @oneOf/, show(result))
       assert.ok(existsSync(join(cwd, 'gen/Api/Query.elm')))
+    })
+
+    test('an answer in plain text that names isOneOf also gets the query again without it', async () => {
+      const result = await run([`${url}/plain-text-old-server`, '--output', 'gen'], folder())
+      assertSuccess(result)
+      const queries = (received.get('/plain-text-old-server') ?? []).map((request) => request.body.query)
+      assert.equal(queries.length, 2, show(result))
+      assert.doesNotMatch(queries[1]!, /isOneOf/)
+    })
+
+    test('after the query without isOneOf, an error does not suggest --one-of-as-records', async () => {
+      const result = await run([`${url}/old-server-no-introspection`, '--output', 'gen'], folder())
+      assertFailure(result, /Introspection is disabled/)
+      assert.doesNotMatch(result.stdout + result.stderr, /--one-of-as-records/, show(result))
+      assert.equal(received.get('/old-server-no-introspection')?.length, 2)
     })
 
     test('another error of the introspection query suggests --one-of-as-records', async () => {
