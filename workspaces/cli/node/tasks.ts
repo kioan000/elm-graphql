@@ -76,6 +76,7 @@ export async function introspectSchemaFromUrl({
   baseModule,
   headers,
   customDecodersModule,
+  oneOf,
 }: {
   graphqlUrl: string
   excludeDeprecated: boolean
@@ -83,16 +84,58 @@ export async function introspectSchemaFromUrl({
   baseModule: string[]
   headers: Record<string, string>
   customDecodersModule: string | null
+  oneOf: boolean
 }) {
   warnAndExitIfContainsNonGenerated({ baseModule, outputPath })
 
   console.log('Fetching GraphQL schema...')
+  const ask = (withOneOf: boolean) =>
+    askIntrospection(graphqlUrl, headers, introspectionQuery({ oneOf: withOneOf }), !excludeDeprecated)
+  let answer = await ask(oneOf)
+  const retried = oneOf && rejectsIsOneOf(answer)
+  if (retried) {
+    console.warn(
+      `${graphqlUrl} does not know @oneOf: I ask for the schema again without it, and its input objects of @oneOf, if any, are records.`
+    )
+    answer = await ask(false)
+  }
+  // After the query without isOneOf, --one-of-as-records would change nothing.
+  const hint = oneOf && !retried ? '\n\nIf the server does not know @oneOf, try again with --one-of-as-records.' : ''
+  const { status, ok, text, body } = answer
+  if (body === undefined) {
+    console.error(`${graphqlUrl} answered with status ${status}, and not with JSON:\n\n${text.slice(0, 1000)}${hint}`)
+    process.exit(1)
+  }
+  if (!ok || body.errors !== undefined || body.data === undefined) {
+    console.error(
+      `${graphqlUrl} answered the introspection query with status ${status} and these errors:\n\n${JSON.stringify(body.errors ?? body, null, 2)}${hint}`
+    )
+    process.exit(1)
+  }
+  return body.data
+}
+
+/** The answer to an introspection query: its body, when it is JSON, and its text. */
+type IntrospectionAnswer = {
+  status: number
+  ok: boolean
+  text: string
+  body: { data?: unknown; errors?: unknown } | undefined
+}
+
+/** Sends an introspection query. Exits when the server cannot be reached. */
+async function askIntrospection(
+  graphqlUrl: string,
+  headers: Record<string, string>,
+  query: string,
+  includeDeprecated: boolean
+): Promise<IntrospectionAnswer> {
   let response: Response
   try {
     response = await fetch(graphqlUrl, {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json', ...headers },
-      body: JSON.stringify({ query: introspectionQuery, variables: { includeDeprecated: !excludeDeprecated } }),
+      body: JSON.stringify({ query, variables: { includeDeprecated } }),
     })
   } catch (error) {
     const cause = error instanceof Error && error.cause instanceof Error ? `: ${error.cause.message}` : ''
@@ -100,20 +143,27 @@ export async function introspectSchemaFromUrl({
     process.exit(1)
   }
   const text = await response.text()
-  let body: { data?: unknown; errors?: unknown }
+  let body: IntrospectionAnswer['body']
   try {
-    body = JSON.parse(text) as { data?: unknown; errors?: unknown }
+    body = JSON.parse(text) as IntrospectionAnswer['body']
   } catch {
-    console.error(`${graphqlUrl} answered with status ${response.status}, and not with JSON:\n\n${text.slice(0, 1000)}`)
-    process.exit(1)
+    body = undefined
   }
-  if (!response.ok || body.errors !== undefined || body.data === undefined) {
-    console.error(
-      `${graphqlUrl} answered the introspection query with status ${response.status} and these errors:\n\n${JSON.stringify(body.errors ?? body, null, 2)}`
-    )
-    process.exit(1)
+  return { status: response.status, ok: response.ok, text, body }
+}
+
+/**
+ * The server rejected the query because of the field `isOneOf`, which a server
+ * that does not know `@oneOf` does not have. The specification does not fix the
+ * text of the error, but the servers name the field in it, such as graphql-js:
+ * `Cannot query field "isOneOf" on type "__Type".` Some servers and proxies
+ * answer an invalid query with plain text rather than JSON.
+ */
+function rejectsIsOneOf({ ok, text, body }: IntrospectionAnswer): boolean {
+  if (body === undefined) {
+    return !ok && text.includes('isOneOf')
   }
-  return body.data
+  return body.data == null && JSON.stringify(body.errors ?? null).includes('isOneOf')
 }
 
 function makeEmptyDirectories(baseModule: string[], outputPath: string, directoryNames: string[]): void {

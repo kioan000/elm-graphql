@@ -88,7 +88,7 @@ jobs:
       - name: Generate the end-to-end code and compare it with Git
         shell: bash
         run: |
-          yarn node workspaces/cli/dist/cli.js --schema-file workspaces/end-to-end/end-to-end-schema.json --base Normalize --output "generated code"
+          yarn node workspaces/cli/dist/cli.js --schema-file workspaces/end-to-end/schemas/normalize.json --base Normalize --output "generated code"
           # Git keeps no empty folders, and the generator leaves an empty InputObject.
           find "generated code" -type d -empty -delete
           diff -r -x elm-graphql-metadata.json "generated code/Normalize" workspaces/end-to-end/src/Normalize

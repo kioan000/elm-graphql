@@ -2,6 +2,10 @@
   "name": "end-to-end",
   "private": true,
   "devDependencies": {
-    "elm": "catalog:"
+    "elm": "catalog:",
+    "elm-test": "catalog:"
+  },
+  "scripts": {
+    "test": "elm-test"
   }
 }

@@ -22,6 +22,7 @@ import { root, toolsEnv } from '../../../scripts/tools.ts'
 const cli = resolve(root, 'workspaces/cli/dist/cli.js')
 const starWarsIntrospection = resolve(root, 'workspaces/examples/starwars-schema.json')
 const sdlSchema = resolve(root, 'workspaces/cli/reproducing-issues/schema.graphql')
+const oneOfSchema = resolve(root, 'workspaces/end-to-end/schemas/one-of.gql')
 
 type Run = { code: number; stdout: string; stderr: string }
 
@@ -98,6 +99,7 @@ describe('information', { concurrency: true }, () => {
       '--scalar-codecs',
       '--skip-elm-format',
       '--skip-validation',
+      '--one-of-as-records',
     ]) {
       assert.ok(result.stdout.includes(option), `--help does not mention ${option}\n${show(result)}`)
     }
@@ -147,7 +149,28 @@ describe('sources of the schema', { concurrency: true }, () => {
           ...(received.get(path) ?? []),
           { headers: request.headers, body: JSON.parse(body) as Received['body'] },
         ])
-        response.writeHead(200, { 'content-type': 'application/json' }).end(introspection)
+        const { query } = JSON.parse(body) as Received['body']
+        if (path === '/old-server' && query.includes('isOneOf')) {
+          // A server that does not know @oneOf, as graphql-js answers.
+          response
+            .writeHead(400, { 'content-type': 'application/json' })
+            .end(JSON.stringify({ errors: [{ message: 'Cannot query field "isOneOf" on type "__Type".' }] }))
+        } else if (path === '/plain-text-old-server' && query.includes('isOneOf')) {
+          // The same server behind a proxy that answers errors with plain text.
+          response
+            .writeHead(400, { 'content-type': 'text/plain' })
+            .end('Cannot query field "isOneOf" on type "__Type".')
+        } else if (path === '/old-server-no-introspection' && query.includes('isOneOf')) {
+          response
+            .writeHead(400, { 'content-type': 'application/json' })
+            .end(JSON.stringify({ errors: [{ message: 'Cannot query field "isOneOf" on type "__Type".' }] }))
+        } else if (path === '/no-introspection' || path === '/old-server-no-introspection') {
+          response
+            .writeHead(200, { 'content-type': 'application/json' })
+            .end(JSON.stringify({ errors: [{ message: 'Introspection is disabled.' }] }))
+        } else {
+          response.writeHead(200, { 'content-type': 'application/json' }).end(introspection)
+        }
       })
     })
     let url: string
@@ -181,8 +204,51 @@ describe('sources of the schema', { concurrency: true }, () => {
       // The value of a header is everything after its first colon.
       assert.equal(request!.headers['x-origin'], 'http://a:8080')
       assert.match(request!.body.query, /__schema/)
+      // The query asks which input objects are of @oneOf.
+      assert.match(request!.body.query, /isOneOf/)
       assert.equal(request!.body.variables.includeDeprecated, true)
       assert.ok(existsSync(join(cwd, 'gen/Api/Query.elm')))
+    })
+
+    test('--one-of-as-records does not ask the server for @oneOf', async () => {
+      assertSuccess(await run([`${url}/as-records`, '--output', 'gen', '--one-of-as-records'], folder()))
+      assert.doesNotMatch(received.get('/as-records')?.[0]?.body.query ?? '', /isOneOf/)
+    })
+
+    test('a server that does not know @oneOf gets the query again without it', async () => {
+      const cwd = folder()
+      const result = await run([`${url}/old-server`, '--output', 'gen'], cwd)
+      assertSuccess(result)
+      const queries = (received.get('/old-server') ?? []).map((request) => request.body.query)
+      assert.equal(queries.length, 2, show(result))
+      assert.match(queries[0]!, /isOneOf/)
+      assert.doesNotMatch(queries[1]!, /isOneOf/)
+      assert.match(result.stderr, /does not know @oneOf/, show(result))
+      assert.ok(existsSync(join(cwd, 'gen/Api/Query.elm')))
+    })
+
+    test('an answer in plain text that names isOneOf also gets the query again without it', async () => {
+      const result = await run([`${url}/plain-text-old-server`, '--output', 'gen'], folder())
+      assertSuccess(result)
+      const queries = (received.get('/plain-text-old-server') ?? []).map((request) => request.body.query)
+      assert.equal(queries.length, 2, show(result))
+      assert.doesNotMatch(queries[1]!, /isOneOf/)
+    })
+
+    test('after the query without isOneOf, an error does not suggest --one-of-as-records', async () => {
+      const result = await run([`${url}/old-server-no-introspection`, '--output', 'gen'], folder())
+      assertFailure(result, /Introspection is disabled/)
+      assert.doesNotMatch(result.stdout + result.stderr, /--one-of-as-records/, show(result))
+      assert.equal(received.get('/old-server-no-introspection')?.length, 2)
+    })
+
+    test('another error of the introspection query suggests --one-of-as-records', async () => {
+      assertFailure(
+        await run([`${url}/no-introspection`, '--output', 'gen'], folder()),
+        /Introspection is disabled/,
+        /--one-of-as-records/
+      )
+      assert.equal(received.get('/no-introspection')?.length, 1)
     })
 
     test('--exclude-deprecated asks for the schema without deprecated fields', async () => {
@@ -213,6 +279,22 @@ describe('options', { concurrency: true }, () => {
     )
     assert.match(readFileSync(join(cwd, 'gen/My/Api/Query.elm'), 'utf8'), /^module My\.Api\.Query exposing/m)
     assert.ok(!existsSync(join(cwd, 'src')))
+  })
+
+  test('the input objects of @oneOf are custom types', async () => {
+    const cwd = folder()
+    assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen'], cwd))
+    const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
+    assert.match(inputObject, /^type ShapeFilter\n {4}= ShapeFilterId /m)
+    assert.doesNotMatch(inputObject, /buildShapeFilter/)
+  })
+
+  test('with --one-of-as-records, the input objects of @oneOf are records, as before', async () => {
+    const cwd = folder()
+    assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen', '--one-of-as-records'], cwd))
+    const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
+    assert.match(inputObject, /^type alias ShapeFilter =/m)
+    assert.match(inputObject, /^buildShapeFilter :/m)
   })
 
   test('--skip-elm-format writes the code without formatting it', async () => {
