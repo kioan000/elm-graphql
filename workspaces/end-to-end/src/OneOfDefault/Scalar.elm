@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOf.Scalar exposing
+module OneOfDefault.Scalar exposing
     ( DateTime(..), Id(..)
     , Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
     )

@@ -1,17 +1,17 @@
 module OneOfTests exposing (all)
 
-{-| The input objects of `@oneOf`, generated from `one-of.gql` as custom types:
-the document that a mutation sends has the one field that is set.
+{-| The input objects of `@oneOf`, generated from `schemas/one-of.gql` as
+custom types: the document that a mutation sends has the one field that is set.
 -}
 
 import Expect
 import Graphql.Document
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import OneOf.Enum.ShapeKind exposing (ShapeKind(..))
-import OneOf.InputObject exposing (ShapeFilter(..), ShapeInput(..))
-import OneOf.Mutation
-import OneOf.Query
-import OneOf.Scalar
+import OneOfDefault.Enum.ShapeKind exposing (ShapeKind(..))
+import OneOfDefault.InputObject exposing (ShapeFilter(..), ShapeInput(..))
+import OneOfDefault.Mutation
+import OneOfDefault.Query
+import OneOfDefault.Scalar
 import Test exposing (Test, describe, test)
 
 
@@ -42,16 +42,16 @@ all =
                     |> Expect.equal "{labels: [\"a\", null]}"
         , test "a custom scalar, in an optional argument" <|
             \() ->
-                OneOf.Mutation.createShapes
-                    (\optionals -> { optionals | filter = Present (ShapeFilterId (OneOf.Scalar.Id "7")) })
+                OneOfDefault.Mutation.createShapes
+                    (\optionals -> { optionals | filter = Present (ShapeFilterId (OneOfDefault.Scalar.Id "7")) })
                     { shapes = [] }
                     |> Graphql.Document.serializeMutation
                     |> argument "filter"
                     |> Expect.equal "{id: \"7\"}"
         , test "a custom scalar that the schema declares" <|
             \() ->
-                OneOf.Query.shapes
-                    (\optionals -> { optionals | filter = Present (ShapeFilterCreatedAt (OneOf.Scalar.DateTime "2026-12-08T10:00:00Z")) })
+                OneOfDefault.Query.shapes
+                    (\optionals -> { optionals | filter = Present (ShapeFilterCreatedAt (OneOfDefault.Scalar.DateTime "2026-12-08T10:00:00Z")) })
                     |> Graphql.Document.serializeQuery
                     |> argument "filter"
                     |> Expect.equal "{createdAt: \"2026-12-08T10:00:00Z\"}"
@@ -62,7 +62,7 @@ all =
 -}
 createShape : ShapeInput -> String
 createShape shape =
-    OneOf.Mutation.createShape { shape = shape }
+    OneOfDefault.Mutation.createShape { shape = shape }
         |> Graphql.Document.serializeMutation
         |> argument "shape"
 

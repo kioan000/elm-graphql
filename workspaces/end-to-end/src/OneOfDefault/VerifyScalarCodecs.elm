@@ -2,7 +2,7 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOf.Interface exposing (placeholder)
+module OneOfDefault.VerifyScalarCodecs exposing (placeholder)
 
 {-|
 
