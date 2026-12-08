@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.OrganizationInvitationType exposing (..)
+module Github.Enum.OrganizationInvitationType exposing
+    ( OrganizationInvitationType(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs OrganizationInvitationType, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -36,7 +46,11 @@ decoder =
                         Decode.succeed Email
 
                     _ ->
-                        Decode.fail ("Invalid OrganizationInvitationType type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid OrganizationInvitationType type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

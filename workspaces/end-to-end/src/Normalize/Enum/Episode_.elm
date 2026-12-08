@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Enum.Episode_ exposing (..)
+module Normalize.Enum.Episode_ exposing
+    ( Episode_(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs Episode_, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -41,7 +51,11 @@ decoder =
                         Decode.succeed Newhope_
 
                     _ ->
-                        Decode.fail ("Invalid Episode_ type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid Episode_ type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Enum.Phrase exposing (..)
+module Swapi.Enum.Phrase exposing
+    ( Phrase(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs Phrase, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -71,7 +81,11 @@ decoder =
                         Decode.succeed Trap
 
                     _ ->
-                        Decode.fail ("Invalid Phrase type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid Phrase type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

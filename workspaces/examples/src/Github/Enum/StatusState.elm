@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.StatusState exposing (..)
+module Github.Enum.StatusState exposing
+    ( StatusState(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs StatusState, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -51,7 +61,11 @@ decoder =
                         Decode.succeed Success
 
                     _ ->
-                        Decode.fail ("Invalid StatusState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid StatusState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

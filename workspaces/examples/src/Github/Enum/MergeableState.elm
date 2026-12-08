@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.MergeableState exposing (..)
+module Github.Enum.MergeableState exposing
+    ( MergeableState(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs MergeableState, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -41,7 +51,11 @@ decoder =
                         Decode.succeed Unknown
 
                     _ ->
-                        Decode.fail ("Invalid MergeableState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid MergeableState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

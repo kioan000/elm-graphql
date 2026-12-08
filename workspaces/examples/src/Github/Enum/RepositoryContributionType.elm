@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryContributionType exposing (..)
+module Github.Enum.RepositoryContributionType exposing
+    ( RepositoryContributionType(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs RepositoryContributionType, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -51,7 +61,11 @@ decoder =
                         Decode.succeed PullRequestReview
 
                     _ ->
-                        Decode.fail ("Invalid RepositoryContributionType type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid RepositoryContributionType type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ReactionContent exposing (..)
+module Github.Enum.ReactionContent exposing
+    ( ReactionContent(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs ReactionContent, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -56,7 +66,11 @@ decoder =
                         Decode.succeed Heart
 
                     _ ->
-                        Decode.fail ("Invalid ReactionContent type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid ReactionContent type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

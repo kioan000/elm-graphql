@@ -32,9 +32,11 @@ import Review.Rule exposing (Rule)
 
 config : List Rule
 config =
-    -- The generator compiles the modules of workspaces/elm-api into its tests
-    -- (see workspaces/cli/elm.json). Their own project reviews them.
-    List.map (Review.Rule.ignoreErrorsForDirectories [ "../elm-api/src" ]) rules
+    -- The generator compiles the modules of workspaces/elm-api (see
+    -- workspaces/cli/elm.json): their own project reviews them. elm-codegen
+    -- writes the modules of codegen/Gen, and the generator uses a few of their
+    -- functions.
+    List.map (Review.Rule.ignoreErrorsForDirectories [ "../elm-api/src", "codegen/Gen" ]) rules
 
 
 rules : List Rule

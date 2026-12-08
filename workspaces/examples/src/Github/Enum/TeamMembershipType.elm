@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamMembershipType exposing (..)
+module Github.Enum.TeamMembershipType exposing
+    ( TeamMembershipType(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs TeamMembershipType, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -41,7 +51,11 @@ decoder =
                         Decode.succeed All
 
                     _ ->
-                        Decode.fail ("Invalid TeamMembershipType type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid TeamMembershipType type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -2,33 +2,49 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RepositoryTopic exposing (..)
+module Github.Object.RepositoryTopic exposing
+    ( id
+    , resourcePath
+    , topic
+    , url
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `RepositoryTopic`.
+
+@docs id
+@docs resourcePath
+@docs topic
+@docs url
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.RepositoryTopic
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The HTTP path for this repository-topic.
 -}
 resourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.RepositoryTopic
 resourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "resourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "resourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The topic.
@@ -44,4 +60,8 @@ topic object____ =
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.RepositoryTopic
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

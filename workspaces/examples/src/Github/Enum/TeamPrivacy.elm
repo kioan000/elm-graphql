@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamPrivacy exposing (..)
+module Github.Enum.TeamPrivacy exposing
+    ( TeamPrivacy(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs TeamPrivacy, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -36,7 +46,11 @@ decoder =
                         Decode.succeed Visible
 
                     _ ->
-                        Decode.fail ("Invalid TeamPrivacy type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid TeamPrivacy type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

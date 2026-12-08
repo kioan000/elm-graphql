@@ -1,8 +1,8 @@
-module Graphql.Generator.DocComment exposing (generate, generateForEnum)
+module Graphql.Generator.DocComment exposing (enumDocumentation, fieldDocumentation, generate)
 
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
-import Graphql.Parser.Type exposing (EnumValue, Field)
+import Graphql.Parser.Type exposing (Arg, EnumValue, Field)
 import String.Interpolate exposing (interpolate)
 
 
@@ -24,29 +24,66 @@ hasDocs mainDescription itemDescriptions =
 
 generate : Field -> String
 generate { description, args } =
-    generate_ description (args |> List.map (\arg -> { name = arg.name |> CamelCaseName.normalized, description = arg.description }))
+    fieldItems args
+        |> documentation "  - " description
+        |> Maybe.map (\text -> "{-|" ++ text ++ "\n-}\n")
+        |> Maybe.withDefault ""
 
 
-generate_ : Maybe String -> List ItemDescription -> String
-generate_ mainDescription itemDescriptions =
-    if hasDocs mainDescription itemDescriptions then
-        interpolate """{-|{0}{1}
+{-| The text of the documentation comment of a field: its description, and the
+description of each argument.
 -}
-"""
-            [ mainDescription |> Maybe.map (\description -> " " ++ escape description) |> Maybe.withDefault "", argsDoc itemDescriptions ]
+fieldDocumentation : Field -> Maybe String
+fieldDocumentation { description, args } =
+    fieldItems args
+        |> codegenDocumentation description
+
+
+fieldItems : List Arg -> List ItemDescription
+fieldItems =
+    List.map (\arg -> { name = arg.name |> CamelCaseName.normalized, description = arg.description })
+
+
+{-| The text of a documentation comment, without `{-|` and `-}`: the main
+description, then one line for each item that has a description, starting with
+the bullet. Nothing when there is no description at all.
+-}
+documentation : String -> Maybe String -> List ItemDescription -> Maybe String
+documentation bullet mainDescription itemDescriptions =
+    if hasDocs mainDescription itemDescriptions then
+        Just
+            ((mainDescription |> Maybe.map (\description -> " " ++ escape description) |> Maybe.withDefault "")
+                ++ argsDoc bullet itemDescriptions
+            )
 
     else
-        ""
+        Nothing
 
 
-generateForEnum : Maybe String -> List EnumValue -> String
-generateForEnum description enumValues =
-    generate_ description (enumValues |> List.map (\enumValue -> { name = enumValue.name |> ClassCaseName.normalized, description = enumValue.description }))
+{-| The text of the documentation comment of an enum: its description, and the
+description of each value.
+-}
+enumDocumentation : Maybe String -> List EnumValue -> Maybe String
+enumDocumentation description enumValues =
+    enumValues
+        |> List.map (\enumValue -> { name = enumValue.name |> ClassCaseName.normalized, description = enumValue.description })
+        |> codegenDocumentation description
 
 
-argsDoc : List ItemDescription -> String
-argsDoc args =
-    case List.filterMap argDoc args of
+{-| The text of a documentation comment for elm-codegen, whose
+`Elm.withDocumentation` trims the text. With no main description, the first
+item would lose its indentation and the others would keep it, and Markdown would
+read them as a list inside the first item. The items have no indentation, so
+they all start the same way; elm-format indents them.
+-}
+codegenDocumentation : Maybe String -> List ItemDescription -> Maybe String
+codegenDocumentation =
+    documentation "- "
+
+
+argsDoc : String -> List ItemDescription -> String
+argsDoc bullet args =
+    case List.filterMap (argDoc bullet) args of
         [] ->
             ""
 
@@ -54,11 +91,11 @@ argsDoc args =
             interpolate "\n\n{0}\n" [ argDocs |> String.join "\n" ]
 
 
-argDoc : ItemDescription -> Maybe String
-argDoc { name, description } =
+argDoc : String -> ItemDescription -> Maybe String
+argDoc bullet { name, description } =
     Maybe.map
         (\aDescription ->
-            interpolate "  - {0} - {1}" [ name, escape aDescription ]
+            interpolate "{0}{1} - {2}" [ bullet, name, escape aDescription ]
         )
         description
 

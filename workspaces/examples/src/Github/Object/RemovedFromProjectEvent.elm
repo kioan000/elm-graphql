@@ -2,19 +2,28 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.RemovedFromProjectEvent exposing (..)
+module Github.Object.RemovedFromProjectEvent exposing
+    ( actor
+    , createdAt
+    , databaseId
+    , id
+    )
 
-import Github.InputObject
+{-| The fields of the object `RemovedFromProjectEvent`.
+
+@docs actor
+@docs createdAt
+@docs databaseId
+@docs id
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -25,14 +34,22 @@ actor :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.RemovedFromProjectEvent
 actor object____ =
-    Object.selectionForCompositeField "actor" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "actor"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.RemovedFromProjectEvent
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the primary key from the database.
@@ -40,9 +57,17 @@ createdAt =
 -}
 databaseId : SelectionSet (Maybe Int) Github.Object.RemovedFromProjectEvent
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.RemovedFromProjectEvent
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder

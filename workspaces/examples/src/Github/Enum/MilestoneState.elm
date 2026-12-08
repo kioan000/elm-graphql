@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.MilestoneState exposing (..)
+module Github.Enum.MilestoneState exposing
+    ( MilestoneState(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs MilestoneState, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -36,7 +46,11 @@ decoder =
                         Decode.succeed Closed
 
                     _ ->
-                        Decode.fail ("Invalid MilestoneState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid MilestoneState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

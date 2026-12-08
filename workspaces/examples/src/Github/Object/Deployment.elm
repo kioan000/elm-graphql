@@ -2,19 +2,44 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Deployment exposing (..)
+module Github.Object.Deployment exposing
+    ( commit
+    , createdAt
+    , creator
+    , databaseId
+    , environment
+    , id
+    , latestStatus
+    , payload
+    , repository
+    , state
+    , statuses, StatusesOptionalArguments
+    )
+
+{-| The fields of the object `Deployment`.
+
+@docs commit
+@docs createdAt
+@docs creator
+@docs databaseId
+@docs environment
+@docs id
+@docs latestStatus
+@docs payload
+@docs repository
+@docs state
+@docs statuses, StatusesOptionalArguments
+
+-}
 
 import Github.Enum.DeploymentState
-import Github.InputObject
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
@@ -26,14 +51,22 @@ commit :
     SelectionSet decodesTo Github.Object.Commit
     -> SelectionSet (Maybe decodesTo) Github.Object.Deployment
 commit object____ =
-    Object.selectionForCompositeField "commit" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "commit"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the date and time when the object was created.
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.Deployment
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| Identifies the actor who triggered the deployment.
@@ -42,7 +75,11 @@ creator :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.Deployment
 creator object____ =
-    Object.selectionForCompositeField "creator" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "creator"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Identifies the primary key from the database.
@@ -50,19 +87,31 @@ creator object____ =
 -}
 databaseId : SelectionSet (Maybe Int) Github.Object.Deployment
 databaseId =
-    Object.selectionForField "(Maybe Int)" "databaseId" [] (Decode.int |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe Int)"
+        "databaseId"
+        []
+        (Decode.int |> Decode.nullable)
 
 
 {-| The environment to which this deployment was made.
 -}
 environment : SelectionSet (Maybe String) Github.Object.Deployment
 environment =
-    Object.selectionForField "(Maybe String)" "environment" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "environment"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.Deployment
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The latest status of this deployment.
@@ -71,14 +120,22 @@ latestStatus :
     SelectionSet decodesTo Github.Object.DeploymentStatus
     -> SelectionSet (Maybe decodesTo) Github.Object.Deployment
 latestStatus object____ =
-    Object.selectionForCompositeField "latestStatus" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "latestStatus"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Extra information that a deployment system might need.
 -}
 payload : SelectionSet (Maybe String) Github.Object.Deployment
 payload =
-    Object.selectionForField "(Maybe String)" "payload" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "payload"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Identifies the repository associated with the deployment.
@@ -94,15 +151,11 @@ repository object____ =
 -}
 state : SelectionSet (Maybe Github.Enum.DeploymentState.DeploymentState) Github.Object.Deployment
 state =
-    Object.selectionForField "(Maybe Enum.DeploymentState.DeploymentState)" "state" [] (Github.Enum.DeploymentState.decoder |> Decode.nullable)
-
-
-type alias StatusesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "(Maybe Enum.DeploymentState.DeploymentState)"
+        "state"
+        []
+        (Github.Enum.DeploymentState.decoder |> Decode.nullable)
 
 
 {-| A list of statuses associated with the deployment.
@@ -120,10 +173,37 @@ statuses :
 statuses fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "statuses" optionalArgs____ object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "statuses"
+        optionalArgs____
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+type alias StatusesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }

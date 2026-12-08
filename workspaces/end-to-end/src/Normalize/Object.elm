@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Object exposing (..)
+module Normalize.Object exposing (Cat(..), Dog(..), Droid(..), Human_(..), ListId(..), MaybeId(..))
+
+{-|
+
+@docs Cat, Dog, Droid, Human_, ListId, MaybeId
+
+-}
 
 
 type Cat

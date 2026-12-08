@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.LanguageOrderField exposing (..)
+module Github.Enum.LanguageOrderField exposing
+    ( LanguageOrderField(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs LanguageOrderField, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -31,7 +41,11 @@ decoder =
                         Decode.succeed Size
 
                     _ ->
-                        Decode.fail ("Invalid LanguageOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid LanguageOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

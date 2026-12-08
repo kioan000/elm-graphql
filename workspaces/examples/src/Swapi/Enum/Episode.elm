@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Enum.Episode exposing (..)
+module Swapi.Enum.Episode exposing
+    ( Episode(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs Episode, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -41,7 +51,11 @@ decoder =
                         Decode.succeed Newhope
 
                     _ ->
-                        Decode.fail ("Invalid Episode type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid Episode type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

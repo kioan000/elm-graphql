@@ -2,19 +2,41 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ReleaseAsset exposing (..)
+module Github.Object.ReleaseAsset exposing
+    ( contentType
+    , createdAt
+    , downloadCount
+    , downloadUrl
+    , id
+    , name
+    , release
+    , size
+    , updatedAt
+    , uploadedBy
+    , url
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `ReleaseAsset`.
+
+@docs contentType
+@docs createdAt
+@docs downloadCount
+@docs downloadUrl
+@docs id
+@docs name
+@docs release
+@docs size
+@docs updatedAt
+@docs uploadedBy
+@docs url
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -30,7 +52,11 @@ contentType =
 -}
 createdAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ReleaseAsset
 createdAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "createdAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "createdAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The number of times this asset was downloaded
@@ -44,12 +70,20 @@ downloadCount =
 -}
 downloadUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.ReleaseAsset
 downloadUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "downloadUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "downloadUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.ReleaseAsset
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Identifies the title of the release asset.
@@ -65,7 +99,11 @@ release :
     SelectionSet decodesTo Github.Object.Release
     -> SelectionSet (Maybe decodesTo) Github.Object.ReleaseAsset
 release object____ =
-    Object.selectionForCompositeField "release" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "release"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| The size (in bytes) of the asset
@@ -80,7 +118,11 @@ size =
 -}
 updatedAt : SelectionSet Github.ScalarCodecs.DateTime Github.Object.ReleaseAsset
 updatedAt =
-    Object.selectionForField "ScalarCodecs.DateTime" "updatedAt" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecDateTime |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.DateTime"
+        "updatedAt"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecDateTime.decoder
 
 
 {-| The user that performed the upload
@@ -96,4 +138,8 @@ uploadedBy object____ =
 -}
 url : SelectionSet Github.ScalarCodecs.Uri Github.Object.ReleaseAsset
 url =
-    Object.selectionForField "ScalarCodecs.Uri" "url" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "url"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder

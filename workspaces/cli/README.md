@@ -41,6 +41,25 @@ The command has two parts:
   receives the introspection result through its flags and sends back the
   generated files, or an error, through ports.
 
+The generator is moving to
+[elm-codegen](https://package.elm-lang.org/packages/mdgriffith/elm-codegen/latest/),
+one kind of module at a time: it builds the code as Elm values instead of text.
+Done: every module. The old generators are in `tests/Migration/Legacy`, word
+for word, and the migration tests compare them with the new ones. The text
+helpers in `src` that only they use, such as `Graphql.Generator.FieldText`, go
+away with them once the move ends.
+
+[`codegen/Gen/`](codegen/Gen) holds what elm-codegen writes for the functions
+that the generated code calls: those of `elm/json`, and those of our Elm
+package, [`../elm-library`](../elm-library), written from the documentation of
+its current API (`elm make --docs`). It is committed: `yarn codegen:install`
+([`codegen/install.ts`](codegen/install.ts)) writes it again. Run it whenever
+the API of the Elm package changes: `check-generated` compares the documentation
+of the package with the one that the helpers were written from, kept as a
+SHA-256 in [`codegen/elm-library.sha256`](codegen/elm-library.sha256), and
+fails until then. elm-codegen's command line tool runs through `yarn dlx` and
+is not a dependency, since it depends on old, deprecated packages.
+
 [`build.ts`](build.ts) builds the command into `dist/`. It writes
 `node/versions.ts`, compiles the generator with `--optimize` into
 `dist/elm.cjs`, and compiles the TypeScript with
@@ -52,7 +71,10 @@ The command has two parts:
 - [`tests/Migration/`](tests/Migration): tests for the move of the generator
   to elm-codegen. For random input, the old and the new generator must write
   the same program, as `ElmApi.Compare` of [`../elm-api`](../elm-api) sees it.
-  The fuzzers of the input are in [`tests/GraphqlFuzz.elm`](tests/GraphqlFuzz.elm).
+  The old generators, kept word for word, are in
+  [`tests/Migration/Legacy/`](tests/Migration/Legacy); that folder goes away
+  when the move is over. The fuzzers of the input are in
+  [`tests/GraphqlFuzz.elm`](tests/GraphqlFuzz.elm).
 - [`cli-tests/`](cli-tests): tests that run the built command from the
   outside. They check which options it accepts, the files it writes, and that it
   fails with exit code 1 on wrong arguments, naming the problem.

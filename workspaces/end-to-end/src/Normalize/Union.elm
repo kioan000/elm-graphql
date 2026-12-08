@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Union exposing (..)
+module Normalize.Union exposing (CharacterUnion(..), ConflictingTypesUnion(..))
+
+{-|
+
+@docs CharacterUnion, ConflictingTypesUnion
+
+-}
 
 
 type CharacterUnion

@@ -50,10 +50,14 @@ type alias Options =
 breaks ignored. `IgnoreDocumentation` leaves them out: elm-format rewrites the
 Markdown of documentation (it escapes `_`, puts URLs in `< >`, turns some
 brackets into links), so formatted and unformatted code differ there.
+`IgnoreModuleDocumentation` compares the documentation of declarations, and
+leaves out the documentation of the module: elm-codegen always writes one, with
+the `@docs` of what the module exposes.
 -}
 type Documentation
     = CompareDocumentation
     | IgnoreDocumentation
+    | IgnoreModuleDocumentation
 
 
 {-| A module in canonical form.
@@ -238,7 +242,7 @@ canonicalDeclaration context moduleName node =
             in
             Just
                 ( Node.value implementation.name
-                , { documentation = Maybe.map (Node.value >> normalizeText) function.documentation
+                , { documentation = declarationDocumentation function.documentation
                   , signature = Result.toMaybe (ElmApi.declarationText context moduleName node) |> Maybe.map String.concat
                   , body = Canonical.function (Canonical.scope context) implementation.arguments implementation.expression |> Just
                   }
@@ -259,7 +263,7 @@ canonicalDeclaration context moduleName node =
 
 typeDeclaration : Resolve.Context -> ModuleName -> Declaration -> Maybe (Node String) -> CanonicalDeclaration
 typeDeclaration context moduleName node documentation =
-    { documentation = Maybe.map (Node.value >> normalizeText) documentation
+    { documentation = declarationDocumentation documentation
     , signature =
         case ElmApi.declarationText context moduleName node of
             Ok lines ->
@@ -280,6 +284,9 @@ keepDocumentation documentation comments =
         IgnoreDocumentation ->
             []
 
+        IgnoreModuleDocumentation ->
+            []
+
 
 keepDeclarationDocumentation : Documentation -> CanonicalDeclaration -> CanonicalDeclaration
 keepDeclarationDocumentation documentation declaration =
@@ -289,6 +296,30 @@ keepDeclarationDocumentation documentation declaration =
 
         IgnoreDocumentation ->
             { declaration | documentation = Nothing }
+
+        IgnoreModuleDocumentation ->
+            declaration
+
+
+{-| The documentation comment of a declaration, with spaces and line breaks
+ignored. A comment with no text is no documentation: elm-codegen leaves it out.
+-}
+declarationDocumentation : Maybe (Node String) -> Maybe String
+declarationDocumentation =
+    Maybe.map (Node.value >> normalizeText)
+        >> Maybe.andThen
+            (\text ->
+                if text == emptyComment then
+                    Nothing
+
+                else
+                    Just text
+            )
+
+
+emptyComment : String
+emptyComment =
+    String.concat [ "{", "-| -", "}" ]
 
 
 {-| Text with spaces and line breaks ignored.
@@ -452,9 +483,6 @@ parts expr =
         Update record fields ->
             ( Update record (holeFields fields), List.map Tuple.second fields )
 
-        Access record field ->
-            ( Access hole field, [ record ] )
-
         Lambda arguments body ->
             ( Lambda arguments hole, [ body ] )
 
@@ -552,9 +580,6 @@ showAtom expr =
 
         Accessor field ->
             "." ++ field
-
-        Access record field ->
-            showAtom record ++ "." ++ field
 
         Negate inner ->
             "-" ++ showAtom inner

@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.ReleaseOrderField exposing (..)
+module Github.Enum.ReleaseOrderField exposing
+    ( ReleaseOrderField(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs ReleaseOrderField, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -36,7 +46,11 @@ decoder =
                         Decode.succeed Name
 
                     _ ->
-                        Decode.fail ("Invalid ReleaseOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid ReleaseOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

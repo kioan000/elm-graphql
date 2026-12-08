@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.LockReason exposing (..)
+module Github.Enum.LockReason exposing
+    ( LockReason(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs LockReason, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -46,7 +56,11 @@ decoder =
                         Decode.succeed Spam
 
                     _ ->
-                        Decode.fail ("Invalid LockReason type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid LockReason type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

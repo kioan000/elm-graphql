@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.PullRequestReviewEvent exposing (..)
+module Github.Enum.PullRequestReviewEvent exposing
+    ( PullRequestReviewEvent(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs PullRequestReviewEvent, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -46,7 +56,11 @@ decoder =
                         Decode.succeed Dismiss
 
                     _ ->
-                        Decode.fail ("Invalid PullRequestReviewEvent type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid PullRequestReviewEvent type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

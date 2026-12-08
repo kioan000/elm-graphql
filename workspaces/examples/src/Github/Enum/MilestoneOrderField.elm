@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.MilestoneOrderField exposing (..)
+module Github.Enum.MilestoneOrderField exposing
+    ( MilestoneOrderField(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs MilestoneOrderField, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -46,7 +56,11 @@ decoder =
                         Decode.succeed Number
 
                     _ ->
-                        Decode.fail ("Invalid MilestoneOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid MilestoneOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

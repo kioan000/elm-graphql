@@ -2,26 +2,38 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Interface.Character exposing (..)
+module EdgeCases.Interface.Character exposing
+    ( Fragments, fragments, maybeFragments
+    , name
+    )
 
-import EdgeCases.InputObject
+{-| The fragments and the fields of the interface `Character`.
+
+
+# Fragments
+
+@docs Fragments, fragments, maybeFragments
+
+
+# Fields
+
+@docs name
+
+-}
+
 import EdgeCases.Interface
 import EdgeCases.Object
-import EdgeCases.Scalar
-import EdgeCases.ScalarCodecs
-import EdgeCases.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
-import Graphql.SelectionSet exposing (FragmentSelectionSet(..), SelectionSet(..))
+import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
 
 type alias Fragments decodesTo =
-    { onSpecies : SelectionSet decodesTo EdgeCases.Interface.Species
-    , onHuman : SelectionSet decodesTo EdgeCases.Object.Human
+    { onSpecies :
+        SelectionSet decodesTo EdgeCases.Interface.Species
+    , onHuman :
+        SelectionSet decodesTo EdgeCases.Object.Human
     }
 
 
@@ -42,8 +54,10 @@ update syntax to add `SelectionSet`s for the types you want to handle.
 -}
 maybeFragments : Fragments (Maybe decodesTo)
 maybeFragments =
-    { onSpecies = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
-    , onHuman = Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    { onSpecies =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
+    , onHuman =
+        Graphql.SelectionSet.empty |> Graphql.SelectionSet.map (\_ -> Nothing)
     }
 
 

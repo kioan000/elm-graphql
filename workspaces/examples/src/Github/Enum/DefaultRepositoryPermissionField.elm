@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.DefaultRepositoryPermissionField exposing (..)
+module Github.Enum.DefaultRepositoryPermissionField exposing
+    ( DefaultRepositoryPermissionField(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs DefaultRepositoryPermissionField, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -41,7 +51,11 @@ decoder =
                         Decode.succeed Admin
 
                     _ ->
-                        Decode.fail ("Invalid DefaultRepositoryPermissionField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid DefaultRepositoryPermissionField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

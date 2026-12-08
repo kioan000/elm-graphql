@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.OrderDirection exposing (..)
+module Github.Enum.OrderDirection exposing
+    ( OrderDirection(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs OrderDirection, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -36,7 +46,11 @@ decoder =
                         Decode.succeed Desc
 
                     _ ->
-                        Decode.fail ("Invalid OrderDirection type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid OrderDirection type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

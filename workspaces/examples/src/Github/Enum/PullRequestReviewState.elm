@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.PullRequestReviewState exposing (..)
+module Github.Enum.PullRequestReviewState exposing
+    ( PullRequestReviewState(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs PullRequestReviewState, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -51,7 +61,11 @@ decoder =
                         Decode.succeed Dismissed
 
                     _ ->
-                        Decode.fail ("Invalid PullRequestReviewState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid PullRequestReviewState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

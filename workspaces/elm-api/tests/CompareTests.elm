@@ -10,6 +10,20 @@ all =
     describe "ElmApi.Compare.sameModule"
         [ describe "the same program written in different ways" sameCases
         , describe "programs that differ" differentCases
+        , describe "IgnoreModuleDocumentation"
+            [ test "leaves out the documentation of the module" <|
+                \() ->
+                    Compare.sameModule { options | documentation = Compare.IgnoreModuleDocumentation }
+                        "module A exposing (f)\n\n{-| One.\n@docs f\n-}\n\nf = 1\n"
+                        "module A exposing (f)\n\nf = 1\n"
+                        |> Expect.equal (Ok ())
+            , test "compares the documentation of declarations" <|
+                \() ->
+                    Compare.sameModule { options | documentation = Compare.IgnoreModuleDocumentation }
+                        (module_ "{-| One. -}\nf = 1")
+                        (module_ "{-| Two. -}\nf = 1")
+                        |> expectErr
+            ]
         , test "a difference names the module, the declaration and the smallest part that differs" <|
             \() ->
                 Compare.sameModule options
@@ -113,6 +127,45 @@ sameCases =
     , same "the variables of a type annotation"
         "f : List decodesTo -> List decodesTo\nf x = x"
         "f : List a -> List a\nf x = x"
+    , same "an empty documentation comment and none"
+        "{-| -}\nf = 1"
+        "f = 1"
+    , same "access to a field and its accessor"
+        "f r = r.name"
+        "f r = r |> .name"
+    , same "an accessor alone and its lambda"
+        "f = List.map .name"
+        "f = List.map (\\r -> r.name)"
+    , same "an accessor applied and the access"
+        "f r = .name r"
+        "f r = r.name"
+    , same "a composition and its lambda"
+        "f = String.trim >> String.length"
+        "f = \\s -> String.length (String.trim s)"
+    , same "a composition to the left and its lambda"
+        "f = String.length << String.trim"
+        "f = \\s -> String.length (String.trim s)"
+    , same "a chain of compositions and one lambda"
+        "f = String.trim >> String.toUpper >> String.length"
+        "f = \\s -> String.length (String.toUpper (String.trim s))"
+    , same "a chain of compositions to the left and one lambda"
+        "f = String.length << String.toUpper << String.trim"
+        "f = \\s -> String.length (String.toUpper (String.trim s))"
+    , same "a composition with Basics.identity"
+        "f = Basics.identity >> String.length"
+        "f = \\s -> String.length s"
+    , same "an application of identity"
+        "f x = identity x"
+        "f x = x"
+    , same "a composition in a function with arguments"
+        "f n = String.left n >> String.length"
+        "f n s = String.length (String.left n s)"
+    , same "a composition of a lambda and the lambda written in its place"
+        "f = (\\y -> String.trim y) >> String.length"
+        "f = \\s -> String.length ((\\y -> String.trim y) s)"
+    , same "a composition of an accessor, as in the generated Scalar"
+        "type C = C { encoder : Int -> Int }\n\nu g (C c) = (c |> g |> .encoder) >> negate"
+        "type C = C { encoder : Int -> Int }\n\nu g (C c) v = negate ((g c).encoder v)"
     , same "documentation with other spaces and line breaks"
         "{-| Some  text\nhere. -}\nf = 1"
         "{-| Some text here.\n-}\nf = 1"
@@ -128,6 +181,15 @@ differentCases =
         "f x = case x of\n    _ -> 2\n    1 -> 1"
     , different "an operator" "f x = x + 1" "f x = x - 1"
     , different "the order of arguments" "f x y = ( x, y )" "f x y = ( y, x )"
+    , different "a composition in the other order"
+        "f = String.trim >> String.length"
+        "f = \\s -> String.trim (String.length s)"
+    , different "the field of an accessor"
+        "f r = r.name"
+        "f r = r |> .age"
+    , different "an accessor and the lambda of another field"
+        "f = List.map .name"
+        "f = List.map (\\r -> r.age)"
     , different "a lambda and the function it applies" "f = \\x -> String.length x" "f = String.length"
     , different "a type annotation" "f : Int\nf = 1" "f : Float\nf = 1"
     , different "the documentation" "{-| One. -}\nf = 1" "{-| Two. -}\nf = 1"

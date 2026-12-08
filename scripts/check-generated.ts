@@ -12,14 +12,17 @@
 // 2. The generated code must be the same as in Git: commit the code that the
 //    generator writes.
 //
+// Before that, it checks that the elm-codegen helpers of the Elm package, in
+// workspaces/cli/codegen/Gen, were written from its current API.
+//
 // Nothing is installed globally. The generator runs from this checkout, with the
 // Elm tools of package.json (see tools.ts).
 
 import { execFileSync } from 'node:child_process'
-import { readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { elmApi } from '../workspaces/elm-api/api.ts'
-import { elmBinary, root, run } from './tools.ts'
+import { elmBinary, libraryHelpersHash, root, run, sha256, withLibraryDocumentation } from './tools.ts'
 
 const generator = resolve(root, 'workspaces/cli/dist/cli.js')
 
@@ -106,9 +109,13 @@ run(
 )
 run(elmBinary, ['make', 'Main.elm', '--output', '/dev/null'], 'workspaces/examples/complex')
 
-console.log('Checking the documentation of the Elm package...')
-run(elmBinary, ['make', '--docs=documentation.json'], 'workspaces/elm-library')
-rmSync(resolve(root, 'workspaces/elm-library/documentation.json'))
+console.log('Checking the documentation of the Elm package and the helpers made from it...')
+const libraryHash = withLibraryDocumentation(sha256)
+if (!existsSync(libraryHelpersHash) || readFileSync(libraryHelpersHash, 'utf8').trim() !== libraryHash) {
+  console.error('FAILURE: the elm-codegen helpers of the Elm package are out of date: its API changed.')
+  console.error('Run `yarn workspace @dillonkearns/elm-graphql codegen:install` and commit workspaces/cli/codegen.')
+  process.exit(1)
+}
 
 console.log(
   updateApi ? 'Writing the API snapshots...' : 'Comparing the API of the generated code with its snapshots...'

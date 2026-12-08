@@ -2,19 +2,23 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.UpdateTopicsPayload exposing (..)
+module Github.Object.UpdateTopicsPayload exposing
+    ( clientMutationId
+    , invalidTopicNames
+    , repository
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `UpdateTopicsPayload`.
+
+@docs clientMutationId
+@docs invalidTopicNames
+@docs repository
+
+-}
+
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,14 +27,22 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.UpdateTopicsPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| Names of the provided topics that are not valid.
 -}
 invalidTopicNames : SelectionSet (Maybe (List String)) Github.Object.UpdateTopicsPayload
 invalidTopicNames =
-    Object.selectionForField "(Maybe (List String))" "invalidTopicNames" [] (Decode.string |> Decode.list |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe (List String))"
+        "invalidTopicNames"
+        []
+        (Decode.string |> Decode.list |> Decode.nullable)
 
 
 {-| The updated repository.

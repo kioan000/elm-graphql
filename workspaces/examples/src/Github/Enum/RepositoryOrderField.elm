@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.RepositoryOrderField exposing (..)
+module Github.Enum.RepositoryOrderField exposing
+    ( RepositoryOrderField(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs RepositoryOrderField, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -51,7 +61,11 @@ decoder =
                         Decode.succeed Stargazers
 
                     _ ->
-                        Decode.fail ("Invalid RepositoryOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid RepositoryOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

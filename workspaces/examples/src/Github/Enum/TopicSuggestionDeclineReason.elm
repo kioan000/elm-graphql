@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TopicSuggestionDeclineReason exposing (..)
+module Github.Enum.TopicSuggestionDeclineReason exposing
+    ( TopicSuggestionDeclineReason(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs TopicSuggestionDeclineReason, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -46,7 +56,11 @@ decoder =
                         Decode.succeed TooGeneral
 
                     _ ->
-                        Decode.fail ("Invalid TopicSuggestionDeclineReason type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid TopicSuggestionDeclineReason type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

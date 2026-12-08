@@ -7,6 +7,6 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["*.ts", "node/**/*.ts", "cli-tests/**/*.ts"],
+  "include": ["*.ts", "node/**/*.ts", "cli-tests/**/*.ts", "codegen/*.ts"],
   "exclude": ["node_modules", "dist", "**/elm-stuff"]
 }

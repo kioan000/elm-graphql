@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.GitSignatureState exposing (..)
+module Github.Enum.GitSignatureState exposing
+    ( GitSignatureState(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs GitSignatureState, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -42,7 +52,20 @@ type GitSignatureState
 
 list : List GitSignatureState
 list =
-    [ Valid, Invalid, MalformedSig, UnknownKey, BadEmail, UnverifiedEmail, NoUser, UnknownSigType, Unsigned, GpgverifyUnavailable, GpgverifyError, NotSigningKey, ExpiredKey ]
+    [ Valid
+    , Invalid
+    , MalformedSig
+    , UnknownKey
+    , BadEmail
+    , UnverifiedEmail
+    , NoUser
+    , UnknownSigType
+    , Unsigned
+    , GpgverifyUnavailable
+    , GpgverifyError
+    , NotSigningKey
+    , ExpiredKey
+    ]
 
 
 decoder : Decoder GitSignatureState
@@ -91,7 +114,11 @@ decoder =
                         Decode.succeed ExpiredKey
 
                     _ ->
-                        Decode.fail ("Invalid GitSignatureState type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid GitSignatureState type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

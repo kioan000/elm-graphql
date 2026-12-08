@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Interface exposing (..)
+module EdgeCases.Interface exposing (Character(..), Species(..))
+
+{-|
+
+@docs Character, Species
+
+-}
 
 
 type Character

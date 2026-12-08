@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.GistOrderField exposing (..)
+module Github.Enum.GistOrderField exposing
+    ( GistOrderField(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs GistOrderField, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -41,7 +51,11 @@ decoder =
                         Decode.succeed PushedAt
 
                     _ ->
-                        Decode.fail ("Invalid GistOrderField type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid GistOrderField type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

@@ -1,86 +1,149 @@
-module Graphql.Generator.Enum exposing (enumType, generate)
+module Graphql.Generator.Enum exposing (generate)
 
+{-| The module of a GraphQL enum: a custom type with a constructor for each
+value, the list of the values, a decoder, and the conversions to and from the
+strings that the server uses.
+-}
+
+import Elm
+import Elm.Annotation as Type
+import Elm.Arg
+import Elm.Case
+import Elm.Op
+import Gen.Json.Decode as Decode
 import Graphql.Generator.DocComment as DocComment
+import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
 import Graphql.Parser.Type exposing (EnumValue)
-import String.Interpolate exposing (interpolate)
 
 
 generate : ClassCaseName -> List String -> List EnumValue -> Maybe String -> String
 generate enumName moduleName enumValues description =
-    prepend moduleName enumName enumValues (enumDocs description enumValues)
+    let
+        enum : Enum
+        enum =
+            { name = ClassCaseName.normalized enumName
+            , annotation = Type.named [] (ClassCaseName.normalized enumName)
+            , values = List.map value enumValues
+            }
+    in
+    [ Elm.group [ enumType enum (DocComment.enumDocumentation description enumValues), list enum ]
+    , Elm.group [ decoder enum, toString enum, fromString enum ]
+    ]
+        |> GeneratedImports.file moduleName [ GeneratedImports.jsonDecode ]
 
 
-enumDocs : Maybe String -> List EnumValue -> String
-enumDocs enumDescription enumValues =
-    DocComment.generateForEnum enumDescription enumValues
+type alias Enum =
+    { name : String
+    , annotation : Type.Annotation
+    , values : List Value
+    }
 
 
-prepend : List String -> ClassCaseName -> List EnumValue -> String -> String
-prepend moduleName enumName enumValues docComment =
-    interpolate """module {0} exposing (..)
-
-import Json.Decode as Decode exposing (Decoder)
-
-
-"""
-        [ moduleName |> String.join "." ]
-        ++ docComment
-        ++ enumType enumName enumValues
-        ++ enumList enumName enumValues
-        ++ enumDecoder enumName enumValues
-        ++ "\n\n"
-        ++ enumToString enumName enumValues
-        ++ "\n\n"
-        ++ enumFromString enumName enumValues
-
-
-enumType : ClassCaseName -> List EnumValue -> String
-enumType enumName enumValues =
-    "type "
-        ++ ClassCaseName.normalized enumName
-        ++ """
-    = """
-        ++ (enumValues
-                |> List.map .name
-                |> List.map ClassCaseName.normalized
-                |> String.join "\n    | "
-           )
-        ++ "\n"
-
-
-enumList : ClassCaseName -> List EnumValue -> String
-enumList enumName enumValues =
-    interpolate """list : List {0}
-list =
-    [{1}]
-"""
-        [ ClassCaseName.normalized enumName
-        , enumValues
-            |> List.map .name
-            |> List.map ClassCaseName.normalized
-            |> String.join ", "
-        ]
-
-
-enumToString : ClassCaseName -> List EnumValue -> String
-enumToString enumName enumValues =
-    interpolate
-        """{-| Convert from the union type representing the Enum to a string that the GraphQL server will recognize.
+{-| A value of the enum: the name of its constructor, and the string the server
+uses for it.
 -}
-toString : {0} -> String
-toString enum____ =
-    case enum____ of
-{1}"""
-        [ ClassCaseName.normalized enumName
-        , List.map toStringCase enumValues |> String.join "\n\n"
-        ]
+type alias Value =
+    { constructor : String
+    , raw : String
+    }
 
 
-enumFromString : ClassCaseName -> List EnumValue -> String
-enumFromString enumName enumValues =
-    interpolate
-        """{-| Convert from a String representation to an elm representation enum.
+value : EnumValue -> Value
+value enumValue =
+    { constructor = ClassCaseName.normalized enumValue.name
+    , raw = ClassCaseName.raw enumValue.name
+    }
+
+
+enumType : Enum -> Maybe String -> Elm.Declaration
+enumType enum documentation =
+    enum.values
+        |> List.map (.constructor >> Elm.variant)
+        |> Elm.customType enum.name
+        |> withDocumentation documentation
+        |> Elm.exposeConstructor
+
+
+withDocumentation : Maybe String -> Elm.Declaration -> Elm.Declaration
+withDocumentation documentation declaration =
+    documentation
+        |> Maybe.map (\text -> Elm.withDocumentation text declaration)
+        |> Maybe.withDefault declaration
+
+
+list : Enum -> Elm.Declaration
+list enum =
+    enum.values
+        |> List.map (.constructor >> Elm.val)
+        |> Elm.list
+        |> Elm.withType (Type.list enum.annotation)
+        |> Elm.declaration "list"
+        |> Elm.expose
+
+
+decoder : Enum -> Elm.Declaration
+decoder enum =
+    Decode.string
+        |> Elm.Op.pipe (Elm.apply Decode.values_.andThen [ Elm.fn (Elm.Arg.var "string") (decodeValue enum) ])
+        |> Elm.withType (Decode.annotation_.decoder enum.annotation)
+        |> Elm.declaration "decoder"
+        |> Elm.expose
+
+
+{-| The body of the decoder, once it has the string: the constructor of the
+value, or a failure.
+-}
+decodeValue : Enum -> Elm.Expression -> Elm.Expression
+decodeValue enum string =
+    Elm.Case.string string
+        { cases = List.map (\{ constructor, raw } -> ( raw, Decode.succeed (Elm.val constructor) )) enum.values
+        , otherwise = Decode.call_.fail (invalidValue enum.name string)
+        }
+
+
+{-| The message of a decoder that gets a string that is not a value of the
+enum. `++` groups to the right, as when it is written without parentheses.
+-}
+invalidValue : String -> Elm.Expression -> Elm.Expression
+invalidValue enumName string =
+    Elm.string " try re-running the @dillonkearns/elm-graphql CLI "
+        |> Elm.Op.append string
+        |> Elm.Op.append (Elm.string ("Invalid " ++ enumName ++ " type, "))
+
+
+toString : Enum -> Elm.Declaration
+toString enum =
+    Elm.fn (Elm.Arg.var "enum____")
+        (\subject ->
+            enum.values
+                |> List.map (\{ constructor, raw } -> Elm.Case.branch (Elm.Arg.customType constructor ()) (\() -> Elm.string raw))
+                |> Elm.Case.custom subject enum.annotation
+        )
+        |> Elm.withType (Type.function [ enum.annotation ] Type.string)
+        |> Elm.declaration "toString"
+        |> Elm.withDocumentation "Convert from the union type representing the Enum to a string that the GraphQL server will recognize."
+        |> Elm.expose
+
+
+fromString : Enum -> Elm.Declaration
+fromString enum =
+    Elm.fn (Elm.Arg.var "enumString____")
+        (\subject ->
+            Elm.Case.string subject
+                { cases = List.map (\{ constructor, raw } -> ( raw, Elm.just (Elm.val constructor) )) enum.values
+                , otherwise = Elm.nothing
+                }
+        )
+        |> Elm.withType (Type.function [ Type.string ] (Type.maybe enum.annotation))
+        |> Elm.declaration "fromString"
+        |> Elm.withDocumentation fromStringDocumentation
+        |> Elm.expose
+
+
+fromStringDocumentation : String
+fromStringDocumentation =
+    """Convert from a String representation to an elm representation enum.
 This is the inverse of the Enum `toString` function. So you can call `toString` and then convert back `fromString` safely.
 
     Swapi.Enum.Episode.NewHope
@@ -89,69 +152,4 @@ This is the inverse of the Enum `toString` function. So you can call `toString` 
         == Just NewHope
 
 This can be useful for generating Strings to use for <select> menus to check which item was selected.
-
--}
-fromString : String -> Maybe {0}
-fromString enumString____ =
-    case enumString____ of
-{1}
-        _ ->
-                Nothing
 """
-        [ ClassCaseName.normalized enumName
-        , List.map fromStringCase enumValues |> String.join "\n\n"
-        ]
-
-
-fromStringCase : EnumValue -> String
-fromStringCase enumValue =
-    interpolate
-        """        "{0}" ->
-                Just {1}
-"""
-        [ enumValue.name |> ClassCaseName.raw
-        , enumValue.name |> ClassCaseName.normalized
-        ]
-
-
-toStringCase : EnumValue -> String
-toStringCase enumValue =
-    interpolate
-        """        {0} ->
-                "{1}"
-"""
-        [ enumValue.name |> ClassCaseName.normalized
-        , enumValue.name |> ClassCaseName.raw
-        ]
-
-
-enumDecoder : ClassCaseName -> List EnumValue -> String
-enumDecoder enumName enumValues =
-    interpolate
-        """decoder : Decoder {0}
-decoder =
-    Decode.string
-        |> Decode.andThen
-            (\\string ->
-                case string of
-"""
-        [ ClassCaseName.normalized enumName ]
-        ++ (enumValues
-                |> List.map .name
-                |> List.map
-                    (\enumValue ->
-                        "                    \""
-                            ++ ClassCaseName.raw enumValue
-                            ++ "\" ->\n                        Decode.succeed "
-                            ++ ClassCaseName.normalized enumValue
-                    )
-                |> String.join "\n\n"
-           )
-        ++ """
-
-                    _ ->
-                        Decode.fail ("Invalid """
-        ++ ClassCaseName.normalized enumName
-        ++ """ type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
-        )
-        """

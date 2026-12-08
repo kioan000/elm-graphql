@@ -4,8 +4,10 @@ node_modules
 dist
 elm-stuff
 **/*.elm
-# Elm writes its elm.json files itself, with four spaces.
+# Elm writes its elm.json files itself, with four spaces, and so does
+# elm-codegen with elm.codegen.json.
 **/elm.json
+**/elm.codegen.json
 # Schemas and introspection results: data, not code.
 **/*-schema.json
 **/elm-graphql-metadata.json

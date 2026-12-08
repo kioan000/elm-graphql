@@ -2,18 +2,49 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.ProtectedBranch exposing (..)
+module Github.Object.ProtectedBranch exposing
+    ( creator
+    , hasDismissableStaleReviews
+    , hasRequiredReviews
+    , hasRequiredStatusChecks
+    , hasRestrictedPushes
+    , hasRestrictedReviewDismissals
+    , hasStrictRequiredStatusChecks
+    , id
+    , isAdminEnforced
+    , name
+    , pushAllowances, PushAllowancesOptionalArguments
+    , repository
+    , requiredStatusCheckContexts
+    , reviewDismissalAllowances, ReviewDismissalAllowancesOptionalArguments
+    )
 
-import Github.InputObject
+{-| The fields of the object `ProtectedBranch`.
+
+@docs creator
+@docs hasDismissableStaleReviews
+@docs hasRequiredReviews
+@docs hasRequiredStatusChecks
+@docs hasRestrictedPushes
+@docs hasRestrictedReviewDismissals
+@docs hasStrictRequiredStatusChecks
+@docs id
+@docs isAdminEnforced
+@docs name
+@docs pushAllowances, PushAllowancesOptionalArguments
+@docs repository
+@docs requiredStatusCheckContexts
+@docs reviewDismissalAllowances, ReviewDismissalAllowancesOptionalArguments
+
+-}
+
 import Github.Interface
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
+import Graphql.Internal.Encode as Encode
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
@@ -25,7 +56,11 @@ creator :
     SelectionSet decodesTo Github.Interface.Actor
     -> SelectionSet (Maybe decodesTo) Github.Object.ProtectedBranch
 creator object____ =
-    Object.selectionForCompositeField "creator" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "creator"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
 
 
 {-| Will new commits pushed to this branch dismiss pull request review approvals.
@@ -60,19 +95,31 @@ hasRestrictedPushes =
 -}
 hasRestrictedReviewDismissals : SelectionSet Bool Github.Object.ProtectedBranch
 hasRestrictedReviewDismissals =
-    Object.selectionForField "Bool" "hasRestrictedReviewDismissals" [] Decode.bool
+    Object.selectionForField
+        "Bool"
+        "hasRestrictedReviewDismissals"
+        []
+        Decode.bool
 
 
 {-| Are branches required to be up to date before merging.
 -}
 hasStrictRequiredStatusChecks : SelectionSet Bool Github.Object.ProtectedBranch
 hasStrictRequiredStatusChecks =
-    Object.selectionForField "Bool" "hasStrictRequiredStatusChecks" [] Decode.bool
+    Object.selectionForField
+        "Bool"
+        "hasStrictRequiredStatusChecks"
+        []
+        Decode.bool
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.ProtectedBranch
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| Can admins overwrite branch protection.
@@ -87,14 +134,6 @@ isAdminEnforced =
 name : SelectionSet String Github.Object.ProtectedBranch
 name =
     Object.selectionForField "String" "name" [] Decode.string
-
-
-type alias PushAllowancesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
 
 
 {-| A list push allowances for this protected branch.
@@ -112,13 +151,40 @@ pushAllowances :
 pushAllowances fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "pushAllowances" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "pushAllowances"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias PushAllowancesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }
 
 
 {-| The repository associated with this protected branch.
@@ -134,15 +200,11 @@ repository object____ =
 -}
 requiredStatusCheckContexts : SelectionSet (Maybe (List (Maybe String))) Github.Object.ProtectedBranch
 requiredStatusCheckContexts =
-    Object.selectionForField "(Maybe (List (Maybe String)))" "requiredStatusCheckContexts" [] (Decode.string |> Decode.nullable |> Decode.list |> Decode.nullable)
-
-
-type alias ReviewDismissalAllowancesOptionalArguments =
-    { first : OptionalArgument Int
-    , after : OptionalArgument String
-    , last : OptionalArgument Int
-    , before : OptionalArgument String
-    }
+    Object.selectionForField
+        "(Maybe (List (Maybe String)))"
+        "requiredStatusCheckContexts"
+        []
+        (Decode.string |> Decode.nullable |> Decode.list |> Decode.nullable)
 
 
 {-| A list review dismissal allowances for this protected branch.
@@ -154,16 +216,45 @@ type alias ReviewDismissalAllowancesOptionalArguments =
 
 -}
 reviewDismissalAllowances :
-    (ReviewDismissalAllowancesOptionalArguments -> ReviewDismissalAllowancesOptionalArguments)
+    (ReviewDismissalAllowancesOptionalArguments
+     -> ReviewDismissalAllowancesOptionalArguments
+    )
     -> SelectionSet decodesTo Github.Object.ReviewDismissalAllowanceConnection
     -> SelectionSet decodesTo Github.Object.ProtectedBranch
 reviewDismissalAllowances fillInOptionals____ object____ =
     let
         filledInOptionals____ =
-            fillInOptionals____ { first = Absent, after = Absent, last = Absent, before = Absent }
+            fillInOptionals____
+                { first = Absent
+                , after = Absent
+                , last = Absent
+                , before = Absent
+                }
 
         optionalArgs____ =
-            [ Argument.optional "first" filledInOptionals____.first Encode.int, Argument.optional "after" filledInOptionals____.after Encode.string, Argument.optional "last" filledInOptionals____.last Encode.int, Argument.optional "before" filledInOptionals____.before Encode.string ]
+            [ Argument.optional "first" filledInOptionals____.first Encode.int
+            , Argument.optional
+                "after"
+                filledInOptionals____.after
+                Encode.string
+            , Argument.optional "last" filledInOptionals____.last Encode.int
+            , Argument.optional
+                "before"
+                filledInOptionals____.before
+                Encode.string
+            ]
                 |> List.filterMap Basics.identity
     in
-    Object.selectionForCompositeField "reviewDismissalAllowances" optionalArgs____ object____ Basics.identity
+    Object.selectionForCompositeField
+        "reviewDismissalAllowances"
+        optionalArgs____
+        object____
+        Basics.identity
+
+
+type alias ReviewDismissalAllowancesOptionalArguments =
+    { first : OptionalArgument Int
+    , after : OptionalArgument String
+    , last : OptionalArgument Int
+    , before : OptionalArgument String
+    }

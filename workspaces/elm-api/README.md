@@ -70,11 +70,19 @@ does not depend on:
 | the way of writing a literal            | `0x10` and `16`, escapes in strings       |
 | the variables of an annotation          | `List decodesTo` and `List a`             |
 | spaces and line breaks of documentation |                                           |
+| an empty documentation comment          | and no documentation                      |
+| access to a field                       | `r.name` and `r \|> .name`                |
+| an accessor alone                       | `.name` and `\r -> r.name`                |
+| composition                             | `f >> g`, `g << f` and `\x -> g (f x)`    |
+| `Basics.identity`                       | `identity x` and `x`                      |
 
 Everything else is a difference, on purpose: the order of the branches of a
-`case` or of the declarations of a `let`, `\x -> f x` against `f`, `>>`
-against a lambda. A new rule of equivalence is a decision: add it here with its
+`case` or of the declarations of a `let`, `\x -> f x` against `f`. A new rule of equivalence is a decision: add it here with its
 tests.
+
+The last four rules exist because elm-codegen cannot write `>>`, `<<` or an
+accessor such as `.name`: the generators written with it use a lambda and
+`record.field` instead, and they are still the same program.
 
 When two versions differ, the comparison names the module, the declaration and
 the smallest part of the code that differs, in both versions.
@@ -84,6 +92,9 @@ documentation comments (it escapes `_`, puts URLs in `< >`, turns some brackets
 into links), so formatted and unformatted code differ there. The GitHub code
 with and without elm-format is the same program apart from that:
 [`test/compare.test.ts`](test/compare.test.ts) checks it on its 600 modules.
+
+The documentation of the module alone can be left out too: elm-codegen always
+writes one, with the `@docs` of what the module exposes.
 
 The tests of the generator compile these modules too
 ([`../cli/elm.json`](../cli/elm.json) lists `../elm-api/src` among its

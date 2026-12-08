@@ -2,7 +2,17 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.PullRequestPubSubTopic exposing (..)
+module Github.Enum.PullRequestPubSubTopic exposing
+    ( PullRequestPubSubTopic(..), list
+    , decoder, toString, fromString
+    )
+
+{-|
+
+@docs PullRequestPubSubTopic, list
+@docs decoder, toString, fromString
+
+-}
 
 import Json.Decode as Decode exposing (Decoder)
 
@@ -41,7 +51,11 @@ decoder =
                         Decode.succeed HeadRef
 
                     _ ->
-                        Decode.fail ("Invalid PullRequestPubSubTopic type, " ++ string ++ " try re-running the @dillonkearns/elm-graphql CLI ")
+                        Decode.fail
+                            ("Invalid PullRequestPubSubTopic type, "
+                                ++ string
+                                ++ " try re-running the @dillonkearns/elm-graphql CLI "
+                            )
             )
 
 

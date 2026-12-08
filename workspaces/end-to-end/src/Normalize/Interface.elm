@@ -2,7 +2,13 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Interface exposing (..)
+module Normalize.Interface exposing (Character(..))
+
+{-|
+
+@docs Character
+
+-}
 
 
 type Character
