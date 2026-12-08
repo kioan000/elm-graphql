@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.GistOrderField exposing (GistOrderField(..), list, decoder, toString, fromString)
+module Github.Enum.GistOrderField exposing
+    ( GistOrderField(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs GistOrderField, list, decoder, toString, fromString
+@docs GistOrderField, list
+@docs decoder, toString, fromString
 
 -}
 

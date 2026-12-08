@@ -2,19 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.DeleteProjectPayload exposing (..)
+module Github.Object.DeleteProjectPayload exposing
+    ( clientMutationId
+    , owner
+    )
 
-import Github.InputObject
+{-| The fields of the object `DeleteProjectPayload`.
+
+@docs clientMutationId
+@docs owner
+
+-}
+
 import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +26,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.DeleteProjectPayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The repository or organization the project was removed from.

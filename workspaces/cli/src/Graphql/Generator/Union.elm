@@ -3,31 +3,29 @@ module Graphql.Generator.Union exposing (generate)
 {-| The module of a union: its fragments, one for each type it can be.
 -}
 
+import Elm
 import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.Fragments as Fragments
 import Graphql.Generator.GeneratedImports as GeneratedImports
-import Graphql.Parser.ClassCaseName as ClassCaseName exposing (ClassCaseName)
+import Graphql.Generator.ModuleName as GeneratedModule
+import Graphql.Parser.ClassCaseName exposing (ClassCaseName)
 
 
 generate : Context -> List String -> List ClassCaseName -> String
 generate context moduleName possibleTypes =
-    possibleTypes
-        |> List.map (\name -> { name = name, scope = ( context.apiSubmodule ++ [ "Object" ], ClassCaseName.normalized name ) })
+    (possibleTypes
+        |> List.map (\name -> { name = name, scope = GeneratedModule.scopeType (GeneratedModule.object context name) })
         |> Fragments.declarations
             { documentation = "Build up a selection for this Union by passing in a Fragments record."
-            , scope = scopeOf moduleName
+            , scope = GeneratedModule.scopeType moduleName
             }
-        |> GeneratedImports.file moduleName [ GeneratedImports.builderObject, GeneratedImports.selectionSet ]
+        |> (::) (Elm.docs ("The fragments of the union `" ++ typeName moduleName ++ "`."))
+    )
+        |> GeneratedImports.file moduleName [ GeneratedImports.builderObject, GeneratedImports.selectionSet, GeneratedImports.operation ]
 
 
-{-| The scope type of the union, in the module `Union`: the last part of the
-name of its module.
+{-| The name of the type of a module, the last part of its name.
 -}
-scopeOf : List String -> ( List String, String )
-scopeOf moduleName =
-    case List.reverse moduleName of
-        name :: rest ->
-            ( List.reverse rest, name )
-
-        [] ->
-            ( [], "" )
+typeName : List String -> String
+typeName moduleName =
+    moduleName |> List.reverse |> List.head |> Maybe.withDefault ""

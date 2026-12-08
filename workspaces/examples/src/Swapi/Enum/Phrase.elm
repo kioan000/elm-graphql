@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Enum.Phrase exposing (Phrase(..), list, decoder, toString, fromString)
+module Swapi.Enum.Phrase exposing
+    ( Phrase(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs Phrase, list, decoder, toString, fromString
+@docs Phrase, list
+@docs decoder, toString, fromString
 
 -}
 

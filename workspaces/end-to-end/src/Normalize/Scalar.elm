@@ -3,14 +3,21 @@
 
 
 module Normalize.Scalar exposing
-    ( CatId(..), DogId(..), Id(..), Codecs, defineCodecs, unwrapCodecs
-    , unwrapEncoder, defaultCodecs
+    ( CatId(..), DogId(..), Id(..)
+    , Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
     )
 
 {-|
 
-@docs CatId, DogId, Id, Codecs, defineCodecs, unwrapCodecs
-@docs unwrapEncoder, defaultCodecs
+
+# Types
+
+@docs CatId, DogId, Id
+
+
+# Codecs
+
+@docs Codecs, defaultCodecs, defineCodecs, unwrapCodecs, unwrapEncoder
 
 -}
 
@@ -44,6 +51,23 @@ type alias RawCodecs valueCatId valueDogId valueId =
     }
 
 
+defaultCodecs : RawCodecs CatId DogId Id
+defaultCodecs =
+    { codecCatId =
+        { encoder = \(CatId raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map CatId
+        }
+    , codecDogId =
+        { encoder = \(DogId raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map DogId
+        }
+    , codecId =
+        { encoder = \(Id raw) -> Encode.string raw
+        , decoder = Object.scalarDecoder |> Decode.map Id
+        }
+    }
+
+
 defineCodecs :
     { codecCatId : Codec valueCatId
     , codecDogId : Codec valueDogId
@@ -72,20 +96,3 @@ unwrapEncoder :
     -> Graphql.Internal.Encode.Value
 unwrapEncoder getter (Codecs unwrappedCodecs) value =
     Graphql.Internal.Encode.fromJson ((getter unwrappedCodecs).encoder value)
-
-
-defaultCodecs : RawCodecs CatId DogId Id
-defaultCodecs =
-    { codecCatId =
-        { encoder = \(CatId raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map CatId
-        }
-    , codecDogId =
-        { encoder = \(DogId raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map DogId
-        }
-    , codecId =
-        { encoder = \(Id raw) -> Encode.string raw
-        , decoder = Object.scalarDecoder |> Decode.map Id
-        }
-    }

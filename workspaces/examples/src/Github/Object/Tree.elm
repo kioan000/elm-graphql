@@ -2,19 +2,33 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.Tree exposing (..)
+module Github.Object.Tree exposing
+    ( abbreviatedOid
+    , commitResourcePath
+    , commitUrl
+    , entries
+    , id
+    , oid
+    , repository
+    )
 
-import Github.InputObject
-import Github.Interface
+{-| The fields of the object `Tree`.
+
+@docs abbreviatedOid
+@docs commitResourcePath
+@docs commitUrl
+@docs entries
+@docs id
+@docs oid
+@docs repository
+
+-}
+
 import Github.Object
 import Github.Scalar
 import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -30,14 +44,22 @@ abbreviatedOid =
 -}
 commitResourcePath : SelectionSet Github.ScalarCodecs.Uri Github.Object.Tree
 commitResourcePath =
-    Object.selectionForField "ScalarCodecs.Uri" "commitResourcePath" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "commitResourcePath"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| The HTTP URL for this Git object
 -}
 commitUrl : SelectionSet Github.ScalarCodecs.Uri Github.Object.Tree
 commitUrl =
-    Object.selectionForField "ScalarCodecs.Uri" "commitUrl" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecUri |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Uri"
+        "commitUrl"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecUri.decoder
 
 
 {-| A list of tree entries.
@@ -46,19 +68,31 @@ entries :
     SelectionSet decodesTo Github.Object.TreeEntry
     -> SelectionSet (Maybe (List decodesTo)) Github.Object.Tree
 entries object____ =
-    Object.selectionForCompositeField "entries" [] object____ (Basics.identity >> Decode.list >> Decode.nullable)
+    Object.selectionForCompositeField
+        "entries"
+        []
+        object____
+        (\decoder -> decoder |> Decode.list |> Decode.nullable)
 
 
 id : SelectionSet Github.ScalarCodecs.Id Github.Object.Tree
 id =
-    Object.selectionForField "ScalarCodecs.Id" "id" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.Id"
+        "id"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecId.decoder
 
 
 {-| The Git object ID
 -}
 oid : SelectionSet Github.ScalarCodecs.GitObjectID Github.Object.Tree
 oid =
-    Object.selectionForField "ScalarCodecs.GitObjectID" "oid" [] (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs |> .codecGitObjectID |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.GitObjectID"
+        "oid"
+        []
+        (Github.ScalarCodecs.codecs |> Github.Scalar.unwrapCodecs).codecGitObjectID.decoder
 
 
 {-| The Repository the Git object belongs to

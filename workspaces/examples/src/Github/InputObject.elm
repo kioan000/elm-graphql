@@ -3,80 +3,273 @@
 
 
 module Github.InputObject exposing
-    ( buildAcceptTopicSuggestionInput, AcceptTopicSuggestionInputRequiredFields, AcceptTopicSuggestionInputOptionalFields, AcceptTopicSuggestionInput, encodeAcceptTopicSuggestionInput, buildAddCommentInput
-    , AddCommentInputRequiredFields, AddCommentInputOptionalFields, AddCommentInput, encodeAddCommentInput, buildAddProjectCardInput, AddProjectCardInputRequiredFields
-    , AddProjectCardInputOptionalFields, AddProjectCardInput, encodeAddProjectCardInput, buildAddProjectColumnInput, AddProjectColumnInputRequiredFields, AddProjectColumnInputOptionalFields
-    , AddProjectColumnInput, encodeAddProjectColumnInput, buildAddPullRequestReviewCommentInput, AddPullRequestReviewCommentInputRequiredFields, AddPullRequestReviewCommentInputOptionalFields, AddPullRequestReviewCommentInput
-    , encodeAddPullRequestReviewCommentInput, buildAddPullRequestReviewInput, AddPullRequestReviewInputRequiredFields, AddPullRequestReviewInputOptionalFields, AddPullRequestReviewInput, encodeAddPullRequestReviewInput
-    , buildAddReactionInput, AddReactionInputRequiredFields, AddReactionInputOptionalFields, AddReactionInput, encodeAddReactionInput, buildAddStarInput
-    , AddStarInputRequiredFields, AddStarInputOptionalFields, AddStarInput, encodeAddStarInput, buildCommitAuthor, CommitAuthorOptionalFields
-    , CommitAuthor, encodeCommitAuthor, buildCreateProjectInput, CreateProjectInputRequiredFields, CreateProjectInputOptionalFields, CreateProjectInput
-    , encodeCreateProjectInput, buildDeclineTopicSuggestionInput, DeclineTopicSuggestionInputRequiredFields, DeclineTopicSuggestionInputOptionalFields, DeclineTopicSuggestionInput, encodeDeclineTopicSuggestionInput
-    , buildDeleteProjectCardInput, DeleteProjectCardInputRequiredFields, DeleteProjectCardInputOptionalFields, DeleteProjectCardInput, encodeDeleteProjectCardInput, buildDeleteProjectColumnInput
-    , DeleteProjectColumnInputRequiredFields, DeleteProjectColumnInputOptionalFields, DeleteProjectColumnInput, encodeDeleteProjectColumnInput, buildDeleteProjectInput, DeleteProjectInputRequiredFields
-    , DeleteProjectInputOptionalFields, DeleteProjectInput, encodeDeleteProjectInput, buildDeletePullRequestReviewInput, DeletePullRequestReviewInputRequiredFields, DeletePullRequestReviewInputOptionalFields
-    , DeletePullRequestReviewInput, encodeDeletePullRequestReviewInput, buildDismissPullRequestReviewInput, DismissPullRequestReviewInputRequiredFields, DismissPullRequestReviewInputOptionalFields, DismissPullRequestReviewInput
-    , encodeDismissPullRequestReviewInput, buildDraftPullRequestReviewComment, DraftPullRequestReviewCommentRequiredFields, DraftPullRequestReviewComment, encodeDraftPullRequestReviewComment, buildGistOrder
-    , GistOrderRequiredFields, GistOrder, encodeGistOrder, buildIssueOrder, IssueOrderRequiredFields, IssueOrder
-    , encodeIssueOrder, buildLanguageOrder, LanguageOrderRequiredFields, LanguageOrder, encodeLanguageOrder, buildLockLockableInput
-    , LockLockableInputRequiredFields, LockLockableInputOptionalFields, LockLockableInput, encodeLockLockableInput, buildMilestoneOrder, MilestoneOrderRequiredFields
-    , MilestoneOrder, encodeMilestoneOrder, buildMoveProjectCardInput, MoveProjectCardInputRequiredFields, MoveProjectCardInputOptionalFields, MoveProjectCardInput
-    , encodeMoveProjectCardInput, buildMoveProjectColumnInput, MoveProjectColumnInputRequiredFields, MoveProjectColumnInputOptionalFields, MoveProjectColumnInput, encodeMoveProjectColumnInput
-    , buildProjectOrder, ProjectOrderRequiredFields, ProjectOrder, encodeProjectOrder, buildReactionOrder, ReactionOrderRequiredFields
-    , ReactionOrder, encodeReactionOrder, buildRefOrder, RefOrderRequiredFields, RefOrder, encodeRefOrder
-    , buildReleaseOrder, ReleaseOrderRequiredFields, ReleaseOrder, encodeReleaseOrder, buildRemoveOutsideCollaboratorInput, RemoveOutsideCollaboratorInputRequiredFields
-    , RemoveOutsideCollaboratorInputOptionalFields, RemoveOutsideCollaboratorInput, encodeRemoveOutsideCollaboratorInput, buildRemoveReactionInput, RemoveReactionInputRequiredFields, RemoveReactionInputOptionalFields
-    , RemoveReactionInput, encodeRemoveReactionInput, buildRemoveStarInput, RemoveStarInputRequiredFields, RemoveStarInputOptionalFields, RemoveStarInput
-    , encodeRemoveStarInput, buildRepositoryOrder, RepositoryOrderRequiredFields, RepositoryOrder, encodeRepositoryOrder, buildRequestReviewsInput
-    , RequestReviewsInputRequiredFields, RequestReviewsInputOptionalFields, RequestReviewsInput, encodeRequestReviewsInput, buildStarOrder, StarOrderRequiredFields
-    , StarOrder, encodeStarOrder, buildSubmitPullRequestReviewInput, SubmitPullRequestReviewInputRequiredFields, SubmitPullRequestReviewInputOptionalFields, SubmitPullRequestReviewInput
-    , encodeSubmitPullRequestReviewInput, buildTeamOrder, TeamOrderRequiredFields, TeamOrder, encodeTeamOrder, buildTeamRepositoryOrder
-    , TeamRepositoryOrderRequiredFields, TeamRepositoryOrder, encodeTeamRepositoryOrder, buildUpdateProjectCardInput, UpdateProjectCardInputRequiredFields, UpdateProjectCardInputOptionalFields
-    , UpdateProjectCardInput, encodeUpdateProjectCardInput, buildUpdateProjectColumnInput, UpdateProjectColumnInputRequiredFields, UpdateProjectColumnInputOptionalFields, UpdateProjectColumnInput
-    , encodeUpdateProjectColumnInput, buildUpdateProjectInput, UpdateProjectInputRequiredFields, UpdateProjectInputOptionalFields, UpdateProjectInput, encodeUpdateProjectInput
-    , buildUpdatePullRequestReviewCommentInput, UpdatePullRequestReviewCommentInputRequiredFields, UpdatePullRequestReviewCommentInputOptionalFields, UpdatePullRequestReviewCommentInput, encodeUpdatePullRequestReviewCommentInput, buildUpdatePullRequestReviewInput
-    , UpdatePullRequestReviewInputRequiredFields, UpdatePullRequestReviewInputOptionalFields, UpdatePullRequestReviewInput, encodeUpdatePullRequestReviewInput, buildUpdateSubscriptionInput, UpdateSubscriptionInputRequiredFields
-    , UpdateSubscriptionInputOptionalFields, UpdateSubscriptionInput, encodeUpdateSubscriptionInput, buildUpdateTopicsInput, UpdateTopicsInputRequiredFields, UpdateTopicsInputOptionalFields
-    , UpdateTopicsInput, encodeUpdateTopicsInput
+    ( AcceptTopicSuggestionInput, buildAcceptTopicSuggestionInput, AcceptTopicSuggestionInputRequiredFields, AcceptTopicSuggestionInputOptionalFields, encodeAcceptTopicSuggestionInput
+    , AddCommentInput, buildAddCommentInput, AddCommentInputRequiredFields, AddCommentInputOptionalFields, encodeAddCommentInput
+    , AddProjectCardInput, buildAddProjectCardInput, AddProjectCardInputRequiredFields, AddProjectCardInputOptionalFields, encodeAddProjectCardInput
+    , AddProjectColumnInput, buildAddProjectColumnInput, AddProjectColumnInputRequiredFields, AddProjectColumnInputOptionalFields, encodeAddProjectColumnInput
+    , AddPullRequestReviewCommentInput, buildAddPullRequestReviewCommentInput, AddPullRequestReviewCommentInputRequiredFields, AddPullRequestReviewCommentInputOptionalFields, encodeAddPullRequestReviewCommentInput
+    , AddPullRequestReviewInput, buildAddPullRequestReviewInput, AddPullRequestReviewInputRequiredFields, AddPullRequestReviewInputOptionalFields, encodeAddPullRequestReviewInput
+    , AddReactionInput, buildAddReactionInput, AddReactionInputRequiredFields, AddReactionInputOptionalFields, encodeAddReactionInput
+    , AddStarInput, buildAddStarInput, AddStarInputRequiredFields, AddStarInputOptionalFields, encodeAddStarInput
+    , CommitAuthor, buildCommitAuthor, CommitAuthorOptionalFields, encodeCommitAuthor
+    , CreateProjectInput, buildCreateProjectInput, CreateProjectInputRequiredFields, CreateProjectInputOptionalFields, encodeCreateProjectInput
+    , DeclineTopicSuggestionInput, buildDeclineTopicSuggestionInput, DeclineTopicSuggestionInputRequiredFields, DeclineTopicSuggestionInputOptionalFields, encodeDeclineTopicSuggestionInput
+    , DeleteProjectCardInput, buildDeleteProjectCardInput, DeleteProjectCardInputRequiredFields, DeleteProjectCardInputOptionalFields, encodeDeleteProjectCardInput
+    , DeleteProjectColumnInput, buildDeleteProjectColumnInput, DeleteProjectColumnInputRequiredFields, DeleteProjectColumnInputOptionalFields, encodeDeleteProjectColumnInput
+    , DeleteProjectInput, buildDeleteProjectInput, DeleteProjectInputRequiredFields, DeleteProjectInputOptionalFields, encodeDeleteProjectInput
+    , DeletePullRequestReviewInput, buildDeletePullRequestReviewInput, DeletePullRequestReviewInputRequiredFields, DeletePullRequestReviewInputOptionalFields, encodeDeletePullRequestReviewInput
+    , DismissPullRequestReviewInput, buildDismissPullRequestReviewInput, DismissPullRequestReviewInputRequiredFields, DismissPullRequestReviewInputOptionalFields, encodeDismissPullRequestReviewInput
+    , DraftPullRequestReviewComment, buildDraftPullRequestReviewComment, DraftPullRequestReviewCommentRequiredFields, encodeDraftPullRequestReviewComment
+    , GistOrder, buildGistOrder, GistOrderRequiredFields, encodeGistOrder
+    , IssueOrder, buildIssueOrder, IssueOrderRequiredFields, encodeIssueOrder
+    , LanguageOrder, buildLanguageOrder, LanguageOrderRequiredFields, encodeLanguageOrder
+    , LockLockableInput, buildLockLockableInput, LockLockableInputRequiredFields, LockLockableInputOptionalFields, encodeLockLockableInput
+    , MilestoneOrder, buildMilestoneOrder, MilestoneOrderRequiredFields, encodeMilestoneOrder
+    , MoveProjectCardInput, buildMoveProjectCardInput, MoveProjectCardInputRequiredFields, MoveProjectCardInputOptionalFields, encodeMoveProjectCardInput
+    , MoveProjectColumnInput, buildMoveProjectColumnInput, MoveProjectColumnInputRequiredFields, MoveProjectColumnInputOptionalFields, encodeMoveProjectColumnInput
+    , ProjectOrder, buildProjectOrder, ProjectOrderRequiredFields, encodeProjectOrder
+    , ReactionOrder, buildReactionOrder, ReactionOrderRequiredFields, encodeReactionOrder
+    , RefOrder, buildRefOrder, RefOrderRequiredFields, encodeRefOrder
+    , ReleaseOrder, buildReleaseOrder, ReleaseOrderRequiredFields, encodeReleaseOrder
+    , RemoveOutsideCollaboratorInput, buildRemoveOutsideCollaboratorInput, RemoveOutsideCollaboratorInputRequiredFields, RemoveOutsideCollaboratorInputOptionalFields, encodeRemoveOutsideCollaboratorInput
+    , RemoveReactionInput, buildRemoveReactionInput, RemoveReactionInputRequiredFields, RemoveReactionInputOptionalFields, encodeRemoveReactionInput
+    , RemoveStarInput, buildRemoveStarInput, RemoveStarInputRequiredFields, RemoveStarInputOptionalFields, encodeRemoveStarInput
+    , RepositoryOrder, buildRepositoryOrder, RepositoryOrderRequiredFields, encodeRepositoryOrder
+    , RequestReviewsInput, buildRequestReviewsInput, RequestReviewsInputRequiredFields, RequestReviewsInputOptionalFields, encodeRequestReviewsInput
+    , StarOrder, buildStarOrder, StarOrderRequiredFields, encodeStarOrder
+    , SubmitPullRequestReviewInput, buildSubmitPullRequestReviewInput, SubmitPullRequestReviewInputRequiredFields, SubmitPullRequestReviewInputOptionalFields, encodeSubmitPullRequestReviewInput
+    , TeamOrder, buildTeamOrder, TeamOrderRequiredFields, encodeTeamOrder
+    , TeamRepositoryOrder, buildTeamRepositoryOrder, TeamRepositoryOrderRequiredFields, encodeTeamRepositoryOrder
+    , UpdateProjectCardInput, buildUpdateProjectCardInput, UpdateProjectCardInputRequiredFields, UpdateProjectCardInputOptionalFields, encodeUpdateProjectCardInput
+    , UpdateProjectColumnInput, buildUpdateProjectColumnInput, UpdateProjectColumnInputRequiredFields, UpdateProjectColumnInputOptionalFields, encodeUpdateProjectColumnInput
+    , UpdateProjectInput, buildUpdateProjectInput, UpdateProjectInputRequiredFields, UpdateProjectInputOptionalFields, encodeUpdateProjectInput
+    , UpdatePullRequestReviewCommentInput, buildUpdatePullRequestReviewCommentInput, UpdatePullRequestReviewCommentInputRequiredFields, UpdatePullRequestReviewCommentInputOptionalFields, encodeUpdatePullRequestReviewCommentInput
+    , UpdatePullRequestReviewInput, buildUpdatePullRequestReviewInput, UpdatePullRequestReviewInputRequiredFields, UpdatePullRequestReviewInputOptionalFields, encodeUpdatePullRequestReviewInput
+    , UpdateSubscriptionInput, buildUpdateSubscriptionInput, UpdateSubscriptionInputRequiredFields, UpdateSubscriptionInputOptionalFields, encodeUpdateSubscriptionInput
+    , UpdateTopicsInput, buildUpdateTopicsInput, UpdateTopicsInputRequiredFields, UpdateTopicsInputOptionalFields, encodeUpdateTopicsInput
     )
 
 {-|
 
-@docs buildAcceptTopicSuggestionInput, AcceptTopicSuggestionInputRequiredFields, AcceptTopicSuggestionInputOptionalFields, AcceptTopicSuggestionInput, encodeAcceptTopicSuggestionInput, buildAddCommentInput
-@docs AddCommentInputRequiredFields, AddCommentInputOptionalFields, AddCommentInput, encodeAddCommentInput, buildAddProjectCardInput, AddProjectCardInputRequiredFields
-@docs AddProjectCardInputOptionalFields, AddProjectCardInput, encodeAddProjectCardInput, buildAddProjectColumnInput, AddProjectColumnInputRequiredFields, AddProjectColumnInputOptionalFields
-@docs AddProjectColumnInput, encodeAddProjectColumnInput, buildAddPullRequestReviewCommentInput, AddPullRequestReviewCommentInputRequiredFields, AddPullRequestReviewCommentInputOptionalFields, AddPullRequestReviewCommentInput
-@docs encodeAddPullRequestReviewCommentInput, buildAddPullRequestReviewInput, AddPullRequestReviewInputRequiredFields, AddPullRequestReviewInputOptionalFields, AddPullRequestReviewInput, encodeAddPullRequestReviewInput
-@docs buildAddReactionInput, AddReactionInputRequiredFields, AddReactionInputOptionalFields, AddReactionInput, encodeAddReactionInput, buildAddStarInput
-@docs AddStarInputRequiredFields, AddStarInputOptionalFields, AddStarInput, encodeAddStarInput, buildCommitAuthor, CommitAuthorOptionalFields
-@docs CommitAuthor, encodeCommitAuthor, buildCreateProjectInput, CreateProjectInputRequiredFields, CreateProjectInputOptionalFields, CreateProjectInput
-@docs encodeCreateProjectInput, buildDeclineTopicSuggestionInput, DeclineTopicSuggestionInputRequiredFields, DeclineTopicSuggestionInputOptionalFields, DeclineTopicSuggestionInput, encodeDeclineTopicSuggestionInput
-@docs buildDeleteProjectCardInput, DeleteProjectCardInputRequiredFields, DeleteProjectCardInputOptionalFields, DeleteProjectCardInput, encodeDeleteProjectCardInput, buildDeleteProjectColumnInput
-@docs DeleteProjectColumnInputRequiredFields, DeleteProjectColumnInputOptionalFields, DeleteProjectColumnInput, encodeDeleteProjectColumnInput, buildDeleteProjectInput, DeleteProjectInputRequiredFields
-@docs DeleteProjectInputOptionalFields, DeleteProjectInput, encodeDeleteProjectInput, buildDeletePullRequestReviewInput, DeletePullRequestReviewInputRequiredFields, DeletePullRequestReviewInputOptionalFields
-@docs DeletePullRequestReviewInput, encodeDeletePullRequestReviewInput, buildDismissPullRequestReviewInput, DismissPullRequestReviewInputRequiredFields, DismissPullRequestReviewInputOptionalFields, DismissPullRequestReviewInput
-@docs encodeDismissPullRequestReviewInput, buildDraftPullRequestReviewComment, DraftPullRequestReviewCommentRequiredFields, DraftPullRequestReviewComment, encodeDraftPullRequestReviewComment, buildGistOrder
-@docs GistOrderRequiredFields, GistOrder, encodeGistOrder, buildIssueOrder, IssueOrderRequiredFields, IssueOrder
-@docs encodeIssueOrder, buildLanguageOrder, LanguageOrderRequiredFields, LanguageOrder, encodeLanguageOrder, buildLockLockableInput
-@docs LockLockableInputRequiredFields, LockLockableInputOptionalFields, LockLockableInput, encodeLockLockableInput, buildMilestoneOrder, MilestoneOrderRequiredFields
-@docs MilestoneOrder, encodeMilestoneOrder, buildMoveProjectCardInput, MoveProjectCardInputRequiredFields, MoveProjectCardInputOptionalFields, MoveProjectCardInput
-@docs encodeMoveProjectCardInput, buildMoveProjectColumnInput, MoveProjectColumnInputRequiredFields, MoveProjectColumnInputOptionalFields, MoveProjectColumnInput, encodeMoveProjectColumnInput
-@docs buildProjectOrder, ProjectOrderRequiredFields, ProjectOrder, encodeProjectOrder, buildReactionOrder, ReactionOrderRequiredFields
-@docs ReactionOrder, encodeReactionOrder, buildRefOrder, RefOrderRequiredFields, RefOrder, encodeRefOrder
-@docs buildReleaseOrder, ReleaseOrderRequiredFields, ReleaseOrder, encodeReleaseOrder, buildRemoveOutsideCollaboratorInput, RemoveOutsideCollaboratorInputRequiredFields
-@docs RemoveOutsideCollaboratorInputOptionalFields, RemoveOutsideCollaboratorInput, encodeRemoveOutsideCollaboratorInput, buildRemoveReactionInput, RemoveReactionInputRequiredFields, RemoveReactionInputOptionalFields
-@docs RemoveReactionInput, encodeRemoveReactionInput, buildRemoveStarInput, RemoveStarInputRequiredFields, RemoveStarInputOptionalFields, RemoveStarInput
-@docs encodeRemoveStarInput, buildRepositoryOrder, RepositoryOrderRequiredFields, RepositoryOrder, encodeRepositoryOrder, buildRequestReviewsInput
-@docs RequestReviewsInputRequiredFields, RequestReviewsInputOptionalFields, RequestReviewsInput, encodeRequestReviewsInput, buildStarOrder, StarOrderRequiredFields
-@docs StarOrder, encodeStarOrder, buildSubmitPullRequestReviewInput, SubmitPullRequestReviewInputRequiredFields, SubmitPullRequestReviewInputOptionalFields, SubmitPullRequestReviewInput
-@docs encodeSubmitPullRequestReviewInput, buildTeamOrder, TeamOrderRequiredFields, TeamOrder, encodeTeamOrder, buildTeamRepositoryOrder
-@docs TeamRepositoryOrderRequiredFields, TeamRepositoryOrder, encodeTeamRepositoryOrder, buildUpdateProjectCardInput, UpdateProjectCardInputRequiredFields, UpdateProjectCardInputOptionalFields
-@docs UpdateProjectCardInput, encodeUpdateProjectCardInput, buildUpdateProjectColumnInput, UpdateProjectColumnInputRequiredFields, UpdateProjectColumnInputOptionalFields, UpdateProjectColumnInput
-@docs encodeUpdateProjectColumnInput, buildUpdateProjectInput, UpdateProjectInputRequiredFields, UpdateProjectInputOptionalFields, UpdateProjectInput, encodeUpdateProjectInput
-@docs buildUpdatePullRequestReviewCommentInput, UpdatePullRequestReviewCommentInputRequiredFields, UpdatePullRequestReviewCommentInputOptionalFields, UpdatePullRequestReviewCommentInput, encodeUpdatePullRequestReviewCommentInput, buildUpdatePullRequestReviewInput
-@docs UpdatePullRequestReviewInputRequiredFields, UpdatePullRequestReviewInputOptionalFields, UpdatePullRequestReviewInput, encodeUpdatePullRequestReviewInput, buildUpdateSubscriptionInput, UpdateSubscriptionInputRequiredFields
-@docs UpdateSubscriptionInputOptionalFields, UpdateSubscriptionInput, encodeUpdateSubscriptionInput, buildUpdateTopicsInput, UpdateTopicsInputRequiredFields, UpdateTopicsInputOptionalFields
-@docs UpdateTopicsInput, encodeUpdateTopicsInput
+
+# AcceptTopicSuggestionInput
+
+@docs AcceptTopicSuggestionInput, buildAcceptTopicSuggestionInput, AcceptTopicSuggestionInputRequiredFields, AcceptTopicSuggestionInputOptionalFields, encodeAcceptTopicSuggestionInput
+
+
+# AddCommentInput
+
+@docs AddCommentInput, buildAddCommentInput, AddCommentInputRequiredFields, AddCommentInputOptionalFields, encodeAddCommentInput
+
+
+# AddProjectCardInput
+
+@docs AddProjectCardInput, buildAddProjectCardInput, AddProjectCardInputRequiredFields, AddProjectCardInputOptionalFields, encodeAddProjectCardInput
+
+
+# AddProjectColumnInput
+
+@docs AddProjectColumnInput, buildAddProjectColumnInput, AddProjectColumnInputRequiredFields, AddProjectColumnInputOptionalFields, encodeAddProjectColumnInput
+
+
+# AddPullRequestReviewCommentInput
+
+@docs AddPullRequestReviewCommentInput, buildAddPullRequestReviewCommentInput, AddPullRequestReviewCommentInputRequiredFields, AddPullRequestReviewCommentInputOptionalFields, encodeAddPullRequestReviewCommentInput
+
+
+# AddPullRequestReviewInput
+
+@docs AddPullRequestReviewInput, buildAddPullRequestReviewInput, AddPullRequestReviewInputRequiredFields, AddPullRequestReviewInputOptionalFields, encodeAddPullRequestReviewInput
+
+
+# AddReactionInput
+
+@docs AddReactionInput, buildAddReactionInput, AddReactionInputRequiredFields, AddReactionInputOptionalFields, encodeAddReactionInput
+
+
+# AddStarInput
+
+@docs AddStarInput, buildAddStarInput, AddStarInputRequiredFields, AddStarInputOptionalFields, encodeAddStarInput
+
+
+# CommitAuthor
+
+@docs CommitAuthor, buildCommitAuthor, CommitAuthorOptionalFields, encodeCommitAuthor
+
+
+# CreateProjectInput
+
+@docs CreateProjectInput, buildCreateProjectInput, CreateProjectInputRequiredFields, CreateProjectInputOptionalFields, encodeCreateProjectInput
+
+
+# DeclineTopicSuggestionInput
+
+@docs DeclineTopicSuggestionInput, buildDeclineTopicSuggestionInput, DeclineTopicSuggestionInputRequiredFields, DeclineTopicSuggestionInputOptionalFields, encodeDeclineTopicSuggestionInput
+
+
+# DeleteProjectCardInput
+
+@docs DeleteProjectCardInput, buildDeleteProjectCardInput, DeleteProjectCardInputRequiredFields, DeleteProjectCardInputOptionalFields, encodeDeleteProjectCardInput
+
+
+# DeleteProjectColumnInput
+
+@docs DeleteProjectColumnInput, buildDeleteProjectColumnInput, DeleteProjectColumnInputRequiredFields, DeleteProjectColumnInputOptionalFields, encodeDeleteProjectColumnInput
+
+
+# DeleteProjectInput
+
+@docs DeleteProjectInput, buildDeleteProjectInput, DeleteProjectInputRequiredFields, DeleteProjectInputOptionalFields, encodeDeleteProjectInput
+
+
+# DeletePullRequestReviewInput
+
+@docs DeletePullRequestReviewInput, buildDeletePullRequestReviewInput, DeletePullRequestReviewInputRequiredFields, DeletePullRequestReviewInputOptionalFields, encodeDeletePullRequestReviewInput
+
+
+# DismissPullRequestReviewInput
+
+@docs DismissPullRequestReviewInput, buildDismissPullRequestReviewInput, DismissPullRequestReviewInputRequiredFields, DismissPullRequestReviewInputOptionalFields, encodeDismissPullRequestReviewInput
+
+
+# DraftPullRequestReviewComment
+
+@docs DraftPullRequestReviewComment, buildDraftPullRequestReviewComment, DraftPullRequestReviewCommentRequiredFields, encodeDraftPullRequestReviewComment
+
+
+# GistOrder
+
+@docs GistOrder, buildGistOrder, GistOrderRequiredFields, encodeGistOrder
+
+
+# IssueOrder
+
+@docs IssueOrder, buildIssueOrder, IssueOrderRequiredFields, encodeIssueOrder
+
+
+# LanguageOrder
+
+@docs LanguageOrder, buildLanguageOrder, LanguageOrderRequiredFields, encodeLanguageOrder
+
+
+# LockLockableInput
+
+@docs LockLockableInput, buildLockLockableInput, LockLockableInputRequiredFields, LockLockableInputOptionalFields, encodeLockLockableInput
+
+
+# MilestoneOrder
+
+@docs MilestoneOrder, buildMilestoneOrder, MilestoneOrderRequiredFields, encodeMilestoneOrder
+
+
+# MoveProjectCardInput
+
+@docs MoveProjectCardInput, buildMoveProjectCardInput, MoveProjectCardInputRequiredFields, MoveProjectCardInputOptionalFields, encodeMoveProjectCardInput
+
+
+# MoveProjectColumnInput
+
+@docs MoveProjectColumnInput, buildMoveProjectColumnInput, MoveProjectColumnInputRequiredFields, MoveProjectColumnInputOptionalFields, encodeMoveProjectColumnInput
+
+
+# ProjectOrder
+
+@docs ProjectOrder, buildProjectOrder, ProjectOrderRequiredFields, encodeProjectOrder
+
+
+# ReactionOrder
+
+@docs ReactionOrder, buildReactionOrder, ReactionOrderRequiredFields, encodeReactionOrder
+
+
+# RefOrder
+
+@docs RefOrder, buildRefOrder, RefOrderRequiredFields, encodeRefOrder
+
+
+# ReleaseOrder
+
+@docs ReleaseOrder, buildReleaseOrder, ReleaseOrderRequiredFields, encodeReleaseOrder
+
+
+# RemoveOutsideCollaboratorInput
+
+@docs RemoveOutsideCollaboratorInput, buildRemoveOutsideCollaboratorInput, RemoveOutsideCollaboratorInputRequiredFields, RemoveOutsideCollaboratorInputOptionalFields, encodeRemoveOutsideCollaboratorInput
+
+
+# RemoveReactionInput
+
+@docs RemoveReactionInput, buildRemoveReactionInput, RemoveReactionInputRequiredFields, RemoveReactionInputOptionalFields, encodeRemoveReactionInput
+
+
+# RemoveStarInput
+
+@docs RemoveStarInput, buildRemoveStarInput, RemoveStarInputRequiredFields, RemoveStarInputOptionalFields, encodeRemoveStarInput
+
+
+# RepositoryOrder
+
+@docs RepositoryOrder, buildRepositoryOrder, RepositoryOrderRequiredFields, encodeRepositoryOrder
+
+
+# RequestReviewsInput
+
+@docs RequestReviewsInput, buildRequestReviewsInput, RequestReviewsInputRequiredFields, RequestReviewsInputOptionalFields, encodeRequestReviewsInput
+
+
+# StarOrder
+
+@docs StarOrder, buildStarOrder, StarOrderRequiredFields, encodeStarOrder
+
+
+# SubmitPullRequestReviewInput
+
+@docs SubmitPullRequestReviewInput, buildSubmitPullRequestReviewInput, SubmitPullRequestReviewInputRequiredFields, SubmitPullRequestReviewInputOptionalFields, encodeSubmitPullRequestReviewInput
+
+
+# TeamOrder
+
+@docs TeamOrder, buildTeamOrder, TeamOrderRequiredFields, encodeTeamOrder
+
+
+# TeamRepositoryOrder
+
+@docs TeamRepositoryOrder, buildTeamRepositoryOrder, TeamRepositoryOrderRequiredFields, encodeTeamRepositoryOrder
+
+
+# UpdateProjectCardInput
+
+@docs UpdateProjectCardInput, buildUpdateProjectCardInput, UpdateProjectCardInputRequiredFields, UpdateProjectCardInputOptionalFields, encodeUpdateProjectCardInput
+
+
+# UpdateProjectColumnInput
+
+@docs UpdateProjectColumnInput, buildUpdateProjectColumnInput, UpdateProjectColumnInputRequiredFields, UpdateProjectColumnInputOptionalFields, encodeUpdateProjectColumnInput
+
+
+# UpdateProjectInput
+
+@docs UpdateProjectInput, buildUpdateProjectInput, UpdateProjectInputRequiredFields, UpdateProjectInputOptionalFields, encodeUpdateProjectInput
+
+
+# UpdatePullRequestReviewCommentInput
+
+@docs UpdatePullRequestReviewCommentInput, buildUpdatePullRequestReviewCommentInput, UpdatePullRequestReviewCommentInputRequiredFields, UpdatePullRequestReviewCommentInputOptionalFields, encodeUpdatePullRequestReviewCommentInput
+
+
+# UpdatePullRequestReviewInput
+
+@docs UpdatePullRequestReviewInput, buildUpdatePullRequestReviewInput, UpdatePullRequestReviewInputRequiredFields, UpdatePullRequestReviewInputOptionalFields, encodeUpdatePullRequestReviewInput
+
+
+# UpdateSubscriptionInput
+
+@docs UpdateSubscriptionInput, buildUpdateSubscriptionInput, UpdateSubscriptionInputRequiredFields, UpdateSubscriptionInputOptionalFields, encodeUpdateSubscriptionInput
+
+
+# UpdateTopicsInput
+
+@docs UpdateTopicsInput, buildUpdateTopicsInput, UpdateTopicsInputRequiredFields, UpdateTopicsInputOptionalFields, encodeUpdateTopicsInput
 
 -}
 
@@ -103,6 +296,15 @@ import Github.Scalar
 import Github.ScalarCodecs
 import Graphql.Internal.Encode as Encode exposing (Value)
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
+
+
+{-| Type for the AcceptTopicSuggestionInput input object.
+-}
+type alias AcceptTopicSuggestionInput =
+    { clientMutationId : OptionalArgument String
+    , repositoryId : Github.ScalarCodecs.Id
+    , name : String
+    }
 
 
 buildAcceptTopicSuggestionInput :
@@ -132,15 +334,6 @@ type alias AcceptTopicSuggestionInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the AcceptTopicSuggestionInput input object.
--}
-type alias AcceptTopicSuggestionInput =
-    { clientMutationId : OptionalArgument String
-    , repositoryId : Github.ScalarCodecs.Id
-    , name : String
-    }
-
-
 {-| Encode a AcceptTopicSuggestionInput into a value that can be used as an argument.
 -}
 encodeAcceptTopicSuggestionInput : AcceptTopicSuggestionInput -> Value
@@ -159,6 +352,15 @@ encodeAcceptTopicSuggestionInput input____ =
           )
         , ( "name", Just (Encode.string input____.name) )
         ]
+
+
+{-| Type for the AddCommentInput input object.
+-}
+type alias AddCommentInput =
+    { clientMutationId : OptionalArgument String
+    , subjectId : Github.ScalarCodecs.Id
+    , body : String
+    }
 
 
 buildAddCommentInput :
@@ -185,15 +387,6 @@ type alias AddCommentInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the AddCommentInput input object.
--}
-type alias AddCommentInput =
-    { clientMutationId : OptionalArgument String
-    , subjectId : Github.ScalarCodecs.Id
-    , body : String
-    }
-
-
 {-| Encode a AddCommentInput into a value that can be used as an argument.
 -}
 encodeAddCommentInput : AddCommentInput -> Value
@@ -212,6 +405,17 @@ encodeAddCommentInput input____ =
           )
         , ( "body", Just (Encode.string input____.body) )
         ]
+
+
+{-| Type for the AddProjectCardInput input object.
+-}
+type alias AddProjectCardInput =
+    { clientMutationId : OptionalArgument String
+    , projectColumnId : Github.ScalarCodecs.Id
+    , contentId :
+        OptionalArgument Github.ScalarCodecs.Id
+    , note : OptionalArgument String
+    }
 
 
 buildAddProjectCardInput :
@@ -246,17 +450,6 @@ type alias AddProjectCardInputOptionalFields =
     }
 
 
-{-| Type for the AddProjectCardInput input object.
--}
-type alias AddProjectCardInput =
-    { clientMutationId : OptionalArgument String
-    , projectColumnId : Github.ScalarCodecs.Id
-    , contentId :
-        OptionalArgument Github.ScalarCodecs.Id
-    , note : OptionalArgument String
-    }
-
-
 {-| Encode a AddProjectCardInput into a value that can be used as an argument.
 -}
 encodeAddProjectCardInput : AddProjectCardInput -> Value
@@ -282,6 +475,15 @@ encodeAddProjectCardInput input____ =
           )
         , ( "note", Encode.optional input____.note Encode.string )
         ]
+
+
+{-| Type for the AddProjectColumnInput input object.
+-}
+type alias AddProjectColumnInput =
+    { clientMutationId : OptionalArgument String
+    , projectId : Github.ScalarCodecs.Id
+    , name : String
+    }
 
 
 buildAddProjectColumnInput :
@@ -311,15 +513,6 @@ type alias AddProjectColumnInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the AddProjectColumnInput input object.
--}
-type alias AddProjectColumnInput =
-    { clientMutationId : OptionalArgument String
-    , projectId : Github.ScalarCodecs.Id
-    , name : String
-    }
-
-
 {-| Encode a AddProjectColumnInput into a value that can be used as an argument.
 -}
 encodeAddProjectColumnInput : AddProjectColumnInput -> Value
@@ -338,6 +531,21 @@ encodeAddProjectColumnInput input____ =
           )
         , ( "name", Just (Encode.string input____.name) )
         ]
+
+
+{-| Type for the AddPullRequestReviewCommentInput input object.
+-}
+type alias AddPullRequestReviewCommentInput =
+    { clientMutationId : OptionalArgument String
+    , pullRequestReviewId : Github.ScalarCodecs.Id
+    , commitOID :
+        OptionalArgument Github.ScalarCodecs.GitObjectID
+    , body : String
+    , path : OptionalArgument String
+    , position : OptionalArgument Int
+    , inReplyTo :
+        OptionalArgument Github.ScalarCodecs.Id
+    }
 
 
 buildAddPullRequestReviewCommentInput :
@@ -383,21 +591,6 @@ type alias AddPullRequestReviewCommentInputOptionalFields =
     }
 
 
-{-| Type for the AddPullRequestReviewCommentInput input object.
--}
-type alias AddPullRequestReviewCommentInput =
-    { clientMutationId : OptionalArgument String
-    , pullRequestReviewId : Github.ScalarCodecs.Id
-    , commitOID :
-        OptionalArgument Github.ScalarCodecs.GitObjectID
-    , body : String
-    , path : OptionalArgument String
-    , position : OptionalArgument Int
-    , inReplyTo :
-        OptionalArgument Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a AddPullRequestReviewCommentInput into a value that can be used as an argument.
 -}
 encodeAddPullRequestReviewCommentInput : AddPullRequestReviewCommentInput -> Value
@@ -435,6 +628,21 @@ encodeAddPullRequestReviewCommentInput input____ =
         ]
 
 
+{-| Type for the AddPullRequestReviewInput input object.
+-}
+type alias AddPullRequestReviewInput =
+    { clientMutationId : OptionalArgument String
+    , pullRequestId : Github.ScalarCodecs.Id
+    , commitOID :
+        OptionalArgument Github.ScalarCodecs.GitObjectID
+    , body : OptionalArgument String
+    , event :
+        OptionalArgument Github.Enum.PullRequestReviewEvent.PullRequestReviewEvent
+    , comments :
+        OptionalArgument (List (Maybe DraftPullRequestReviewComment))
+    }
+
+
 buildAddPullRequestReviewInput :
     AddPullRequestReviewInputRequiredFields
     ->
@@ -468,21 +676,6 @@ type alias AddPullRequestReviewInputRequiredFields =
 
 type alias AddPullRequestReviewInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , commitOID :
-        OptionalArgument Github.ScalarCodecs.GitObjectID
-    , body : OptionalArgument String
-    , event :
-        OptionalArgument Github.Enum.PullRequestReviewEvent.PullRequestReviewEvent
-    , comments :
-        OptionalArgument (List (Maybe DraftPullRequestReviewComment))
-    }
-
-
-{-| Type for the AddPullRequestReviewInput input object.
--}
-type alias AddPullRequestReviewInput =
-    { clientMutationId : OptionalArgument String
-    , pullRequestId : Github.ScalarCodecs.Id
     , commitOID :
         OptionalArgument Github.ScalarCodecs.GitObjectID
     , body : OptionalArgument String
@@ -531,6 +724,15 @@ encodeAddPullRequestReviewInput input____ =
         ]
 
 
+{-| Type for the AddReactionInput input object.
+-}
+type alias AddReactionInput =
+    { clientMutationId : OptionalArgument String
+    , subjectId : Github.ScalarCodecs.Id
+    , content : Github.Enum.ReactionContent.ReactionContent
+    }
+
+
 buildAddReactionInput :
     AddReactionInputRequiredFields
     -> (AddReactionInputOptionalFields -> AddReactionInputOptionalFields)
@@ -555,15 +757,6 @@ type alias AddReactionInputRequiredFields =
 
 type alias AddReactionInputOptionalFields =
     { clientMutationId : OptionalArgument String }
-
-
-{-| Type for the AddReactionInput input object.
--}
-type alias AddReactionInput =
-    { clientMutationId : OptionalArgument String
-    , subjectId : Github.ScalarCodecs.Id
-    , content : Github.Enum.ReactionContent.ReactionContent
-    }
 
 
 {-| Encode a AddReactionInput into a value that can be used as an argument.
@@ -591,6 +784,14 @@ encodeAddReactionInput input____ =
         ]
 
 
+{-| Type for the AddStarInput input object.
+-}
+type alias AddStarInput =
+    { clientMutationId : OptionalArgument String
+    , starrableId : Github.ScalarCodecs.Id
+    }
+
+
 buildAddStarInput :
     AddStarInputRequiredFields
     -> (AddStarInputOptionalFields -> AddStarInputOptionalFields)
@@ -614,14 +815,6 @@ type alias AddStarInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the AddStarInput input object.
--}
-type alias AddStarInput =
-    { clientMutationId : OptionalArgument String
-    , starrableId : Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a AddStarInput into a value that can be used as an argument.
 -}
 encodeAddStarInput : AddStarInput -> Value
@@ -641,6 +834,14 @@ encodeAddStarInput input____ =
         ]
 
 
+{-| Type for the CommitAuthor input object.
+-}
+type alias CommitAuthor =
+    { id : OptionalArgument Github.ScalarCodecs.Id
+    , emails : OptionalArgument (List String)
+    }
+
+
 buildCommitAuthor : (CommitAuthorOptionalFields -> CommitAuthorOptionalFields) -> CommitAuthor
 buildCommitAuthor fillOptionals____ =
     let
@@ -654,14 +855,6 @@ buildCommitAuthor fillOptionals____ =
 
 
 type alias CommitAuthorOptionalFields =
-    { id : OptionalArgument Github.ScalarCodecs.Id
-    , emails : OptionalArgument (List String)
-    }
-
-
-{-| Type for the CommitAuthor input object.
--}
-type alias CommitAuthor =
     { id : OptionalArgument Github.ScalarCodecs.Id
     , emails : OptionalArgument (List String)
     }
@@ -683,6 +876,16 @@ encodeCommitAuthor input____ =
           , Encode.optional input____.emails (Encode.list Encode.string)
           )
         ]
+
+
+{-| Type for the CreateProjectInput input object.
+-}
+type alias CreateProjectInput =
+    { clientMutationId : OptionalArgument String
+    , ownerId : Github.ScalarCodecs.Id
+    , name : String
+    , body : OptionalArgument String
+    }
 
 
 buildCreateProjectInput :
@@ -714,16 +917,6 @@ type alias CreateProjectInputOptionalFields =
     }
 
 
-{-| Type for the CreateProjectInput input object.
--}
-type alias CreateProjectInput =
-    { clientMutationId : OptionalArgument String
-    , ownerId : Github.ScalarCodecs.Id
-    , name : String
-    , body : OptionalArgument String
-    }
-
-
 {-| Encode a CreateProjectInput into a value that can be used as an argument.
 -}
 encodeCreateProjectInput : CreateProjectInput -> Value
@@ -743,6 +936,17 @@ encodeCreateProjectInput input____ =
         , ( "name", Just (Encode.string input____.name) )
         , ( "body", Encode.optional input____.body Encode.string )
         ]
+
+
+{-| Type for the DeclineTopicSuggestionInput input object.
+-}
+type alias DeclineTopicSuggestionInput =
+    { clientMutationId : OptionalArgument String
+    , repositoryId : Github.ScalarCodecs.Id
+    , name : String
+    , reason :
+        Github.Enum.TopicSuggestionDeclineReason.TopicSuggestionDeclineReason
+    }
 
 
 buildDeclineTopicSuggestionInput :
@@ -777,17 +981,6 @@ type alias DeclineTopicSuggestionInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the DeclineTopicSuggestionInput input object.
--}
-type alias DeclineTopicSuggestionInput =
-    { clientMutationId : OptionalArgument String
-    , repositoryId : Github.ScalarCodecs.Id
-    , name : String
-    , reason :
-        Github.Enum.TopicSuggestionDeclineReason.TopicSuggestionDeclineReason
-    }
-
-
 {-| Encode a DeclineTopicSuggestionInput into a value that can be used as an argument.
 -}
 encodeDeclineTopicSuggestionInput : DeclineTopicSuggestionInput -> Value
@@ -812,6 +1005,14 @@ encodeDeclineTopicSuggestionInput input____ =
                 )
           )
         ]
+
+
+{-| Type for the DeleteProjectCardInput input object.
+-}
+type alias DeleteProjectCardInput =
+    { clientMutationId : OptionalArgument String
+    , cardId : Github.ScalarCodecs.Id
+    }
 
 
 buildDeleteProjectCardInput :
@@ -840,14 +1041,6 @@ type alias DeleteProjectCardInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the DeleteProjectCardInput input object.
--}
-type alias DeleteProjectCardInput =
-    { clientMutationId : OptionalArgument String
-    , cardId : Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a DeleteProjectCardInput into a value that can be used as an argument.
 -}
 encodeDeleteProjectCardInput : DeleteProjectCardInput -> Value
@@ -865,6 +1058,14 @@ encodeDeleteProjectCardInput input____ =
                 )
           )
         ]
+
+
+{-| Type for the DeleteProjectColumnInput input object.
+-}
+type alias DeleteProjectColumnInput =
+    { clientMutationId : OptionalArgument String
+    , columnId : Github.ScalarCodecs.Id
+    }
 
 
 buildDeleteProjectColumnInput :
@@ -893,14 +1094,6 @@ type alias DeleteProjectColumnInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the DeleteProjectColumnInput input object.
--}
-type alias DeleteProjectColumnInput =
-    { clientMutationId : OptionalArgument String
-    , columnId : Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a DeleteProjectColumnInput into a value that can be used as an argument.
 -}
 encodeDeleteProjectColumnInput : DeleteProjectColumnInput -> Value
@@ -918,6 +1111,14 @@ encodeDeleteProjectColumnInput input____ =
                 )
           )
         ]
+
+
+{-| Type for the DeleteProjectInput input object.
+-}
+type alias DeleteProjectInput =
+    { clientMutationId : OptionalArgument String
+    , projectId : Github.ScalarCodecs.Id
+    }
 
 
 buildDeleteProjectInput :
@@ -943,14 +1144,6 @@ type alias DeleteProjectInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the DeleteProjectInput input object.
--}
-type alias DeleteProjectInput =
-    { clientMutationId : OptionalArgument String
-    , projectId : Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a DeleteProjectInput into a value that can be used as an argument.
 -}
 encodeDeleteProjectInput : DeleteProjectInput -> Value
@@ -968,6 +1161,14 @@ encodeDeleteProjectInput input____ =
                 )
           )
         ]
+
+
+{-| Type for the DeletePullRequestReviewInput input object.
+-}
+type alias DeletePullRequestReviewInput =
+    { clientMutationId : OptionalArgument String
+    , pullRequestReviewId : Github.ScalarCodecs.Id
+    }
 
 
 buildDeletePullRequestReviewInput :
@@ -996,14 +1197,6 @@ type alias DeletePullRequestReviewInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the DeletePullRequestReviewInput input object.
--}
-type alias DeletePullRequestReviewInput =
-    { clientMutationId : OptionalArgument String
-    , pullRequestReviewId : Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a DeletePullRequestReviewInput into a value that can be used as an argument.
 -}
 encodeDeletePullRequestReviewInput : DeletePullRequestReviewInput -> Value
@@ -1021,6 +1214,15 @@ encodeDeletePullRequestReviewInput input____ =
                 )
           )
         ]
+
+
+{-| Type for the DismissPullRequestReviewInput input object.
+-}
+type alias DismissPullRequestReviewInput =
+    { clientMutationId : OptionalArgument String
+    , pullRequestReviewId : Github.ScalarCodecs.Id
+    , message : String
+    }
 
 
 buildDismissPullRequestReviewInput :
@@ -1050,15 +1252,6 @@ type alias DismissPullRequestReviewInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the DismissPullRequestReviewInput input object.
--}
-type alias DismissPullRequestReviewInput =
-    { clientMutationId : OptionalArgument String
-    , pullRequestReviewId : Github.ScalarCodecs.Id
-    , message : String
-    }
-
-
 {-| Encode a DismissPullRequestReviewInput into a value that can be used as an argument.
 -}
 encodeDismissPullRequestReviewInput : DismissPullRequestReviewInput -> Value
@@ -1079,6 +1272,12 @@ encodeDismissPullRequestReviewInput input____ =
         ]
 
 
+{-| Type for the DraftPullRequestReviewComment input object.
+-}
+type alias DraftPullRequestReviewComment =
+    { path : String, position : Int, body : String }
+
+
 buildDraftPullRequestReviewComment : DraftPullRequestReviewCommentRequiredFields -> DraftPullRequestReviewComment
 buildDraftPullRequestReviewComment required____ =
     { path = required____.path
@@ -1088,12 +1287,6 @@ buildDraftPullRequestReviewComment required____ =
 
 
 type alias DraftPullRequestReviewCommentRequiredFields =
-    { path : String, position : Int, body : String }
-
-
-{-| Type for the DraftPullRequestReviewComment input object.
--}
-type alias DraftPullRequestReviewComment =
     { path : String, position : Int, body : String }
 
 
@@ -1108,20 +1301,20 @@ encodeDraftPullRequestReviewComment input____ =
         ]
 
 
+{-| Type for the GistOrder input object.
+-}
+type alias GistOrder =
+    { field : Github.Enum.GistOrderField.GistOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildGistOrder : GistOrderRequiredFields -> GistOrder
 buildGistOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias GistOrderRequiredFields =
-    { field : Github.Enum.GistOrderField.GistOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the GistOrder input object.
--}
-type alias GistOrder =
     { field : Github.Enum.GistOrderField.GistOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1147,20 +1340,20 @@ encodeGistOrder input____ =
         ]
 
 
+{-| Type for the IssueOrder input object.
+-}
+type alias IssueOrder =
+    { field : Github.Enum.IssueOrderField.IssueOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildIssueOrder : IssueOrderRequiredFields -> IssueOrder
 buildIssueOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias IssueOrderRequiredFields =
-    { field : Github.Enum.IssueOrderField.IssueOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the IssueOrder input object.
--}
-type alias IssueOrder =
     { field : Github.Enum.IssueOrderField.IssueOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1186,20 +1379,20 @@ encodeIssueOrder input____ =
         ]
 
 
+{-| Type for the LanguageOrder input object.
+-}
+type alias LanguageOrder =
+    { field : Github.Enum.LanguageOrderField.LanguageOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildLanguageOrder : LanguageOrderRequiredFields -> LanguageOrder
 buildLanguageOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias LanguageOrderRequiredFields =
-    { field : Github.Enum.LanguageOrderField.LanguageOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the LanguageOrder input object.
--}
-type alias LanguageOrder =
     { field : Github.Enum.LanguageOrderField.LanguageOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1223,6 +1416,16 @@ encodeLanguageOrder input____ =
                 )
           )
         ]
+
+
+{-| Type for the LockLockableInput input object.
+-}
+type alias LockLockableInput =
+    { clientMutationId : OptionalArgument String
+    , lockableId : Github.ScalarCodecs.Id
+    , lockReason :
+        OptionalArgument Github.Enum.LockReason.LockReason
+    }
 
 
 buildLockLockableInput :
@@ -1254,16 +1457,6 @@ type alias LockLockableInputOptionalFields =
     }
 
 
-{-| Type for the LockLockableInput input object.
--}
-type alias LockLockableInput =
-    { clientMutationId : OptionalArgument String
-    , lockableId : Github.ScalarCodecs.Id
-    , lockReason :
-        OptionalArgument Github.Enum.LockReason.LockReason
-    }
-
-
 {-| Encode a LockLockableInput into a value that can be used as an argument.
 -}
 encodeLockLockableInput : LockLockableInput -> Value
@@ -1288,20 +1481,20 @@ encodeLockLockableInput input____ =
         ]
 
 
+{-| Type for the MilestoneOrder input object.
+-}
+type alias MilestoneOrder =
+    { field : Github.Enum.MilestoneOrderField.MilestoneOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildMilestoneOrder : MilestoneOrderRequiredFields -> MilestoneOrder
 buildMilestoneOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias MilestoneOrderRequiredFields =
-    { field : Github.Enum.MilestoneOrderField.MilestoneOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the MilestoneOrder input object.
--}
-type alias MilestoneOrder =
     { field : Github.Enum.MilestoneOrderField.MilestoneOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1325,6 +1518,17 @@ encodeMilestoneOrder input____ =
                 )
           )
         ]
+
+
+{-| Type for the MoveProjectCardInput input object.
+-}
+type alias MoveProjectCardInput =
+    { clientMutationId : OptionalArgument String
+    , cardId : Github.ScalarCodecs.Id
+    , columnId : Github.ScalarCodecs.Id
+    , afterCardId :
+        OptionalArgument Github.ScalarCodecs.Id
+    }
 
 
 buildMoveProjectCardInput :
@@ -1355,17 +1559,6 @@ type alias MoveProjectCardInputRequiredFields =
 
 type alias MoveProjectCardInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , afterCardId :
-        OptionalArgument Github.ScalarCodecs.Id
-    }
-
-
-{-| Type for the MoveProjectCardInput input object.
--}
-type alias MoveProjectCardInput =
-    { clientMutationId : OptionalArgument String
-    , cardId : Github.ScalarCodecs.Id
-    , columnId : Github.ScalarCodecs.Id
     , afterCardId :
         OptionalArgument Github.ScalarCodecs.Id
     }
@@ -1405,6 +1598,16 @@ encodeMoveProjectCardInput input____ =
         ]
 
 
+{-| Type for the MoveProjectColumnInput input object.
+-}
+type alias MoveProjectColumnInput =
+    { clientMutationId : OptionalArgument String
+    , columnId : Github.ScalarCodecs.Id
+    , afterColumnId :
+        OptionalArgument Github.ScalarCodecs.Id
+    }
+
+
 buildMoveProjectColumnInput :
     MoveProjectColumnInputRequiredFields
     ->
@@ -1437,16 +1640,6 @@ type alias MoveProjectColumnInputOptionalFields =
     }
 
 
-{-| Type for the MoveProjectColumnInput input object.
--}
-type alias MoveProjectColumnInput =
-    { clientMutationId : OptionalArgument String
-    , columnId : Github.ScalarCodecs.Id
-    , afterColumnId :
-        OptionalArgument Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a MoveProjectColumnInput into a value that can be used as an argument.
 -}
 encodeMoveProjectColumnInput : MoveProjectColumnInput -> Value
@@ -1473,20 +1666,20 @@ encodeMoveProjectColumnInput input____ =
         ]
 
 
+{-| Type for the ProjectOrder input object.
+-}
+type alias ProjectOrder =
+    { field : Github.Enum.ProjectOrderField.ProjectOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildProjectOrder : ProjectOrderRequiredFields -> ProjectOrder
 buildProjectOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias ProjectOrderRequiredFields =
-    { field : Github.Enum.ProjectOrderField.ProjectOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the ProjectOrder input object.
--}
-type alias ProjectOrder =
     { field : Github.Enum.ProjectOrderField.ProjectOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1512,20 +1705,20 @@ encodeProjectOrder input____ =
         ]
 
 
+{-| Type for the ReactionOrder input object.
+-}
+type alias ReactionOrder =
+    { field : Github.Enum.ReactionOrderField.ReactionOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildReactionOrder : ReactionOrderRequiredFields -> ReactionOrder
 buildReactionOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias ReactionOrderRequiredFields =
-    { field : Github.Enum.ReactionOrderField.ReactionOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the ReactionOrder input object.
--}
-type alias ReactionOrder =
     { field : Github.Enum.ReactionOrderField.ReactionOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1551,20 +1744,20 @@ encodeReactionOrder input____ =
         ]
 
 
+{-| Type for the RefOrder input object.
+-}
+type alias RefOrder =
+    { field : Github.Enum.RefOrderField.RefOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildRefOrder : RefOrderRequiredFields -> RefOrder
 buildRefOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias RefOrderRequiredFields =
-    { field : Github.Enum.RefOrderField.RefOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the RefOrder input object.
--}
-type alias RefOrder =
     { field : Github.Enum.RefOrderField.RefOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1590,20 +1783,20 @@ encodeRefOrder input____ =
         ]
 
 
+{-| Type for the ReleaseOrder input object.
+-}
+type alias ReleaseOrder =
+    { field : Github.Enum.ReleaseOrderField.ReleaseOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildReleaseOrder : ReleaseOrderRequiredFields -> ReleaseOrder
 buildReleaseOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias ReleaseOrderRequiredFields =
-    { field : Github.Enum.ReleaseOrderField.ReleaseOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the ReleaseOrder input object.
--}
-type alias ReleaseOrder =
     { field : Github.Enum.ReleaseOrderField.ReleaseOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1627,6 +1820,15 @@ encodeReleaseOrder input____ =
                 )
           )
         ]
+
+
+{-| Type for the RemoveOutsideCollaboratorInput input object.
+-}
+type alias RemoveOutsideCollaboratorInput =
+    { clientMutationId : OptionalArgument String
+    , userId : Github.ScalarCodecs.Id
+    , organizationId : Github.ScalarCodecs.Id
+    }
 
 
 buildRemoveOutsideCollaboratorInput :
@@ -1656,15 +1858,6 @@ type alias RemoveOutsideCollaboratorInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the RemoveOutsideCollaboratorInput input object.
--}
-type alias RemoveOutsideCollaboratorInput =
-    { clientMutationId : OptionalArgument String
-    , userId : Github.ScalarCodecs.Id
-    , organizationId : Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a RemoveOutsideCollaboratorInput into a value that can be used as an argument.
 -}
 encodeRemoveOutsideCollaboratorInput : RemoveOutsideCollaboratorInput -> Value
@@ -1690,6 +1883,15 @@ encodeRemoveOutsideCollaboratorInput input____ =
                 )
           )
         ]
+
+
+{-| Type for the RemoveReactionInput input object.
+-}
+type alias RemoveReactionInput =
+    { clientMutationId : OptionalArgument String
+    , subjectId : Github.ScalarCodecs.Id
+    , content : Github.Enum.ReactionContent.ReactionContent
+    }
 
 
 buildRemoveReactionInput :
@@ -1718,15 +1920,6 @@ type alias RemoveReactionInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the RemoveReactionInput input object.
--}
-type alias RemoveReactionInput =
-    { clientMutationId : OptionalArgument String
-    , subjectId : Github.ScalarCodecs.Id
-    , content : Github.Enum.ReactionContent.ReactionContent
-    }
-
-
 {-| Encode a RemoveReactionInput into a value that can be used as an argument.
 -}
 encodeRemoveReactionInput : RemoveReactionInput -> Value
@@ -1752,6 +1945,14 @@ encodeRemoveReactionInput input____ =
         ]
 
 
+{-| Type for the RemoveStarInput input object.
+-}
+type alias RemoveStarInput =
+    { clientMutationId : OptionalArgument String
+    , starrableId : Github.ScalarCodecs.Id
+    }
+
+
 buildRemoveStarInput :
     RemoveStarInputRequiredFields
     -> (RemoveStarInputOptionalFields -> RemoveStarInputOptionalFields)
@@ -1775,14 +1976,6 @@ type alias RemoveStarInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the RemoveStarInput input object.
--}
-type alias RemoveStarInput =
-    { clientMutationId : OptionalArgument String
-    , starrableId : Github.ScalarCodecs.Id
-    }
-
-
 {-| Encode a RemoveStarInput into a value that can be used as an argument.
 -}
 encodeRemoveStarInput : RemoveStarInput -> Value
@@ -1802,20 +1995,20 @@ encodeRemoveStarInput input____ =
         ]
 
 
+{-| Type for the RepositoryOrder input object.
+-}
+type alias RepositoryOrder =
+    { field : Github.Enum.RepositoryOrderField.RepositoryOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildRepositoryOrder : RepositoryOrderRequiredFields -> RepositoryOrder
 buildRepositoryOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias RepositoryOrderRequiredFields =
-    { field : Github.Enum.RepositoryOrderField.RepositoryOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the RepositoryOrder input object.
--}
-type alias RepositoryOrder =
     { field : Github.Enum.RepositoryOrderField.RepositoryOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1839,6 +2032,19 @@ encodeRepositoryOrder input____ =
                 )
           )
         ]
+
+
+{-| Type for the RequestReviewsInput input object.
+-}
+type alias RequestReviewsInput =
+    { clientMutationId : OptionalArgument String
+    , pullRequestId : Github.ScalarCodecs.Id
+    , userIds :
+        OptionalArgument (List Github.ScalarCodecs.Id)
+    , teamIds :
+        OptionalArgument (List Github.ScalarCodecs.Id)
+    , union : OptionalArgument Bool
+    }
 
 
 buildRequestReviewsInput :
@@ -1869,19 +2075,6 @@ type alias RequestReviewsInputRequiredFields =
 
 type alias RequestReviewsInputOptionalFields =
     { clientMutationId : OptionalArgument String
-    , userIds :
-        OptionalArgument (List Github.ScalarCodecs.Id)
-    , teamIds :
-        OptionalArgument (List Github.ScalarCodecs.Id)
-    , union : OptionalArgument Bool
-    }
-
-
-{-| Type for the RequestReviewsInput input object.
--}
-type alias RequestReviewsInput =
-    { clientMutationId : OptionalArgument String
-    , pullRequestId : Github.ScalarCodecs.Id
     , userIds :
         OptionalArgument (List Github.ScalarCodecs.Id)
     , teamIds :
@@ -1930,20 +2123,20 @@ encodeRequestReviewsInput input____ =
         ]
 
 
+{-| Type for the StarOrder input object.
+-}
+type alias StarOrder =
+    { field : Github.Enum.StarOrderField.StarOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildStarOrder : StarOrderRequiredFields -> StarOrder
 buildStarOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias StarOrderRequiredFields =
-    { field : Github.Enum.StarOrderField.StarOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the StarOrder input object.
--}
-type alias StarOrder =
     { field : Github.Enum.StarOrderField.StarOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -1967,6 +2160,16 @@ encodeStarOrder input____ =
                 )
           )
         ]
+
+
+{-| Type for the SubmitPullRequestReviewInput input object.
+-}
+type alias SubmitPullRequestReviewInput =
+    { clientMutationId : OptionalArgument String
+    , pullRequestReviewId : Github.ScalarCodecs.Id
+    , event : Github.Enum.PullRequestReviewEvent.PullRequestReviewEvent
+    , body : OptionalArgument String
+    }
 
 
 buildSubmitPullRequestReviewInput :
@@ -2003,16 +2206,6 @@ type alias SubmitPullRequestReviewInputOptionalFields =
     }
 
 
-{-| Type for the SubmitPullRequestReviewInput input object.
--}
-type alias SubmitPullRequestReviewInput =
-    { clientMutationId : OptionalArgument String
-    , pullRequestReviewId : Github.ScalarCodecs.Id
-    , event : Github.Enum.PullRequestReviewEvent.PullRequestReviewEvent
-    , body : OptionalArgument String
-    }
-
-
 {-| Encode a SubmitPullRequestReviewInput into a value that can be used as an argument.
 -}
 encodeSubmitPullRequestReviewInput : SubmitPullRequestReviewInput -> Value
@@ -2039,20 +2232,20 @@ encodeSubmitPullRequestReviewInput input____ =
         ]
 
 
+{-| Type for the TeamOrder input object.
+-}
+type alias TeamOrder =
+    { field : Github.Enum.TeamOrderField.TeamOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildTeamOrder : TeamOrderRequiredFields -> TeamOrder
 buildTeamOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias TeamOrderRequiredFields =
-    { field : Github.Enum.TeamOrderField.TeamOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the TeamOrder input object.
--}
-type alias TeamOrder =
     { field : Github.Enum.TeamOrderField.TeamOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -2078,20 +2271,20 @@ encodeTeamOrder input____ =
         ]
 
 
+{-| Type for the TeamRepositoryOrder input object.
+-}
+type alias TeamRepositoryOrder =
+    { field : Github.Enum.TeamRepositoryOrderField.TeamRepositoryOrderField
+    , direction : Github.Enum.OrderDirection.OrderDirection
+    }
+
+
 buildTeamRepositoryOrder : TeamRepositoryOrderRequiredFields -> TeamRepositoryOrder
 buildTeamRepositoryOrder required____ =
     { field = required____.field, direction = required____.direction }
 
 
 type alias TeamRepositoryOrderRequiredFields =
-    { field : Github.Enum.TeamRepositoryOrderField.TeamRepositoryOrderField
-    , direction : Github.Enum.OrderDirection.OrderDirection
-    }
-
-
-{-| Type for the TeamRepositoryOrder input object.
--}
-type alias TeamRepositoryOrder =
     { field : Github.Enum.TeamRepositoryOrderField.TeamRepositoryOrderField
     , direction : Github.Enum.OrderDirection.OrderDirection
     }
@@ -2115,6 +2308,15 @@ encodeTeamRepositoryOrder input____ =
                 )
           )
         ]
+
+
+{-| Type for the UpdateProjectCardInput input object.
+-}
+type alias UpdateProjectCardInput =
+    { clientMutationId : OptionalArgument String
+    , projectCardId : Github.ScalarCodecs.Id
+    , note : String
+    }
 
 
 buildUpdateProjectCardInput :
@@ -2144,15 +2346,6 @@ type alias UpdateProjectCardInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the UpdateProjectCardInput input object.
--}
-type alias UpdateProjectCardInput =
-    { clientMutationId : OptionalArgument String
-    , projectCardId : Github.ScalarCodecs.Id
-    , note : String
-    }
-
-
 {-| Encode a UpdateProjectCardInput into a value that can be used as an argument.
 -}
 encodeUpdateProjectCardInput : UpdateProjectCardInput -> Value
@@ -2171,6 +2364,15 @@ encodeUpdateProjectCardInput input____ =
           )
         , ( "note", Just (Encode.string input____.note) )
         ]
+
+
+{-| Type for the UpdateProjectColumnInput input object.
+-}
+type alias UpdateProjectColumnInput =
+    { clientMutationId : OptionalArgument String
+    , projectColumnId : Github.ScalarCodecs.Id
+    , name : String
+    }
 
 
 buildUpdateProjectColumnInput :
@@ -2200,15 +2402,6 @@ type alias UpdateProjectColumnInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the UpdateProjectColumnInput input object.
--}
-type alias UpdateProjectColumnInput =
-    { clientMutationId : OptionalArgument String
-    , projectColumnId : Github.ScalarCodecs.Id
-    , name : String
-    }
-
-
 {-| Encode a UpdateProjectColumnInput into a value that can be used as an argument.
 -}
 encodeUpdateProjectColumnInput : UpdateProjectColumnInput -> Value
@@ -2227,6 +2420,19 @@ encodeUpdateProjectColumnInput input____ =
           )
         , ( "name", Just (Encode.string input____.name) )
         ]
+
+
+{-| Type for the UpdateProjectInput input object.
+-}
+type alias UpdateProjectInput =
+    { clientMutationId : OptionalArgument String
+    , projectId : Github.ScalarCodecs.Id
+    , name : OptionalArgument String
+    , body : OptionalArgument String
+    , state :
+        OptionalArgument Github.Enum.ProjectState.ProjectState
+    , public : OptionalArgument Bool
+    }
 
 
 buildUpdateProjectInput :
@@ -2267,19 +2473,6 @@ type alias UpdateProjectInputOptionalFields =
     }
 
 
-{-| Type for the UpdateProjectInput input object.
--}
-type alias UpdateProjectInput =
-    { clientMutationId : OptionalArgument String
-    , projectId : Github.ScalarCodecs.Id
-    , name : OptionalArgument String
-    , body : OptionalArgument String
-    , state :
-        OptionalArgument Github.Enum.ProjectState.ProjectState
-    , public : OptionalArgument Bool
-    }
-
-
 {-| Encode a UpdateProjectInput into a value that can be used as an argument.
 -}
 encodeUpdateProjectInput : UpdateProjectInput -> Value
@@ -2305,6 +2498,15 @@ encodeUpdateProjectInput input____ =
           )
         , ( "public", Encode.optional input____.public Encode.bool )
         ]
+
+
+{-| Type for the UpdatePullRequestReviewCommentInput input object.
+-}
+type alias UpdatePullRequestReviewCommentInput =
+    { clientMutationId : OptionalArgument String
+    , pullRequestReviewCommentId : Github.ScalarCodecs.Id
+    , body : String
+    }
 
 
 buildUpdatePullRequestReviewCommentInput :
@@ -2334,15 +2536,6 @@ type alias UpdatePullRequestReviewCommentInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the UpdatePullRequestReviewCommentInput input object.
--}
-type alias UpdatePullRequestReviewCommentInput =
-    { clientMutationId : OptionalArgument String
-    , pullRequestReviewCommentId : Github.ScalarCodecs.Id
-    , body : String
-    }
-
-
 {-| Encode a UpdatePullRequestReviewCommentInput into a value that can be used as an argument.
 -}
 encodeUpdatePullRequestReviewCommentInput : UpdatePullRequestReviewCommentInput -> Value
@@ -2361,6 +2554,15 @@ encodeUpdatePullRequestReviewCommentInput input____ =
           )
         , ( "body", Just (Encode.string input____.body) )
         ]
+
+
+{-| Type for the UpdatePullRequestReviewInput input object.
+-}
+type alias UpdatePullRequestReviewInput =
+    { clientMutationId : OptionalArgument String
+    , pullRequestReviewId : Github.ScalarCodecs.Id
+    , body : String
+    }
 
 
 buildUpdatePullRequestReviewInput :
@@ -2390,15 +2592,6 @@ type alias UpdatePullRequestReviewInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the UpdatePullRequestReviewInput input object.
--}
-type alias UpdatePullRequestReviewInput =
-    { clientMutationId : OptionalArgument String
-    , pullRequestReviewId : Github.ScalarCodecs.Id
-    , body : String
-    }
-
-
 {-| Encode a UpdatePullRequestReviewInput into a value that can be used as an argument.
 -}
 encodeUpdatePullRequestReviewInput : UpdatePullRequestReviewInput -> Value
@@ -2417,6 +2610,15 @@ encodeUpdatePullRequestReviewInput input____ =
           )
         , ( "body", Just (Encode.string input____.body) )
         ]
+
+
+{-| Type for the UpdateSubscriptionInput input object.
+-}
+type alias UpdateSubscriptionInput =
+    { clientMutationId : OptionalArgument String
+    , subscribableId : Github.ScalarCodecs.Id
+    , state : Github.Enum.SubscriptionState.SubscriptionState
+    }
 
 
 buildUpdateSubscriptionInput :
@@ -2448,15 +2650,6 @@ type alias UpdateSubscriptionInputOptionalFields =
     { clientMutationId : OptionalArgument String }
 
 
-{-| Type for the UpdateSubscriptionInput input object.
--}
-type alias UpdateSubscriptionInput =
-    { clientMutationId : OptionalArgument String
-    , subscribableId : Github.ScalarCodecs.Id
-    , state : Github.Enum.SubscriptionState.SubscriptionState
-    }
-
-
 {-| Encode a UpdateSubscriptionInput into a value that can be used as an argument.
 -}
 encodeUpdateSubscriptionInput : UpdateSubscriptionInput -> Value
@@ -2482,6 +2675,15 @@ encodeUpdateSubscriptionInput input____ =
         ]
 
 
+{-| Type for the UpdateTopicsInput input object.
+-}
+type alias UpdateTopicsInput =
+    { clientMutationId : OptionalArgument String
+    , repositoryId : Github.ScalarCodecs.Id
+    , topicNames : List String
+    }
+
+
 buildUpdateTopicsInput :
     UpdateTopicsInputRequiredFields
     -> (UpdateTopicsInputOptionalFields -> UpdateTopicsInputOptionalFields)
@@ -2504,15 +2706,6 @@ type alias UpdateTopicsInputRequiredFields =
 
 type alias UpdateTopicsInputOptionalFields =
     { clientMutationId : OptionalArgument String }
-
-
-{-| Type for the UpdateTopicsInput input object.
--}
-type alias UpdateTopicsInput =
-    { clientMutationId : OptionalArgument String
-    , repositoryId : Github.ScalarCodecs.Id
-    , topicNames : List String
-    }
 
 
 {-| Encode a UpdateTopicsInput into a value that can be used as an argument.

@@ -2,23 +2,27 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Normalize.Object.Cat exposing (..)
+module Normalize.Object.Cat exposing (id)
 
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+{-| The fields of the object `Cat`.
+
+@docs id
+
+-}
+
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
-import Normalize.InputObject
-import Normalize.Interface
 import Normalize.Object
 import Normalize.Scalar
 import Normalize.ScalarCodecs
-import Normalize.Union
 
 
 id : SelectionSet Normalize.ScalarCodecs.CatId Normalize.Object.Cat
 id =
-    Object.selectionForField "ScalarCodecs.CatId" "id" [] (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs |> .codecCatId |> .decoder)
+    Object.selectionForField
+        "ScalarCodecs.CatId"
+        "id"
+        []
+        (Normalize.ScalarCodecs.codecs |> Normalize.Scalar.unwrapCodecs).codecCatId.decoder

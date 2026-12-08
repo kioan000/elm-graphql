@@ -18,6 +18,7 @@ import Graphql.Generator.Context exposing (Context)
 import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Generator.Input as Input
 import Graphql.Generator.InputObjectLoops as InputObjectLoops
+import Graphql.Generator.TypeAnnotation as TypeAnnotation
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
@@ -77,13 +78,16 @@ declarations context inputObjects =
 
 inputObjectDeclarations : Context -> InputObject -> List Elm.Declaration
 inputObjectDeclarations context object =
-    [ [ build object ]
-    , fieldsAlias context (object.name ++ "RequiredFields") (requiredFields object)
-    , fieldsAlias context (object.name ++ "OptionalFields") (optionalFields object)
-    , inputObjectType context object
-    , [ encode context object ]
-    ]
+    [ Elm.docs ("# " ++ object.name)
+    , [ inputObjectType context object
+      , [ build object ]
+      , fieldsAlias context (object.name ++ "RequiredFields") (requiredFields object)
+      , fieldsAlias context (object.name ++ "OptionalFields") (optionalFields object)
+      , [ encode context object ]
+      ]
         |> List.concat
+        |> Elm.group
+    ]
 
 
 isNullable : Type.Field -> Bool
@@ -113,7 +117,7 @@ fieldName field =
 fieldsRecord : Context -> List Type.Field -> Type.Annotation
 fieldsRecord context fields =
     fields
-        |> List.map (\field -> ( fieldName field, Input.annotation context field.typeRef ))
+        |> List.map (\field -> ( fieldName field, TypeAnnotation.inputObjectField context field.typeRef ))
         |> Type.record
 
 

@@ -4,7 +4,7 @@
 
 module Normalize.Union.ConflictingTypesUnion exposing (Fragments, fragments, maybeFragments)
 
-{-|
+{-| The fragments of the union `ConflictingTypesUnion`.
 
 @docs Fragments, fragments, maybeFragments
 

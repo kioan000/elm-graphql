@@ -4,7 +4,7 @@
 
 module Swapi.Union.CharacterUnion exposing (Fragments, fragments, maybeFragments)
 
-{-|
+{-| The fragments of the union `CharacterUnion`.
 
 @docs Fragments, fragments, maybeFragments
 

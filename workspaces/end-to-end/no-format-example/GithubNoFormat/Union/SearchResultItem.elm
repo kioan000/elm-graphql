@@ -3,6 +3,8 @@
 module GithubNoFormat.Union.SearchResultItem exposing ( Fragments, fragments, maybeFragments )
 
 {-|
+The fragments of the union `SearchResultItem`.
+
 @docs Fragments, fragments, maybeFragments
 -}
 

@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Swapi.Enum.Episode exposing (Episode(..), list, decoder, toString, fromString)
+module Swapi.Enum.Episode exposing
+    ( Episode(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs Episode, list, decoder, toString, fromString
+@docs Episode, list
+@docs decoder, toString, fromString
 
 -}
 

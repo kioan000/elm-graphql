@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Enum.TeamMemberRole exposing (TeamMemberRole(..), list, decoder, toString, fromString)
+module Github.Enum.TeamMemberRole exposing
+    ( TeamMemberRole(..), list
+    , decoder, toString, fromString
+    )
 
 {-|
 
-@docs TeamMemberRole, list, decoder, toString, fromString
+@docs TeamMemberRole, list
+@docs decoder, toString, fromString
 
 -}
 

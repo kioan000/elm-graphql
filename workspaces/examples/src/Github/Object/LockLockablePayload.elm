@@ -2,19 +2,22 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module Github.Object.LockLockablePayload exposing (..)
+module Github.Object.LockLockablePayload exposing
+    ( clientMutationId
+    , lockedRecord
+    )
 
-import Github.InputObject
+{-| The fields of the object `LockLockablePayload`.
+
+@docs clientMutationId
+@docs lockedRecord
+
+-}
+
 import Github.Interface
 import Github.Object
-import Github.Scalar
-import Github.ScalarCodecs
-import Github.Union
-import Graphql.Internal.Builder.Argument as Argument exposing (Argument)
+import Graphql.Internal.Builder.Argument as Argument
 import Graphql.Internal.Builder.Object as Object
-import Graphql.Internal.Encode as Encode exposing (Value)
-import Graphql.Operation exposing (RootMutation, RootQuery, RootSubscription)
-import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 import Json.Decode as Decode
 
@@ -23,7 +26,11 @@ import Json.Decode as Decode
 -}
 clientMutationId : SelectionSet (Maybe String) Github.Object.LockLockablePayload
 clientMutationId =
-    Object.selectionForField "(Maybe String)" "clientMutationId" [] (Decode.string |> Decode.nullable)
+    Object.selectionForField
+        "(Maybe String)"
+        "clientMutationId"
+        []
+        (Decode.string |> Decode.nullable)
 
 
 {-| The item that was locked.
@@ -32,4 +39,8 @@ lockedRecord :
     SelectionSet decodesTo Github.Interface.Lockable
     -> SelectionSet (Maybe decodesTo) Github.Object.LockLockablePayload
 lockedRecord object____ =
-    Object.selectionForCompositeField "lockedRecord" [] object____ (Basics.identity >> Decode.nullable)
+    Object.selectionForCompositeField
+        "lockedRecord"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
