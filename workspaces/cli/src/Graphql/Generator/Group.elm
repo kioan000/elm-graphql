@@ -196,5 +196,8 @@ toPair context ((TypeDefinition name definableType description) as definition) =
 
         Type.InputObjectType _ ->
             Nothing
+
+        Type.OneOfInputObjectType _ ->
+            Nothing
     )
         |> Maybe.map (\fileContents -> ( moduleName, fileContents ))

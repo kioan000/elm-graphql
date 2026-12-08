@@ -1,0 +1,74 @@
+module Parser.OneOfTests exposing (all)
+
+{-| `isOneOf` of an input object, with and without the option `--one-of`.
+-}
+
+import Expect
+import Graphql.Parser.CamelCaseName as CamelCaseName
+import Graphql.Parser.Scalar as Scalar
+import Graphql.Parser.Type as Type exposing (DefinableType(..), IsNullable(..), ReferrableType(..), TypeReference(..))
+import Json.Decode as Decode
+import Test exposing (Test, describe, test)
+
+
+all : Test
+all =
+    describe "isOneOf"
+        [ test "with the option, an input object of @oneOf is a OneOfInputObjectType" <|
+            \() ->
+                inputObject "true"
+                    |> decode { oneOf = True }
+                    |> Expect.equal (Ok (OneOfInputObjectType fields))
+        , test "without the option, it is an input object like the others" <|
+            \() ->
+                inputObject "true"
+                    |> decode { oneOf = False }
+                    |> Expect.equal (Ok (InputObjectType fields))
+        , test "with the option, an input object that is not of @oneOf stays one" <|
+            \() ->
+                inputObject "false"
+                    |> decode { oneOf = True }
+                    |> Expect.equal (Ok (InputObjectType fields))
+        , test "a null isOneOf is false" <|
+            \() ->
+                inputObject "null"
+                    |> decode { oneOf = True }
+                    |> Expect.equal (Ok (InputObjectType fields))
+        , test "an introspection result without isOneOf, from an older query, is not of @oneOf" <|
+            \() ->
+                withoutIsOneOf
+                    |> decode { oneOf = True }
+                    |> Expect.equal (Ok (InputObjectType fields))
+        ]
+
+
+decode : { oneOf : Bool } -> String -> Result String DefinableType
+decode options json =
+    Decode.decodeString (Type.decoder options) json
+        |> Result.map (\(Type.TypeDefinition _ definableType _) -> definableType)
+        |> Result.mapError Decode.errorToString
+
+
+inputObject : String -> String
+inputObject isOneOf =
+    """{ "kind": "INPUT_OBJECT", "name": "ShapeFilter", "isOneOf": """ ++ isOneOf ++ """, "inputFields": [ """ ++ nameField ++ """ ] }"""
+
+
+withoutIsOneOf : String
+withoutIsOneOf =
+    """{ "kind": "INPUT_OBJECT", "name": "ShapeFilter", "inputFields": [ """ ++ nameField ++ """ ] }"""
+
+
+nameField : String
+nameField =
+    """{ "name": "name", "description": null, "type": { "kind": "SCALAR", "name": "String", "ofType": null }, "defaultValue": null }"""
+
+
+fields : List Type.Field
+fields =
+    [ { name = CamelCaseName.build "name"
+      , description = Nothing
+      , typeRef = TypeReference (Scalar Scalar.String) Nullable
+      , args = []
+      }
+    ]

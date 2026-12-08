@@ -111,6 +111,31 @@ You can read more about how aliases are used under the hood [in this blog
 post](https://medium.com/@dillonkearns/how-elm-guides-towards-simplicity-3d34685dc33c)
 about the `dillonkearns/elm-graphql` internals.
 
+## How do I use input objects of `@oneOf`?
+
+An input object of [`@oneOf`](https://spec.graphql.org/draft/#sec-OneOf-Input-Objects) takes exactly one of its fields. Give the command `--one-of`, and each one becomes a custom type, with a constructor for each field that holds its value:
+
+```graphql
+input ShapeFilter @oneOf {
+  id: ID
+  name: String
+}
+```
+
+```elm
+type ShapeFilter
+    = ShapeFilterId Api.ScalarCodecs.Id
+    | ShapeFilterName String
+
+Api.Query.shapes (\optionals -> { optionals | filter = Present (ShapeFilterName "circle") })
+```
+
+The constructors start with the name of the input object, since every input object is in the module `InputObject`. The compiler then checks that exactly one field is set, and the type needs no `build` function.
+
+Without `--one-of`, these input objects are records with a field of `OptionalArgument` each, as in the versions before the option. The option changes the code you write, so it is not on by default.
+
+With a URL, `--one-of` also asks the server which input objects are of `@oneOf` (`isOneOf` in the introspection query). A server that does not know `@oneOf` rejects that query: leave the option out for it. A schema file (`--schema-file`) always says which input objects are of `@oneOf`. An introspection file (`--introspection-file`) says it only if its query asked for `isOneOf`.
+
 ## Why are all my scalars Strings? How do I turn it into other types like Float or Time.Posix?
 
 `dillonkearns/elm-graphql` deserializes custom scalars into `String`s because scalars are a blindspot in GraphQL. At the moment, there's no way to express what underlying type you use to represent your Scalars in your GraphQL Schema. This is just an area of GraphQL that isn't type-safe yet for some reason. But there is a proposal to allow you (but not require you) to specify the base primitive you use to represent your scalars. See this issue for more on that pending GraphQL Spec change: https://github.com/dillonkearns/elm-graphql/issues/39

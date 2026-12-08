@@ -17,6 +17,17 @@ all =
                 [ TypeDefinition (ClassCaseName.build "SomeScalar") ScalarType Nothing ]
                     |> InputObjectLoops.any
                     |> Expect.equal False
+        , test "a loop through an input object of @oneOf is no loop: its custom type breaks it" <|
+            \() ->
+                [ TypeDefinition (ClassCaseName.build "CircleInput")
+                    (InputObjectType [ field "ShapeInput" "inside" ])
+                    Nothing
+                , TypeDefinition (ClassCaseName.build "ShapeInput")
+                    (OneOfInputObjectType [ field "CircleInput" "circle" ])
+                    Nothing
+                ]
+                    |> InputObjectLoops.any
+                    |> Expect.equal False
         , test "no loop" <|
             \() ->
                 [ TypeDefinition (ClassCaseName.build "MyInputObject")
