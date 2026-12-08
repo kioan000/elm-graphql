@@ -49,11 +49,14 @@ enumDocumentation description enumValues =
 given main description, and the description of each field, after the name of
 its constructor.
 -}
-oneOfDocumentation : String -> List { constructor : String, description : Maybe String } -> Maybe String
+oneOfDocumentation : String -> List { constructor : String, description : Maybe String } -> String
 oneOfDocumentation mainDescription constructors =
-    constructors
-        |> List.map (\{ constructor, description } -> { name = constructor, description = description })
-        |> documentation (Just mainDescription)
+    " "
+        ++ escape mainDescription
+        ++ (constructors
+                |> List.map (\{ constructor, description } -> { name = constructor, description = description })
+                |> argsDoc
+           )
 
 
 {-| The text of a documentation comment, without `{-|` and `-}`: the main
