@@ -24,6 +24,8 @@ const generatedFolders = [
   'workspaces/examples/src/Swapi',
   'workspaces/end-to-end/src/Normalize',
   'workspaces/end-to-end/src/EdgeCases',
+  'workspaces/end-to-end/src/OneOfDefault',
+  'workspaces/end-to-end/src/OneOfAsRecords',
   'workspaces/end-to-end/no-format-example',
 ]
 
@@ -62,7 +64,7 @@ compileAll('workspaces/examples', ['src'])
 console.log('Generating the end-to-end tests...')
 elmGraphql('workspaces/end-to-end', [
   '--schema-file',
-  'end-to-end-schema.json',
+  'schemas/normalize.json',
   '--base',
   'Normalize',
   '--output',
@@ -77,7 +79,31 @@ elmGraphql('workspaces/end-to-end', [
   'no-format-example',
   '--skip-elm-format',
 ])
-elmGraphql('workspaces/end-to-end', ['--schema-file', 'edge-cases.gql', '--base', 'EdgeCases', '--output', 'src'])
+elmGraphql('workspaces/end-to-end', [
+  '--schema-file',
+  'schemas/edge-cases.gql',
+  '--base',
+  'EdgeCases',
+  '--output',
+  'src',
+])
+elmGraphql('workspaces/end-to-end', [
+  '--schema-file',
+  'schemas/one-of.gql',
+  '--base',
+  'OneOfDefault',
+  '--output',
+  'src',
+])
+elmGraphql('workspaces/end-to-end', [
+  '--schema-file',
+  'schemas/one-of.gql',
+  '--base',
+  'OneOfAsRecords',
+  '--output',
+  'src',
+  '--one-of-as-records',
+])
 compileAll('workspaces/end-to-end', ['no-format-example', 'src'])
 
 console.log('Compiling the programs that use the generated code...')

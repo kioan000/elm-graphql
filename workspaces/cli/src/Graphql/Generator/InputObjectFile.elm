@@ -6,15 +6,22 @@ optional ones the user fills, and its encoder. An input object that refers to
 itself, directly or through others, is a custom type that wraps a record,
 since a type alias cannot refer to itself. With no input object, the module
 has a placeholder.
+
+An input object of `@oneOf` is a custom type instead, with a constructor for
+each field, so that exactly one of them is set; with `--one-of-as-records`, it
+is a record like the others.
+
 -}
 
 import Elm
 import Elm.Annotation as Type
 import Elm.Arg
+import Elm.Case
 import Elm.Let
 import Gen.Graphql.Internal.Encode as Encode
 import Gen.Graphql.OptionalArgument as OptionalArgument
 import Graphql.Generator.Context exposing (Context)
+import Graphql.Generator.DocComment as DocComment
 import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Generator.Input as Input
 import Graphql.Generator.InputObjectLoops as InputObjectLoops
@@ -45,10 +52,24 @@ generate context typeDefinitions =
     )
 
 
-type alias InputObject =
+{-| An input object of the schema. Only one that is a record can have a loop:
+the custom type of one of `@oneOf` can refer to itself.
+-}
+type InputObject
+    = Record RecordObject
+    | OneOf OneOfObject
+
+
+type alias RecordObject =
     { name : String
     , fields : List Type.Field
     , hasLoop : Bool
+    }
+
+
+type alias OneOfObject =
+    { name : String
+    , fields : List Type.Field
     }
 
 
@@ -56,11 +77,16 @@ inputObject : List TypeDefinition -> TypeDefinition -> Maybe InputObject
 inputObject typeDefinitions ((TypeDefinition name definableType _) as typeDefinition) =
     case definableType of
         Type.InputObjectType fields ->
-            Just
+            Record
                 { name = ClassCaseName.normalized name
                 , fields = fields
                 , hasLoop = InputObjectLoops.hasLoop typeDefinitions typeDefinition
                 }
+                |> Just
+
+        Type.OneOfInputObjectType fields ->
+            OneOf { name = ClassCaseName.normalized name, fields = fields }
+                |> Just
 
         _ ->
             Nothing
@@ -77,7 +103,19 @@ declarations context inputObjects =
 
 
 inputObjectDeclarations : Context -> InputObject -> List Elm.Declaration
-inputObjectDeclarations context object =
+inputObjectDeclarations context inputObject_ =
+    case inputObject_ of
+        Record object ->
+            recordDeclarations context object
+
+        OneOf object ->
+            [ Elm.docs ("# " ++ object.name)
+            , Elm.group [ oneOfType context object, oneOfEncode context object ]
+            ]
+
+
+recordDeclarations : Context -> RecordObject -> List Elm.Declaration
+recordDeclarations context object =
     [ Elm.docs ("# " ++ object.name)
     , [ inputObjectType context object
       , [ build object ]
@@ -97,12 +135,12 @@ isNullable field =
             nullable == Type.Nullable
 
 
-requiredFields : InputObject -> List Type.Field
+requiredFields : RecordObject -> List Type.Field
 requiredFields object =
     List.filter (isNullable >> not) object.fields
 
 
-optionalFields : InputObject -> List Type.Field
+optionalFields : RecordObject -> List Type.Field
 optionalFields object =
     List.filter isNullable object.fields
 
@@ -133,7 +171,7 @@ fieldsAlias context aliasName fields =
             [ fieldsRecord context fields |> Elm.alias aliasName |> Elm.expose ]
 
 
-inputObjectType : Context -> InputObject -> List Elm.Declaration
+inputObjectType : Context -> RecordObject -> List Elm.Declaration
 inputObjectType context object =
     if object.hasLoop then
         [ fieldsRecord context object.fields
@@ -165,7 +203,7 @@ rawDocumentation name =
 {-| `buildX`: the input object, from its required fields, and a function that
 fills the optional ones, which start `Absent`.
 -}
-build : InputObject -> Elm.Declaration
+build : RecordObject -> Elm.Declaration
 build object =
     let
         required : Maybe ( Type.Annotation, Elm.Arg Elm.Expression )
@@ -221,7 +259,7 @@ function arguments body =
 {-| The body of `buildX`: the record of all the fields, each from the required
 ones or from the filled optional ones.
 -}
-buildBody : InputObject -> Bool -> List Elm.Expression -> Elm.Expression
+buildBody : RecordObject -> Bool -> List Elm.Expression -> Elm.Expression
 buildBody object hasRequired arguments =
     let
         required : Maybe Elm.Expression
@@ -271,14 +309,14 @@ fieldValue required optionals field =
 
 {-| The optional fields, all `Absent`.
 -}
-absentOptionals : InputObject -> Elm.Expression
+absentOptionals : RecordObject -> Elm.Expression
 absentOptionals object =
     optionalFields object
         |> List.map (\field -> ( fieldName field, OptionalArgument.make_.absent ))
         |> Elm.record
 
 
-wrapInLoop : InputObject -> Elm.Expression -> Elm.Expression
+wrapInLoop : RecordObject -> Elm.Expression -> Elm.Expression
 wrapInLoop object record =
     if object.hasLoop then
         Elm.apply (Elm.val object.name) [ record ]
@@ -290,7 +328,7 @@ wrapInLoop object record =
 {-| `encodeX`: the input object as an argument, an object with a field for each
 field that has a value.
 -}
-encode : Context -> InputObject -> Elm.Declaration
+encode : Context -> RecordObject -> Elm.Declaration
 encode context object =
     Elm.fn (inputArgument object)
         (\input ->
@@ -304,7 +342,7 @@ encode context object =
         |> Elm.expose
 
 
-inputArgument : InputObject -> Elm.Arg Elm.Expression
+inputArgument : RecordObject -> Elm.Arg Elm.Expression
 inputArgument object =
     if object.hasLoop then
         Elm.Arg.customType object.name identity
@@ -326,6 +364,85 @@ fieldEncoder context input field =
 
         Type.TypeReference referrableType Type.Nullable ->
             Elm.apply Encode.values_.optional [ Elm.get (fieldName field) input, Input.encoder context referrableType ]
+
+
+{-| The type of an input object of `@oneOf`: a constructor for each field, with
+its value. The value is never null: GraphQL requires the one field that is set
+to have a value.
+-}
+oneOfType : Context -> OneOfObject -> Elm.Declaration
+oneOfType context object =
+    object.fields
+        |> List.map
+            (\field ->
+                Elm.variantWith (constructorName object field)
+                    [ TypeAnnotation.inputObjectField context (nonNullable field.typeRef) ]
+            )
+        |> Elm.customType object.name
+        |> Elm.withDocumentation (oneOfDocumentation object)
+        |> Elm.exposeConstructor
+
+
+{-| The documentation of the type of an input object of `@oneOf`, with the
+description of each field after its constructor.
+-}
+oneOfDocumentation : OneOfObject -> String
+oneOfDocumentation object =
+    object.fields
+        |> List.map (\field -> { constructor = constructorName object field, description = field.description })
+        |> DocComment.oneOfDocumentation
+            ("Type for the "
+                ++ object.name
+                ++ " input object, of `@oneOf`:\nexactly one of its fields is set, the one of the constructor."
+            )
+
+
+{-| The constructor of a field of an input object of `@oneOf`: the name of the
+input object, then the name of the field, such as `ShapeInputCircle`. All the
+input objects are in the same module, so the name of the field alone could be
+the constructor of another one.
+-}
+constructorName : OneOfObject -> Type.Field -> String
+constructorName object field =
+    object.name ++ ClassCaseName.normalized (ClassCaseName.build (CamelCaseName.raw field.name))
+
+
+nonNullable : Type.TypeReference -> Type.TypeReference
+nonNullable (Type.TypeReference referrableType _) =
+    Type.TypeReference referrableType Type.NonNullable
+
+
+{-| `encodeX` of an input object of `@oneOf`: an object with the one field that
+is set.
+-}
+oneOfEncode : Context -> OneOfObject -> Elm.Declaration
+oneOfEncode context object =
+    Elm.fn (Elm.Arg.var "input____")
+        (\input ->
+            object.fields
+                |> List.map (oneOfBranch context object)
+                |> Elm.Case.custom input (Type.named [] object.name)
+        )
+        |> Elm.withType (Type.function [ Type.named [] object.name ] Encode.annotation_.value)
+        |> Elm.declaration ("encode" ++ object.name)
+        |> Elm.withDocumentation ("Encode a " ++ object.name ++ " into a value that can be used as an argument.")
+        |> Elm.expose
+
+
+oneOfBranch : Context -> OneOfObject -> Type.Field -> Elm.Case.Branch
+oneOfBranch context object field =
+    case field.typeRef of
+        Type.TypeReference referrableType _ ->
+            Elm.Case.branch
+                (Elm.Arg.customType (constructorName object field) identity
+                    |> Elm.Arg.item (Elm.Arg.var "value____")
+                )
+                (\value ->
+                    Encode.object
+                        [ Elm.tuple (Elm.string (CamelCaseName.raw field.name))
+                            (Elm.apply (Input.encoder context referrableType) [ value ])
+                        ]
+                )
 
 
 placeholder : Elm.Declaration

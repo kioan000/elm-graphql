@@ -111,6 +111,31 @@ You can read more about how aliases are used under the hood [in this blog
 post](https://medium.com/@dillonkearns/how-elm-guides-towards-simplicity-3d34685dc33c)
 about the `dillonkearns/elm-graphql` internals.
 
+## How do I use input objects of `@oneOf`?
+
+An input object of [`@oneOf`](https://spec.graphql.org/draft/#sec-OneOf-Input-Objects) takes exactly one of its fields. Each one becomes a custom type, with a constructor for each field that holds its value:
+
+```graphql
+input ShapeFilter @oneOf {
+  id: ID
+  name: String
+}
+```
+
+```elm
+type ShapeFilter
+    = ShapeFilterId Api.ScalarCodecs.Id
+    | ShapeFilterName String
+
+Api.Query.shapes (\optionals -> { optionals | filter = Present (ShapeFilterName "circle") })
+```
+
+The constructors start with the name of the input object, since every input object is in the module `InputObject`. The compiler checks that exactly one field is set, and the type needs no `build` function.
+
+The versions before wrote these input objects as records with a field of `OptionalArgument` each, like the other input objects. To keep that code, give the command `--one-of-as-records`.
+
+With a URL, the command asks the server which input objects are of `@oneOf` (`isOneOf` in the introspection query). A server that does not know `@oneOf` rejects that query: the command then asks again without `isOneOf`, and the input objects are records. If the server rejects the query with an error that does not name `isOneOf`, try `--one-of-as-records`, which never asks for it. A schema file (`--schema-file`) always says which input objects are of `@oneOf`. An introspection file (`--introspection-file`) says it only if its query asked for `isOneOf`.
+
 ## Why are all my scalars Strings? How do I turn it into other types like Float or Time.Posix?
 
 `dillonkearns/elm-graphql` deserializes custom scalars into `String`s because scalars are a blindspot in GraphQL. At the moment, there's no way to express what underlying type you use to represent your Scalars in your GraphQL Schema. This is just an area of GraphQL that isn't type-safe yet for some reason. But there is a proposal to allow you (but not require you) to specify the base primitive you use to represent your scalars. See this issue for more on that pending GraphQL Spec change: https://github.com/dillonkearns/elm-graphql/issues/39

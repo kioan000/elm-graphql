@@ -1923,6 +1923,7 @@ __metadata:
   resolution: "end-to-end@workspace:workspaces/end-to-end"
   dependencies:
     elm: "catalog:"
+    elm-test: "catalog:"
   languageName: unknown
   linkType: soft
 

@@ -1,4 +1,11 @@
-export const introspectionQuery = `query IntrospectionQuery($includeDeprecated: Boolean!) {
+/**
+ * The introspection query of the command. With `oneOf`, it also asks whether
+ * each input object is a `@oneOf` one (`isOneOf`). A server that does not know
+ * `@oneOf` rejects the whole query because of that field: the command then asks
+ * again without it, and `--one-of-as-records` never asks for it.
+ */
+export function introspectionQuery({ oneOf }: { oneOf: boolean }): string {
+  return `query IntrospectionQuery($includeDeprecated: Boolean!) {
     __schema {
       queryType {
         name
@@ -18,7 +25,7 @@ export const introspectionQuery = `query IntrospectionQuery($includeDeprecated: 
   fragment FullType on __Type {
     kind
     name
-    description
+    description${oneOf ? '\n    isOneOf' : ''}
     fields(includeDeprecated: $includeDeprecated) {
       name
       description
@@ -87,3 +94,4 @@ export const introspectionQuery = `query IntrospectionQuery($includeDeprecated: 
       }
     }
   }`
+}

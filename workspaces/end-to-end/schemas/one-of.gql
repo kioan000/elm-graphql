@@ -1,0 +1,54 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+"A shape: exactly one of its fields."
+input ShapeInput @oneOf {
+  circle: CircleInput
+  "A square, by the length of its side."
+  square: Float
+  "Shapes drawn together: a field that refers to its own input object."
+  group: [ShapeInput!]
+  kind: ShapeKind
+  "A list whose items can be null."
+  labels: [String]
+  "A name that is a reserved word of Elm."
+  type: String
+}
+
+"A circle. It refers to ShapeInput, which refers to it: the loop goes through a @oneOf input object."
+input CircleInput {
+  radius: Float!
+  center: PointInput
+  inside: ShapeInput
+}
+
+input PointInput {
+  x: Float!
+  y: Float!
+}
+
+"A moment in time: a custom scalar."
+scalar DateTime
+
+"How to find a shape: by its id, by its name, or by when it was created."
+input ShapeFilter @oneOf {
+  id: ID
+  name: String
+  createdAt: DateTime
+}
+
+enum ShapeKind {
+  TRIANGLE
+  SQUARE
+}
+
+type Query {
+  shapes(filter: ShapeFilter): [String!]!
+}
+
+type Mutation {
+  createShape(shape: ShapeInput!): String!
+  createShapes(shapes: [ShapeInput!]!, filter: ShapeFilter): String!
+}

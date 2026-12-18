@@ -26,14 +26,18 @@ import Json.Decode as Decode exposing (Decoder)
 import Result.Extra
 
 
-decoder : Decoder TypeDefinition
-decoder =
+{-| The decoder of a type of the introspection result. With `oneOf`, an input
+object whose `isOneOf` is true is a `OneOfInputObjectType`. Without it, with
+`--one-of-as-records`, it is an input object like the others.
+-}
+decoder : { oneOf : Bool } -> Decoder TypeDefinition
+decoder options =
     Decode.field "kind" Decode.string
-        |> Decode.andThen decodeKind
+        |> Decode.andThen (decodeKind options)
 
 
-decodeKind : String -> Decoder TypeDefinition
-decodeKind kind =
+decodeKind : { oneOf : Bool } -> String -> Decoder TypeDefinition
+decodeKind options kind =
     case kind of
         "OBJECT" ->
             objectDecoder
@@ -51,7 +55,7 @@ decodeKind kind =
             unionDecoder
 
         "INPUT_OBJECT" ->
-            inputObjectDecoder
+            inputObjectDecoder options
 
         _ ->
             Decode.fail ("Unexpected kind " ++ kind)
@@ -63,9 +67,10 @@ scalarDecoder =
         (Decode.field "name" Decode.string)
 
 
-inputObjectDecoder : Decoder TypeDefinition
-inputObjectDecoder =
-    Decode.map2 createInputObject
+inputObjectDecoder : { oneOf : Bool } -> Decoder TypeDefinition
+inputObjectDecoder options =
+    Decode.map3 createInputObject
+        (isOneOfDecoder |> Decode.map ((&&) options.oneOf))
         (Decode.field "name" Decode.string)
         (inputField
             |> Decode.andThen parseField
@@ -181,9 +186,22 @@ createInterface interfaceName fields interfaces_ =
     typeDefinition interfaceName (InterfaceType fields interfaces_) Nothing
 
 
-createInputObject : String -> List Field -> TypeDefinition
-createInputObject inputObjectName fields =
-    typeDefinition inputObjectName (InputObjectType fields) Nothing
+{-| `isOneOf` of an input object. An introspection result from a server or a
+query that does not know `@oneOf` has no such field, or `null`.
+-}
+isOneOfDecoder : Decoder Bool
+isOneOfDecoder =
+    Decode.maybe (Decode.field "isOneOf" (Decode.nullable Decode.bool))
+        |> Decode.map (Maybe.andThen identity >> Maybe.withDefault False)
+
+
+createInputObject : Bool -> String -> List Field -> TypeDefinition
+createInputObject isOneOf inputObjectName fields =
+    if isOneOf then
+        typeDefinition inputObjectName (OneOfInputObjectType fields) Nothing
+
+    else
+        typeDefinition inputObjectName (InputObjectType fields) Nothing
 
 
 createUnion : String -> List String -> TypeDefinition
@@ -284,6 +302,9 @@ type DefinableType
     | UnionType (List ClassCaseName)
     | EnumType (List EnumValue)
     | InputObjectType (List Field)
+      -- An input object of `@oneOf`, without `--one-of-as-records`: exactly
+      -- one of its fields is set.
+    | OneOfInputObjectType (List Field)
 
 
 type TypeReference

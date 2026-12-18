@@ -16,7 +16,7 @@ import { elmPackageVersion, npmPackageVersion } from './versions.ts'
 type Generator = {
   Main: {
     init: (options: {
-      flags: { apiSubmodule: string[]; scalarCodecsModule: string[] | null; introspection: unknown }
+      flags: { apiSubmodule: string[]; scalarCodecsModule: string[] | null; oneOf: boolean; introspection: unknown }
     }) => {
       ports: {
         generated: { subscribe: (listener: (files: Record<string, string>) => void) => void }
@@ -36,6 +36,7 @@ type Options = {
   scalarCodecs?: string[]
   skipElmFormat?: true
   skipValidation?: true
+  oneOfAsRecords?: true
 }
 
 /** Prints an error with its title in the style of the Elm compiler, and exits with code 1. */
@@ -68,13 +69,14 @@ function header(value: string, previous: Record<string, string> | undefined): Re
 function generate(
   introspection: unknown,
   apiSubmodule: string[],
-  scalarCodecsModule: string[] | null
+  scalarCodecsModule: string[] | null,
+  oneOf: boolean
 ): Promise<Record<string, string>> {
   // Elm compiles to a script that sets `this.Elm`. Loaded with require, `this` is
   // the exports object of the module.
   const { Elm } = createRequire(import.meta.url)('./elm.cjs') as { Elm: Generator }
   return new Promise((resolve) => {
-    const app = Elm.Main.init({ flags: { apiSubmodule, scalarCodecsModule, introspection } })
+    const app = Elm.Main.init({ flags: { apiSubmodule, scalarCodecsModule, oneOf, introspection } })
     app.ports.generated.subscribe(resolve)
     app.ports.failed.subscribe(({ title, body }) => exitWithError(title, body))
   })
@@ -108,6 +110,10 @@ const program = new Command('elm-graphql')
   )
   .option('--skip-elm-format', 'do not format the generated code with elm-format')
   .option('--skip-validation', 'do not check the module of --scalar-codecs')
+  .option(
+    '--one-of-as-records',
+    'write the input objects of @oneOf as records with an optional field each, as before, and not as custom types; with a URL, do not ask the server for them'
+  )
   .version(
     `npm version ${npmPackageVersion}\nTargeting elm package dillonkearns/elm-graphql@${elmPackageVersion}`,
     '--version',
@@ -136,12 +142,18 @@ const program = new Command('elm-graphql')
             graphqlUrl: url,
             excludeDeprecated: options.excludeDeprecated ?? false,
             headers: options.header ?? {},
+            oneOf: options.oneOfAsRecords !== true,
           })
         : options.introspectionFile !== undefined
           ? await introspectSchemaFromFile({ ...common, introspectionFilePath: options.introspectionFile })
           : await schemaFromFile({ ...common, schemaFilePath: options.schemaFile! })
 
-    const files = await generate(introspection, options.base, options.scalarCodecs ?? null)
+    const files = await generate(
+      introspection,
+      options.base,
+      options.scalarCodecs ?? null,
+      options.oneOfAsRecords !== true
+    )
     await generatedFiles({ ...common, generatedFile: files, skipElmFormat: options.skipElmFormat ?? false })
   })
 
