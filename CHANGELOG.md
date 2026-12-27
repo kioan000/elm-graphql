@@ -106,7 +106,9 @@ The npm and Elm dependencies have been brought up to date, except those of the E
 | TypeScript   | 5.8      | 7.1    | ([#52](https://github.com/kioan000/elm-graphql/pull/52)) |
 | `graphql`    | 16       | 17     | ([#18](https://github.com/kioan000/elm-graphql/pull/18)) |
 
-Dependabot has closed 474 security alerts, 29 of them critical. The original had 444 of these in its four `package-lock.json` files, which are gone ([#11](https://github.com/kioan000/elm-graphql/pull/11)). Another 22 were in `tar`, now forced to version 8 ([#15](https://github.com/kioan000/elm-graphql/pull/15)). The last 8 were in `domutils` and `css-what`, which only the examples use, through `html-webpack-plugin`. Its latest version still asks for the old ones, so `package.json` forces newer versions of the two packages that bring them in ([#55](https://github.com/kioan000/elm-graphql/pull/55)). CodeQL also reported two problems in an old compiled page, which nothing used and is now deleted ([#16](https://github.com/kioan000/elm-graphql/pull/16)).
+Dependabot has closed 474 security alerts, 29 of them critical. The original had 444 of these in its four `package-lock.json` files, which are gone ([#11](https://github.com/kioan000/elm-graphql/pull/11)). Another 22 were in `tar`, now forced to version 8 ([#15](https://github.com/kioan000/elm-graphql/pull/15)). The last 8 were in `domutils` and `css-what`, which only the examples use, through `html-webpack-plugin`. Its latest version still asks for the old ones, so `package.json` forces newer versions of the two packages that bring them in ([#55](https://github.com/kioan000/elm-graphql/pull/55)).
+
+CodeQL also reported two problems in an old compiled page, which nothing used and is now deleted ([#16](https://github.com/kioan000/elm-graphql/pull/16)).
 
 Dependabot now checks npm, Elm and the GitHub Actions every week, and opens a single pull request for the small updates of each ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#17](https://github.com/kioan000/elm-graphql/pull/17)).
 
