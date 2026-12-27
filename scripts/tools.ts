@@ -26,8 +26,12 @@ export const elmBinary: string = createRequire(resolve(root, 'node_modules/elm/p
   `@elm_binaries/${process.platform}_${process.arch}/${process.platform === 'win32' ? 'elm.exe' : 'elm'}`
 )
 
-/** The TypeScript compiler, a script that Node runs: node_modules/.bin/tsc is not a program on Windows. */
-export const tscScript: string = createRequire(import.meta.url).resolve('typescript/bin/tsc')
+/**
+ * The TypeScript compiler, a script that Node runs: node_modules/.bin/tsc is not
+ * a program on Windows. This is a path because the exports of TypeScript 7 leave
+ * out bin/tsc, so require.resolve does not find it.
+ */
+export const tscScript: string = resolve(root, 'node_modules/typescript/bin/tsc')
 
 /** The environment of this process, with node_modules/.bin first on the PATH. */
 export const toolsEnv: NodeJS.ProcessEnv = {
