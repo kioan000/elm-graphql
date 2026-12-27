@@ -1,9 +1,8 @@
 module Graphql.Generator.OneOfClashes exposing (Clash, find, message)
 
-{-| The fields of `@oneOf` input objects that would have the same constructor,
-which would not compile. The schema needs an input object whose name continues
-another one after an underscore, such as `Search_By` with a field `id` next to
-`Search` with a field `By_Id`: both would be `Search_By_Id`.
+{-| Finds `@oneOf` fields that would get the same constructor, since that code does
+not compile. For example, the field `By_Id` of `Search` and the field `id` of
+`Search_By` would both give `Search_By_Id`.
 -}
 
 import Dict exposing (Dict)
@@ -11,7 +10,7 @@ import Graphql.Generator.OneOfConstructor as OneOfConstructor
 import Graphql.Parser.Type exposing (TypeDefinition)
 
 
-{-| A constructor, and its fields.
+{-| A constructor, and the fields that would get it.
 -}
 type alias Clash =
     { name : String
@@ -19,7 +18,7 @@ type alias Clash =
     }
 
 
-{-| The constructors that more than one field would have.
+{-| The constructors that more than one field would get.
 -}
 find : List TypeDefinition -> List Clash
 find typeDefinitions =
@@ -35,10 +34,10 @@ addField { name, field } =
     Dict.update name (Maybe.withDefault [] >> (::) field >> Just)
 
 
-{-| What the command prints about the clashes.
+{-| The error that the command prints.
 -}
 message : List Clash -> String
 message clashes =
-    "Some fields of the input objects of @oneOf would have the same constructor, and the code would not compile:\n\n"
+    "Some @oneOf fields would get the same constructor, and the generated code would not compile:\n\n"
         ++ String.join "\n" (List.map (\{ name, fields } -> "- " ++ name ++ ": " ++ String.join ", and " fields) clashes)
-        ++ "\n\nRename one of them in the schema, or use --one-of-as-records to write the input objects of @oneOf as records."
+        ++ "\n\nRename one of the fields in the schema, or use --one-of-as-records to generate records instead."

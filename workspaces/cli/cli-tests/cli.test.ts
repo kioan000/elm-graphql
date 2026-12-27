@@ -289,7 +289,7 @@ describe('options', { concurrency: true }, () => {
     assert.doesNotMatch(inputObject, /buildShapeFilter/)
   })
 
-  test('two fields of @oneOf that would have the same constructor fail, except with --one-of-as-records', async () => {
+  test('two @oneOf fields with the same constructor fail, except with --one-of-as-records', async () => {
     const cwd = folder()
     writeFileSync(
       join(cwd, 'schema.graphql'),

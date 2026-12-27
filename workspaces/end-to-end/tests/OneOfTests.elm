@@ -80,7 +80,7 @@ all =
         ]
 
 
-{-| The argument `input` of the query `search`, as the document writes it.
+{-| The `input` argument of the query `search`, as it appears in the document.
 -}
 search : SearchInput -> String
 search input =

@@ -1,6 +1,6 @@
 module Graphql.Generator.OneOfConstructor exposing (all, name)
 
-{-| The constructors of the custom types of `@oneOf`.
+{-| The names of the constructors of `@oneOf` input objects.
 -}
 
 import Graphql.Parser.CamelCaseName as CamelCaseName
@@ -8,19 +8,18 @@ import Graphql.Parser.ClassCaseName as ClassCaseName
 import Graphql.Parser.Type as Type exposing (TypeDefinition(..))
 
 
-{-| The constructor of a field of an input object of `@oneOf`: the name of the
-input object, an underscore, then the name of the field, such as
-`ShapeInput_Circle`. All the input objects are in the same module, so the name of
-the field alone could be the constructor of another one. The underscore keeps
-`byId` of `Search` apart from `id` of `SearchBy`.
+{-| The constructor of a field, such as `ShapeInput_Circle` for the field `circle`
+of `ShapeInput`. It starts with the input object because all the input objects
+share a module, and two of them can have a field with the same name. Without the
+underscore, `byId` of `Search` and `id` of `SearchBy` would both be `SearchById`.
 -}
 name : String -> Type.Field -> String
 name typeName field =
     typeName ++ "_" ++ ClassCaseName.normalized (ClassCaseName.build (CamelCaseName.raw field.name))
 
 
-{-| All the constructors of the custom types of `@oneOf` of a schema, each with
-its field, such as `by of SearchInput`.
+{-| Every `@oneOf` constructor of a schema. `field` says where it comes from, as in
+`by of SearchInput`.
 -}
 all : List TypeDefinition -> List { name : String, field : String }
 all typeDefinitions =

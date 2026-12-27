@@ -130,9 +130,9 @@ type ShapeFilter
 Api.Query.shapes (\optionals -> { optionals | filter = Present (ShapeFilter_Name "circle") })
 ```
 
-Each constructor is the name of the input object, an underscore, and the name of the field, since every input object is in the module `InputObject`. The compiler checks that exactly one field is set, and the type needs no `build` function.
+All the input objects share the module `InputObject`, so a constructor has the name of its input object, an underscore, then the name of the field. The compiler checks that you set exactly one field, and you do not need a `build` function.
 
-A constructor can look like the name of a type, such as `SearchInput_By` and `SearchInputBy`. To tell them apart, expose only the constructors and write the types with their module:
+Some constructors look like types: `SearchInput_By` is a constructor and `SearchInputBy` is a type. It helps to expose only the constructors and to write types with their module:
 
 ```elm
 import Api.InputObject as InputObject exposing (SearchInput(..))
@@ -146,9 +146,9 @@ input =
     SearchInput_Circle circle
 ```
 
-An input object can also have the exact name of a constructor, such as `SearchInput_Box` next to a field `box` of `SearchInput`. The type keeps its name, and `SearchInput_Box` is the constructor of the field. Write the input object as a record, `SearchInput_Box { side = 2 }`, or with its `build` function.
+If your schema has an input object called `SearchInput_Box` and `SearchInput` has a field `box`, `SearchInput_Box` is both the type and the constructor of the field. Write the input object as a record, as in `SearchInput_Box { side = 2 }`, or use its `build` function.
 
-The versions before wrote these input objects as records with a field of `OptionalArgument` each, like the other input objects. To keep that code, give the command `--one-of-as-records`: all the input objects are then as in those versions.
+Earlier versions generated these input objects as records, with an `OptionalArgument` for each field. To keep the code you wrote for them, pass `--one-of-as-records`.
 
 With a URL, the command asks the server which input objects are of `@oneOf` (`isOneOf` in the introspection query). A server that does not know `@oneOf` rejects that query: the command then asks again without `isOneOf`, and the input objects are records. If the server rejects the query with an error that does not name `isOneOf`, try `--one-of-as-records`, which never asks for it. A schema file (`--schema-file`) always says which input objects are of `@oneOf`. An introspection file (`--introspection-file`) says it only if its query asked for `isOneOf`.
 

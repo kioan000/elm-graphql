@@ -61,9 +61,9 @@ type InputObject
     | OneOf OneOfObject
 
 
-{-| `wrapper` is the constructor of the custom type around a record with a loop.
-`oneOfConstructors` are the ones of `@oneOf` in the module, whose names the
-record cannot take.
+{-| `wrapper` is the constructor around the record, when the input object refers
+to itself. `oneOfConstructors` lists the `@oneOf` constructors of the module: the
+record must not become a constructor with one of those names.
 -}
 type alias RecordObject =
     { name : String
@@ -101,9 +101,10 @@ inputObject oneOfConstructors typeDefinitions ((TypeDefinition name definableTyp
             Nothing
 
 
-{-| The constructor of the custom type around a record with a loop: the name of
-the input object. When a constructor of `@oneOf` has that name, it ends with an
-underscore, like a name that Elm reserves; the type keeps its name.
+{-| The constructor around the record of an input object that refers to itself. It
+has the name of the input object. If a `@oneOf` constructor already has that
+name, add an underscore, as for the reserved words of Elm. The type keeps its
+name.
 -}
 wrapperName : List String -> List TypeDefinition -> String -> String
 wrapperName oneOfConstructors typeDefinitions name =
@@ -222,11 +223,11 @@ inputObjectType context object =
         ]
 
 
-{-| The type alias of a record is also a constructor, which can have the name of
-one of `@oneOf`: `SearchInput_Box` is the constructor of the field `box` of
-`SearchInput`, and can be an input object too. An alias of another alias is no
-constructor, so such a record goes through `Record____`, which changes nothing
-else. The other records stay constructors.
+{-| In Elm, the type alias of a record also defines a constructor. An input object
+called `SearchInput_Box` would then clash with the constructor of the field `box`
+of `SearchInput`. An alias of another alias defines no constructor, so a record
+with such a name goes through `Record____`. Other records do not need it, and
+people may use their constructors.
 -}
 recordAlias : RecordObject -> String -> Type.Annotation -> Elm.Declaration
 recordAlias object aliasName record =
@@ -242,14 +243,13 @@ identityAliasName =
     "Record____"
 
 
-{-| The alias that `recordAlias` goes through, when a record needs it. The module
-does not expose it.
+{-| Declares `Record____` if a record uses it. The module does not expose it.
 -}
 identityAlias : List InputObject -> List Elm.Declaration
 identityAlias inputObjects =
     if List.any needsIdentityAlias inputObjects then
         [ Elm.alias identityAliasName (Type.var "fields")
-            |> Elm.withDocumentation "The fields of an input object. A type alias that goes through this one is not a\nconstructor, so it cannot clash with the constructors of `@oneOf`."
+            |> Elm.withDocumentation "A record type alias that goes through this one does not define a constructor,\nso its name can also be the name of a `@oneOf` constructor."
         ]
 
     else
@@ -266,7 +266,7 @@ needsIdentityAlias inputObject_ =
             False
 
 
-{-| The type aliases of the records of an input object.
+{-| The names of the record type aliases that an input object needs.
 -}
 aliasNames : RecordObject -> List String
 aliasNames object =

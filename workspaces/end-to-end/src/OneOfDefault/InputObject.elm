@@ -146,10 +146,10 @@ encodePointInput input____ =
 {-| Type for the SearchInput input object, of `@oneOf`:
 exactly one of its fields is set, the one of the constructor.
 
-  - SearchInput\_Circle - Its input object is SearchInputCircle: the name of this one, then the name of the field.
-  - SearchInput\_ById - With the name of this input object, the same letters as id of SearchInputBy.
-  - SearchInput\_Box - Its input object is named like the constructor of this field.
-  - SearchInput\_Tree - The same, and its input object refers to itself.
+  - SearchInput\_Circle - SearchInputCircle and the constructor SearchInput\_Circle differ by an underscore.
+  - SearchInput\_ById - Without the underscore, this constructor would be the same as id of SearchInputBy.
+  - SearchInput\_Box - The input object has the same name as the constructor of this field.
+  - SearchInput\_Tree - Like box, but the input object also refers to itself.
 
 -}
 type SearchInput
@@ -407,8 +407,8 @@ encodeShapeInput input____ =
             Encode.object [ ( "type", Encode.string value____ ) ]
 
 
-{-| The fields of an input object. A type alias that goes through this one is not a
-constructor, so it cannot clash with the constructors of `@oneOf`.
+{-| A record type alias that goes through this one does not define a constructor,
+so its name can also be the name of a `@oneOf` constructor.
 -}
 type alias Record____ fields =
     fields

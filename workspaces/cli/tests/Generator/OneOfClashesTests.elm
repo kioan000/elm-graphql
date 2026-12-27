@@ -1,6 +1,6 @@
 module Generator.OneOfClashesTests exposing (all)
 
-{-| The names of a schema that would give the same constructor twice.
+{-| Schemas with two `@oneOf` fields that would get the same constructor.
 -}
 
 import Expect

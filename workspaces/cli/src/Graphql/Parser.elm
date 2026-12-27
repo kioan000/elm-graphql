@@ -8,7 +8,7 @@ import Json.Decode as Decode exposing (Decoder)
 import ModuleName exposing (ModuleName)
 
 
-{-| The generated files, or the constructors of `@oneOf` that would clash.
+{-| The generated files, or the `@oneOf` constructors that clash.
 -}
 decoder :
     { apiSubmodule : List String
