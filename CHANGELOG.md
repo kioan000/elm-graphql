@@ -57,7 +57,7 @@ describe filter =
 
 ##### Upgrading
 
-You only need to change code if your schema uses `@oneOf`. To keep that code as it is, pass `--one-of-as-records`: the command then generates records for the whole schema, as it did before.
+To keep your code as it is, pass `--one-of-as-records`: the command then generates records for the whole schema, as it did before.
 
 ```shell
 elm-graphql --schema-file schema.graphql --one-of-as-records
@@ -122,7 +122,7 @@ ShapeInput_Circle { radius = 1.5, center = Absent, inside = Present (ShapeInput_
 
 ##### Names
 
-Types keep the names they have in the schema, and queries always use the original field names. Some constructors need a closer look:
+Types keep the names they have in the schema, and queries always use the original field names. Some constructors are less obvious:
 
 | Field of `SearchInput` | Constructor                                    | Note                                                              |
 | ---------------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
@@ -184,7 +184,7 @@ The command can only generate custom types if it knows which input objects have 
 | A server that does not know `@oneOf`                     | The server rejects the query. The command prints a warning, asks again without `isOneOf` and generates records. |
 | A server that rejects the query without naming `isOneOf` | The command fails and suggests `--one-of-as-records`, which never asks for `isOneOf`.                           |
 
-See also the [FAQ](docs/FAQ.md#how-do-i-use-input-objects-of-oneof).
+See also the [FAQ](docs/FAQ.md#how-do-i-use-input-objects-with-oneof).
 
 ### Changed
 
@@ -308,5 +308,5 @@ Dependabot now checks npm, Elm and the GitHub Actions every week, and opens a si
 ### Tests and examples
 
 - `scripts/check-generated.ts` regenerates and compiles the code of the examples and the end-to-end tests, and fails if it differs from Git ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
-- The end-to-end schemas are now in `workspaces/end-to-end/schemas`, each named after the modules it generates ([#47](https://github.com/kioan000/elm-graphql/pull/47)).
 - `elm-graphql.onrender.com` no longer answers, so the examples use a Star Wars server that runs in the browser ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
+- The end-to-end schemas are now in `workspaces/end-to-end/schemas`, each named after the modules it generates ([#47](https://github.com/kioan000/elm-graphql/pull/47)).
