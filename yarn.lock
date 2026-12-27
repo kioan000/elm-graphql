@@ -1826,7 +1826,7 @@ __metadata:
     html-webpack-plugin: "npm:^5.6.8"
     ts-loader: "npm:^9.6.2"
     typescript: "catalog:"
-    webpack: "npm:^5.114.0"
+    webpack: "npm:^5.114.3"
     webpack-cli: "npm:^7.3.3"
     webpack-dev-server: "npm:^6.4.1"
   languageName: unknown
@@ -3847,9 +3847,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack@npm:^5.114.0":
-  version: 5.114.0
-  resolution: "webpack@npm:5.114.0"
+"webpack@npm:^5.114.3":
+  version: 5.114.3
+  resolution: "webpack@npm:5.114.3"
   dependencies:
     "@types/estree": "npm:^1.0.8"
     "@types/json-schema": "npm:^7.0.15"
@@ -3872,7 +3872,7 @@ __metadata:
       optional: true
   bin:
     webpack: bin/webpack.js
-  checksum: 10c0/3a405cb64fca5a9be0ee5683860ed9b697317d2221c2fa9fd59c927cffe3edf71c4f03ac47bc6c4b1fdec89d381604d9f789eaff733c6f005f01eed5209afe21
+  checksum: 10c0/3f06a3df2230ef9aa309150301e078ac591d32b36523d4c8343138c3c0f36bdda1ce3aec2415ddb2b3fc5bfb199bdc43817ec22228f7e551dbceb170c3617a6c
   languageName: node
   linkType: hard
 
