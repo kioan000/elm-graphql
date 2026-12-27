@@ -38,6 +38,12 @@ The generated modules no longer import what they do not use. If you copy `Scalar
 
 `--help` now describes each option, and the errors about wrong options have a new wording ([#12](https://github.com/kioan000/elm-graphql/pull/12)). If a script of yours reads those texts, check it.
 
+#### The command installs 2 packages instead of 21
+
+It now depends only on `commander` and `graphql`, both at their latest major version ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#12](https://github.com/kioan000/elm-graphql/pull/12), [#18](https://github.com/kioan000/elm-graphql/pull/18)). On 27 December 2026 `npm audit` reported no vulnerabilities in them, and three moderate ones in the packages that the original installs.
+
+The Elm library has the same dependencies as before, so your `elm.json` does not change.
+
 ### Fixed
 
 #### The command
@@ -77,7 +83,7 @@ The code generator has been completely rewritten and now uses [elm-codegen](http
 
 ### Dependencies and security
 
-The npm and Elm dependencies have been brought up to date. The Elm library is the exception: its `elm.json` is the same as in the original, so your project resolves the same packages.
+The npm and Elm dependencies have been brought up to date, except those of the Elm library, whose `elm.json` is the same as in the original.
 
 | Dependency   | Original | Fork   | Changed in                                               |
 | ------------ | -------- | ------ | -------------------------------------------------------- |
@@ -85,8 +91,6 @@ The npm and Elm dependencies have been brought up to date. The Elm library is th
 | elm-format   | 0.8.3    | 0.8.8  | ([#11](https://github.com/kioan000/elm-graphql/pull/11)) |
 | TypeScript   | 5.8      | 7.1    | ([#52](https://github.com/kioan000/elm-graphql/pull/52)) |
 | `graphql`    | 16       | 17     | ([#18](https://github.com/kioan000/elm-graphql/pull/18)) |
-
-At runtime the command only needs `commander` and `graphql` ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#12](https://github.com/kioan000/elm-graphql/pull/12)).
 
 Dependabot has closed 466 security alerts, 29 of them critical. The original had 444 of these in its four `package-lock.json` files, which are gone ([#11](https://github.com/kioan000/elm-graphql/pull/11)). The other 22 were in `tar`, now forced to version 8 ([#15](https://github.com/kioan000/elm-graphql/pull/15)). CodeQL also reported two problems in an old compiled page, which nothing used and is now deleted ([#16](https://github.com/kioan000/elm-graphql/pull/16)).
 
