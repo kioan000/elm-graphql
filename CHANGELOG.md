@@ -4,7 +4,61 @@ This fork starts from [dillonkearns/elm-graphql](https://github.com/dillonkearns
 
 ## If you use elm-graphql
 
-You can switch from the original without changing your code, unless your schema uses [`@oneOf`](#input-objects-with-oneof-are-custom-types). In that case, either update the code that builds those input objects or pass `--one-of-as-records`. Everything else is as in the original: the library has the same functions and types, the command still takes the same options, and the generated modules expose the same names with the same types.
+You can switch from the original without changing your code, apart from the [breaking changes](#breaking-changes) below. Everything else is as in the original: the library has the same functions and types, the command still takes the same options, and the generated modules expose the same names with the same types.
+
+### Breaking changes
+
+The changes to input objects only matter if your schema uses `@oneOf`. To keep your code as it is, pass `--one-of-as-records`: the command then generates records for the whole schema, as it did before.
+
+```shell
+elm-graphql --schema-file schema.graphql --one-of-as-records
+```
+
+#### Input objects with `@oneOf` are no longer records
+
+These input objects were records with an optional value for each field. They are now [custom types](#input-objects-with-oneof-are-custom-types), and you use a constructor instead of the `build` function ([#47](https://github.com/kioan000/elm-graphql/pull/47)):
+
+```elm
+-- Before
+Api.InputObject.buildShapeFilter (\fields -> { fields | name = Present "circle" })
+
+-- After
+Api.InputObject.ShapeFilter_Name "circle"
+```
+
+#### Input objects that refer to themselves through `@oneOf` lose their wrapper
+
+This concerns an ordinary input object that refers to itself only through one with `@oneOf`, like `CircleInput` here ([#47](https://github.com/kioan000/elm-graphql/pull/47)):
+
+```graphql
+input ShapeInput @oneOf {
+  circle: CircleInput
+  square: Float
+}
+
+input CircleInput {
+  radius: Float!
+  inside: ShapeInput
+}
+```
+
+It used to need a wrapper, because an Elm type alias cannot contain itself. The custom type now breaks that loop, so `CircleInput` is a plain record and `CircleInputRaw` is gone:
+
+```elm
+-- Before
+type CircleInput
+    = CircleInput CircleInputRaw
+
+-- After
+type alias CircleInput =
+    { radius : Float
+    , inside : OptionalArgument ShapeInput
+    }
+```
+
+#### The command needs Node 24
+
+The minimum version was Node 10.12.0 in the original ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
 
 ### Added
 
@@ -53,52 +107,6 @@ describe filter =
 
         ShapeFilter_CreatedAt _ ->
             "the shapes of a moment"
-```
-
-##### Upgrading
-
-To keep your code as it is, pass `--one-of-as-records`: the command then generates records for the whole schema, as it did before.
-
-```shell
-elm-graphql --schema-file schema.graphql --one-of-as-records
-```
-
-Without that option there are two breaking changes. The first is that these input objects were records with an optional value for each field, and you now use a constructor instead of the `build` function:
-
-```elm
--- Before
-Api.InputObject.buildShapeFilter (\fields -> { fields | name = Present "circle" })
-
--- After
-Api.InputObject.ShapeFilter_Name "circle"
-```
-
-The second concerns an ordinary input object that refers to itself only through a `@oneOf` input object, like `CircleInput` here:
-
-```graphql
-input ShapeInput @oneOf {
-  circle: CircleInput
-  square: Float
-}
-
-input CircleInput {
-  radius: Float!
-  inside: ShapeInput
-}
-```
-
-It used to need a wrapper, because an Elm type alias cannot contain itself. The custom type now breaks that loop, so `CircleInput` is a plain record and `CircleInputRaw` is gone:
-
-```elm
--- Before
-type CircleInput
-    = CircleInput CircleInputRaw
-
--- After
-type alias CircleInput =
-    { radius : Float
-    , inside : OptionalArgument ShapeInput
-    }
 ```
 
 ##### Null values and recursion
@@ -214,7 +222,7 @@ Some expressions look different but do the same thing:
 
 The generated modules no longer import what they do not use. If you copy `ScalarCodecs.elm` to write your own codecs, you now have to add `import Json.Decode as Decode` yourself.
 
-#### The command needs Node 24 and words its messages differently
+#### The command words its messages differently
 
 `--help` now describes each option, and the errors about wrong options have a new wording ([#12](https://github.com/kioan000/elm-graphql/pull/12)). If a script of yours reads those texts, check it.
 
