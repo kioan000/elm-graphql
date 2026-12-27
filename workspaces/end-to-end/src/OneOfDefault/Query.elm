@@ -2,11 +2,15 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module OneOfDefault.Query exposing (shapes, ShapesOptionalArguments)
+module OneOfDefault.Query exposing
+    ( shapes, ShapesOptionalArguments
+    , search, SearchRequiredArguments
+    )
 
 {-| The fields of the query type.
 
 @docs shapes, ShapesOptionalArguments
+@docs search, SearchRequiredArguments
 
 -}
 
@@ -47,3 +51,22 @@ type alias ShapesOptionalArguments =
     { filter :
         OptionalArgument OneOfDefault.InputObject.ShapeFilter
     }
+
+
+search :
+    SearchRequiredArguments
+    -> SelectionSet (List String) RootQuery
+search requiredArgs____ =
+    Object.selectionForField
+        "(List String)"
+        "search"
+        [ Argument.required
+            "input"
+            requiredArgs____.input
+            OneOfDefault.InputObject.encodeSearchInput
+        ]
+        (Decode.string |> Decode.list)
+
+
+type alias SearchRequiredArguments =
+    { input : OneOfDefault.InputObject.SearchInput }

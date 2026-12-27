@@ -124,13 +124,13 @@ input ShapeFilter @oneOf {
 
 ```elm
 type ShapeFilter
-    = ShapeFilterId Api.ScalarCodecs.Id
-    | ShapeFilterName String
+    = ShapeFilter_Id Api.ScalarCodecs.Id
+    | ShapeFilter_Name String
 
-Api.Query.shapes (\optionals -> { optionals | filter = Present (ShapeFilterName "circle") })
+Api.Query.shapes (\optionals -> { optionals | filter = Present (ShapeFilter_Name "circle") })
 ```
 
-The constructors start with the name of the input object, since every input object is in the module `InputObject`. The compiler checks that exactly one field is set, and the type needs no `build` function.
+Each constructor is the name of the input object, an underscore, and the name of the field, since every input object is in the module `InputObject`. The compiler checks that exactly one field is set, and the type needs no `build` function.
 
 The versions before wrote these input objects as records with a field of `OptionalArgument` each, like the other input objects. To keep that code, give the command `--one-of-as-records`.
 

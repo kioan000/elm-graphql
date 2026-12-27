@@ -39,6 +39,24 @@ input ShapeFilter @oneOf {
   createdAt: DateTime
 }
 
+"How to search. The names of its fields and of the next two input objects would clash without the underscore of the constructors."
+input SearchInput @oneOf {
+  "Its input object is SearchInputCircle: the name of this one, then the name of the field."
+  circle: SearchInputCircle
+  "With the name of this input object, the same letters as id of SearchInputBy."
+  byId: ID
+  by: SearchInputBy
+}
+
+input SearchInputCircle {
+  radius: Float!
+}
+
+input SearchInputBy @oneOf {
+  id: ID
+  name: String
+}
+
 enum ShapeKind {
   TRIANGLE
   SQUARE
@@ -46,6 +64,7 @@ enum ShapeKind {
 
 type Query {
   shapes(filter: ShapeFilter): [String!]!
+  search(input: SearchInput!): [String!]!
 }
 
 type Mutation {

@@ -5,6 +5,9 @@
 module OneOfAsRecords.InputObject exposing
     ( CircleInputRaw, CircleInput(..), buildCircleInput, CircleInputRequiredFields, CircleInputOptionalFields, encodeCircleInput
     , PointInput, buildPointInput, PointInputRequiredFields, encodePointInput
+    , SearchInput, buildSearchInput, SearchInputOptionalFields, encodeSearchInput
+    , SearchInputBy, buildSearchInputBy, SearchInputByOptionalFields, encodeSearchInputBy
+    , SearchInputCircle, buildSearchInputCircle, SearchInputCircleRequiredFields, encodeSearchInputCircle
     , ShapeFilter, buildShapeFilter, ShapeFilterOptionalFields, encodeShapeFilter
     , ShapeInputRaw, ShapeInput(..), buildShapeInput, ShapeInputOptionalFields, encodeShapeInput
     )
@@ -20,6 +23,21 @@ module OneOfAsRecords.InputObject exposing
 # PointInput
 
 @docs PointInput, buildPointInput, PointInputRequiredFields, encodePointInput
+
+
+# SearchInput
+
+@docs SearchInput, buildSearchInput, SearchInputOptionalFields, encodeSearchInput
+
+
+# SearchInputBy
+
+@docs SearchInputBy, buildSearchInputBy, SearchInputByOptionalFields, encodeSearchInputBy
+
+
+# SearchInputCircle
+
+@docs SearchInputCircle, buildSearchInputCircle, SearchInputCircleRequiredFields, encodeSearchInputCircle
 
 
 # ShapeFilter
@@ -121,6 +139,127 @@ encodePointInput input____ =
         [ ( "x", Just (Encode.float input____.x) )
         , ( "y", Just (Encode.float input____.y) )
         ]
+
+
+{-| Type for the SearchInput input object.
+-}
+type alias SearchInput =
+    { circle : OptionalArgument SearchInputCircle
+    , byId :
+        OptionalArgument OneOfAsRecords.ScalarCodecs.Id
+    , by : OptionalArgument SearchInputBy
+    }
+
+
+buildSearchInput : (SearchInputOptionalFields -> SearchInputOptionalFields) -> SearchInput
+buildSearchInput fillOptionals____ =
+    let
+        optionals____ =
+            fillOptionals____
+                { circle = Absent
+                , byId = Absent
+                , by = Absent
+                }
+    in
+    { circle = optionals____.circle
+    , byId = optionals____.byId
+    , by = optionals____.by
+    }
+
+
+type alias SearchInputOptionalFields =
+    { circle : OptionalArgument SearchInputCircle
+    , byId :
+        OptionalArgument OneOfAsRecords.ScalarCodecs.Id
+    , by : OptionalArgument SearchInputBy
+    }
+
+
+{-| Encode a SearchInput into a value that can be used as an argument.
+-}
+encodeSearchInput : SearchInput -> Value
+encodeSearchInput input____ =
+    Encode.maybeObject
+        [ ( "circle", Encode.optional input____.circle encodeSearchInputCircle )
+        , ( "byId"
+          , Encode.optional
+                input____.byId
+                (OneOfAsRecords.ScalarCodecs.codecs
+                    |> OneOfAsRecords.Scalar.unwrapEncoder
+                        (\codecs -> codecs.codecId)
+                )
+          )
+        , ( "by", Encode.optional input____.by encodeSearchInputBy )
+        ]
+
+
+{-| Type for the SearchInputBy input object.
+-}
+type alias SearchInputBy =
+    { id :
+        OptionalArgument OneOfAsRecords.ScalarCodecs.Id
+    , name : OptionalArgument String
+    }
+
+
+buildSearchInputBy :
+    (SearchInputByOptionalFields -> SearchInputByOptionalFields)
+    -> SearchInputBy
+buildSearchInputBy fillOptionals____ =
+    let
+        optionals____ =
+            fillOptionals____
+                { id = Absent
+                , name = Absent
+                }
+    in
+    { id = optionals____.id, name = optionals____.name }
+
+
+type alias SearchInputByOptionalFields =
+    { id :
+        OptionalArgument OneOfAsRecords.ScalarCodecs.Id
+    , name : OptionalArgument String
+    }
+
+
+{-| Encode a SearchInputBy into a value that can be used as an argument.
+-}
+encodeSearchInputBy : SearchInputBy -> Value
+encodeSearchInputBy input____ =
+    Encode.maybeObject
+        [ ( "id"
+          , Encode.optional
+                input____.id
+                (OneOfAsRecords.ScalarCodecs.codecs
+                    |> OneOfAsRecords.Scalar.unwrapEncoder
+                        (\codecs -> codecs.codecId)
+                )
+          )
+        , ( "name", Encode.optional input____.name Encode.string )
+        ]
+
+
+{-| Type for the SearchInputCircle input object.
+-}
+type alias SearchInputCircle =
+    { radius : Float }
+
+
+buildSearchInputCircle : SearchInputCircleRequiredFields -> SearchInputCircle
+buildSearchInputCircle required____ =
+    { radius = required____.radius }
+
+
+type alias SearchInputCircleRequiredFields =
+    { radius : Float }
+
+
+{-| Encode a SearchInputCircle into a value that can be used as an argument.
+-}
+encodeSearchInputCircle : SearchInputCircle -> Value
+encodeSearchInputCircle input____ =
+    Encode.maybeObject [ ( "radius", Just (Encode.float input____.radius) ) ]
 
 
 {-| Type for the ShapeFilter input object.

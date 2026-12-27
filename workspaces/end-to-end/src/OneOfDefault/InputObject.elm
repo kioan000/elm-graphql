@@ -5,6 +5,9 @@
 module OneOfDefault.InputObject exposing
     ( CircleInput, buildCircleInput, CircleInputRequiredFields, CircleInputOptionalFields, encodeCircleInput
     , PointInput, buildPointInput, PointInputRequiredFields, encodePointInput
+    , SearchInput(..), encodeSearchInput
+    , SearchInputBy(..), encodeSearchInputBy
+    , SearchInputCircle, buildSearchInputCircle, SearchInputCircleRequiredFields, encodeSearchInputCircle
     , ShapeFilter(..), encodeShapeFilter
     , ShapeInput(..), encodeShapeInput
     )
@@ -20,6 +23,21 @@ module OneOfDefault.InputObject exposing
 # PointInput
 
 @docs PointInput, buildPointInput, PointInputRequiredFields, encodePointInput
+
+
+# SearchInput
+
+@docs SearchInput, encodeSearchInput
+
+
+# SearchInputBy
+
+@docs SearchInputBy, encodeSearchInputBy
+
+
+# SearchInputCircle
+
+@docs SearchInputCircle, buildSearchInputCircle, SearchInputCircleRequiredFields, encodeSearchInputCircle
 
 
 # ShapeFilter
@@ -113,21 +131,56 @@ encodePointInput input____ =
         ]
 
 
-{-| Type for the ShapeFilter input object, of `@oneOf`:
+{-| Type for the SearchInput input object, of `@oneOf`:
+exactly one of its fields is set, the one of the constructor.
+
+  - SearchInput\_Circle - Its input object is SearchInputCircle: the name of this one, then the name of the field.
+  - SearchInput\_ById - With the name of this input object, the same letters as id of SearchInputBy.
+
+-}
+type SearchInput
+    = SearchInput_Circle SearchInputCircle
+    | SearchInput_ById OneOfDefault.ScalarCodecs.Id
+    | SearchInput_By SearchInputBy
+
+
+{-| Encode a SearchInput into a value that can be used as an argument.
+-}
+encodeSearchInput : SearchInput -> Value
+encodeSearchInput input____ =
+    case input____ of
+        SearchInput_Circle value____ ->
+            Encode.object [ ( "circle", encodeSearchInputCircle value____ ) ]
+
+        SearchInput_ById value____ ->
+            Encode.object
+                [ ( "byId"
+                  , (OneOfDefault.ScalarCodecs.codecs
+                        |> OneOfDefault.Scalar.unwrapEncoder
+                            (\codecs -> codecs.codecId)
+                    )
+                        value____
+                  )
+                ]
+
+        SearchInput_By value____ ->
+            Encode.object [ ( "by", encodeSearchInputBy value____ ) ]
+
+
+{-| Type for the SearchInputBy input object, of `@oneOf`:
 exactly one of its fields is set, the one of the constructor.
 -}
-type ShapeFilter
-    = ShapeFilterId OneOfDefault.ScalarCodecs.Id
-    | ShapeFilterName String
-    | ShapeFilterCreatedAt OneOfDefault.ScalarCodecs.DateTime
+type SearchInputBy
+    = SearchInputBy_Id OneOfDefault.ScalarCodecs.Id
+    | SearchInputBy_Name String
 
 
-{-| Encode a ShapeFilter into a value that can be used as an argument.
+{-| Encode a SearchInputBy into a value that can be used as an argument.
 -}
-encodeShapeFilter : ShapeFilter -> Value
-encodeShapeFilter input____ =
+encodeSearchInputBy : SearchInputBy -> Value
+encodeSearchInputBy input____ =
     case input____ of
-        ShapeFilterId value____ ->
+        SearchInputBy_Id value____ ->
             Encode.object
                 [ ( "id"
                   , (OneOfDefault.ScalarCodecs.codecs
@@ -138,10 +191,61 @@ encodeShapeFilter input____ =
                   )
                 ]
 
-        ShapeFilterName value____ ->
+        SearchInputBy_Name value____ ->
             Encode.object [ ( "name", Encode.string value____ ) ]
 
-        ShapeFilterCreatedAt value____ ->
+
+{-| Type for the SearchInputCircle input object.
+-}
+type alias SearchInputCircle =
+    { radius : Float }
+
+
+buildSearchInputCircle : SearchInputCircleRequiredFields -> SearchInputCircle
+buildSearchInputCircle required____ =
+    { radius = required____.radius }
+
+
+type alias SearchInputCircleRequiredFields =
+    { radius : Float }
+
+
+{-| Encode a SearchInputCircle into a value that can be used as an argument.
+-}
+encodeSearchInputCircle : SearchInputCircle -> Value
+encodeSearchInputCircle input____ =
+    Encode.maybeObject [ ( "radius", Just (Encode.float input____.radius) ) ]
+
+
+{-| Type for the ShapeFilter input object, of `@oneOf`:
+exactly one of its fields is set, the one of the constructor.
+-}
+type ShapeFilter
+    = ShapeFilter_Id OneOfDefault.ScalarCodecs.Id
+    | ShapeFilter_Name String
+    | ShapeFilter_CreatedAt OneOfDefault.ScalarCodecs.DateTime
+
+
+{-| Encode a ShapeFilter into a value that can be used as an argument.
+-}
+encodeShapeFilter : ShapeFilter -> Value
+encodeShapeFilter input____ =
+    case input____ of
+        ShapeFilter_Id value____ ->
+            Encode.object
+                [ ( "id"
+                  , (OneOfDefault.ScalarCodecs.codecs
+                        |> OneOfDefault.Scalar.unwrapEncoder
+                            (\codecs -> codecs.codecId)
+                    )
+                        value____
+                  )
+                ]
+
+        ShapeFilter_Name value____ ->
+            Encode.object [ ( "name", Encode.string value____ ) ]
+
+        ShapeFilter_CreatedAt value____ ->
             Encode.object
                 [ ( "createdAt"
                   , (OneOfDefault.ScalarCodecs.codecs
@@ -156,19 +260,19 @@ encodeShapeFilter input____ =
 {-| Type for the ShapeInput input object, of `@oneOf`:
 exactly one of its fields is set, the one of the constructor.
 
-  - ShapeInputSquare - A square, by the length of its side.
-  - ShapeInputGroup - Shapes drawn together: a field that refers to its own input object.
-  - ShapeInputLabels - A list whose items can be null.
-  - ShapeInputType - A name that is a reserved word of Elm.
+  - ShapeInput\_Square - A square, by the length of its side.
+  - ShapeInput\_Group - Shapes drawn together: a field that refers to its own input object.
+  - ShapeInput\_Labels - A list whose items can be null.
+  - ShapeInput\_Type - A name that is a reserved word of Elm.
 
 -}
 type ShapeInput
-    = ShapeInputCircle CircleInput
-    | ShapeInputSquare Float
-    | ShapeInputGroup (List ShapeInput)
-    | ShapeInputKind OneOfDefault.Enum.ShapeKind.ShapeKind
-    | ShapeInputLabels (List (Maybe String))
-    | ShapeInputType String
+    = ShapeInput_Circle CircleInput
+    | ShapeInput_Square Float
+    | ShapeInput_Group (List ShapeInput)
+    | ShapeInput_Kind OneOfDefault.Enum.ShapeKind.ShapeKind
+    | ShapeInput_Labels (List (Maybe String))
+    | ShapeInput_Type String
 
 
 {-| Encode a ShapeInput into a value that can be used as an argument.
@@ -176,29 +280,29 @@ type ShapeInput
 encodeShapeInput : ShapeInput -> Value
 encodeShapeInput input____ =
     case input____ of
-        ShapeInputCircle value____ ->
+        ShapeInput_Circle value____ ->
             Encode.object [ ( "circle", encodeCircleInput value____ ) ]
 
-        ShapeInputSquare value____ ->
+        ShapeInput_Square value____ ->
             Encode.object [ ( "square", Encode.float value____ ) ]
 
-        ShapeInputGroup value____ ->
+        ShapeInput_Group value____ ->
             Encode.object
                 [ ( "group", Encode.list encodeShapeInput value____ ) ]
 
-        ShapeInputKind value____ ->
+        ShapeInput_Kind value____ ->
             Encode.object
                 [ ( "kind"
                   , Encode.enum OneOfDefault.Enum.ShapeKind.toString value____
                   )
                 ]
 
-        ShapeInputLabels value____ ->
+        ShapeInput_Labels value____ ->
             Encode.object
                 [ ( "labels"
                   , Encode.list (Encode.maybe Encode.string) value____
                   )
                 ]
 
-        ShapeInputType value____ ->
+        ShapeInput_Type value____ ->
             Encode.object [ ( "type", Encode.string value____ ) ]

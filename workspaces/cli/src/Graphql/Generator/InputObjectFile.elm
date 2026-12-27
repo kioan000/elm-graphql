@@ -398,13 +398,15 @@ oneOfDocumentation object =
 
 
 {-| The constructor of a field of an input object of `@oneOf`: the name of the
-input object, then the name of the field, such as `ShapeInputCircle`. All the
-input objects are in the same module, so the name of the field alone could be
-the constructor of another one.
+input object, an underscore, then the name of the field, such as
+`ShapeInput_Circle`. All the input objects are in the same module, so the name of
+the field alone could be the constructor of another one. The underscore keeps the
+constructor apart from an input object named `ShapeInputCircle`, whose type alias
+is a constructor too, and `byId` of `Search` apart from `id` of `SearchBy`.
 -}
 constructorName : OneOfObject -> Type.Field -> String
 constructorName object field =
-    object.name ++ ClassCaseName.normalized (ClassCaseName.build (CamelCaseName.raw field.name))
+    object.name ++ "_" ++ ClassCaseName.normalized (ClassCaseName.build (CamelCaseName.raw field.name))
 
 
 nonNullable : Type.TypeReference -> Type.TypeReference

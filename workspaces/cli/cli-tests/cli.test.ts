@@ -285,7 +285,7 @@ describe('options', { concurrency: true }, () => {
     const cwd = folder()
     assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen'], cwd))
     const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
-    assert.match(inputObject, /^type ShapeFilter\n {4}= ShapeFilterId /m)
+    assert.match(inputObject, /^type ShapeFilter\n {4}= ShapeFilter_Id /m)
     assert.doesNotMatch(inputObject, /buildShapeFilter/)
   })
 

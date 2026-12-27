@@ -8,7 +8,7 @@ import Expect
 import Graphql.Document
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import OneOfDefault.Enum.ShapeKind exposing (ShapeKind(..))
-import OneOfDefault.InputObject exposing (ShapeFilter(..), ShapeInput(..))
+import OneOfDefault.InputObject exposing (SearchInput(..), SearchInputBy(..), ShapeFilter(..), ShapeInput(..))
 import OneOfDefault.Mutation
 import OneOfDefault.Query
 import OneOfDefault.Scalar
@@ -20,30 +20,30 @@ all =
     describe "input objects of @oneOf"
         [ test "a scalar field" <|
             \() ->
-                createShape (ShapeInputSquare 2.5)
+                createShape (ShapeInput_Square 2.5)
                     |> Expect.equal "{square: 2.5}"
         , test "an input object, which refers back to the @oneOf one" <|
             \() ->
                 createShape
-                    (ShapeInputCircle
+                    (ShapeInput_Circle
                         { radius = 1.5
                         , center = Present { x = 0.5, y = -1.5 }
-                        , inside = Present (ShapeInputKind Triangle)
+                        , inside = Present (ShapeInput_Kind Triangle)
                         }
                     )
                     |> Expect.equal "{circle: {radius: 1.5, center: {x: 0.5, y: -1.5}, inside: {kind: TRIANGLE}}}"
         , test "a list of the same input object" <|
             \() ->
-                createShape (ShapeInputGroup [ ShapeInputSquare 0.5, ShapeInputType "dot" ])
+                createShape (ShapeInput_Group [ ShapeInput_Square 0.5, ShapeInput_Type "dot" ])
                     |> Expect.equal "{group: [{square: 0.5}, {type: \"dot\"}]}"
         , test "a list whose items can be null" <|
             \() ->
-                createShape (ShapeInputLabels [ Just "a", Nothing ])
+                createShape (ShapeInput_Labels [ Just "a", Nothing ])
                     |> Expect.equal "{labels: [\"a\", null]}"
         , test "a custom scalar, in an optional argument" <|
             \() ->
                 OneOfDefault.Mutation.createShapes
-                    (\optionals -> { optionals | filter = Present (ShapeFilterId (OneOfDefault.Scalar.Id "7")) })
+                    (\optionals -> { optionals | filter = Present (ShapeFilter_Id (OneOfDefault.Scalar.Id "7")) })
                     { shapes = [] }
                     |> Graphql.Document.serializeMutation
                     |> argument "filter"
@@ -51,11 +51,29 @@ all =
         , test "a custom scalar that the schema declares" <|
             \() ->
                 OneOfDefault.Query.shapes
-                    (\optionals -> { optionals | filter = Present (ShapeFilterCreatedAt (OneOfDefault.Scalar.DateTime "2026-12-08T10:00:00Z")) })
+                    (\optionals -> { optionals | filter = Present (ShapeFilter_CreatedAt (OneOfDefault.Scalar.DateTime "2026-12-08T10:00:00Z")) })
                     |> Graphql.Document.serializeQuery
                     |> argument "filter"
                     |> Expect.equal "{createdAt: \"2026-12-08T10:00:00Z\"}"
+        , test "an input object named like the input object and the field that take it" <|
+            \() ->
+                search (SearchInput_Circle { radius = 1.5 })
+                    |> Expect.equal "{circle: {radius: 1.5}}"
+        , test "two fields whose names, after those of their input objects, have the same letters" <|
+            \() ->
+                [ SearchInput_ById (OneOfDefault.Scalar.Id "7"), SearchInput_By (SearchInputBy_Id (OneOfDefault.Scalar.Id "7")) ]
+                    |> List.map search
+                    |> Expect.equal [ "{byId: \"7\"}", "{by: {id: \"7\"}}" ]
         ]
+
+
+{-| The argument `input` of the query `search`, as the document writes it.
+-}
+search : SearchInput -> String
+search input =
+    OneOfDefault.Query.search { input = input }
+        |> Graphql.Document.serializeQuery
+        |> argument "input"
 
 
 {-| The argument `shape` of the mutation `createShape`, as the document writes it.
