@@ -70,7 +70,8 @@ Two kinds of schema still give code that does not compile. The original has the 
 
 ### Generator and command
 
-- The generator uses [elm-codegen](https://package.elm-lang.org/packages/mdgriffith/elm-codegen/latest/): it builds modules as Elm values instead of joining text ([#29](https://github.com/kioan000/elm-graphql/pull/29)).
+The code generator has been completely rewritten and now uses [elm-codegen](https://package.elm-lang.org/packages/mdgriffith/elm-codegen/latest/). Every module it writes is built from Elm values, while the original put together pieces of text ([#29](https://github.com/kioan000/elm-graphql/pull/29)).
+
 - The calls to `elm/json` and to our Elm library go through the helpers in `workspaces/cli/codegen/Gen`. Run `yarn codegen:install` in `workspaces/cli` when the API of the library changes ([#33](https://github.com/kioan000/elm-graphql/pull/33)).
 - The generator no longer runs on elm-pages. It is an Elm worker that exchanges the schema and the files with Node ([#11](https://github.com/kioan000/elm-graphql/pull/11)), and `commander` reads the options ([#12](https://github.com/kioan000/elm-graphql/pull/12)).
 - The command depends only on `commander` and `graphql`, which is now at version 17 ([#12](https://github.com/kioan000/elm-graphql/pull/12), [#18](https://github.com/kioan000/elm-graphql/pull/18)).
