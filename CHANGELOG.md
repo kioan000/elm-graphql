@@ -74,12 +74,36 @@ The code generator has been completely rewritten and now uses [elm-codegen](http
 
 - The calls to `elm/json` and to our Elm library go through the helpers in `workspaces/cli/codegen/Gen`. Run `yarn codegen:install` in `workspaces/cli` when the API of the library changes ([#33](https://github.com/kioan000/elm-graphql/pull/33)).
 - The generator no longer runs on elm-pages. It is an Elm worker that exchanges the schema and the files with Node ([#11](https://github.com/kioan000/elm-graphql/pull/11)), and `commander` reads the options ([#12](https://github.com/kioan000/elm-graphql/pull/12)).
-- The command depends only on `commander` and `graphql`, which is now at version 17 ([#12](https://github.com/kioan000/elm-graphql/pull/12), [#18](https://github.com/kioan000/elm-graphql/pull/18)).
+
+### Dependencies and security
+
+The npm and Elm dependencies have been brought up to date. The Elm library is the exception: its `elm.json` is the same as in the original, so your project resolves the same packages.
+
+| Dependency   | Original | Fork   | Changed in                                               |
+| ------------ | -------- | ------ | -------------------------------------------------------- |
+| Elm compiler | 0.19.1   | 0.19.3 | ([#11](https://github.com/kioan000/elm-graphql/pull/11)) |
+| elm-format   | 0.8.3    | 0.8.8  | ([#11](https://github.com/kioan000/elm-graphql/pull/11)) |
+| TypeScript   | 5.8      | 7.1    | ([#52](https://github.com/kioan000/elm-graphql/pull/52)) |
+| `graphql`    | 16       | 17     | ([#18](https://github.com/kioan000/elm-graphql/pull/18)) |
+
+At runtime the command only needs `commander` and `graphql` ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#12](https://github.com/kioan000/elm-graphql/pull/12)).
+
+Dependabot has closed 466 security alerts, 29 of them critical. The original had 444 of these in its four `package-lock.json` files, which are gone ([#11](https://github.com/kioan000/elm-graphql/pull/11)). The other 22 were in `tar`, now forced to version 8 ([#15](https://github.com/kioan000/elm-graphql/pull/15)). CodeQL also reported two problems in an old compiled page, which nothing used and is now deleted ([#16](https://github.com/kioan000/elm-graphql/pull/16)).
+
+On 27 December 2026 eight alerts were still open, for `domutils` and `css-what`. Only the examples use them, through `html-webpack-plugin`, and its latest version still depends on the old ones.
+
+Dependabot now checks npm, Elm and the GitHub Actions every week, and opens a single pull request for the small updates of each ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#17](https://github.com/kioan000/elm-graphql/pull/17)).
+
+### Cleanup
+
+- Files that nothing used are gone, such as the elm-analyse configuration, an introspection result that had not been read since 2018 and the guides for moving from Elm 0.18 to 0.19 ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
+- So are the old entry point of the command and the tools `elm-live`, `elm-hot`, `elm-hot-loader` and `elm-tooling`. The Elm tools now come from npm ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
+- The library and the generator had two copies of the elm-review configuration and now share one ([#22](https://github.com/kioan000/elm-graphql/pull/22)).
 
 ### Repository and tooling
 
 - The library, the command, the examples and the end-to-end tests are now separate Yarn workspaces ([#22](https://github.com/kioan000/elm-graphql/pull/22)).
-- The tooling moved to Yarn 4 and TypeScript, with Prettier for the files that are not Elm ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#13](https://github.com/kioan000/elm-graphql/pull/13)). TypeScript is now 7.1 ([#52](https://github.com/kioan000/elm-graphql/pull/52)).
+- The tooling moved to Yarn 4 and TypeScript, with Prettier for the files that are not Elm ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#13](https://github.com/kioan000/elm-graphql/pull/13)).
 - elm-review now applies six default rules that the original had commented out: `NoUnused.Variables`, `NoUnused.Parameters`, `NoUnused.Patterns`, `NoUnused.CustomTypeConstructors`, `NoImportingEverything` and `NoInconsistentAliases` ([#11](https://github.com/kioan000/elm-graphql/pull/11)). It also limits the cognitive complexity of each function to 12 ([#25](https://github.com/kioan000/elm-graphql/pull/25)).
 - Everything for publishing the Elm and npm packages is gone: the CI steps, the npm settings and the release notes. CI does not publish to GitHub Pages either ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
 
