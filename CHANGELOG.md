@@ -74,12 +74,26 @@ Two kinds of schema still give code that does not compile. The original has the 
 
 ## If you read or maintain the source
 
+### Why the fork is built this way
+
+#### Without elm-pages
+
+The generator was an elm-pages script, although all it does is read a schema and write files. For that it carried 37 indirect Elm packages and a 1.5 MB bundle. It was also stuck on elm-pages 3.0.23, because later versions need the Lamdera compiler. A plain Elm program that talks to Node through ports does the same job, and the `--help` crash went away with elm-pages ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
+
+#### Yarn 4 workspaces
+
+A single `package.json` mixed the library, the command and the end-to-end tests, while the examples had three npm projects of their own. Now each part declares only what it uses, and there is one lockfile instead of four. The versions of the shared tools are written once, in the catalog of `.yarnrc.yml`. The layout is the one of [elm-toolkit](https://github.com/kioan000/elm-toolkit), so both repositories work the same way ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#22](https://github.com/kioan000/elm-graphql/pull/22)).
+
+#### Node 24
+
+Node 24 is a long-term support release, and elm-toolkit, whose packages build the command and the examples, requires it. It runs TypeScript directly, so the scripts of the repository need no build step. The command itself now uses what Node already has, such as `fetch`, instead of `graphql-request`, `glob` and `cross-spawn` ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#18](https://github.com/kioan000/elm-graphql/pull/18)).
+
 ### Generator and command
 
 The code generator has been completely rewritten and now uses [elm-codegen](https://package.elm-lang.org/packages/mdgriffith/elm-codegen/latest/). Every module it writes is built from Elm values, while the original put together pieces of text ([#29](https://github.com/kioan000/elm-graphql/pull/29)).
 
 - The calls to `elm/json` and to our Elm library go through the helpers in `workspaces/cli/codegen/Gen`. Run `yarn codegen:install` in `workspaces/cli` when the API of the library changes ([#33](https://github.com/kioan000/elm-graphql/pull/33)).
-- The generator no longer runs on elm-pages. It is an Elm worker that exchanges the schema and the files with Node ([#11](https://github.com/kioan000/elm-graphql/pull/11)), and `commander` reads the options ([#12](https://github.com/kioan000/elm-graphql/pull/12)).
+- `workspaces/cli/node` reads the options with `commander`, gets the schema and writes the files. The Elm program in `workspaces/cli/src` only turns the schema into code ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#12](https://github.com/kioan000/elm-graphql/pull/12)).
 
 ### Dependencies and security
 
@@ -106,8 +120,8 @@ Dependabot now checks npm, Elm and the GitHub Actions every week, and opens a si
 
 ### Repository and tooling
 
-- The library, the command, the examples and the end-to-end tests are now separate Yarn workspaces ([#22](https://github.com/kioan000/elm-graphql/pull/22)).
-- The tooling moved to Yarn 4 and TypeScript, with Prettier for the files that are not Elm ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#13](https://github.com/kioan000/elm-graphql/pull/13)).
+- The library, the command, the examples and the end-to-end tests each have a folder in `workspaces/` ([#22](https://github.com/kioan000/elm-graphql/pull/22)).
+- The scripts are in TypeScript, and Prettier formats the files that are not Elm ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#13](https://github.com/kioan000/elm-graphql/pull/13)).
 - elm-review now applies six default rules that the original had commented out: `NoUnused.Variables`, `NoUnused.Parameters`, `NoUnused.Patterns`, `NoUnused.CustomTypeConstructors`, `NoImportingEverything` and `NoInconsistentAliases` ([#11](https://github.com/kioan000/elm-graphql/pull/11)). It also limits the cognitive complexity of each function to 12 ([#25](https://github.com/kioan000/elm-graphql/pull/25)).
 - Everything for publishing the Elm and npm packages is gone: the CI steps, the npm settings and the release notes. CI does not publish to GitHub Pages either ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
 
