@@ -4,7 +4,187 @@ This fork starts from [dillonkearns/elm-graphql](https://github.com/dillonkearns
 
 ## If you use elm-graphql
 
-You can switch from the original without changing your code. The library has the same functions and types, the command has the same options, and the generated modules expose the same names with the same types.
+You can switch from the original without changing your code, unless your schema uses [`@oneOf`](#input-objects-with-oneof-are-custom-types). In that case, either update the code that builds those input objects or pass `--one-of-as-records`. Everything else is as in the original: the library has the same functions and types, the command still takes the same options, and the generated modules expose the same names with the same types.
+
+### Added
+
+#### Input objects with `@oneOf` are custom types
+
+An input object with [`@oneOf`](https://spec.graphql.org/draft/#sec-OneOf-Input-Objects) takes exactly one of its fields. The command now generates it as a custom type with one constructor per field, so the Elm compiler rejects a value with no field or with two ([#47](https://github.com/kioan000/elm-graphql/pull/47)).
+
+```graphql
+input ShapeFilter @oneOf {
+  id: ID
+  name: String
+  createdAt: DateTime
+}
+```
+
+```elm
+type ShapeFilter
+    = ShapeFilter_Id Api.ScalarCodecs.Id
+    | ShapeFilter_Name String
+    | ShapeFilter_CreatedAt Api.ScalarCodecs.DateTime
+```
+
+Constructors are always named after the input object and the field, with an underscore between them. Pass the value of the field:
+
+```elm
+import Api.InputObject exposing (ShapeFilter(..), ShapeInput(..))
+
+Api.Query.shapes (\optionals -> { optionals | filter = Present (ShapeFilter_Name "circle") })
+-- shapes(filter: {name: "circle"})
+
+Api.Mutation.createShape { shape = ShapeInput_Square 2.5 }
+-- createShape(shape: {square: 2.5})
+```
+
+`case` works on these values too:
+
+```elm
+describe : ShapeFilter -> String
+describe filter =
+    case filter of
+        ShapeFilter_Id (Id id) ->
+            "the shape " ++ id
+
+        ShapeFilter_Name name ->
+            "the shapes named " ++ name
+
+        ShapeFilter_CreatedAt _ ->
+            "the shapes of a moment"
+```
+
+##### Upgrading
+
+You only need to change code if your schema uses `@oneOf`. To keep that code as it is, pass `--one-of-as-records`: the command then generates records for the whole schema, as it did before.
+
+```shell
+elm-graphql --schema-file schema.graphql --one-of-as-records
+```
+
+Without that option there are two breaking changes. The first is that these input objects were records with an optional value for each field, and you now use a constructor instead of the `build` function:
+
+```elm
+-- Before
+Api.InputObject.buildShapeFilter (\fields -> { fields | name = Present "circle" })
+
+-- After
+Api.InputObject.ShapeFilter_Name "circle"
+```
+
+The second concerns an ordinary input object that refers to itself only through a `@oneOf` input object, like `CircleInput` here:
+
+```graphql
+input ShapeInput @oneOf {
+  circle: CircleInput
+  square: Float
+}
+
+input CircleInput {
+  radius: Float!
+  inside: ShapeInput
+}
+```
+
+It used to need a wrapper, because an Elm type alias cannot contain itself. The custom type now breaks that loop, so `CircleInput` is a plain record and `CircleInputRaw` is gone:
+
+```elm
+-- Before
+type CircleInput
+    = CircleInput CircleInputRaw
+
+-- After
+type alias CircleInput =
+    { radius : Float
+    , inside : OptionalArgument ShapeInput
+    }
+```
+
+##### Null values and recursion
+
+GraphQL does not accept null for the field you set, so a constructor takes a plain value and not a `Maybe`. Items inside a list can still be null, as in `labels: [String]`:
+
+```elm
+ShapeInput_Labels [ Just "a", Nothing ]
+-- {labels: ["a", null]}
+```
+
+A field can contain its own input object, directly, in a list or through another input object:
+
+```elm
+ShapeInput_Group [ ShapeInput_Square 0.5, ShapeInput_Type "dot" ]
+-- {group: [{square: 0.5}, {type: "dot"}]}
+
+ShapeInput_Circle { radius = 1.5, center = Absent, inside = Present (ShapeInput_Kind Triangle) }
+-- {circle: {radius: 1.5, inside: {kind: TRIANGLE}}}
+```
+
+##### Names
+
+Types keep the names they have in the schema, and queries always use the original field names. Some constructors need a closer look:
+
+| Field of `SearchInput` | Constructor                                    | Note                                                              |
+| ---------------------- | ---------------------------------------------- | ----------------------------------------------------------------- |
+| `type`                 | `SearchInput_Type`                             | `type` is reserved in Elm, but not as part of a longer name.      |
+| `_and`                 | `SearchInput_And_`                             | A leading underscore moves to the end, as in all generated names. |
+| `userId` and `user_id` | `SearchInput_UserId` and `SearchInput_User_id` | Two fields, two constructors.                                     |
+| `byId`                 | `SearchInput_ById`                             | The field `id` of `SearchInputBy` gives `SearchInputBy_Id`.       |
+| `circle`               | `SearchInput_Circle`                           | An input object can still be called `SearchInputCircle`.          |
+
+`SearchInput_Circle` is a constructor and `SearchInputCircle` is a type, which is easy to misread. It helps to expose only the constructors and to write types with their module:
+
+```elm
+import Api.InputObject as InputObject exposing (SearchInput(..))
+
+circle : InputObject.SearchInputCircle
+circle =
+    { radius = 1.5 }
+
+input : InputObject.SearchInput
+input =
+    SearchInput_Circle circle
+```
+
+A schema can also have an input object called `SearchInput_Box` while `SearchInput` has a field `box`. `SearchInput_Box` is then both a type and the constructor of the field. Write the input object as a record:
+
+```elm
+SearchInput_Box { side = 2 }
+```
+
+You cannot build this one input object with its values in order, as in `SearchInput_Box 2`, because that name now belongs to the field. Other records still allow it.
+
+If the input object also refers to itself, use its `build` function:
+
+```elm
+SearchInput_Tree (InputObject.buildSearchInput_Tree { name = "a" } identity)
+```
+
+The wrapper of its record is called `SearchInput_Tree_`, with an underscore at the end. This happens only when the name is taken.
+
+Two fields can end up with the same constructor if the schema has names such as `By_Id` in `Search` and `id` in `Search_By`. The command then stops and tells you which fields clash:
+
+```text
+Some @oneOf fields would get the same constructor, and the generated code would not compile:
+
+- Search_By_Id: By_Id of Search, and id of Search_By
+
+Rename one of the fields in the schema, or use --one-of-as-records to generate records instead.
+```
+
+##### Where the schema comes from
+
+The command can only generate custom types if it knows which input objects have `@oneOf`:
+
+| Source                                                   | What happens                                                                                                    |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| A schema file (`--schema-file`)                          | The file says which ones do.                                                                                    |
+| An introspection file                                    | The file says it only if the introspection query asked for `isOneOf`. Otherwise you get records.                |
+| A URL                                                    | The command asks the server for `isOneOf`.                                                                      |
+| A server that does not know `@oneOf`                     | The server rejects the query. The command prints a warning, asks again without `isOneOf` and generates records. |
+| A server that rejects the query without naming `isOneOf` | The command fails and suggests `--one-of-as-records`, which never asks for `isOneOf`.                           |
+
+See also the [FAQ](docs/FAQ.md#how-do-i-use-input-objects-of-oneof).
 
 ### Changed
 
@@ -93,6 +273,7 @@ The code generator has been completely rewritten and now uses [elm-codegen](http
 
 - The calls to `elm/json` and to our Elm library go through the helpers in `workspaces/cli/codegen/Gen`. Run `yarn codegen:install` in `workspaces/cli` when the API of the library changes ([#33](https://github.com/kioan000/elm-graphql/pull/33)).
 - `workspaces/cli/node` reads the options with `commander`, gets the schema and writes the files. The Elm program in `workspaces/cli/src` only turns the schema into code ([#11](https://github.com/kioan000/elm-graphql/pull/11), [#12](https://github.com/kioan000/elm-graphql/pull/12)).
+- For `@oneOf`, `OneOfConstructor` names the constructors and `OneOfClashes` finds two fields that would share one ([#47](https://github.com/kioan000/elm-graphql/pull/47)).
 
 ### Dependencies and security
 
@@ -127,4 +308,5 @@ Dependabot now checks npm, Elm and the GitHub Actions every week, and opens a si
 ### Tests and examples
 
 - `scripts/check-generated.ts` regenerates and compiles the code of the examples and the end-to-end tests, and fails if it differs from Git ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
+- The end-to-end schemas are now in `workspaces/end-to-end/schemas`, each named after the modules it generates ([#47](https://github.com/kioan000/elm-graphql/pull/47)).
 - `elm-graphql.onrender.com` no longer answers, so the examples use a Star Wars server that runs in the browser ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
