@@ -9,6 +9,7 @@ own.
 
 -}
 
+import Graphql.Generator.OneOfClashes as OneOfClashes
 import Graphql.Parser
 import Json.Decode as Decode exposing (Decoder)
 import Json.Encode as Encode
@@ -89,8 +90,14 @@ generate flagsJson =
                         }
             in
             case Decode.decodeValue decoder flags.introspection of
-                Ok files ->
+                Ok (Ok files) ->
                     generated (Encode.dict identity Encode.string files)
+
+                Ok (Err clashes) ->
+                    failed
+                        { title = "Names that clash"
+                        , body = OneOfClashes.message clashes
+                        }
 
                 Err error ->
                     failed

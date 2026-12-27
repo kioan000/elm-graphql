@@ -132,7 +132,23 @@ Api.Query.shapes (\optionals -> { optionals | filter = Present (ShapeFilter_Name
 
 Each constructor is the name of the input object, an underscore, and the name of the field, since every input object is in the module `InputObject`. The compiler checks that exactly one field is set, and the type needs no `build` function.
 
-The versions before wrote these input objects as records with a field of `OptionalArgument` each, like the other input objects. To keep that code, give the command `--one-of-as-records`.
+A constructor can look like the name of a type, such as `SearchInput_By` and `SearchInputBy`. To tell them apart, expose only the constructors and write the types with their module:
+
+```elm
+import Api.InputObject as InputObject exposing (SearchInput(..))
+
+circle : InputObject.SearchInputCircle
+circle =
+    { radius = 1.5 }
+
+input : InputObject.SearchInput
+input =
+    SearchInput_Circle circle
+```
+
+An input object can also have the exact name of a constructor, such as `SearchInput_Box` next to a field `box` of `SearchInput`. The type keeps its name, and `SearchInput_Box` is the constructor of the field. Write the input object as a record, `SearchInput_Box { side = 2 }`, or with its `build` function.
+
+The versions before wrote these input objects as records with a field of `OptionalArgument` each, like the other input objects. To keep that code, give the command `--one-of-as-records`: all the input objects are then as in those versions.
 
 With a URL, the command asks the server which input objects are of `@oneOf` (`isOneOf` in the introspection query). A server that does not know `@oneOf` rejects that query: the command then asks again without `isOneOf`, and the input objects are records. If the server rejects the query with an error that does not name `isOneOf`, try `--one-of-as-records`, which never asks for it. A schema file (`--schema-file`) always says which input objects are of `@oneOf`. An introspection file (`--introspection-file`) says it only if its query asked for `isOneOf`.
 

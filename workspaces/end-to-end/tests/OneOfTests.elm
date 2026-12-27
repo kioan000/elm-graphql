@@ -8,7 +8,7 @@ import Expect
 import Graphql.Document
 import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import OneOfDefault.Enum.ShapeKind exposing (ShapeKind(..))
-import OneOfDefault.InputObject exposing (SearchInput(..), SearchInputBy(..), ShapeFilter(..), ShapeInput(..))
+import OneOfDefault.InputObject exposing (SearchInput(..), SearchInputBy(..), ShapeFilter(..), ShapeInput(..), buildSearchInput_Tree)
 import OneOfDefault.Mutation
 import OneOfDefault.Query
 import OneOfDefault.Scalar
@@ -59,6 +59,19 @@ all =
             \() ->
                 search (SearchInput_Circle { radius = 1.5 })
                     |> Expect.equal "{circle: {radius: 1.5}}"
+        , test "an input object named like the constructor that takes it" <|
+            \() ->
+                search (SearchInput_Box { side = 2 })
+                    |> Expect.equal "{box: {side: 2}}"
+        , test "an input object named like the constructor that takes it, which refers to itself" <|
+            \() ->
+                search
+                    (SearchInput_Tree
+                        (buildSearchInput_Tree { name = "a" }
+                            (\optionals -> { optionals | children = Present [ buildSearchInput_Tree { name = "b" } identity ] })
+                        )
+                    )
+                    |> Expect.equal "{tree: {name: \"a\", children: [{name: \"b\"}]}}"
         , test "two fields whose names, after those of their input objects, have the same letters" <|
             \() ->
                 [ SearchInput_ById (OneOfDefault.Scalar.Id "7"), SearchInput_By (SearchInputBy_Id (OneOfDefault.Scalar.Id "7")) ]

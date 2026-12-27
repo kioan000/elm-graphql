@@ -25,6 +25,7 @@ import Graphql.Generator.DocComment as DocComment
 import Graphql.Generator.GeneratedImports as GeneratedImports
 import Graphql.Generator.Input as Input
 import Graphql.Generator.InputObjectLoops as InputObjectLoops
+import Graphql.Generator.OneOfConstructor as OneOfConstructor
 import Graphql.Generator.TypeAnnotation as TypeAnnotation
 import Graphql.Parser.CamelCaseName as CamelCaseName
 import Graphql.Parser.ClassCaseName as ClassCaseName
@@ -40,7 +41,7 @@ generate context typeDefinitions =
     in
     ( moduleName
     , typeDefinitions
-        |> List.filterMap (inputObject typeDefinitions)
+        |> List.filterMap (inputObject (List.map .name (OneOfConstructor.all typeDefinitions)) typeDefinitions)
         |> declarations context
         |> GeneratedImports.file moduleName
             [ GeneratedImports.builderArgument
@@ -60,10 +61,16 @@ type InputObject
     | OneOf OneOfObject
 
 
+{-| `wrapper` is the constructor of the custom type around a record with a loop.
+`oneOfConstructors` are the ones of `@oneOf` in the module, whose names the
+record cannot take.
+-}
 type alias RecordObject =
     { name : String
     , fields : List Type.Field
     , hasLoop : Bool
+    , wrapper : String
+    , oneOfConstructors : List String
     }
 
 
@@ -73,14 +80,16 @@ type alias OneOfObject =
     }
 
 
-inputObject : List TypeDefinition -> TypeDefinition -> Maybe InputObject
-inputObject typeDefinitions ((TypeDefinition name definableType _) as typeDefinition) =
+inputObject : List String -> List TypeDefinition -> TypeDefinition -> Maybe InputObject
+inputObject oneOfConstructors typeDefinitions ((TypeDefinition name definableType _) as typeDefinition) =
     case definableType of
         Type.InputObjectType fields ->
             Record
                 { name = ClassCaseName.normalized name
                 , fields = fields
                 , hasLoop = InputObjectLoops.hasLoop typeDefinitions typeDefinition
+                , wrapper = wrapperName oneOfConstructors typeDefinitions (ClassCaseName.normalized name)
+                , oneOfConstructors = oneOfConstructors
                 }
                 |> Just
 
@@ -92,6 +101,28 @@ inputObject typeDefinitions ((TypeDefinition name definableType _) as typeDefini
             Nothing
 
 
+{-| The constructor of the custom type around a record with a loop: the name of
+the input object. When a constructor of `@oneOf` has that name, it ends with an
+underscore, like a name that Elm reserves; the type keeps its name.
+-}
+wrapperName : List String -> List TypeDefinition -> String -> String
+wrapperName oneOfConstructors typeDefinitions name =
+    if List.member name oneOfConstructors then
+        freeName (oneOfConstructors ++ List.map (\(TypeDefinition typeName _ _) -> ClassCaseName.normalized typeName) typeDefinitions) (name ++ "_")
+
+    else
+        name
+
+
+freeName : List String -> String -> String
+freeName taken name =
+    if List.member name taken then
+        freeName taken (name ++ "_")
+
+    else
+        name
+
+
 declarations : Context -> List InputObject -> List Elm.Declaration
 declarations context inputObjects =
     case inputObjects of
@@ -99,7 +130,7 @@ declarations context inputObjects =
             [ placeholder ]
 
         _ ->
-            List.concatMap (inputObjectDeclarations context) inputObjects
+            List.concatMap (inputObjectDeclarations context) inputObjects ++ identityAlias inputObjects
 
 
 inputObjectDeclarations : Context -> InputObject -> List Elm.Declaration
@@ -119,8 +150,8 @@ recordDeclarations context object =
     [ Elm.docs ("# " ++ object.name)
     , [ inputObjectType context object
       , [ build object ]
-      , fieldsAlias context (object.name ++ "RequiredFields") (requiredFields object)
-      , fieldsAlias context (object.name ++ "OptionalFields") (optionalFields object)
+      , fieldsAlias context object (object.name ++ "RequiredFields") (requiredFields object)
+      , fieldsAlias context object (object.name ++ "OptionalFields") (optionalFields object)
       , [ encode context object ]
       ]
         |> List.concat
@@ -161,34 +192,96 @@ fieldsRecord context fields =
 
 {-| `XRequiredFields` or `XOptionalFields`, when there are such fields.
 -}
-fieldsAlias : Context -> String -> List Type.Field -> List Elm.Declaration
-fieldsAlias context aliasName fields =
+fieldsAlias : Context -> RecordObject -> String -> List Type.Field -> List Elm.Declaration
+fieldsAlias context object aliasName fields =
     case fields of
         [] ->
             []
 
         _ ->
-            [ fieldsRecord context fields |> Elm.alias aliasName |> Elm.expose ]
+            [ fieldsRecord context fields |> recordAlias object aliasName |> Elm.expose ]
 
 
 inputObjectType : Context -> RecordObject -> List Elm.Declaration
 inputObjectType context object =
     if object.hasLoop then
         [ fieldsRecord context object.fields
-            |> Elm.alias (object.name ++ "Raw")
+            |> recordAlias object (object.name ++ "Raw")
             |> Elm.withDocumentation (rawDocumentation object.name)
             |> Elm.expose
-        , Elm.customType object.name [ Elm.variantWith object.name [ Type.named [] (object.name ++ "Raw") ] ]
+        , Elm.customType object.name [ Elm.variantWith object.wrapper [ Type.named [] (object.name ++ "Raw") ] ]
             |> Elm.withDocumentation ("Type for the " ++ object.name ++ " input object.")
             |> Elm.exposeConstructor
         ]
 
     else
         [ fieldsRecord context object.fields
-            |> Elm.alias object.name
+            |> recordAlias object object.name
             |> Elm.withDocumentation ("Type for the " ++ object.name ++ " input object.")
             |> Elm.expose
         ]
+
+
+{-| The type alias of a record is also a constructor, which can have the name of
+one of `@oneOf`: `SearchInput_Box` is the constructor of the field `box` of
+`SearchInput`, and can be an input object too. An alias of another alias is no
+constructor, so such a record goes through `Record____`, which changes nothing
+else. The other records stay constructors.
+-}
+recordAlias : RecordObject -> String -> Type.Annotation -> Elm.Declaration
+recordAlias object aliasName record =
+    if List.member aliasName object.oneOfConstructors then
+        Elm.alias aliasName (Type.namedWith [] identityAliasName [ record ])
+
+    else
+        Elm.alias aliasName record
+
+
+identityAliasName : String
+identityAliasName =
+    "Record____"
+
+
+{-| The alias that `recordAlias` goes through, when a record needs it. The module
+does not expose it.
+-}
+identityAlias : List InputObject -> List Elm.Declaration
+identityAlias inputObjects =
+    if List.any needsIdentityAlias inputObjects then
+        [ Elm.alias identityAliasName (Type.var "fields")
+            |> Elm.withDocumentation "The fields of an input object. A type alias that goes through this one is not a\nconstructor, so it cannot clash with the constructors of `@oneOf`."
+        ]
+
+    else
+        []
+
+
+needsIdentityAlias : InputObject -> Bool
+needsIdentityAlias inputObject_ =
+    case inputObject_ of
+        Record object ->
+            List.any (\aliasName -> List.member aliasName object.oneOfConstructors) (aliasNames object)
+
+        OneOf _ ->
+            False
+
+
+{-| The type aliases of the records of an input object.
+-}
+aliasNames : RecordObject -> List String
+aliasNames object =
+    [ ( True
+      , if object.hasLoop then
+            object.name ++ "Raw"
+
+        else
+            object.name
+      )
+    , ( requiredFields object /= [], object.name ++ "RequiredFields" )
+    , ( optionalFields object /= [], object.name ++ "OptionalFields" )
+    ]
+        |> List.filter Tuple.first
+        |> List.map Tuple.second
 
 
 rawDocumentation : String -> String
@@ -319,7 +412,7 @@ absentOptionals object =
 wrapInLoop : RecordObject -> Elm.Expression -> Elm.Expression
 wrapInLoop object record =
     if object.hasLoop then
-        Elm.apply (Elm.val object.name) [ record ]
+        Elm.apply (Elm.val object.wrapper) [ record ]
 
     else
         record
@@ -345,7 +438,7 @@ encode context object =
 inputArgument : RecordObject -> Elm.Arg Elm.Expression
 inputArgument object =
     if object.hasLoop then
-        Elm.Arg.customType object.name identity
+        Elm.Arg.customType object.wrapper identity
             |> Elm.Arg.item (Elm.Arg.var "input____")
 
     else
@@ -375,7 +468,7 @@ oneOfType context object =
     object.fields
         |> List.map
             (\field ->
-                Elm.variantWith (constructorName object field)
+                Elm.variantWith (OneOfConstructor.name object.name field)
                     [ TypeAnnotation.inputObjectField context (nonNullable field.typeRef) ]
             )
         |> Elm.customType object.name
@@ -389,24 +482,12 @@ description of each field after its constructor.
 oneOfDocumentation : OneOfObject -> String
 oneOfDocumentation object =
     object.fields
-        |> List.map (\field -> { constructor = constructorName object field, description = field.description })
+        |> List.map (\field -> { constructor = OneOfConstructor.name object.name field, description = field.description })
         |> DocComment.oneOfDocumentation
             ("Type for the "
                 ++ object.name
                 ++ " input object, of `@oneOf`:\nexactly one of its fields is set, the one of the constructor."
             )
-
-
-{-| The constructor of a field of an input object of `@oneOf`: the name of the
-input object, an underscore, then the name of the field, such as
-`ShapeInput_Circle`. All the input objects are in the same module, so the name of
-the field alone could be the constructor of another one. The underscore keeps the
-constructor apart from an input object named `ShapeInputCircle`, whose type alias
-is a constructor too, and `byId` of `Search` apart from `id` of `SearchBy`.
--}
-constructorName : OneOfObject -> Type.Field -> String
-constructorName object field =
-    object.name ++ "_" ++ ClassCaseName.normalized (ClassCaseName.build (CamelCaseName.raw field.name))
 
 
 nonNullable : Type.TypeReference -> Type.TypeReference
@@ -436,7 +517,7 @@ oneOfBranch context object field =
     case field.typeRef of
         Type.TypeReference referrableType _ ->
             Elm.Case.branch
-                (Elm.Arg.customType (constructorName object field) identity
+                (Elm.Arg.customType (OneOfConstructor.name object.name field) identity
                     |> Elm.Arg.item (Elm.Arg.var "value____")
                 )
                 (\value ->

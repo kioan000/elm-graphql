@@ -289,11 +289,24 @@ describe('options', { concurrency: true }, () => {
     assert.doesNotMatch(inputObject, /buildShapeFilter/)
   })
 
+  test('two fields of @oneOf that would have the same constructor fail, except with --one-of-as-records', async () => {
+    const cwd = folder()
+    writeFileSync(
+      join(cwd, 'schema.graphql'),
+      `type Query { search(input: SearchInput): String }
+       input SearchInput @oneOf { By_Id: ID }
+       input SearchInput_By @oneOf { id: ID }`
+    )
+    const args = ['--schema-file', 'schema.graphql', '--output', 'gen']
+    assertFailure(await run(args, cwd), /SearchInput_By_Id: By_Id of SearchInput, and id of SearchInput_By/)
+    assertSuccess(await run([...args, '--one-of-as-records'], cwd))
+  })
+
   test('with --one-of-as-records, the input objects of @oneOf are records, as before', async () => {
     const cwd = folder()
     assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen', '--one-of-as-records'], cwd))
     const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
-    assert.match(inputObject, /^type alias ShapeFilter =/m)
+    assert.match(inputObject, /^type alias ShapeFilter =\n {4}\{ /m)
     assert.match(inputObject, /^buildShapeFilter :/m)
   })
 

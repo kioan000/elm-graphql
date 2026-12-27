@@ -39,17 +39,30 @@ input ShapeFilter @oneOf {
   createdAt: DateTime
 }
 
-"How to search. The names of its fields and of the next two input objects would clash without the underscore of the constructors."
+"How to search. Its fields and the input objects below have names that are close to each other."
 input SearchInput @oneOf {
   "Its input object is SearchInputCircle: the name of this one, then the name of the field."
   circle: SearchInputCircle
   "With the name of this input object, the same letters as id of SearchInputBy."
   byId: ID
   by: SearchInputBy
+  "Its input object is named like the constructor of this field."
+  box: SearchInput_Box
+  "The same, and its input object refers to itself."
+  tree: SearchInput_Tree
 }
 
 input SearchInputCircle {
   radius: Float!
+}
+
+input SearchInput_Box {
+  side: Float!
+}
+
+input SearchInput_Tree {
+  name: String!
+  children: [SearchInput_Tree!]
 }
 
 input SearchInputBy @oneOf {

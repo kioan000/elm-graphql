@@ -5,9 +5,11 @@
 module OneOfAsRecords.InputObject exposing
     ( CircleInputRaw, CircleInput(..), buildCircleInput, CircleInputRequiredFields, CircleInputOptionalFields, encodeCircleInput
     , PointInput, buildPointInput, PointInputRequiredFields, encodePointInput
-    , SearchInput, buildSearchInput, SearchInputOptionalFields, encodeSearchInput
+    , SearchInputRaw, SearchInput(..), buildSearchInput, SearchInputOptionalFields, encodeSearchInput
     , SearchInputBy, buildSearchInputBy, SearchInputByOptionalFields, encodeSearchInputBy
     , SearchInputCircle, buildSearchInputCircle, SearchInputCircleRequiredFields, encodeSearchInputCircle
+    , SearchInput_Box, buildSearchInput_Box, SearchInput_BoxRequiredFields, encodeSearchInput_Box
+    , SearchInput_TreeRaw, SearchInput_Tree(..), buildSearchInput_Tree, SearchInput_TreeRequiredFields, SearchInput_TreeOptionalFields, encodeSearchInput_Tree
     , ShapeFilter, buildShapeFilter, ShapeFilterOptionalFields, encodeShapeFilter
     , ShapeInputRaw, ShapeInput(..), buildShapeInput, ShapeInputOptionalFields, encodeShapeInput
     )
@@ -27,7 +29,7 @@ module OneOfAsRecords.InputObject exposing
 
 # SearchInput
 
-@docs SearchInput, buildSearchInput, SearchInputOptionalFields, encodeSearchInput
+@docs SearchInputRaw, SearchInput, buildSearchInput, SearchInputOptionalFields, encodeSearchInput
 
 
 # SearchInputBy
@@ -38,6 +40,16 @@ module OneOfAsRecords.InputObject exposing
 # SearchInputCircle
 
 @docs SearchInputCircle, buildSearchInputCircle, SearchInputCircleRequiredFields, encodeSearchInputCircle
+
+
+# SearchInput\_Box
+
+@docs SearchInput_Box, buildSearchInput_Box, SearchInput_BoxRequiredFields, encodeSearchInput_Box
+
+
+# SearchInput\_Tree
+
+@docs SearchInput_TreeRaw, SearchInput_Tree, buildSearchInput_Tree, SearchInput_TreeRequiredFields, SearchInput_TreeOptionalFields, encodeSearchInput_Tree
 
 
 # ShapeFilter
@@ -141,14 +153,25 @@ encodePointInput input____ =
         ]
 
 
-{-| Type for the SearchInput input object.
+{-| Type alias for the `SearchInput` attributes. Note that this type
+needs to use the `SearchInput` type (not just a plain type alias) because it has
+references to itself either directly (recursive) or indirectly (circular). See
+<https://github.com/dillonkearns/elm-graphql/issues/33>.
 -}
-type alias SearchInput =
+type alias SearchInputRaw =
     { circle : OptionalArgument SearchInputCircle
     , byId :
         OptionalArgument OneOfAsRecords.ScalarCodecs.Id
     , by : OptionalArgument SearchInputBy
+    , box : OptionalArgument SearchInput_Box
+    , tree : OptionalArgument SearchInput_Tree
     }
+
+
+{-| Type for the SearchInput input object.
+-}
+type SearchInput
+    = SearchInput SearchInputRaw
 
 
 buildSearchInput : (SearchInputOptionalFields -> SearchInputOptionalFields) -> SearchInput
@@ -159,12 +182,17 @@ buildSearchInput fillOptionals____ =
                 { circle = Absent
                 , byId = Absent
                 , by = Absent
+                , box = Absent
+                , tree = Absent
                 }
     in
-    { circle = optionals____.circle
-    , byId = optionals____.byId
-    , by = optionals____.by
-    }
+    SearchInput
+        { circle = optionals____.circle
+        , byId = optionals____.byId
+        , by = optionals____.by
+        , box = optionals____.box
+        , tree = optionals____.tree
+        }
 
 
 type alias SearchInputOptionalFields =
@@ -172,13 +200,15 @@ type alias SearchInputOptionalFields =
     , byId :
         OptionalArgument OneOfAsRecords.ScalarCodecs.Id
     , by : OptionalArgument SearchInputBy
+    , box : OptionalArgument SearchInput_Box
+    , tree : OptionalArgument SearchInput_Tree
     }
 
 
 {-| Encode a SearchInput into a value that can be used as an argument.
 -}
 encodeSearchInput : SearchInput -> Value
-encodeSearchInput input____ =
+encodeSearchInput (SearchInput input____) =
     Encode.maybeObject
         [ ( "circle", Encode.optional input____.circle encodeSearchInputCircle )
         , ( "byId"
@@ -190,6 +220,8 @@ encodeSearchInput input____ =
                 )
           )
         , ( "by", Encode.optional input____.by encodeSearchInputBy )
+        , ( "box", Encode.optional input____.box encodeSearchInput_Box )
+        , ( "tree", Encode.optional input____.tree encodeSearchInput_Tree )
         ]
 
 
@@ -260,6 +292,83 @@ type alias SearchInputCircleRequiredFields =
 encodeSearchInputCircle : SearchInputCircle -> Value
 encodeSearchInputCircle input____ =
     Encode.maybeObject [ ( "radius", Just (Encode.float input____.radius) ) ]
+
+
+{-| Type for the SearchInput\_Box input object.
+-}
+type alias SearchInput_Box =
+    { side : Float }
+
+
+buildSearchInput_Box : SearchInput_BoxRequiredFields -> SearchInput_Box
+buildSearchInput_Box required____ =
+    { side = required____.side }
+
+
+type alias SearchInput_BoxRequiredFields =
+    { side : Float }
+
+
+{-| Encode a SearchInput\_Box into a value that can be used as an argument.
+-}
+encodeSearchInput_Box : SearchInput_Box -> Value
+encodeSearchInput_Box input____ =
+    Encode.maybeObject [ ( "side", Just (Encode.float input____.side) ) ]
+
+
+{-| Type alias for the `SearchInput_Tree` attributes. Note that this type
+needs to use the `SearchInput_Tree` type (not just a plain type alias) because it has
+references to itself either directly (recursive) or indirectly (circular). See
+<https://github.com/dillonkearns/elm-graphql/issues/33>.
+-}
+type alias SearchInput_TreeRaw =
+    { name : String
+    , children :
+        OptionalArgument (List SearchInput_Tree)
+    }
+
+
+{-| Type for the SearchInput\_Tree input object.
+-}
+type SearchInput_Tree
+    = SearchInput_Tree SearchInput_TreeRaw
+
+
+buildSearchInput_Tree :
+    SearchInput_TreeRequiredFields
+    -> (SearchInput_TreeOptionalFields -> SearchInput_TreeOptionalFields)
+    -> SearchInput_Tree
+buildSearchInput_Tree required____ fillOptionals____ =
+    let
+        optionals____ =
+            fillOptionals____ { children = Absent }
+    in
+    SearchInput_Tree
+        { name = required____.name, children = optionals____.children }
+
+
+type alias SearchInput_TreeRequiredFields =
+    { name : String }
+
+
+type alias SearchInput_TreeOptionalFields =
+    { children :
+        OptionalArgument (List SearchInput_Tree)
+    }
+
+
+{-| Encode a SearchInput\_Tree into a value that can be used as an argument.
+-}
+encodeSearchInput_Tree : SearchInput_Tree -> Value
+encodeSearchInput_Tree (SearchInput_Tree input____) =
+    Encode.maybeObject
+        [ ( "name", Just (Encode.string input____.name) )
+        , ( "children"
+          , Encode.optional
+                input____.children
+                (Encode.list encodeSearchInput_Tree)
+          )
+        ]
 
 
 {-| Type for the ShapeFilter input object.
