@@ -39,6 +39,8 @@
   "resolutions": {
     "@elm-toolkit/cli-lib": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-cli-lib-0.1.0-alpha.4.tgz",
     "@elm-toolkit/node-elm-compiler": "https://github.com/kioan000/elm-toolkit/releases/download/v0.1.0-alpha.4/elm-toolkit-node-elm-compiler-0.1.0-alpha.4.tgz",
+    "css-select@npm:^4.1.3": "^7.0.0",
+    "htmlparser2@npm:^6.1.0": "^12.0.0",
     "tar@npm:^7.5.7": "^8.0.2"
   }
 }
