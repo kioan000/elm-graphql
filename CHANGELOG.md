@@ -16,15 +16,76 @@ elm-graphql --schema-file schema.graphql --one-of-as-records
 
 #### Input objects with `@oneOf` are no longer records
 
-These input objects were records with an optional value for each field. They are now [custom types](#input-objects-with-oneof-are-custom-types), and you use a constructor instead of the `build` function ([#47](https://github.com/kioan000/elm-graphql/pull/47)):
+These input objects were records with an optional value for each field. They are now [custom types](#input-objects-with-oneof-are-custom-types) with one constructor per field ([#47](https://github.com/kioan000/elm-graphql/pull/47)).
+
+Take a query that finds a user by id, by email or by membership of an organization:
+
+```graphql
+type Query {
+  user(by: UserBy!): User
+}
+
+type User {
+  name: String!
+}
+
+input UserBy @oneOf {
+  id: ID
+  email: String
+  membership: MembershipInput
+}
+
+input MembershipInput {
+  organization: ID!
+  number: Int!
+}
+```
+
+Before, `UserBy` was a record. You built it with `buildUserBy` and set one of its fields:
 
 ```elm
--- Before
-Api.InputObject.buildShapeFilter (\fields -> { fields | name = Present "circle" })
+byEmail : SelectionSet (Maybe String) RootQuery
+byEmail =
+    Query.user
+        { by = buildUserBy (\fields -> { fields | email = Present "ada@example.com" }) }
+        User.name
 
--- After
-Api.InputObject.ShapeFilter_Name "circle"
+byMembership : SelectionSet (Maybe String) RootQuery
+byMembership =
+    Query.user
+        { by =
+            buildUserBy
+                (\fields ->
+                    { fields | membership = Present { organization = Id "acme", number = 42 } }
+                )
+        }
+        User.name
 ```
+
+Now you use the constructor of the field, `UserBy_Id`, `UserBy_Email` or `UserBy_Membership`, and pass its value:
+
+```elm
+byEmail : SelectionSet (Maybe String) RootQuery
+byEmail =
+    Query.user
+        { by = UserBy_Email "ada@example.com" }
+        User.name
+
+byMembership : SelectionSet (Maybe String) RootQuery
+byMembership =
+    Query.user
+        { by = UserBy_Membership { organization = Id "acme", number = 42 } }
+        User.name
+```
+
+Both versions send the same queries:
+
+```graphql
+user(by: {email: "ada@example.com"})
+user(by: {membership: {organization: "acme", number: 42}})
+```
+
+The record also let you set both `id` and `email`, or no field at all, and only the server noticed. With the custom type that code does not compile.
 
 #### Input objects that refer to themselves through `@oneOf` lose their wrapper
 
