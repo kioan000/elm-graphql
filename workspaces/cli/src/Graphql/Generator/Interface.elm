@@ -2,6 +2,11 @@ module Graphql.Generator.Interface exposing (generate)
 
 {-| The module of an interface: its fragments, one for each type that implements
 it, then the declarations of each of its fields, as for an object.
+
+An interface that no type implements has no fragments: there is no type to
+select. `Fragments decodesTo` would be an empty record, and Elm does not accept
+a type alias with a type variable that it does not use.
+
 -}
 
 import Dict
@@ -21,18 +26,29 @@ generate context name moduleName fields =
         scope : ( List String, String )
         scope =
             GeneratedModule.scopeType (GeneratedModule.interface context (ClassCaseName.build name))
+
+        documentation : String -> Elm.Declaration
+        documentation contents =
+            Elm.docs (contents ++ " of the interface `" ++ ClassCaseName.normalized (ClassCaseName.build name) ++ "`.")
+
+        fragments : List Fragment
+        fragments =
+            context.interfaces
+                |> Dict.get name
+                |> Maybe.withDefault []
+                |> List.filterMap (fragment context)
     in
-    [ [ Elm.docs ("The fragments and the fields of the interface `" ++ ClassCaseName.normalized (ClassCaseName.build name) ++ "`.")
-      , Elm.docs "# Fragments"
-      ]
-    , context.interfaces
-        |> Dict.get name
-        |> Maybe.withDefault []
-        |> List.filterMap (fragment context)
-        |> Fragments.declarations
-            { documentation = "Build an exhaustive selection of type-specific fragments."
-            , scope = scope
-            }
+    [ if List.isEmpty fragments then
+        [ documentation "The fields" ]
+
+      else
+        documentation "The fragments and the fields"
+            :: Elm.docs "# Fragments"
+            :: Fragments.declarations
+                { documentation = "Build an exhaustive selection of type-specific fragments."
+                , scope = scope
+                }
+                fragments
     , if List.isEmpty fields then
         []
 

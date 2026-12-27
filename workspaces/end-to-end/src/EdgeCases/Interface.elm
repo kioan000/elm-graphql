@@ -2,11 +2,11 @@
 -- https://github.com/dillonkearns/elm-graphql
 
 
-module EdgeCases.Interface exposing (Character(..), Species(..))
+module EdgeCases.Interface exposing (Character(..), Species(..), WithoutTypes(..))
 
 {-|
 
-@docs Character, Species
+@docs Character, Species, WithoutTypes
 
 -}
 
@@ -17,3 +17,7 @@ type Character
 
 type Species
     = Species
+
+
+type WithoutTypes
+    = WithoutTypes
