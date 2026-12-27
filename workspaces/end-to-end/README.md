@@ -8,11 +8,11 @@ every module here. When the code compiles, the generator handled the case.
 
 ## The schemas and their code
 
-| Schema                                                             | Generated code                     | What it covers                                                                                                                                    |
-| ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`end-to-end-schema.json`](end-to-end-schema.json)                 | `src/Normalize`                    | Names that are not valid in Elm, such as reserved words (`type`) and names that start with `_` (`_droid`, `_Episode`), and the names they become. |
-| [`edge-cases.gql`](edge-cases.gql)                                 | `src/EdgeCases`                    | A schema in the GraphQL schema language: interfaces that implement other interfaces, and nested lists in an input object.                         |
-| [`../examples/github-schema.json`](../examples/github-schema.json) | `no-format-example/GithubNoFormat` | The GitHub API, generated with `--skip-elm-format`: the code as the generator writes it, before elm-format.                                       |
+| Schema                                                             | Generated code                     | What it covers                                                                                                                                                  |
+| ------------------------------------------------------------------ | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`end-to-end-schema.json`](end-to-end-schema.json)                 | `src/Normalize`                    | Names that are not valid in Elm, such as reserved words (`type`) and names that start with `_` (`_droid`, `_Episode`), and the names they become.               |
+| [`edge-cases.gql`](edge-cases.gql)                                 | `src/EdgeCases`                    | A schema in the GraphQL schema language: interfaces that implement other interfaces, an interface that no type implements, and nested lists in an input object. |
+| [`../examples/github-schema.json`](../examples/github-schema.json) | `no-format-example/GithubNoFormat` | The GitHub API, generated with `--skip-elm-format`: the code as the generator writes it, before elm-format.                                                     |
 
 Do not edit the generated code. When a change to the generator changes it on
 purpose, generate it again with `yarn test` and commit it with the change.

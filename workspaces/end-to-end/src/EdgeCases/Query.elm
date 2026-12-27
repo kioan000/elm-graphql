@@ -7,6 +7,7 @@ module EdgeCases.Query exposing
     , characters
     , underscore1_
     , blank
+    , withoutTypes
     )
 
 {-| The fields of the query type.
@@ -15,6 +16,7 @@ module EdgeCases.Query exposing
 @docs characters
 @docs underscore1_
 @docs blank
+@docs withoutTypes
 
 -}
 
@@ -73,6 +75,17 @@ blank :
 blank object____ =
     Object.selectionForCompositeField
         "blank"
+        []
+        object____
+        (\decoder -> decoder |> Decode.nullable)
+
+
+withoutTypes :
+    SelectionSet decodesTo EdgeCases.Interface.WithoutTypes
+    -> SelectionSet (Maybe decodesTo) RootQuery
+withoutTypes object____ =
+    Object.selectionForCompositeField
+        "withoutTypes"
         []
         object____
         (\decoder -> decoder |> Decode.nullable)

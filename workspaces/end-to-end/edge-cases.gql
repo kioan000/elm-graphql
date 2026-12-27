@@ -19,6 +19,7 @@ type RootQueryType {
   "A name that starts with a digit after its underscore."
   _1: Int
   blank: _
+  withoutTypes: WithoutTypes
 }
 
 "A type whose name is only an underscore."
@@ -39,4 +40,9 @@ type Human implements Character & Species {
   name: String!
   numberOfHearts: Int!
   ogTerrain: Boolean!
+}
+
+"An interface that no type implements."
+interface WithoutTypes {
+  name: String
 }

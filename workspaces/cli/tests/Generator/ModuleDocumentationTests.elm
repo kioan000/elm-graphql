@@ -120,6 +120,17 @@ The fragments and the fields of the interface `Node`.
 
 @docs Fragments, fragments, maybeFragments
 """
+        , test "an interface that no type implements: no section of fragments" <|
+            \() ->
+                Interface.generate { context | interfaces = Dict.singleton "Empty" [] } "Empty" [ "Api", "Interface", "Empty" ] fields
+                    |> expectDocumentation """
+The fields of the interface `Empty`.
+
+# Fields
+
+@docs name
+@docs friends, FriendsRequiredArguments, FriendsOptionalArguments
+"""
         ]
 
 

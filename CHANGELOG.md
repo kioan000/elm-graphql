@@ -65,12 +65,11 @@ A type named `_`, and names with a digit after the first underscores, became inv
 
 A description with `{-` or `-}` in it opened or closed an Elm comment ([#27](https://github.com/kioan000/elm-graphql/pull/27)). The generator now writes the brace as an HTML entity, which the documentation still shows as a brace.
 
+An interface that no type implements had a `Fragments` type without a type variable, but `fragments` used it with one. The module of such an interface now contains only its fields ([#56](https://github.com/kioan000/elm-graphql/pull/56)).
+
 ### Known problems
 
-Two kinds of schema still give code that does not compile. The original has the same problems.
-
-- Two names can become the same name in Elm, such as the types `B` and `B_`, or the fields `_a` and `a_` of one type.
-- If no type implements an interface, its `Fragments` type has no type variable, but `fragments` uses it with one.
+As in the original, the code does not compile when two names of the schema become the same name in Elm. Examples are the types `B` and `B_`, or the fields `_a` and `a_` of one type.
 
 ## If you read or maintain the source
 
