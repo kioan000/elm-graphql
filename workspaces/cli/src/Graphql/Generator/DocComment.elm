@@ -45,7 +45,7 @@ enumDocumentation description enumValues =
         |> documentation description
 
 
-{-| The text of the documentation comment of an input object of `@oneOf`: the
+{-| The text of the documentation comment of an input object with `@oneOf`: the
 given main description, and the description of each field, after the name of
 its constructor.
 -}

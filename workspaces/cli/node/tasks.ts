@@ -95,7 +95,7 @@ export async function introspectSchemaFromUrl({
   const retried = oneOf && rejectsIsOneOf(answer)
   if (retried) {
     console.warn(
-      `${graphqlUrl} does not know @oneOf: I ask for the schema again without it, and its input objects of @oneOf, if any, are records.`
+      `${graphqlUrl} does not know @oneOf. Asking for the schema again without it: every input object will be a record.`
     )
     answer = await ask(false)
   }

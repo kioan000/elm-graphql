@@ -204,7 +204,7 @@ describe('sources of the schema', { concurrency: true }, () => {
       // The value of a header is everything after its first colon.
       assert.equal(request!.headers['x-origin'], 'http://a:8080')
       assert.match(request!.body.query, /__schema/)
-      // The query asks which input objects are of @oneOf.
+      // The query asks which input objects have @oneOf.
       assert.match(request!.body.query, /isOneOf/)
       assert.equal(request!.body.variables.includeDeprecated, true)
       assert.ok(existsSync(join(cwd, 'gen/Api/Query.elm')))
@@ -281,7 +281,7 @@ describe('options', { concurrency: true }, () => {
     assert.ok(!existsSync(join(cwd, 'src')))
   })
 
-  test('the input objects of @oneOf are custom types', async () => {
+  test('the input objects with @oneOf are custom types', async () => {
     const cwd = folder()
     assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen'], cwd))
     const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
@@ -302,7 +302,7 @@ describe('options', { concurrency: true }, () => {
     assertSuccess(await run([...args, '--one-of-as-records'], cwd))
   })
 
-  test('with --one-of-as-records, the input objects of @oneOf are records, as before', async () => {
+  test('with --one-of-as-records, the input objects with @oneOf are records, as before', async () => {
     const cwd = folder()
     assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen', '--one-of-as-records'], cwd))
     const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')

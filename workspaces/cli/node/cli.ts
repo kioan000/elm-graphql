@@ -112,7 +112,7 @@ const program = new Command('elm-graphql')
   .option('--skip-validation', 'do not check the module of --scalar-codecs')
   .option(
     '--one-of-as-records',
-    'write the input objects of @oneOf as records with an optional field each, as before, and not as custom types; with a URL, do not ask the server for them'
+    'generate records for the input objects with @oneOf, as before, instead of custom types; with a URL, do not ask the server which ones have it'
   )
   .version(
     `npm version ${npmPackageVersion}\nTargeting elm package dillonkearns/elm-graphql@${elmPackageVersion}`,

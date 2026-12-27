@@ -1,6 +1,6 @@
 module OneOfTests exposing (all)
 
-{-| The input objects of `@oneOf`, generated from `schemas/one-of.gql` as
+{-| The input objects with `@oneOf`, generated from `schemas/one-of.gql` as
 custom types: the document that a mutation sends has the one field that is set.
 -}
 
@@ -17,7 +17,7 @@ import Test exposing (Test, describe, test)
 
 all : Test
 all =
-    describe "input objects of @oneOf"
+    describe "input objects with @oneOf"
         [ test "a scalar field" <|
             \() ->
                 createShape (ShapeInput_Square 2.5)

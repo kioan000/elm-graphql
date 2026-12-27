@@ -1,6 +1,6 @@
 module Graphql.Generator.OneOfConstructor exposing (all, name)
 
-{-| The names of the constructors of `@oneOf` input objects.
+{-| The names of the constructors for input objects with `@oneOf`.
 -}
 
 import Graphql.Parser.CamelCaseName as CamelCaseName

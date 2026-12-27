@@ -7,7 +7,7 @@ itself, directly or through others, is a custom type that wraps a record,
 since a type alias cannot refer to itself. With no input object, the module
 has a placeholder.
 
-An input object of `@oneOf` is a custom type instead, with a constructor for
+An input object with `@oneOf` is a custom type instead, with a constructor for
 each field, so that exactly one of them is set; with `--one-of-as-records`, it
 is a record like the others.
 
@@ -54,7 +54,7 @@ generate context typeDefinitions =
 
 
 {-| An input object of the schema. Only one that is a record can have a loop:
-the custom type of one of `@oneOf` can refer to itself.
+the custom type of one with `@oneOf` can refer to itself.
 -}
 type InputObject
     = Record RecordObject
@@ -459,7 +459,7 @@ fieldEncoder context input field =
             Elm.apply Encode.values_.optional [ Elm.get (fieldName field) input, Input.encoder context referrableType ]
 
 
-{-| The type of an input object of `@oneOf`: a constructor for each field, with
+{-| The type of an input object with `@oneOf`: a constructor for each field, with
 its value. The value is never null: GraphQL requires the one field that is set
 to have a value.
 -}
@@ -476,7 +476,7 @@ oneOfType context object =
         |> Elm.exposeConstructor
 
 
-{-| The documentation of the type of an input object of `@oneOf`, with the
+{-| The documentation of the type of an input object with `@oneOf`, with the
 description of each field after its constructor.
 -}
 oneOfDocumentation : OneOfObject -> String
@@ -486,7 +486,7 @@ oneOfDocumentation object =
         |> DocComment.oneOfDocumentation
             ("Type for the "
                 ++ object.name
-                ++ " input object, of `@oneOf`:\nexactly one of its fields is set, the one of the constructor."
+                ++ " input object, which has `@oneOf`:\neach constructor sets exactly one field."
             )
 
 
@@ -495,7 +495,7 @@ nonNullable (Type.TypeReference referrableType _) =
     Type.TypeReference referrableType Type.NonNullable
 
 
-{-| `encodeX` of an input object of `@oneOf`: an object with the one field that
+{-| `encodeX` of an input object with `@oneOf`: an object with the one field that
 is set.
 -}
 oneOfEncode : Context -> OneOfObject -> Elm.Declaration

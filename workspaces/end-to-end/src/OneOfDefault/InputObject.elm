@@ -143,8 +143,8 @@ encodePointInput input____ =
         ]
 
 
-{-| Type for the SearchInput input object, of `@oneOf`:
-exactly one of its fields is set, the one of the constructor.
+{-| Type for the SearchInput input object, which has `@oneOf`:
+each constructor sets exactly one field.
 
   - SearchInput\_Circle - SearchInputCircle and the constructor SearchInput\_Circle differ by an underscore.
   - SearchInput\_ById - Without the underscore, this constructor would be the same as id of SearchInputBy.
@@ -189,8 +189,8 @@ encodeSearchInput input____ =
             Encode.object [ ( "tree", encodeSearchInput_Tree value____ ) ]
 
 
-{-| Type for the SearchInputBy input object, of `@oneOf`:
-exactly one of its fields is set, the one of the constructor.
+{-| Type for the SearchInputBy input object, which has `@oneOf`:
+each constructor sets exactly one field.
 -}
 type SearchInputBy
     = SearchInputBy_Id OneOfDefault.ScalarCodecs.Id
@@ -316,8 +316,8 @@ encodeSearchInput_Tree (SearchInput_Tree_ input____) =
         ]
 
 
-{-| Type for the ShapeFilter input object, of `@oneOf`:
-exactly one of its fields is set, the one of the constructor.
+{-| Type for the ShapeFilter input object, which has `@oneOf`:
+each constructor sets exactly one field.
 -}
 type ShapeFilter
     = ShapeFilter_Id OneOfDefault.ScalarCodecs.Id
@@ -356,8 +356,8 @@ encodeShapeFilter input____ =
                 ]
 
 
-{-| Type for the ShapeInput input object, of `@oneOf`:
-exactly one of its fields is set, the one of the constructor.
+{-| Type for the ShapeInput input object, which has `@oneOf`:
+each constructor sets exactly one field.
 
   - ShapeInput\_Square - A square, by the length of its side.
   - ShapeInput\_Group - Shapes drawn together: a field that refers to its own input object.

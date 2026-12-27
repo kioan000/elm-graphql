@@ -15,7 +15,7 @@ import Test exposing (Test, describe, test)
 all : Test
 all =
     describe "isOneOf"
-        [ test "with oneOf, an input object of @oneOf is a OneOfInputObjectType" <|
+        [ test "with oneOf, an input object with @oneOf is a OneOfInputObjectType" <|
             \() ->
                 inputObject "true"
                     |> decode { oneOf = True }
@@ -25,7 +25,7 @@ all =
                 inputObject "true"
                     |> decode { oneOf = False }
                     |> Expect.equal (Ok (InputObjectType fields))
-        , test "with oneOf, an input object that is not of @oneOf stays one" <|
+        , test "with oneOf, an input object without @oneOf stays an InputObjectType" <|
             \() ->
                 inputObject "false"
                     |> decode { oneOf = True }
@@ -35,7 +35,7 @@ all =
                 inputObject "null"
                     |> decode { oneOf = True }
                     |> Expect.equal (Ok (InputObjectType fields))
-        , test "an introspection result without isOneOf, from an older query, is not of @oneOf" <|
+        , test "an introspection result without isOneOf, from an older query, counts as without @oneOf" <|
             \() ->
                 withoutIsOneOf
                     |> decode { oneOf = True }

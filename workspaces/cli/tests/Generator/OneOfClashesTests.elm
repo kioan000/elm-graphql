@@ -13,7 +13,7 @@ import Test exposing (Test, describe, test)
 
 all : Test
 all =
-    describe "clashes of the constructors of @oneOf"
+    describe "clashes between the constructors for @oneOf"
         [ test "an input object named like the input object and the field, without the underscore" <|
             \() ->
                 [ definition "SearchInput" (OneOfInputObjectType [ field "SearchInputBox" "box" ])
@@ -28,7 +28,7 @@ all =
                 ]
                     |> OneOfClashes.find
                     |> Expect.equal []
-        , test "fields of two input objects of @oneOf" <|
+        , test "fields of two input objects with @oneOf" <|
             \() ->
                 [ definition "Search" (OneOfInputObjectType [ field "Search" "By_Id" ])
                 , definition "Search_By" (OneOfInputObjectType [ field "Search" "id" ])
