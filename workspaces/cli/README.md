@@ -6,19 +6,24 @@ repository, `dillonkearns/elm-graphql`, to build type-safe queries and
 mutations, and to decode their responses.
 
 This workspace is the npm package `@kioan000/elm-graphql`. It is not on the npm
-registry: you install it from an archive made with `yarn pack`.
+registry: you install the archive attached to a release.
 
 ## Install
 
-Your project needs Node 24 and elm-format. The command formats the code it
-writes with elm-format, and fails without it unless you pass
-`--skip-elm-format`. With `--scalar-codecs` it also runs `elm make` to check
-your codecs, so it needs elm too. Both are npm packages, and `npx` finds them
-when they are dev dependencies of the project:
+Each [release](https://github.com/kioan000/elm-graphql/releases) of this
+repository has the archive of the command, named after the package and its
+version. Install it by URL as a dev dependency, with elm and elm-format:
 
 ```sh
-npm install --save-dev elm elm-format
+npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
 ```
+
+npm writes the URL in your `package.json`, so everyone on the project installs
+the same archive. The archive holds the built command, and it needs Node 24.
+The command formats the code it writes with elm-format, and fails without it
+unless you pass `--skip-elm-format`. With `--scalar-codecs` it also runs
+`elm make` to check your codecs. `npx` finds both when they are dev dependencies
+of the project.
 
 The generated code needs the Elm package `dillonkearns/elm-graphql`, version
 5.0.12 from package.elm-lang.org, and `elm/json`:
@@ -26,33 +31,13 @@ The generated code needs the Elm package `dillonkearns/elm-graphql`, version
 ```sh
 elm install dillonkearns/elm-graphql
 elm install elm/json
-```
-
-Make the archive of the command from this repository. That needs Node 24, which
-comes with Corepack:
-
-```sh
-git clone https://github.com/kioan000/elm-graphql.git
-cd elm-graphql
-corepack enable
-yarn install
-yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz
-```
-
-`yarn pack` builds the command, then writes `workspaces/cli/elm-graphql.tgz`.
-The archive holds only the built command, so your project does not need Yarn.
-Install it as a dev dependency, so that everyone on the project runs the same
-version, then run it with `npx`:
-
-```sh
-cd /path/to/your/project
-npm install --save-dev /path/to/elm-graphql/workspaces/cli/elm-graphql.tgz
 npx elm-graphql https://example.com/graphql --base StarWars --output src
 ```
 
-npm writes the path of the archive in your `package.json`, so everyone else on
-the project needs the archive at the same path. You can keep it in the project,
-for example in `vendor/elm-graphql.tgz`, and install it from there.
+To try a change that is not in a release yet, make the archive from a clone of
+the repository with `yarn workspace @kioan000/elm-graphql pack --out
+elm-graphql.tgz`, and install `workspaces/cli/elm-graphql.tgz` instead of the
+URL.
 
 Every generated file starts with a header that says not to edit it. Before it
 writes, the command looks at the Elm files in the folder of `--base`. If one of

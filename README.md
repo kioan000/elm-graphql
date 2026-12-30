@@ -11,45 +11,27 @@ for a GraphQL schema. To learn how to use them, read
 
 A project that uses elm-graphql needs two packages:
 
-| Package                                                               | What it is                                                           | Where it comes from                                                                |
-| --------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [`dillonkearns/elm-graphql`](workspaces/elm-library/README.md) 5.0.12 | The Elm library that your program and the generated code import      | package.elm-lang.org, as the original published it                                 |
-| [`@kioan000/elm-graphql`](workspaces/cli/README.md)                   | The `elm-graphql` command, which generates the Elm code for a schema | An archive that you make from this repository: the fork is not on the npm registry |
+| Package                                                               | What it is                                                           | Where it comes from                                                                                                             |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| [`dillonkearns/elm-graphql`](workspaces/elm-library/README.md) 5.0.12 | The Elm library that your program and the generated code import      | package.elm-lang.org, as the original published it                                                                              |
+| [`@kioan000/elm-graphql`](workspaces/cli/README.md)                   | The `elm-graphql` command, which generates the Elm code for a schema | An archive attached to each [release](https://github.com/kioan000/elm-graphql/releases): the command is not on the npm registry |
 
-1. In your Elm project, add the Elm packages, and elm and elm-format as dev
-   dependencies. The command formats the code it writes with elm-format, and
-   compiles the module of `--scalar-codecs` with elm to check it.
+In your Elm project, add the Elm packages, then the command by the URL of its
+archive, with elm and elm-format as dev dependencies:
 
-   ```sh
-   elm install dillonkearns/elm-graphql
-   elm install elm/json
-   npm install --save-dev elm elm-format
-   ```
+```sh
+elm install dillonkearns/elm-graphql
+elm install elm/json
+npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
+npx elm-graphql https://example.com/graphql --base StarWars --output src
+```
 
-2. Make the archive of the command. This needs Node 24, which comes with
-   Corepack.
-
-   ```sh
-   git clone https://github.com/kioan000/elm-graphql.git
-   cd elm-graphql
-   corepack enable
-   yarn install
-   yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz
-   ```
-
-3. Back in your project, install the archive as a dev dependency and generate
-   the code:
-
-   ```sh
-   npm install --save-dev /path/to/elm-graphql/workspaces/cli/elm-graphql.tgz
-   npx elm-graphql https://example.com/graphql --base StarWars --output src
-   ```
-
-npm writes the path of the archive in your `package.json`, so the rest of the
-project needs the archive at the same path: [the README of the
-command](workspaces/cli/README.md#install) suggests where to keep it.
-[The README of the library](workspaces/elm-library/README.md) explains how to
-write queries with the generated code.
+The command needs Node 24. It formats the code it writes with elm-format, and
+compiles the module of `--scalar-codecs` with elm to check it.
+[The README of the command](workspaces/cli/README.md#install) has the details,
+and [the README of the library](workspaces/elm-library/README.md) explains how
+to write queries with the generated code. [CHANGELOG.md](CHANGELOG.md) lists
+what changed in each release.
 
 ## About this fork
 

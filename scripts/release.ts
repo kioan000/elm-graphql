@@ -3,8 +3,11 @@
 // 1. Sets the version in workspaces/cli/package.json.
 // 2. Turns the Unreleased section of CHANGELOG.md into the section of that
 //    version, dated today, and updates the comparison links at the bottom.
-// 3. Builds the command and packs it into archives/, as
-//    kioan000-elm-graphql-<version>.tgz.
+// 3. Points the URLs of the archive in the READMEs at the release of that
+//    version.
+// 4. Builds the command and packs it into archives/, as
+//    kioan000-elm-graphql-<version>.tgz, the archive that the release workflow
+//    attaches to the release of the tag v<version>.
 //
 // It commits nothing, so you can read the changes first. It stops before
 // changing anything when the working tree has changes, when the
@@ -19,6 +22,10 @@ const repository = 'https://github.com/kioan000/elm-graphql'
 const packageFile = resolve(root, 'workspaces/cli/package.json')
 const changelogFile = resolve(root, 'CHANGELOG.md')
 const archives = resolve(root, 'archives')
+const readmes = ['README.md', 'workspaces/cli/README.md', 'workspaces/elm-library/README.md'].map((file) =>
+  resolve(root, file)
+)
+const archiveUrl = /releases\/download\/v[0-9A-Za-z.-]+\/kioan000-elm-graphql-[0-9A-Za-z.-]+\.tgz/g
 
 // The pattern from semver.org, without build metadata, which npm drops.
 const semver =
@@ -93,7 +100,11 @@ const changelog = release(readFileSync(changelogFile, 'utf8'), today)
 manifest.version = version
 writeFileSync(packageFile, `${JSON.stringify(manifest, null, 2)}\n`)
 writeFileSync(changelogFile, changelog)
-console.log(`Set the version to ${version} in workspaces/cli/package.json and CHANGELOG.md.`)
+for (const readme of readmes) {
+  const text = readFileSync(readme, 'utf8')
+  writeFileSync(readme, text.replace(archiveUrl, `releases/download/v${version}/kioan000-elm-graphql-${version}.tgz`))
+}
+console.log(`Set the version to ${version} in workspaces/cli/package.json, CHANGELOG.md and the READMEs.`)
 
 // Yarn names a scoped archive @kioan000-elm-graphql-<version>.tgz. The at sign
 // is dropped, as npm pack does, so that the name works in a URL as it is.
@@ -105,4 +116,5 @@ renameSync(resolve(archives, `@kioan000-elm-graphql-${version}.tgz`), archive)
 console.log(`
 Packed ${archive}.
 Read the changes with git diff, then commit them. Once they are on master, tag
-the commit with v${version}.`)
+the commit with v${version} and push the tag: the release workflow publishes
+the release with the archive.`)

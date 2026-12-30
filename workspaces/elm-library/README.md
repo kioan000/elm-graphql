@@ -131,11 +131,11 @@ There's a very helpful group of people in the #graphql channel in [the Elm Slack
    elm install elm/json
    ```
 2. Install the `@kioan000/elm-graphql` command line tool. This is what you will use to generate Elm code for your API.
-   It is not on the npm registry: [its README](../cli/README.md#install) explains how to make its archive.
+   It is not on the npm registry: install the archive attached to [a release](https://github.com/kioan000/elm-graphql/releases), as [its README](../cli/README.md#install) explains.
    Save it as a dev dependency so that everyone on your project is using the same version.
 
    ```shell
-   npm install --save-dev /path/to/elm-graphql.tgz
+   npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz
    # you can now run it locally using `npx elm-graphql`,
    # or by calling it through an npm script as in this project's package.json
    ```
