@@ -8,10 +8,24 @@ import type { GenerateError } from './generate-error.ts'
  * Puts an argument in quotes for a Windows command line. A program there reads
  * backslashes before a quote as escapes, so they are doubled: without that, a
  * folder that ends in a backslash, such as `gen\Api\`, would reach elm-format
- * as `gen\Api"`.
+ * as `gen\Api"`. A quote inside the argument gets a backslash of its own.
+ *
+ * It reads the argument once, from left to right, so a long run of
+ * backslashes takes no longer than any other text.
  */
-export const quoteWindowsArgument = (argument: string): string =>
-  `"${argument.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, '$1$1')}"`
+export function quoteWindowsArgument(argument: string): string {
+  let quoted = '"'
+  let backslashes = 0
+  for (const char of argument) {
+    if (char === '\\') {
+      backslashes += 1
+    } else {
+      quoted += char === '"' ? `${'\\'.repeat(backslashes * 2 + 1)}"` : `${'\\'.repeat(backslashes)}${char}`
+      backslashes = 0
+    }
+  }
+  return `${quoted}${'\\'.repeat(backslashes * 2)}"`
+}
 
 /**
  * Formats the Elm files of a folder in place.
@@ -26,6 +40,12 @@ export function formatFolder(
   // On Windows, an elm-format installed by npm is a .cmd file, which only a shell
   // runs. The shell splits arguments at spaces, so they go in quotes there.
   const args = ['--elm-version', '0.19', '--yes', folder]
+  // cmd finds a .cmd file of the PATH by its bare name. A name in quotes makes
+  // that file look for its own folder in the current one, so only a path with
+  // spaces goes in quotes.
+  const program = /\s/.test(options.pathToElmFormat)
+    ? quoteWindowsArgument(options.pathToElmFormat)
+    : options.pathToElmFormat
   const spawnOptions: SpawnSyncOptionsWithStringEncoding = {
     cwd: options.cwd,
     encoding: 'utf8',
@@ -33,7 +53,7 @@ export function formatFolder(
   }
   const result =
     process.platform === 'win32'
-      ? spawnSync([options.pathToElmFormat, ...args].map(quoteWindowsArgument).join(' '), {
+      ? spawnSync([program, ...args.map(quoteWindowsArgument)].join(' '), {
           ...spawnOptions,
           shell: true,
         })
