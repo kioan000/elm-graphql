@@ -129,7 +129,7 @@ export const program: Command = new Command('elm-graphql')
     })
     switch (generated.type_) {
       case 'Ok':
-        return printGenerated(generated.value, options.base)
+        return printGenerated(generated.value)
       case 'Err':
         return reportError(GenerateError.title(generated.error), GenerateError.toCliError(generated.error))
     }
