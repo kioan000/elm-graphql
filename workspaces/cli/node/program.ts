@@ -4,11 +4,11 @@
 //
 // cli.ts runs the program.
 
-import { CliError, CliSuccess } from '@elm-toolkit/cli-lib'
+import { CliError } from '@elm-toolkit/cli-lib'
 import { Command, InvalidArgumentError, Option } from 'commander'
-import { relative } from 'node:path'
 import { GenerateError, type SchemaSource, generate } from './result-api.ts'
 import { printFatalError } from './fatal-error.ts'
+import { printGenerated } from './success.ts'
 import { elmPackageVersion, npmPackageVersion } from './versions.ts'
 
 type Options = {
@@ -128,20 +128,8 @@ export const program: Command = new Command('elm-graphql')
       oneOf: options.oneOfAsRecords !== true,
     })
     switch (generated.type_) {
-      case 'Ok': {
-        const folder = relative(process.cwd(), generated.value.folder) || '.'
-        const modules = generated.value.files.filter((file) => file.endsWith('.elm')).length
-        return CliSuccess.print(
-          'elm-graphql',
-          CliSuccess.create({
-            summary: `Generated ${modules} modules in ${folder}.`,
-            whatHappened: [
-              `The schema came from ${schema.type_ === 'Url' ? schema.url : schema.file}.`,
-              ...(options.skipElmFormat === true ? ['The code is not formatted, because of --skip-elm-format.'] : []),
-            ],
-          })
-        )
-      }
+      case 'Ok':
+        return printGenerated(generated.value, options.base)
       case 'Err':
         return reportError(GenerateError.title(generated.error), GenerateError.toCliError(generated.error))
     }
