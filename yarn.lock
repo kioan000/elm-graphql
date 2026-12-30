@@ -1632,6 +1632,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "elm-graphql-workspace@workspace:."
   dependencies:
+    "@elm-toolkit/cli-lib": "catalog:"
+    "@elm-toolkit/node-elm-compiler": "catalog:"
     "@tsconfig/node24": "npm:^24.0.6"
     "@types/node": "npm:^24.19.5"
     elm: "catalog:"
