@@ -8,7 +8,7 @@ You can switch from the original without changing your code, apart from the [bre
 
 ### Breaking changes
 
-The changes to input objects only matter if your schema uses `@oneOf`. To keep your code as it is, pass `--one-of-as-records`: the command then generates records for the whole schema, as it did before.
+The changes to input objects only matter if your schema uses `@oneOf`, and the change to the introspection query only if your server does not know `@oneOf`. To avoid all of them, pass `--one-of-as-records`: the command then generates records for the whole schema, as it did before, and does not ask the server for `isOneOf`.
 
 ```shell
 elm-graphql --schema-file schema.graphql --one-of-as-records
@@ -116,6 +116,19 @@ type alias CircleInput =
     , inside : OptionalArgument ShapeInput
     }
 ```
+
+#### Input objects named after a constructor of `@oneOf` change
+
+When the name of an input object is also the constructor of a `@oneOf` field, such as `SearchInput_Box` when `SearchInput` has a field `box`, two things change ([#47](https://github.com/kioan000/elm-graphql/pull/47)):
+
+- You can no longer build it with its values in order, as in `SearchInput_Box 2`. Write it as a record.
+- If it also refers to itself, the constructor around its record gets an underscore at the end. A pattern match on `SearchInput_Tree raw` becomes `SearchInput_Tree_ raw`.
+
+See [Names](#names) for examples.
+
+#### A server that does not know `@oneOf` stops the command
+
+With a URL, the command now asks the server for `isOneOf`. A server that does not know `@oneOf` rejects the query, even if the schema has no `@oneOf`, and the command stops. Its error suggests passing `--one-of-as-records`, which never asks for `isOneOf`, or updating the server ([#47](https://github.com/kioan000/elm-graphql/pull/47)).
 
 #### The command needs Node 24
 
@@ -245,13 +258,12 @@ Rename one of the fields in the schema, or use --one-of-as-records to generate r
 
 The command can only generate custom types if it knows which input objects have `@oneOf`:
 
-| Source                                                   | What happens                                                                                                    |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| A schema file (`--schema-file`)                          | The file says which ones do.                                                                                    |
-| An introspection file                                    | The file says it only if the introspection query asked for `isOneOf`. Otherwise you get records.                |
-| A URL                                                    | The command asks the server for `isOneOf`.                                                                      |
-| A server that does not know `@oneOf`                     | The server rejects the query. The command prints a warning, asks again without `isOneOf` and generates records. |
-| A server that rejects the query without naming `isOneOf` | The command fails and suggests `--one-of-as-records`, which never asks for `isOneOf`.                           |
+| Source                               | What happens                                                                                                                                   |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| A schema file (`--schema-file`)      | The file says which ones do.                                                                                                                   |
+| An introspection file                | The file says it only if the introspection query asked for `isOneOf`. Otherwise you get records.                                               |
+| A URL                                | The command asks the server for `isOneOf`.                                                                                                     |
+| A server that does not know `@oneOf` | The server rejects the query and the command stops. It suggests `--one-of-as-records`, which never asks for `isOneOf`, or updating the server. |
 
 See also the [FAQ](docs/FAQ.md#how-do-i-use-input-objects-with-oneof).
 

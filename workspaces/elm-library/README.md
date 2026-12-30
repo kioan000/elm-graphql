@@ -88,8 +88,11 @@ npx @dillonkearns/elm-graphql https://example.com/graphql --base StarWars --outp
 The schema can also come from a file instead of a running server:
 `--schema-file schema.graphql` reads a schema in SDL syntax (or an introspection
 result in JSON), and `--introspection-file schema.json` reads the JSON result of
-[the introspection query](../../docs/introspection-query.gql). `--help` lists every
-option.
+[the introspection query](../../docs/introspection-query.gql). The query asks for
+`isOneOf`, which a server that does not know `@oneOf` rejects. For such a server,
+remove the field `isOneOf` from the query: the input objects are then records, as
+with `--one-of-as-records`.
+`--help` lists every option.
 
 ## Learning Resources
 

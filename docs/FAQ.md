@@ -150,7 +150,7 @@ If your schema has an input object called `SearchInput_Box` and `SearchInput` ha
 
 Earlier versions generated these input objects as records, with an `OptionalArgument` for each field. To keep the code you wrote for them, pass `--one-of-as-records`.
 
-With a URL, the command asks the server which input objects have `@oneOf` (`isOneOf` in the introspection query). A server that does not know `@oneOf` rejects that query: the command then asks again without `isOneOf`, and the input objects are records. If the server rejects the query with an error that does not name `isOneOf`, try `--one-of-as-records`, which never asks for it. A schema file (`--schema-file`) always says which input objects have `@oneOf`. An introspection file (`--introspection-file`) says so only if its query asked for `isOneOf`.
+With a URL, the command asks the server which input objects have `@oneOf` (`isOneOf` in the introspection query). A server that does not know `@oneOf` rejects that query, and the command stops. In that case, pass `--one-of-as-records`, which never asks for `isOneOf`, or update the server so that it knows `@oneOf`. A schema file (`--schema-file`) always says which input objects have `@oneOf`. An introspection file (`--introspection-file`) says so only if its query asked for `isOneOf`, as [the documented query](introspection-query.gql) does.
 
 ## Why are all my scalars Strings? How do I turn it into other types like Float or Time.Posix?
 

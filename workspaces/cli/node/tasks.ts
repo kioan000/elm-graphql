@@ -89,19 +89,16 @@ export async function introspectSchemaFromUrl({
   warnAndExitIfContainsNonGenerated({ baseModule, outputPath })
 
   console.log('Fetching GraphQL schema...')
-  const ask = (withOneOf: boolean) =>
-    askIntrospection(graphqlUrl, headers, introspectionQuery({ oneOf: withOneOf }), !excludeDeprecated)
-  let answer = await ask(oneOf)
-  const retried = oneOf && rejectsIsOneOf(answer)
-  if (retried) {
-    console.warn(
-      `${graphqlUrl} does not know @oneOf. Asking for the schema again without it: every input object will be a record.`
-    )
-    answer = await ask(false)
-  }
-  // After the query without isOneOf, --one-of-as-records would change nothing.
-  const hint = oneOf && !retried ? '\n\nIf the server does not know @oneOf, try again with --one-of-as-records.' : ''
-  const { status, ok, text, body } = answer
+  const { status, ok, text, body } = await askIntrospection(
+    graphqlUrl,
+    headers,
+    introspectionQuery({ oneOf }),
+    !excludeDeprecated
+  )
+  // The query asks for isOneOf, which a server that does not know @oneOf rejects.
+  const hint = oneOf
+    ? '\n\nIf the server does not know @oneOf, try again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf.'
+    : ''
   if (body === undefined) {
     console.error(`${graphqlUrl} answered with status ${status}, and not with JSON:\n\n${text.slice(0, 1000)}${hint}`)
     process.exit(1)
@@ -145,25 +142,13 @@ async function askIntrospection(
   const text = await response.text()
   let body: IntrospectionAnswer['body']
   try {
-    body = JSON.parse(text) as IntrospectionAnswer['body']
+    const json: unknown = JSON.parse(text)
+    // JSON can also be null, a number or a string, which have no errors or data.
+    body = typeof json === 'object' && json !== null ? (json as IntrospectionAnswer['body']) : undefined
   } catch {
     body = undefined
   }
   return { status: response.status, ok: response.ok, text, body }
-}
-
-/**
- * The server rejected the query because of the field `isOneOf`, which a server
- * that does not know `@oneOf` does not have. The specification does not fix the
- * text of the error, but the servers name the field in it, such as graphql-js:
- * `Cannot query field "isOneOf" on type "__Type".` Some servers and proxies
- * answer an invalid query with plain text rather than JSON.
- */
-function rejectsIsOneOf({ ok, text, body }: IntrospectionAnswer): boolean {
-  if (body === undefined) {
-    return !ok && text.includes('isOneOf')
-  }
-  return body.data == null && JSON.stringify(body.errors ?? null).includes('isOneOf')
 }
 
 function makeEmptyDirectories(baseModule: string[], outputPath: string, directoryNames: string[]): void {

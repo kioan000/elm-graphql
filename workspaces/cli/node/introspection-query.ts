@@ -1,8 +1,8 @@
 /**
  * The introspection query of the command. With `oneOf`, it also asks whether
  * each input object is a `@oneOf` one (`isOneOf`). A server that does not know
- * `@oneOf` rejects the whole query because of that field: the command then asks
- * again without it, and `--one-of-as-records` never asks for it.
+ * `@oneOf` rejects the whole query because of that field, and the command stops.
+ * `--one-of-as-records` never asks for it.
  */
 export function introspectionQuery({ oneOf }: { oneOf: boolean }): string {
   return `query IntrospectionQuery($includeDeprecated: Boolean!) {

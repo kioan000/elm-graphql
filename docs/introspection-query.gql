@@ -18,6 +18,8 @@ fragment FullType on __Type {
   kind
   name
   description
+  # A server that does not know @oneOf rejects this field. Remove it, and the input objects are records.
+  isOneOf
   fields(includeDeprecated: true) {
     name
     description

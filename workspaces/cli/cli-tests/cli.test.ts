@@ -150,7 +150,7 @@ describe('sources of the schema', { concurrency: true }, () => {
           { headers: request.headers, body: JSON.parse(body) as Received['body'] },
         ])
         const { query } = JSON.parse(body) as Received['body']
-        if (path === '/old-server' && query.includes('isOneOf')) {
+        if (path.startsWith('/old-server') && query.includes('isOneOf')) {
           // A server that does not know @oneOf, as graphql-js answers.
           response
             .writeHead(400, { 'content-type': 'application/json' })
@@ -160,11 +160,9 @@ describe('sources of the schema', { concurrency: true }, () => {
           response
             .writeHead(400, { 'content-type': 'text/plain' })
             .end('Cannot query field "isOneOf" on type "__Type".')
-        } else if (path === '/old-server-no-introspection' && query.includes('isOneOf')) {
-          response
-            .writeHead(400, { 'content-type': 'application/json' })
-            .end(JSON.stringify({ errors: [{ message: 'Cannot query field "isOneOf" on type "__Type".' }] }))
-        } else if (path === '/no-introspection' || path === '/old-server-no-introspection') {
+        } else if (path === '/null') {
+          response.writeHead(200, { 'content-type': 'application/json' }).end('null')
+        } else if (path === '/no-introspection') {
           response
             .writeHead(200, { 'content-type': 'application/json' })
             .end(JSON.stringify({ errors: [{ message: 'Introspection is disabled.' }] }))
@@ -215,31 +213,29 @@ describe('sources of the schema', { concurrency: true }, () => {
       assert.doesNotMatch(received.get('/as-records')?.[0]?.body.query ?? '', /isOneOf/)
     })
 
-    test('a server that does not know @oneOf gets the query again without it', async () => {
+    test('a server that does not know @oneOf makes the command fail, and suggests --one-of-as-records', async () => {
+      assertFailure(
+        await run([`${url}/old-server`, '--output', 'gen'], folder()),
+        /Cannot query field \\"isOneOf\\"/,
+        /try again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf/
+      )
+      assert.equal(received.get('/old-server')?.length, 1)
+    })
+
+    test('an answer in plain text that names isOneOf also makes the command fail with the hint', async () => {
+      assertFailure(
+        await run([`${url}/plain-text-old-server`, '--output', 'gen'], folder()),
+        /not with JSON/,
+        /try again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf/
+      )
+      assert.equal(received.get('/plain-text-old-server')?.length, 1)
+    })
+
+    test('--one-of-as-records works with a server that does not know @oneOf', async () => {
       const cwd = folder()
-      const result = await run([`${url}/old-server`, '--output', 'gen'], cwd)
-      assertSuccess(result)
-      const queries = (received.get('/old-server') ?? []).map((request) => request.body.query)
-      assert.equal(queries.length, 2, show(result))
-      assert.match(queries[0]!, /isOneOf/)
-      assert.doesNotMatch(queries[1]!, /isOneOf/)
-      assert.match(result.stderr, /does not know @oneOf/, show(result))
+      assertSuccess(await run([`${url}/old-server-as-records`, '--output', 'gen', '--one-of-as-records'], cwd))
+      assert.equal(received.get('/old-server-as-records')?.length, 1)
       assert.ok(existsSync(join(cwd, 'gen/Api/Query.elm')))
-    })
-
-    test('an answer in plain text that names isOneOf also gets the query again without it', async () => {
-      const result = await run([`${url}/plain-text-old-server`, '--output', 'gen'], folder())
-      assertSuccess(result)
-      const queries = (received.get('/plain-text-old-server') ?? []).map((request) => request.body.query)
-      assert.equal(queries.length, 2, show(result))
-      assert.doesNotMatch(queries[1]!, /isOneOf/)
-    })
-
-    test('after the query without isOneOf, an error does not suggest --one-of-as-records', async () => {
-      const result = await run([`${url}/old-server-no-introspection`, '--output', 'gen'], folder())
-      assertFailure(result, /Introspection is disabled/)
-      assert.doesNotMatch(result.stdout + result.stderr, /--one-of-as-records/, show(result))
-      assert.equal(received.get('/old-server-no-introspection')?.length, 2)
     })
 
     test('another error of the introspection query suggests --one-of-as-records', async () => {
@@ -249,6 +245,12 @@ describe('sources of the schema', { concurrency: true }, () => {
         /--one-of-as-records/
       )
       assert.equal(received.get('/no-introspection')?.length, 1)
+    })
+
+    test('an answer that is JSON but not an object fails with a message', async () => {
+      const result = await run([`${url}/null`, '--output', 'gen'], folder())
+      assertFailure(result, /answered with status 200, and not with JSON/)
+      assert.doesNotMatch(result.stderr, /TypeError/, show(result))
     })
 
     test('--exclude-deprecated asks for the schema without deprecated fields', async () => {
