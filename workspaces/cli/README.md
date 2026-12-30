@@ -5,8 +5,43 @@ The generated code uses [the Elm library](../elm-library/README.md) of this
 repository, `dillonkearns/elm-graphql`, to build type-safe queries and
 mutations, and to decode their responses.
 
-This workspace is the npm package `@dillonkearns/elm-graphql`. The fork does not
-publish it, so build it from the repository.
+This workspace is the npm package `@kioan000/elm-graphql`. It is not on the npm
+registry: you install it from an archive made with `yarn pack`.
+
+## Install
+
+The generated code needs the Elm package `dillonkearns/elm-graphql`, version
+5.0.12 from package.elm-lang.org, and `elm/json`:
+
+```sh
+elm install dillonkearns/elm-graphql
+elm install elm/json
+```
+
+Make the archive of the command in this repository, then install it in your
+project as a dev dependency, so that everyone on the project runs the same
+version:
+
+```sh
+corepack enable
+yarn install
+yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz
+cd /path/to/your/project
+npm install --save-dev /path/to/elm-graphql/workspaces/cli/elm-graphql.tgz
+npx elm-graphql https://example.com/graphql --base StarWars --output src
+```
+
+`yarn pack` builds the command before it packs it. The archive holds the built
+command and nothing else, so your project needs Node 24 to run it, plus
+elm-format on the `PATH` unless you pass `--skip-elm-format`. With
+`--scalar-codecs`, the command also runs `elm make` to check your codecs.
+
+Every generated file starts with a header that says not to edit it. Before it
+writes, the command looks at the Elm files in the folder of `--base`. If one of
+them has no such header, it stops and changes nothing. Otherwise it deletes them
+all and writes the new ones. The files that the original
+`@dillonkearns/elm-graphql` generated have the same header, so the command
+replaces them too.
 
 ## Use it from the repository
 
@@ -87,7 +122,7 @@ is not a dependency, since it depends on old, deprecated packages.
 | `yarn format:check` | Checks that the Elm code is formatted          |
 
 Run them in this folder, or from the root with
-`yarn workspace @dillonkearns/elm-graphql run <command>`.
+`yarn workspace @kioan000/elm-graphql run <command>`.
 
 ## Reproduce a problem
 

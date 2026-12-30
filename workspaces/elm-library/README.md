@@ -70,19 +70,19 @@ humanSelection =
 
 GraphQL and Elm are a perfect match because GraphQL is used to enforce the types that your API takes as inputs and outputs, much like Elm's type system does within Elm. `elm-graphql` simply bridges this gap by making your Elm code aware of your GraphQL server's schema. If you are new to GraphQL, [graphql.org/learn/](http://graphql.org/learn/) is an excellent way to learn the basics.
 
-After following the installation instructions to install the [`@dillonkearns/elm-graphql`](https://npmjs.com/package/@dillonkearns/elm-graphql)
-NPM package and the proper Elm packages (see the [Setup section](https://github.com/dillonkearns/elm-graphql#setup) for details).
+After installing the [`@kioan000/elm-graphql`](../cli/README.md#install)
+command and the Elm packages it needs (see the [Setup section](#setup) for details).
 Once you've installed everything, running the `elm-graphql` code generation tool
 is as simple as this:
 
 ```bash
-npx @dillonkearns/elm-graphql https://example.com/graphql --base StarWars --output src
+npx elm-graphql https://example.com/graphql --base StarWars --output src
 ```
 
 If headers are required, such as a Bearer Token, the `--header` flag can be supplied.
 
 ```bash
-npx @dillonkearns/elm-graphql https://example.com/graphql --base StarWars --output src --header 'authorization: Bearer abcdefg1234567'
+npx elm-graphql https://example.com/graphql --base StarWars --output src --header 'authorization: Bearer abcdefg1234567'
 ```
 
 The schema can also come from a file instead of a running server:
@@ -131,17 +131,17 @@ There's a very helpful group of people in the #graphql channel in [the Elm Slack
    elm install dillonkearns/elm-graphql
    elm install elm/json
    ```
-2. Install the `@dillonkearns/elm-graphql` command line tool through npm. This is what you will use to generate Elm code for your API.
-   It is recommended that you save the `@dillonkearns/elm-graphql` command line tool as a dev
-   dependency so that everyone on your project is using the same version.
+2. Install the `@kioan000/elm-graphql` command line tool. This is what you will use to generate Elm code for your API.
+   It is not on the npm registry: [its README](../cli/README.md#install) explains how to make its archive.
+   Save it as a dev dependency so that everyone on your project is using the same version.
 
    ```shell
-   npm install --save-dev @dillonkearns/elm-graphql
+   npm install --save-dev /path/to/elm-graphql.tgz
    # you can now run it locally using `npx elm-graphql`,
    # or by calling it through an npm script as in this project's package.json
    ```
 
-3. Run the `@dillonkearns/elm-graphql` command line tool installed above to generate your code. If you used the `--save-dev` method above, you can simply create a script in your package.json like the following:
+3. Run the `elm-graphql` command line tool installed above to generate your code. If you used the `--save-dev` method above, you can simply create a script in your package.json like the following:
 
    ```
    {

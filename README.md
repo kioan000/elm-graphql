@@ -11,13 +11,17 @@ for a GraphQL schema. To learn how to use them, read
 
 The original is less and less maintained. This fork keeps its public API: the
 Elm package, the code the generator writes and the options of the command line
-stay the same, so a project can switch to it without changing its code. A test
-checks that the generator writes the same code, byte for byte, for every
-example.
+stay the same, so a project can switch to it without changing its code, apart
+from the breaking changes in [the changelog](CHANGELOG.md). The code that the
+generator writes for every example is kept in Git, and a test fails when it
+changes.
 
 The tooling follows [elm-toolkit](https://github.com/kioan000/elm-toolkit):
 Yarn 4 with workspaces, Node 24, TypeScript, and a generator without elm-pages.
-The fork is not published. The code that comes from the original keeps the
+The fork is not on the npm registry or on package.elm-lang.org. You install the
+command from an archive, as [its README](workspaces/cli/README.md#install)
+explains. The code it generates works with the original Elm package,
+`dillonkearns/elm-graphql` 5.0.12. The code that comes from the original keeps the
 notice of its author, in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## What the repository contains
@@ -28,7 +32,7 @@ The repository is a Yarn workspace. Each folder in `workspaces/` has its own
 | Folder                                             | What it is                                                                                                                                                                                                                                 |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`workspaces/elm-library`](workspaces/elm-library) | The Elm package `dillonkearns/elm-graphql`: the modules that the generated code and your program use. `src/` holds the package and `tests/` its tests. [Its README](workspaces/elm-library/README.md) is the documentation of the package. |
-| [`workspaces/cli`](workspaces/cli)                 | The `elm-graphql` command, the npm package `@dillonkearns/elm-graphql`. It reads a GraphQL schema and writes the Elm code for it. See [its README](workspaces/cli/README.md).                                                              |
+| [`workspaces/cli`](workspaces/cli)                 | The `elm-graphql` command, the npm package `@kioan000/elm-graphql`. It reads a GraphQL schema and writes the Elm code for it. See [its README](workspaces/cli/README.md).                                                                  |
 | [`workspaces/examples`](workspaces/examples)       | Programs that use the generated code, served with webpack, and a Star Wars server that runs in the browser. See [its README](workspaces/examples/README.md).                                                                               |
 | [`workspaces/end-to-end`](workspaces/end-to-end)   | Code generated from schemas with unusual names and edge cases, and the programs that compile it. They check that the generated code compiles and normalizes the names as expected. See [its README](workspaces/end-to-end/README.md).      |
 | [`scripts`](scripts)                               | Scripts for the whole repository, in TypeScript, which Node runs directly. `check-generated.ts` compares the generated code with Git; `tools.ts` gives every script the Elm tools of the repository.                                       |
@@ -57,7 +61,7 @@ Run these commands from the root of the repository:
 | `yarn reproduce-error`    | Generates code from `workspaces/cli/reproducing-issues/schema.graphql`                                                    |
 
 To run a command in one workspace only, use `yarn workspace <name> run <script>`.
-For example, `yarn workspace @dillonkearns/elm-graphql run test:cli` builds the
+For example, `yarn workspace @kioan000/elm-graphql run test:cli` builds the
 command and runs its tests, and `yarn workspace elm-library run test:watch` runs
 the tests of the library on every change.
 

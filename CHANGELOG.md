@@ -1,6 +1,6 @@
 # Changelog
 
-This fork starts from [dillonkearns/elm-graphql](https://github.com/dillonkearns/elm-graphql), at version 4.3.2 of the command and 5.0.12 of the library. It is not published, so its changes have no version number yet.
+This fork starts from [dillonkearns/elm-graphql](https://github.com/dillonkearns/elm-graphql), at version 4.3.2 of the command and 5.0.12 of the library. It is not on the npm registry or on package.elm-lang.org, so its changes have no version number yet.
 
 ## If you use elm-graphql
 
@@ -268,6 +268,12 @@ The command can only generate custom types if it knows which input objects have 
 See also the [FAQ](docs/FAQ.md#how-do-i-use-input-objects-with-oneof).
 
 ### Changed
+
+#### The npm package is called `@kioan000/elm-graphql`
+
+The command is still `elm-graphql` and takes the same options. The package is not on the npm registry: in your `package.json`, replace `@dillonkearns/elm-graphql` with the archive that [the README of the command](workspaces/cli/README.md#install) explains how to make. The Elm package keeps its name, `dillonkearns/elm-graphql`, and the generated code compiles with version 5.0.12 from package.elm-lang.org.
+
+The header of every generated file now names `kioan000/elm-graphql` and links to this repository. The command still recognizes the files that the original generated, and replaces them. The decoders of enums now tell you to run `@kioan000/elm-graphql` again when they get a value they do not know.
 
 #### Generated modules look different but expose the same API
 
