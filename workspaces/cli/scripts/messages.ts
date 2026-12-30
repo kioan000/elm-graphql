@@ -29,7 +29,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { root, toolsEnv } from '../../../scripts/tools.ts'
-import { printError } from '../node/program.ts'
+import { printFatalError } from '../node/fatal-error.ts'
 import type * as ResultApi from '../node/result-api.ts'
 
 type GenerateError = ResultApi.GenerateError
@@ -218,7 +218,7 @@ try {
     for (const [name, make] of Object.entries(examples)) {
       console.log(`\n========== ${type}${name === '' ? '' : `: ${name}`}\n`)
       const error = await make()
-      printError(api.GenerateError.title(error), api.GenerateError.toCliError(error))
+      printFatalError(api.GenerateError.title(error), api.GenerateError.toCliError(error))
     }
   }
 

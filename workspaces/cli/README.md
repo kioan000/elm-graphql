@@ -91,7 +91,9 @@ The command has two parts:
   package exports this layer as `@kioan000/elm-graphql/result-api`.
   [`program.ts`](node/program.ts) is the command on top of it: it reads the
   options with commander, calls `generate`, and prints the result. It is the
-  only module that prints and sets the exit code.
+  only module that prints and sets the exit code. The success goes to stdout
+  with cli-lib; the error that stops the command goes to stderr, with the same
+  colors, through [`fatal-error.ts`](node/fatal-error.ts).
 - [`src/`](src): the code generator, an Elm program. [`Main.elm`](src/Main.elm)
   receives the introspection result through its flags and sends back the
   generated files, or an error, through ports.

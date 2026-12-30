@@ -8,6 +8,7 @@ import { CliError, CliSuccess } from '@elm-toolkit/cli-lib'
 import { Command, InvalidArgumentError, Option } from 'commander'
 import { relative } from 'node:path'
 import { GenerateError, type SchemaSource, generate } from './result-api.ts'
+import { printFatalError } from './fatal-error.ts'
 import { elmPackageVersion, npmPackageVersion } from './versions.ts'
 
 type Options = {
@@ -23,29 +24,10 @@ type Options = {
   oneOfAsRecords?: true
 }
 
-/**
- * Writes an error to stderr, and makes the command exit with code 1. The
- * messages for the user, such as the success, stay on stdout.
- */
+/** Prints the error that stops the command, on stderr, and makes the command exit with code 1. */
 export function reportError(title: string, error: CliError): void {
-  printError(title, error)
+  printFatalError(title, error)
   process.exitCode = 1
-}
-
-/**
- * Writes an error to stderr, with the colors and the layout of
- * `CliError.print`, as the success has them on stdout. `CliError.print` writes
- * with `console.info`, which goes to stderr while it prints.
- * scripts/messages.ts prints the errors with it too.
- */
-export function printError(title: string, error: CliError): void {
-  const info = console.info
-  console.info = console.error
-  try {
-    CliError.print(title, error)
-  } finally {
-    console.info = info
-  }
 }
 
 /** The parts of an Elm module name, such as `["My", "Api"]` for `My.Api`. */
