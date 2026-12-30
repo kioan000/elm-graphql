@@ -111,6 +111,47 @@ You can read more about how aliases are used under the hood [in this blog
 post](https://medium.com/@dillonkearns/how-elm-guides-towards-simplicity-3d34685dc33c)
 about the `dillonkearns/elm-graphql` internals.
 
+## How do I use input objects with `@oneOf`?
+
+An input object with [`@oneOf`](https://spec.graphql.org/draft/#sec-OneOf-Input-Objects) takes exactly one of its fields. The command generates it as a custom type with one constructor per field, and the constructor takes the value of that field:
+
+```graphql
+input ShapeFilter @oneOf {
+  id: ID
+  name: String
+}
+```
+
+```elm
+type ShapeFilter
+    = ShapeFilter_Id Api.ScalarCodecs.Id
+    | ShapeFilter_Name String
+
+Api.Query.shapes (\optionals -> { optionals | filter = Present (ShapeFilter_Name "circle") })
+```
+
+All the input objects share the module `InputObject`, so constructors are named after the input object and the field, with an underscore between them. The compiler checks that you set exactly one field, and you do not need a `build` function.
+
+Some constructors look like types: `SearchInput_By` is a constructor and `SearchInputBy` is a type. It helps to expose only the constructors and to write types with their module:
+
+```elm
+import Api.InputObject as InputObject exposing (SearchInput(..))
+
+circle : InputObject.SearchInputCircle
+circle =
+    { radius = 1.5 }
+
+input : InputObject.SearchInput
+input =
+    SearchInput_Circle circle
+```
+
+If your schema has an input object called `SearchInput_Box` and `SearchInput` has a field `box`, `SearchInput_Box` is both the type and the constructor of the field. Write the input object as a record, as in `SearchInput_Box { side = 2 }`, or use its `build` function.
+
+Earlier versions generated these input objects as records, with an `OptionalArgument` for each field. To keep the code you wrote for them, pass `--one-of-as-records`.
+
+With a URL, the command asks the server which input objects have `@oneOf` (`isOneOf` in the introspection query). A server that does not know `@oneOf` rejects that query, and the command stops. In that case, pass `--one-of-as-records`, which never asks for `isOneOf`, or update the server so that it knows `@oneOf`. A schema file (`--schema-file`) always says which input objects have `@oneOf`. An introspection file (`--introspection-file`) says so only if its query asked for `isOneOf`, as [the documented query](introspection-query.gql) does.
+
 ## Why are all my scalars Strings? How do I turn it into other types like Float or Time.Posix?
 
 `dillonkearns/elm-graphql` deserializes custom scalars into `String`s because scalars are a blindspot in GraphQL. At the moment, there's no way to express what underlying type you use to represent your Scalars in your GraphQL Schema. This is just an area of GraphQL that isn't type-safe yet for some reason. But there is a proposal to allow you (but not require you) to specify the base primitive you use to represent your scalars. See this issue for more on that pending GraphQL Spec change: https://github.com/dillonkearns/elm-graphql/issues/39

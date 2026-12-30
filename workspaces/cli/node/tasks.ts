@@ -76,6 +76,7 @@ export async function introspectSchemaFromUrl({
   baseModule,
   headers,
   customDecodersModule,
+  oneOf,
 }: {
   graphqlUrl: string
   excludeDeprecated: boolean
@@ -83,16 +84,55 @@ export async function introspectSchemaFromUrl({
   baseModule: string[]
   headers: Record<string, string>
   customDecodersModule: string | null
+  oneOf: boolean
 }) {
   warnAndExitIfContainsNonGenerated({ baseModule, outputPath })
 
   console.log('Fetching GraphQL schema...')
+  const { status, ok, text, body } = await askIntrospection(
+    graphqlUrl,
+    headers,
+    introspectionQuery({ oneOf }),
+    !excludeDeprecated
+  )
+  // The query asks for isOneOf, which a server that does not know @oneOf rejects.
+  const hint = oneOf
+    ? '\n\nIf the server does not know @oneOf, try again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf.'
+    : ''
+  if (body === undefined) {
+    console.error(`${graphqlUrl} answered with status ${status}, and not with JSON:\n\n${text.slice(0, 1000)}${hint}`)
+    process.exit(1)
+  }
+  if (!ok || body.errors !== undefined || body.data === undefined) {
+    console.error(
+      `${graphqlUrl} answered the introspection query with status ${status} and these errors:\n\n${JSON.stringify(body.errors ?? body, null, 2)}${hint}`
+    )
+    process.exit(1)
+  }
+  return body.data
+}
+
+/** The answer to an introspection query: its body, when it is JSON, and its text. */
+type IntrospectionAnswer = {
+  status: number
+  ok: boolean
+  text: string
+  body: { data?: unknown; errors?: unknown } | undefined
+}
+
+/** Sends an introspection query. Exits when the server cannot be reached. */
+async function askIntrospection(
+  graphqlUrl: string,
+  headers: Record<string, string>,
+  query: string,
+  includeDeprecated: boolean
+): Promise<IntrospectionAnswer> {
   let response: Response
   try {
     response = await fetch(graphqlUrl, {
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json', ...headers },
-      body: JSON.stringify({ query: introspectionQuery, variables: { includeDeprecated: !excludeDeprecated } }),
+      body: JSON.stringify({ query, variables: { includeDeprecated } }),
     })
   } catch (error) {
     const cause = error instanceof Error && error.cause instanceof Error ? `: ${error.cause.message}` : ''
@@ -100,20 +140,15 @@ export async function introspectSchemaFromUrl({
     process.exit(1)
   }
   const text = await response.text()
-  let body: { data?: unknown; errors?: unknown }
+  let body: IntrospectionAnswer['body']
   try {
-    body = JSON.parse(text) as { data?: unknown; errors?: unknown }
+    const json: unknown = JSON.parse(text)
+    // JSON can also be null, a number or a string, which have no errors or data.
+    body = typeof json === 'object' && json !== null ? (json as IntrospectionAnswer['body']) : undefined
   } catch {
-    console.error(`${graphqlUrl} answered with status ${response.status}, and not with JSON:\n\n${text.slice(0, 1000)}`)
-    process.exit(1)
+    body = undefined
   }
-  if (!response.ok || body.errors !== undefined || body.data === undefined) {
-    console.error(
-      `${graphqlUrl} answered the introspection query with status ${response.status} and these errors:\n\n${JSON.stringify(body.errors ?? body, null, 2)}`
-    )
-    process.exit(1)
-  }
-  return body.data
+  return { status: response.status, ok: response.ok, text, body }
 }
 
 function makeEmptyDirectories(baseModule: string[], outputPath: string, directoryNames: string[]): void {

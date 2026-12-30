@@ -36,6 +36,9 @@ generate context (TypeDefinition name definableType _) =
         Type.InputObjectType _ ->
             inputObject context
 
+        Type.OneOfInputObjectType _ ->
+            inputObject context
+
 
 object : Context -> ClassCaseName -> List String
 object context name =

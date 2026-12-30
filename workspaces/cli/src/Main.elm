@@ -9,6 +9,7 @@ own.
 
 -}
 
+import Graphql.Generator.OneOfClashes as OneOfClashes
 import Graphql.Parser
 import Json.Decode as Decode exposing (Decoder)
 import Json.Encode as Encode
@@ -46,21 +47,25 @@ main =
 
   - `apiSubmodule`: the modules of `--base`, such as `[ "Api" ]`;
   - `scalarCodecsModule`: the module of `--scalar-codecs`, or `null`;
+  - `oneOf`: true unless `--one-of-as-records`: input objects with `@oneOf`
+    become custom types;
   - `introspection`: the introspection JSON of the schema.
 
 -}
 type alias Flags =
     { apiSubmodule : List String
     , scalarCodecsModule : Maybe (List String)
+    , oneOf : Bool
     , introspection : Decode.Value
     }
 
 
 flagsDecoder : Decoder Flags
 flagsDecoder =
-    Decode.map3 Flags
+    Decode.map4 Flags
         (Decode.field "apiSubmodule" (Decode.list Decode.string))
         (Decode.field "scalarCodecsModule" (Decode.nullable (Decode.list Decode.string)))
+        (Decode.field "oneOf" Decode.bool)
         (Decode.field "introspection" Decode.value)
 
 
@@ -81,11 +86,18 @@ generate flagsJson =
                     Graphql.Parser.decoder
                         { apiSubmodule = flags.apiSubmodule
                         , scalarCodecsModule = Maybe.map ModuleName.fromList flags.scalarCodecsModule
+                        , oneOf = flags.oneOf
                         }
             in
             case Decode.decodeValue decoder flags.introspection of
-                Ok files ->
+                Ok (Ok files) ->
                     generated (Encode.dict identity Encode.string files)
+
+                Ok (Err clashes) ->
+                    failed
+                        { title = "Names that clash"
+                        , body = OneOfClashes.message clashes
+                        }
 
                 Err error ->
                     failed

@@ -22,6 +22,7 @@ import { root, toolsEnv } from '../../../scripts/tools.ts'
 const cli = resolve(root, 'workspaces/cli/dist/cli.js')
 const starWarsIntrospection = resolve(root, 'workspaces/examples/starwars-schema.json')
 const sdlSchema = resolve(root, 'workspaces/cli/reproducing-issues/schema.graphql')
+const oneOfSchema = resolve(root, 'workspaces/end-to-end/schemas/one-of.gql')
 
 type Run = { code: number; stdout: string; stderr: string }
 
@@ -98,6 +99,7 @@ describe('information', { concurrency: true }, () => {
       '--scalar-codecs',
       '--skip-elm-format',
       '--skip-validation',
+      '--one-of-as-records',
     ]) {
       assert.ok(result.stdout.includes(option), `--help does not mention ${option}\n${show(result)}`)
     }
@@ -147,7 +149,26 @@ describe('sources of the schema', { concurrency: true }, () => {
           ...(received.get(path) ?? []),
           { headers: request.headers, body: JSON.parse(body) as Received['body'] },
         ])
-        response.writeHead(200, { 'content-type': 'application/json' }).end(introspection)
+        const { query } = JSON.parse(body) as Received['body']
+        if (path.startsWith('/old-server') && query.includes('isOneOf')) {
+          // A server that does not know @oneOf, as graphql-js answers.
+          response
+            .writeHead(400, { 'content-type': 'application/json' })
+            .end(JSON.stringify({ errors: [{ message: 'Cannot query field "isOneOf" on type "__Type".' }] }))
+        } else if (path === '/plain-text-old-server' && query.includes('isOneOf')) {
+          // The same server behind a proxy that answers errors with plain text.
+          response
+            .writeHead(400, { 'content-type': 'text/plain' })
+            .end('Cannot query field "isOneOf" on type "__Type".')
+        } else if (path === '/null') {
+          response.writeHead(200, { 'content-type': 'application/json' }).end('null')
+        } else if (path === '/no-introspection') {
+          response
+            .writeHead(200, { 'content-type': 'application/json' })
+            .end(JSON.stringify({ errors: [{ message: 'Introspection is disabled.' }] }))
+        } else {
+          response.writeHead(200, { 'content-type': 'application/json' }).end(introspection)
+        }
       })
     })
     let url: string
@@ -181,8 +202,55 @@ describe('sources of the schema', { concurrency: true }, () => {
       // The value of a header is everything after its first colon.
       assert.equal(request!.headers['x-origin'], 'http://a:8080')
       assert.match(request!.body.query, /__schema/)
+      // The query asks which input objects have @oneOf.
+      assert.match(request!.body.query, /isOneOf/)
       assert.equal(request!.body.variables.includeDeprecated, true)
       assert.ok(existsSync(join(cwd, 'gen/Api/Query.elm')))
+    })
+
+    test('--one-of-as-records does not ask the server for @oneOf', async () => {
+      assertSuccess(await run([`${url}/as-records`, '--output', 'gen', '--one-of-as-records'], folder()))
+      assert.doesNotMatch(received.get('/as-records')?.[0]?.body.query ?? '', /isOneOf/)
+    })
+
+    test('a server that does not know @oneOf makes the command fail, and suggests --one-of-as-records', async () => {
+      assertFailure(
+        await run([`${url}/old-server`, '--output', 'gen'], folder()),
+        /Cannot query field \\"isOneOf\\"/,
+        /try again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf/
+      )
+      assert.equal(received.get('/old-server')?.length, 1)
+    })
+
+    test('an answer in plain text that names isOneOf also makes the command fail with the hint', async () => {
+      assertFailure(
+        await run([`${url}/plain-text-old-server`, '--output', 'gen'], folder()),
+        /not with JSON/,
+        /try again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf/
+      )
+      assert.equal(received.get('/plain-text-old-server')?.length, 1)
+    })
+
+    test('--one-of-as-records works with a server that does not know @oneOf', async () => {
+      const cwd = folder()
+      assertSuccess(await run([`${url}/old-server-as-records`, '--output', 'gen', '--one-of-as-records'], cwd))
+      assert.equal(received.get('/old-server-as-records')?.length, 1)
+      assert.ok(existsSync(join(cwd, 'gen/Api/Query.elm')))
+    })
+
+    test('another error of the introspection query suggests --one-of-as-records', async () => {
+      assertFailure(
+        await run([`${url}/no-introspection`, '--output', 'gen'], folder()),
+        /Introspection is disabled/,
+        /--one-of-as-records/
+      )
+      assert.equal(received.get('/no-introspection')?.length, 1)
+    })
+
+    test('an answer that is JSON but not an object fails with a message', async () => {
+      const result = await run([`${url}/null`, '--output', 'gen'], folder())
+      assertFailure(result, /answered with status 200, and not with JSON/)
+      assert.doesNotMatch(result.stderr, /TypeError/, show(result))
     })
 
     test('--exclude-deprecated asks for the schema without deprecated fields', async () => {
@@ -213,6 +281,35 @@ describe('options', { concurrency: true }, () => {
     )
     assert.match(readFileSync(join(cwd, 'gen/My/Api/Query.elm'), 'utf8'), /^module My\.Api\.Query exposing/m)
     assert.ok(!existsSync(join(cwd, 'src')))
+  })
+
+  test('the input objects with @oneOf are custom types', async () => {
+    const cwd = folder()
+    assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen'], cwd))
+    const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
+    assert.match(inputObject, /^type ShapeFilter\n {4}= ShapeFilter_Id /m)
+    assert.doesNotMatch(inputObject, /buildShapeFilter/)
+  })
+
+  test('two @oneOf fields with the same constructor fail, except with --one-of-as-records', async () => {
+    const cwd = folder()
+    writeFileSync(
+      join(cwd, 'schema.graphql'),
+      `type Query { search(input: SearchInput): String }
+       input SearchInput @oneOf { By_Id: ID }
+       input SearchInput_By @oneOf { id: ID }`
+    )
+    const args = ['--schema-file', 'schema.graphql', '--output', 'gen']
+    assertFailure(await run(args, cwd), /SearchInput_By_Id: By_Id of SearchInput, and id of SearchInput_By/)
+    assertSuccess(await run([...args, '--one-of-as-records'], cwd))
+  })
+
+  test('with --one-of-as-records, the input objects with @oneOf are records, as before', async () => {
+    const cwd = folder()
+    assertSuccess(await run(['--schema-file', oneOfSchema, '--output', 'gen', '--one-of-as-records'], cwd))
+    const inputObject = readFileSync(join(cwd, 'gen/Api/InputObject.elm'), 'utf8')
+    assert.match(inputObject, /^type alias ShapeFilter =\n {4}\{ /m)
+    assert.match(inputObject, /^buildShapeFilter :/m)
   })
 
   test('--skip-elm-format writes the code without formatting it', async () => {

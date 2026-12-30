@@ -1,0 +1,86 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+"A shape: exactly one of its fields."
+input ShapeInput @oneOf {
+  circle: CircleInput
+  "A square, by the length of its side."
+  square: Float
+  "Shapes drawn together: a field that refers to its own input object."
+  group: [ShapeInput!]
+  kind: ShapeKind
+  "A list whose items can be null."
+  labels: [String]
+  "A name that is a reserved word of Elm."
+  type: String
+}
+
+"A circle. It refers to ShapeInput, which refers to it: the loop goes through a @oneOf input object."
+input CircleInput {
+  radius: Float!
+  center: PointInput
+  inside: ShapeInput
+}
+
+input PointInput {
+  x: Float!
+  y: Float!
+}
+
+"A moment in time: a custom scalar."
+scalar DateTime
+
+"How to find a shape: by its id, by its name, or by when it was created."
+input ShapeFilter @oneOf {
+  id: ID
+  name: String
+  createdAt: DateTime
+}
+
+"How to search. The names here are close to each other on purpose."
+input SearchInput @oneOf {
+  "SearchInputCircle and the constructor SearchInput_Circle differ by an underscore."
+  circle: SearchInputCircle
+  "Without the underscore, this constructor would be the same as id of SearchInputBy."
+  byId: ID
+  by: SearchInputBy
+  "The input object has the same name as the constructor of this field."
+  box: SearchInput_Box
+  "Like box, but the input object also refers to itself."
+  tree: SearchInput_Tree
+}
+
+input SearchInputCircle {
+  radius: Float!
+}
+
+input SearchInput_Box {
+  side: Float!
+}
+
+input SearchInput_Tree {
+  name: String!
+  children: [SearchInput_Tree!]
+}
+
+input SearchInputBy @oneOf {
+  id: ID
+  name: String
+}
+
+enum ShapeKind {
+  TRIANGLE
+  SQUARE
+}
+
+type Query {
+  shapes(filter: ShapeFilter): [String!]!
+  search(input: SearchInput!): [String!]!
+}
+
+type Mutation {
+  createShape(shape: ShapeInput!): String!
+  createShapes(shapes: [ShapeInput!]!, filter: ShapeFilter): String!
+}

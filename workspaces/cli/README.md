@@ -24,7 +24,10 @@ The schema can come from three places:
 - `--schema-file schema.graphql`: a schema in the GraphQL schema language, or
   the JSON result of an introspection query.
 - `--introspection-file schema.json`: the JSON result of
-  [the introspection query](../../docs/introspection-query.gql).
+  [the introspection query](../../docs/introspection-query.gql). The query asks
+  for `isOneOf`, which a server that does not know `@oneOf` rejects. For such a
+  server, remove the field `isOneOf` from the query: the input objects are then
+  records, as with `--one-of-as-records`.
 
 `--help` lists every option. The command formats the generated code with
 elm-format, which must be on the `PATH`. `--skip-elm-format` turns that off.

@@ -10,4 +10,5 @@ elm-stuff
 **/elm.codegen.json
 # Schemas and introspection results: data, not code.
 **/*-schema.json
+workspaces/end-to-end/schemas/*.json
 **/elm-graphql-metadata.json
