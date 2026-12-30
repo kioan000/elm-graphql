@@ -53,10 +53,12 @@ function header(value: string, previous: Record<string, string> | undefined): Re
 function schemaSource(url: string | undefined, options: Options): SchemaSource {
   const sources = [url, options.introspectionFile, options.schemaFile].filter((source) => source !== undefined)
   if (sources.length === 0) {
-    program.error('give a URL, --introspection-file or --schema-file', { code: 'elm-graphql.noSchemaSource' })
+    program.error('the command needs a URL, --introspection-file or --schema-file', {
+      code: 'elm-graphql.noSchemaSource',
+    })
   }
   if (sources.length > 1) {
-    program.error('give only one of a URL, --introspection-file and --schema-file', {
+    program.error('the command takes only one of a URL, --introspection-file and --schema-file', {
       code: 'elm-graphql.manySchemaSources',
     })
   }
@@ -141,6 +143,7 @@ export const program: Command = new Command('elm-graphql')
 function argumentError(code: string, message: string): { title: string; summary: string } {
   const invalid = /^option '(.+)' argument '(.*)' is invalid\.\s*(.*)$/s.exec(message)
   const missing = /^option '(.+)' argument missing$/.exec(message)
+  const conflict = /^option '(\S+).*' cannot be used with option '(\S+).*'$/.exec(message)
   switch (code) {
     case 'commander.excessArguments':
       return { title: 'too many arguments', summary: message.replace(/^too many arguments\.\s*/, '') }
@@ -154,7 +157,10 @@ function argumentError(code: string, message: string): { title: string; summary:
         summary: invalid ? `'${invalid[2]}' for '${invalid[1]}'. ${invalid[3]}` : message,
       }
     case 'commander.conflictingOption':
-      return { title: 'conflicting options', summary: message }
+      return {
+        title: 'conflicting options',
+        summary: conflict ? `'${conflict[1]}' and '${conflict[2]}' go one at a time` : message,
+      }
     case 'elm-graphql.noSchemaSource':
       return { title: 'no schema source', summary: message }
     case 'elm-graphql.manySchemaSources':
