@@ -15,7 +15,7 @@ import type { Generated } from './result-api.ts'
 export function printGenerated(generated: Generated): void {
   const folder = relative(process.cwd(), generated.folder) || '.'
   const count = generated.files.filter((file) => file.endsWith('.elm')).length
-  CliSuccess.print('elm-graphql', CliSuccess.create({ summary: 'The generation succeeded.' }))
+  CliSuccess.print('generation', CliSuccess.create({ summary: 'succeeded.' }))
   const lines = [`Modules written: ${count}`, `Folder: ${folder}`]
   console.info(`\n    \x1b[1mDetails:\x1b[0m\n${lines.map((line) => `        ${line}\x1b[0m`).join('\n')}\n`)
 }
