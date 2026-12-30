@@ -6,8 +6,11 @@
 //   ```elm continued adds the block to the module of the block before it, and
 //   ```elm skip leaves the block out.
 // - Blocks after a ```graphql schema block compile against the code that the
-//   command generates from that schema, with the base Api. The others compile
-//   against the generated code of the examples, Swapi and Github.
+//   command generates from that schema, with the base Api. Options of the
+//   command can follow, as in ```graphql schema --scalar-codecs=ScalarCodecs;
+//   the script adds --skip-validation, since the codecs are compiled with the
+//   blocks. The other blocks compile against the generated code of the
+//   examples, Swapi and Github.
 // - Every Elm block is formatted as elm-format writes it.
 // - The options in the table of docs/reference/command.md are the options that
 //   commander gives the command, no more and no less.
@@ -215,12 +218,17 @@ function generate(unit: Unit, folder: string): boolean {
   const schemaFile = resolve(folder, 'schema.graphql')
   writeFileSync(schemaFile, schema.code)
   try {
-    execFileSync(process.execPath, [command, '--schema-file', schemaFile, '--output', resolve(folder, 'generated')], {
-      cwd: folder,
-      env: toolsEnv,
-      encoding: 'utf8',
-      stdio: 'pipe',
-    })
+    const options = schema.meta.filter((word) => word.startsWith('--'))
+    execFileSync(
+      process.execPath,
+      [command, '--schema-file', schemaFile, '--output', resolve(folder, 'generated'), '--skip-validation', ...options],
+      {
+        cwd: folder,
+        env: toolsEnv,
+        encoding: 'utf8',
+        stdio: 'pipe',
+      }
+    )
     return true
   } catch (error) {
     const output =
