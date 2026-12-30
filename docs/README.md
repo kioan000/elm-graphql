@@ -5,7 +5,7 @@ write queries as Elm values, and the compiler checks them against the schema.
 It has two parts: the command `elm-graphql`, which generates the code, and the
 Elm package `dillonkearns/elm-graphql`, which the code uses.
 
-New to elm-graphql? Start with [Your first query](tutorial.md).
+New to elm-graphql? Start with [Your first query](tutorials/your-first-query.md).
 
 ## I want to
 
@@ -20,7 +20,7 @@ New to elm-graphql? Start with [Your first query](tutorial.md).
 | Receive the events of a subscription                            | [Use subscriptions](how-to/use-subscriptions.md)                           |
 | Move a project from `@dillonkearns/elm-graphql`                 | [Switch from dillonkearns/elm-graphql](how-to/switch-from-the-original.md) |
 | Report a bug in the generated code                              | [Report a problem](how-to/report-a-problem.md)                             |
-| Find out why something fails                                    | [Troubleshooting](troubleshooting.md)                                      |
+| Find out why something fails                                    | [Troubleshooting](reference/troubleshooting.md)                            |
 
 ## Reference
 
@@ -51,5 +51,5 @@ New to elm-graphql? Start with [Your first query](tutorial.md).
   at Elm Conf 2018 about the ideas behind elm-graphql.
 - [The scalar codecs tutorial](https://incrementalelm.com/scalar-codecs-tutorial),
   a 10-minute video.
-- [The changelog](../CHANGELOG.md), and [Development](development.md) for
+- [The changelog](../CHANGELOG.md), and [CONTRIBUTING.md](../CONTRIBUTING.md) for
   people who change this repository.

@@ -23,7 +23,7 @@ The Elm package depends on `elm/http`, `elm/url`,
 `elm install` adds them to your `elm.json` as indirect dependencies. Add
 `elm/http` as a direct dependency when your code uses the errors of
 `Graphql.Http`, which contain `Http.Metadata`: see
-[Troubleshooting](../troubleshooting.md#map-given-key-is-not-an-element-in-the-map).
+[Troubleshooting](troubleshooting.md#map-given-key-is-not-an-element-in-the-map).
 
 `elm-graphql --version` prints the version of the command and the version of
 the Elm package that its code needs.

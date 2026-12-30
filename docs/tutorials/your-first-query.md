@@ -215,9 +215,9 @@ because `capital` is a `Maybe String`. Undo both changes.
 
 ## Next
 
-- [Send a query or a mutation](how-to/send-a-request.md), with headers and
+- [Send a query or a mutation](../how-to/send-a-request.md), with headers and
   error handling.
-- [The schema in Elm](reference/schema-in-elm.md): arguments, enums, input
+- [The schema in Elm](../reference/schema-in-elm.md): arguments, enums, input
   objects, interfaces, unions.
-- [Selection sets](explanation/selection-sets.md): why a query is a value, and
+- [Selection sets](../explanation/selection-sets.md): why a query is a value, and
   what replaces fragments and variables.

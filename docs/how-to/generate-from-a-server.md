@@ -59,4 +59,4 @@ To leave out the fields that the schema marks `@deprecated`, add
 - The command says that it found files it did not generate: the folder
   `src/Api` holds a file of yours. Move it, or choose another `--base`.
 
-[Troubleshooting](../troubleshooting.md) lists the other messages.
+[Troubleshooting](../reference/troubleshooting.md) lists the other messages.

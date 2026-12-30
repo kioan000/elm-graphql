@@ -56,5 +56,5 @@ the same header, so the command replaces them too.
 | 0    | The code is written, or `--help` or `--version` printed their text.                                                                                                                   |
 | 1    | An option is wrong, the schema cannot be read, the server cannot be reached or rejects the query, the folder holds a file the command did not generate, or the codecs do not compile. |
 
-The command prints what went wrong. [Troubleshooting](../troubleshooting.md)
+The command prints what went wrong. [Troubleshooting](troubleshooting.md)
 lists the messages and what to do about them.

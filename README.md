@@ -8,7 +8,7 @@ for a GraphQL schema. You write queries as Elm values, and the compiler checks
 them against the schema.
 
 [The documentation](docs/README.md) starts with a tutorial,
-[Your first query](docs/tutorial.md), and has a page for each task.
+[Your first query](docs/tutorials/your-first-query.md), and has a page for each task.
 
 ## Install
 
@@ -32,7 +32,7 @@ npx elm-graphql https://example.com/graphql --base StarWars --output src
 The command needs Node 24. It formats the code it writes with elm-format, and
 compiles the module of `--scalar-codecs` with elm to check it.
 [Install elm-graphql](docs/how-to/install.md) has the details, and
-[Your first query](docs/tutorial.md) goes on from there. [CHANGELOG.md](CHANGELOG.md)
+[Your first query](docs/tutorials/your-first-query.md) goes on from there. [CHANGELOG.md](CHANGELOG.md)
 lists what changed in each release.
 
 ## About this fork
@@ -51,7 +51,7 @@ The code that comes from the original keeps the notice of its author, in [THIRD_
 
 ## Development
 
-[Development](docs/development.md) explains how to set up the repository, what
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to set up the repository, what
 each folder holds, the commands, the checks, and how a release is made.
 
 ## License

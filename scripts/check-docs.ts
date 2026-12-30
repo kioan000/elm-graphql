@@ -14,6 +14,8 @@
 // - Every Elm block is formatted as elm-format writes it.
 // - The options in the table of docs/reference/command.md are the options that
 //   commander gives the command, no more and no less.
+// - docs/README.md, the index, is the only page at the top of docs/: the other
+//   pages are in tutorials/, how-to/, reference/ and explanation/.
 //
 // A problem is reported at its line in the Markdown file. The script builds the
 // command first, as check-generated does, and writes its files to
@@ -334,6 +336,16 @@ run(process.execPath, ['workspaces/cli/build.ts'])
 
 rmSync(work, { recursive: true, force: true })
 const files = markdownFiles(docs)
+for (const file of files) {
+  if (dirname(file) === docs && relative(docs, file) !== 'README.md') {
+    problems.push({
+      file,
+      line: 1,
+      message:
+        'Only the index, README.md, goes at the top of docs/. Move this page into tutorials/, how-to/, reference/ or explanation/.',
+    })
+  }
+}
 const all = units(files)
 let count = 0
 for (const [index, unit] of all.entries()) {
@@ -353,7 +365,7 @@ if (problems.length > 0) {
   for (const problem of problems) {
     console.error(`\n${relative(root, problem.file)}:${problem.line}: ${problem.message}`)
   }
-  console.error(`\nFAILURE: ${problems.length} problems in the documentation.`)
+  console.error(`\nFAILURE: ${problems.length} ${problems.length === 1 ? 'problem' : 'problems'} in the documentation.`)
   process.exit(1)
 }
 console.log(`SUCCESS: ${count} Elm blocks in ${files.length} pages compile and are formatted.`)

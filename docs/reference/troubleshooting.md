@@ -18,7 +18,7 @@ The server rejected the introspection query.
 - If the status is 401 or 403, the server needs a header, such as a token. Add
   it with `--header 'authorization: Bearer …'`.
 - If the errors say that introspection is disabled, use a development server,
-  or [generate the code from a file](how-to/generate-from-a-file.md).
+  or [generate the code from a file](../how-to/generate-from-a-file.md).
 
 ### `<url> answered with status …, and not with JSON`
 
@@ -31,7 +31,7 @@ message shows the start of the answer. Check the URL, which often ends in
 The folder of `--base`, such as `src/Api`, holds Elm files without the header
 of the generated code. The command changes nothing. Move your files out of that
 folder, or choose another `--base`. See
-[What the command writes](reference/command.md#what-the-command-writes).
+[What the command writes](command.md#what-the-command-writes).
 
 ### `Unable to run elm-format`
 
@@ -43,14 +43,14 @@ project, `npm install --save-dev elm-format`, and run the command with `npx`.
 
 The module of `--scalar-codecs` does not compile against the generated code. The
 compiler error above the dashes says why.
-[Decode custom scalars](how-to/decode-custom-scalars.md#if-something-goes-wrong)
+[Decode custom scalars](../how-to/decode-custom-scalars.md#if-something-goes-wrong)
 lists what the module needs.
 
 ### `Names that clash`
 
 Two fields of `@oneOf` input objects would get the same constructor. The
 message names them. Rename one of them in the schema, or pass
-`--one-of-as-records`. See [Names](reference/names.md#names-that-clash).
+`--one-of-as-records`. See [Names](names.md#names-that-clash).
 
 ### `Failed to parse schema file as either JSON or SDL`
 
@@ -65,7 +65,7 @@ schema language goes with `--schema-file`.
 ### `Invalid introspection schema`
 
 The JSON is not the result of a complete introspection query. Make it with
-[the introspection query of this repository](introspection-query.gql), or use
+[the introspection query of this repository](../introspection-query.gql), or use
 `--schema-file` with the schema language.
 
 ### An error about the options
@@ -79,7 +79,7 @@ The JSON is not the result of a complete introspection query. Make it with
   name, such as `Api` or `My.Api`.
 
 `elm-graphql --help` lists the options, and
-[The elm-graphql command](reference/command.md) describes them.
+[The elm-graphql command](command.md) describes them.
 
 ## Your project does not compile
 
@@ -94,13 +94,13 @@ The Elm compiler fails this way when your project uses the errors of
 
 Two names of the schema became the same name in Elm, such as the types `B` and
 `B_`. Rename one of them in the schema. See
-[Names that clash](reference/names.md#names-that-clash). For any other error in
-the generated code, [report a problem](how-to/report-a-problem.md).
+[Names that clash](names.md#names-that-clash). For any other error in
+the generated code, [report a problem](../how-to/report-a-problem.md).
 
 ### Your code stopped compiling after you regenerated
 
 The schema changed. Each error is a place where your code uses the schema as it
-was. See [Regenerate after the schema changes](how-to/regenerate.md).
+was. See [Regenerate after the schema changes](../how-to/regenerate.md).
 
 ### elm-review or the editor reports problems in the generated code
 
@@ -114,7 +114,7 @@ elm-review with
 
 The server sent an enum value that the generated code does not know, because
 the schema got the value after you generated the code.
-[Regenerate the code](how-to/regenerate.md).
+[Regenerate the code](../how-to/regenerate.md).
 
 ### The response fails to decode on a null
 
