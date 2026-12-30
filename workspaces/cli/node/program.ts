@@ -33,7 +33,7 @@ export function reportError(title: string, error: CliError): void {
 /** The parts of an Elm module name, such as `["My", "Api"]` for `My.Api`. */
 function moduleName(value: string): string[] {
   if (!/^[A-Z][A-Za-z_]*(\.[A-Z][A-Za-z_]*)*$/.test(value)) {
-    throw new InvalidArgumentError('I expected an Elm module name, such as Api or My.Api.')
+    throw new InvalidArgumentError('It must be an Elm module name, such as Api or My.Api.')
   }
   return value.split('.')
 }
@@ -43,7 +43,7 @@ function header(value: string, previous: Record<string, string> | undefined): Re
   const colon = value.indexOf(':')
   if (colon === -1) {
     throw new InvalidArgumentError(
-      `I expected \`<key>: <value>\`, such as \`authorization: Bearer abcdefg1234567\`, and got \`${value}\`.`
+      'It must have the form `<key>: <value>`, such as `authorization: Bearer abcdefg1234567`.'
     )
   }
   return { ...previous, [value.slice(0, colon)]: value.slice(colon + 1).trim() }

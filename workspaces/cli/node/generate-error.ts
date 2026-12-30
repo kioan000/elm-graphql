@@ -78,8 +78,12 @@ export type GenerateError =
   | { readonly files: ReadonlyArray<string>; readonly folder: string; readonly type_: 'NonGeneratedFiles' }
   /** The introspection JSON does not have the shape of an introspection result; `message` is the error of the decoder. */
   | { readonly message: string; readonly type_: 'InvalidIntrospection' }
-  /** Two members of an input object with `@oneOf` would become the same constructor; `message` lists them. */
-  | { readonly message: string; readonly type_: 'NamesClash' }
+  /**
+   * Fields of input objects with `@oneOf` that would get the same constructor.
+   * Each line of `clashes` names the constructor and the fields, such as
+   * `Search_By_Id: By_Id of Search, and id of Search_By`.
+   */
+  | { readonly clashes: ReadonlyArray<string>; readonly type_: 'NamesClash' }
   /** The Elm generator refused its flags, which is a bug of the command. */
   | { readonly message: string; readonly type_: 'GeneratorRefusedFlags' }
   /** The generated files could not be written into `folder`. */
@@ -186,15 +190,15 @@ function toCliError(error: GenerateError): CliError {
         solution:
           'Give the JSON of an introspection query, or use --schema-file for a schema in the GraphQL schema language.',
         summary: error.file,
-        whatHappened: ['The file is not JSON:', error.cause],
+        whatHappened: [`The file is not JSON: ${error.cause}`],
       })
     case 'SchemaFileInvalid':
       return CliError.create({
         details: error.cause.split('\n'),
-        solution: 'Fix the schema where graphql-js points, in the details above.',
+        solution: 'Fix the schema at the line and the column that graphql-js gives.',
         summary: error.file,
         whatHappened: [
-          'The file is not the JSON of an introspection query, so the command read it in the GraphQL schema language, and graphql-js refused it.',
+          'The file is not the JSON of an introspection query, so the command read it as the GraphQL schema language, and graphql-js refused it.',
         ],
       })
     case 'ServerUnreachable':
@@ -208,16 +212,16 @@ function toCliError(error: GenerateError): CliError {
         details: error.text.split('\n'),
         solution: `Check that the URL is the endpoint of the GraphQL server.${error.oneOf ? ` ${oneOfHint}` : ''}`,
         summary: error.url,
-        whatHappened: [`The server answered with status ${error.status}, and not with a JSON object. It began with:`],
+        whatHappened: [`The server answered with status ${error.status}, and not with a JSON object.`],
       })
     case 'IntrospectionRejected':
       return CliError.create({
         details: JSON.stringify(error.errors, null, 2).split('\n'),
         solution: error.oneOf
           ? oneOfHint
-          : 'Check that the server allows introspection, and that --header gives what it needs to answer.',
+          : 'Check that the server allows introspection, and that --header sends the authorization it asks for, if any.',
         summary: error.url,
-        whatHappened: [`The server answered the introspection query with status ${error.status} and these errors:`],
+        whatHappened: [`The server answered the introspection query with status ${error.status}, and with errors.`],
       })
     case 'NonGeneratedFiles':
       return CliError.create({
@@ -225,7 +229,7 @@ function toCliError(error: GenerateError): CliError {
         solution: 'Move or delete these files, then run the command again.',
         summary: error.folder,
         whatHappened: [
-          'The command replaces everything in this folder, and it found Elm files there that it did not generate. It changed nothing.',
+          'The command found Elm files that it did not generate in the folder of the generated modules. A generation deletes every Elm file there, so the command stopped before it changed anything.',
         ],
       })
     case 'InvalidIntrospection':
@@ -239,13 +243,23 @@ function toCliError(error: GenerateError): CliError {
         ],
       })
     case 'NamesClash':
-      return CliError.create({ summary: 'in input objects with @oneOf', whatHappened: error.message.split('\n') })
+      return CliError.create({
+        details: [...error.clashes],
+        solution:
+          'Rename one of the fields in the schema, or run the command again with --one-of-as-records to generate records.',
+        summary: 'in input objects with @oneOf',
+        whatHappened: [
+          'Some fields of input objects with @oneOf would get the same constructor, and the generated code would not compile.',
+        ],
+      })
     case 'GeneratorRefusedFlags':
       return CliError.create({
         details: error.message.split('\n'),
         solution: 'Report it at https://github.com/kioan000/elm-graphql/issues, with the command you ran.',
         summary: 'the generator refused its flags',
-        whatHappened: ['The command started the Elm generator with flags that it does not understand. This is a bug.'],
+        whatHappened: [
+          'The command started the Elm generator with flags that it does not understand. This is a bug of elm-graphql.',
+        ],
       })
     case 'FilesNotWritten':
       return CliError.create({ summary: error.folder, whatHappened: error.cause.split('\n') })
@@ -270,8 +284,10 @@ function toCliError(error: GenerateError): CliError {
         solution: `Copy ${template}, which the command generates, into ${module}: rename the module, and keep its types and \`codecs\`. Then run the command again.`,
         summary: module,
         whatHappened: [
-          `The module ${module} must exist in the source-directories of elm.json, expose a type for every custom scalar of the schema, and expose \`codecs\`. The check that the command generated does not compile:`,
-          ...(compile.details.length === 0 ? [compile.summary, ...compile.whatHappened] : []),
+          `The command generated a check of ${module}, and Elm could not compile it. The module must exist in the source-directories of elm.json, expose a type for every custom scalar of the schema, and expose \`codecs\`.`,
+          ...(compile.details.length === 0
+            ? [`${CompileError.title(error.compileError)}: ${compile.summary}.`, ...compile.whatHappened]
+            : []),
         ],
       })
     }

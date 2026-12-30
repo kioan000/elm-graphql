@@ -97,7 +97,7 @@ generate flagsJson =
                 Ok (Err clashes) ->
                     failed
                         { error = "NamesClash"
-                        , message = OneOfClashes.message clashes
+                        , message = String.join "\n" (OneOfClashes.lines clashes)
                         }
 
                 Err error ->

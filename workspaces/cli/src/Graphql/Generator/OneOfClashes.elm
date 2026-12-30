@@ -1,4 +1,4 @@
-module Graphql.Generator.OneOfClashes exposing (Clash, find, message)
+module Graphql.Generator.OneOfClashes exposing (Clash, find, lines)
 
 {-| Finds `@oneOf` fields that would get the same constructor, since that code does
 not compile. For example, the field `By_Id` of `Search` and the field `id` of
@@ -34,10 +34,9 @@ addField { name, field } =
     Dict.update name (Maybe.withDefault [] >> (::) field >> Just)
 
 
-{-| The error that the command prints.
+{-| One line for each clash, with the constructor and the fields that would get
+it. The command prints them under the explanation of the error.
 -}
-message : List Clash -> String
-message clashes =
-    "Some @oneOf fields would get the same constructor, and the generated code would not compile:\n\n"
-        ++ String.join "\n" (List.map (\{ name, fields } -> "- " ++ name ++ ": " ++ String.join ", and " fields) clashes)
-        ++ "\n\nRename one of the fields in the schema, or use --one-of-as-records to generate records instead."
+lines : List Clash -> List String
+lines clashes =
+    List.map (\{ name, fields } -> name ++ ": " ++ String.join ", and " fields) clashes

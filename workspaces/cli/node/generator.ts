@@ -24,7 +24,6 @@ type Generator = {
 const errorTypes = {
   InvalidFlags: 'GeneratorRefusedFlags',
   InvalidIntrospection: 'InvalidIntrospection',
-  NamesClash: 'NamesClash',
 } as const
 
 /**
@@ -51,6 +50,14 @@ export function runGenerator(
       },
     })
     app.ports.generated.subscribe((files) => resolve(Result.Ok(files)))
-    app.ports.failed.subscribe(({ error, message }) => resolve(Result.Err({ message, type_: errorTypes[error] })))
+    app.ports.failed.subscribe(({ error, message }) =>
+      resolve(
+        Result.Err(
+          error === 'NamesClash'
+            ? { clashes: message.split('\n'), type_: 'NamesClash' }
+            : { message, type_: errorTypes[error] }
+        )
+      )
+    )
   })
 }
