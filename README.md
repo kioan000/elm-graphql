@@ -59,6 +59,7 @@ Run these commands from the root of the repository:
 | `yarn gen:starwars`       | Generates the code of the Star Wars examples again                                                                        |
 | `yarn gen:github`         | Generates the code of the GitHub examples again                                                                           |
 | `yarn reproduce-error`    | Generates code from `workspaces/cli/reproducing-issues/schema.graphql`                                                    |
+| `yarn release <version>`  | Sets the version of the command, dates its section in the changelog, and packs it into `archives/`                        |
 
 To run a command in one workspace only, use `yarn workspace <name> run <script>`.
 For example, `yarn workspace @kioan000/elm-graphql run test:cli` builds the
