@@ -24,18 +24,32 @@ type Options = {
 }
 
 /**
- * Writes an error to stderr, as the text of `CliError.toString`, and makes the
- * command exit with code 1. The messages for the user, such as the success,
- * stay on stdout.
+ * Writes an error to stderr, and makes the command exit with code 1. The
+ * messages for the user, such as the success, stay on stdout.
  */
 export function reportError(title: string, error: CliError): void {
-  console.error(errorText(title, error))
+  printError(title, error)
   process.exitCode = 1
 }
 
-/** The text of an error, as the command writes it. scripts/messages.ts prints it too. */
-export function errorText(title: string, error: CliError): string {
-  return `${CliError.toString(error, title)}\n`
+/**
+ * Writes an error to stderr. In a terminal it has the colors of
+ * `CliError.print`, which writes with `console.info`, sent to stderr while it
+ * prints. In a file or a pipe it is the text of `CliError.toString`, without
+ * the codes of the colors. scripts/messages.ts prints the errors with it too.
+ */
+export function printError(title: string, error: CliError): void {
+  if (!process.stderr.isTTY) {
+    console.error(`${CliError.toString(error, title)}\n`)
+    return
+  }
+  const info = console.info
+  console.info = console.error
+  try {
+    CliError.print(title, error)
+  } finally {
+    console.info = info
+  }
 }
 
 /** The parts of an Elm module name, such as `["My", "Api"]` for `My.Api`. */

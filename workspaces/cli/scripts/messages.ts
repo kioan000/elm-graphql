@@ -4,7 +4,8 @@
  * review.
  *
  * The first part prints each case of `GenerateError` as the command writes it,
- * with `GenerateError.title` and `GenerateError.toCliError`. Every case comes
+ * with `GenerateError.title` and `GenerateError.toCliError`, on stderr: in
+ * colors in a terminal, as text in a file. Every case comes
  * from a real call of the result API in dist/: on a file, on a local server
  * that answers as a server that fails would, or on a folder that cannot be
  * written. The record of the cases has a key for each `type_`, so TypeScript
@@ -12,7 +13,8 @@
  *
  * The second part runs the built command, dist/cli.js, in the cases that are not
  * a `GenerateError`: a success, the help, the versions and the errors of the
- * arguments. It prints its stdout, its stderr and its exit code.
+ * arguments. It prints its stdout, its stderr and its exit code. Its stderr is
+ * a pipe, so its errors are text, as in a log of CI.
  *
  * Run it with `yarn messages` in workspaces/cli, which builds the command first.
  * The script is not part of the package.
@@ -29,7 +31,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { root, toolsEnv } from '../../../scripts/tools.ts'
-import { errorText } from '../node/program.ts'
+import { printError } from '../node/program.ts'
 import type * as ResultApi from '../node/result-api.ts'
 
 type GenerateError = ResultApi.GenerateError
@@ -218,7 +220,7 @@ try {
     for (const [name, make] of Object.entries(examples)) {
       console.log(`\n========== ${type}${name === '' ? '' : `: ${name}`}\n`)
       const error = await make()
-      console.log(errorText(api.GenerateError.title(error), api.GenerateError.toCliError(error)))
+      printError(api.GenerateError.title(error), api.GenerateError.toCliError(error))
     }
   }
 
