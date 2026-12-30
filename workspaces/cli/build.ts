@@ -14,6 +14,7 @@
 import { chmodSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { CliError } from '@elm-toolkit/cli-lib'
+import { Command } from 'commander'
 import { CompileError, compileToString } from '@elm-toolkit/node-elm-compiler/result-api'
 import { elmBinary, run, tscScript } from '../../scripts/tools.ts'
 
@@ -28,6 +29,13 @@ function readVersion(file: string): string {
   throw new Error(`${file} has no "version" field.`)
 }
 
+const options = new Command('build.ts')
+  .description('Builds the command into dist/.')
+  .option('--versions-only', 'write node/versions.ts and stop')
+  .helpOption('--help', 'print this help')
+  .parse()
+  .opts<{ versionsOnly?: true }>()
+
 const npmVersion = readVersion('package.json')
 const elmVersion = readVersion('../elm-library/elm.json')
 
@@ -38,7 +46,7 @@ writeFileSync(
 )
 console.log(`Wrote node/versions.ts with npm ${npmVersion} and elm ${elmVersion}.`)
 
-if (!process.argv.includes('--versions-only')) {
+if (options.versionsOnly !== true) {
   const dist = resolve(here, 'dist')
   rmSync(dist, { recursive: true, force: true })
   mkdirSync(dist)
