@@ -135,7 +135,7 @@ There's a very helpful group of people in the #graphql channel in [the Elm Slack
    Save it as a dev dependency so that everyone on your project is using the same version.
 
    ```shell
-   npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz
+   npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm-format
    # you can now run it locally using `npx elm-graphql`,
    # or by calling it through an npm script as in this project's package.json
    ```
