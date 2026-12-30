@@ -10,6 +10,16 @@ registry: you install it from an archive made with `yarn pack`.
 
 ## Install
 
+Your project needs Node 24 and elm-format. The command formats the code it
+writes with elm-format, and fails without it unless you pass
+`--skip-elm-format`. With `--scalar-codecs` it also runs `elm make` to check
+your codecs, so it needs elm too. Both are npm packages, and `npx` finds them
+when they are dev dependencies of the project:
+
+```sh
+npm install --save-dev elm elm-format
+```
+
 The generated code needs the Elm package `dillonkearns/elm-graphql`, version
 5.0.12 from package.elm-lang.org, and `elm/json`:
 
@@ -18,23 +28,31 @@ elm install dillonkearns/elm-graphql
 elm install elm/json
 ```
 
-Make the archive of the command in this repository, then install it in your
-project as a dev dependency, so that everyone on the project runs the same
-version:
+The command is not on the npm registry. Make its archive from this repository,
+which needs Node 24 and Corepack (Corepack comes with Node 24):
 
 ```sh
+git clone https://github.com/kioan000/elm-graphql.git
+cd elm-graphql
 corepack enable
 yarn install
 yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz
+```
+
+`yarn pack` builds the command, then writes `workspaces/cli/elm-graphql.tgz`.
+The archive holds only the built command, so your project does not need Yarn.
+Install it as a dev dependency, so that everyone on the project runs the same
+version, then run it with `npx`:
+
+```sh
 cd /path/to/your/project
 npm install --save-dev /path/to/elm-graphql/workspaces/cli/elm-graphql.tgz
 npx elm-graphql https://example.com/graphql --base StarWars --output src
 ```
 
-`yarn pack` builds the command before it packs it. The archive holds the built
-command and nothing else, so your project needs Node 24 to run it, plus
-elm-format on the `PATH` unless you pass `--skip-elm-format`. With
-`--scalar-codecs`, the command also runs `elm make` to check your codecs.
+npm writes the path of the archive in your `package.json`, so everyone else on
+the project needs the archive at the same path. You can keep it in the project,
+for example in `vendor/elm-graphql.tgz`, and install it from there.
 
 Every generated file starts with a header that says not to edit it. Before it
 writes, the command looks at the Elm files in the folder of `--base`. If one of
