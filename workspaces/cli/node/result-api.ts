@@ -15,7 +15,8 @@
  * @packageDocumentation
  */
 
-import { isAbsolute, resolve } from 'node:path'
+import { createRequire } from 'node:module'
+import { isAbsolute, join, resolve } from 'node:path'
 import { Result } from '@elm-toolkit/cli-lib'
 import { dryCompile } from '@elm-toolkit/node-elm-compiler/result-api'
 import { formatFolder } from './elm-format.ts'
@@ -45,7 +46,7 @@ export type GenerateOptions = {
   readonly elmFormat?: boolean
   /** Whether input objects with `@oneOf` become custom types, and the query asks a server which ones have it. Defaults to true. */
   readonly oneOf?: boolean
-  /** The elm binary that checks the scalar codecs. Defaults to `elm` on the PATH. */
+  /** The elm binary that checks the scalar codecs. Defaults to the one of the elm package of the project, then of the one next to this command, then to `elm` on the PATH. */
   readonly pathToElm?: string
   /** The elm-format binary. Defaults to `elm-format` on the PATH. */
   readonly pathToElmFormat?: string
@@ -57,6 +58,25 @@ export type Generated = {
   readonly folder: string
   /** Every file written, the modules and `elm-graphql-metadata.json`. */
   readonly files: ReadonlyArray<string>
+}
+
+/**
+ * The Elm compiler of the elm package that the project in `cwd` installs, or
+ * else of the one next to this command, or else `elm` on the PATH.
+ * node_modules/.bin/elm is a script on Windows, and a script cannot be started
+ * like a program, so this is the compiler itself, from the package for each
+ * system that the elm package installs, `@elm_binaries/<platform>_<arch>`.
+ */
+function projectElm(cwd: string): string {
+  const binary = `@elm_binaries/${process.platform}_${process.arch}/${process.platform === 'win32' ? 'elm.exe' : 'elm'}`
+  for (const from of [join(cwd, 'package.json'), import.meta.url]) {
+    try {
+      return createRequire(createRequire(from).resolve('elm/package.json')).resolve(binary)
+    } catch {
+      // No elm package from there: try the next place.
+    }
+  }
+  return 'elm'
 }
 
 /** A source of the schema with its file, if any, resolved from `cwd`. */
@@ -153,7 +173,7 @@ export async function generate(options: GenerateOptions): Promise<Result<Generat
   if (scalarCodecs !== null && (options.checkScalarCodecs ?? true)) {
     const compiled = await dryCompile(resolve(folder, 'VerifyScalarCodecs.elm'), {
       cwd,
-      pathToElm: options.pathToElm ?? 'elm',
+      pathToElm: options.pathToElm ?? projectElm(cwd),
     })
     if (compiled.type_ === 'Err') {
       return Result.Err({ base, compileError: compiled.error, module: scalarCodecs, type_: 'ScalarCodecsInvalid' })
