@@ -23,9 +23,13 @@ type Options = {
   oneOfAsRecords?: true
 }
 
-/** Prints an error the way every command of elm-toolkit does, and makes the command exit with code 1. */
+/**
+ * Writes an error to stderr, as the text of `CliError.toString`, and makes the
+ * command exit with code 1. The messages for the user, such as the success,
+ * stay on stdout.
+ */
 export function reportError(title: string, error: CliError): void {
-  CliError.print(title, error)
+  console.error(`${CliError.toString(error, title)}\n`)
   process.exitCode = 1
 }
 
@@ -106,7 +110,7 @@ export const program: Command = new Command('elm-graphql')
   .configureOutput({
     // commander writes "error: " and its message; the command prints it as its other errors.
     outputError: (message) =>
-      CliError.print(
+      reportError(
         'invalid arguments',
         CliError.create({
           solution: '`elm-graphql --help` lists the options.',
