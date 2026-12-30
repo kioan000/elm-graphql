@@ -12,6 +12,12 @@
   "author": "kioan000",
   "license": "BSD-3-Clause",
   "bin": "dist/cli.js",
+  "exports": {
+    "./result-api": {
+      "types": "./dist/result-api.d.ts",
+      "default": "./dist/result-api.js"
+    }
+  },
   "files": [
     "dist",
     "README.md",
@@ -28,17 +34,18 @@
     "typecheck": "node build.ts --versions-only && tsc -p tsconfig.json",
     "test": "elm-test && node build.ts && node --test \"cli-tests/*.test.ts\"",
     "test:cli": "node build.ts && node --test \"cli-tests/*.test.ts\"",
+    "messages": "node build.ts && node scripts/messages.ts",
     "elm-review": "elm-review --config ../../review",
     "format:check": "elm-format --validate src tests",
     "codegen:install": "node codegen/install.ts"
   },
   "dependencies": {
-    "commander": "^15.1.0",
+    "@elm-toolkit/cli-lib": "catalog:",
+    "@elm-toolkit/node-elm-compiler": "catalog:",
+    "commander": "catalog:",
     "graphql": "^17.1.0"
   },
   "devDependencies": {
-    "@elm-toolkit/cli-lib": "catalog:",
-    "@elm-toolkit/node-elm-compiler": "catalog:",
     "elm": "catalog:",
     "elm-test": "catalog:",
     "typescript": "catalog:"

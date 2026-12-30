@@ -82,10 +82,18 @@ elm-format, which must be on the `PATH`. `--skip-elm-format` turns that off.
 
 The command has two parts:
 
-- [`node/`](node): the TypeScript of the command. [`cli.ts`](node/cli.ts) reads
-  the options with commander, then fetches or reads the schema. It starts the
-  generator with the introspection result, and writes and formats the files
-  that the generator sends back.
+- [`node/`](node): the TypeScript of the command, in two layers.
+  [`result-api.ts`](node/result-api.ts) does the work: it reads the schema,
+  starts the generator with it, and writes, formats and checks the files that
+  the generator sends back. Every step returns a `Result`, and a failure is a
+  `GenerateError` ([`generate-error.ts`](node/generate-error.ts)), which says
+  what went wrong and turns into a message in the style of elm-toolkit. The
+  package exports this layer as `@kioan000/elm-graphql/result-api`.
+  [`program.ts`](node/program.ts) is the command on top of it: it reads the
+  options with commander, calls `generate`, and prints the result. It is the
+  only module that prints and sets the exit code. The success goes to stdout
+  with cli-lib; the error that stops the command goes to stderr, with the same
+  colors, through [`fatal-error.ts`](node/fatal-error.ts).
 - [`src/`](src): the code generator, an Elm program. [`Main.elm`](src/Main.elm)
   receives the introspection result through its flags and sends back the
   generated files, or an error, through ports.
@@ -119,6 +127,10 @@ is not a dependency, since it depends on old, deprecated packages.
 - [`cli-tests/`](cli-tests): tests that run the built command from the
   outside. They check which options it accepts, the files it writes, and that it
   fails with exit code 1 on wrong arguments, naming the problem.
+- [`scripts/messages.ts`](scripts/messages.ts), run by `yarn messages`, prints
+  every message that a user can see: each case of `GenerateError`, from a real
+  call, and the output of the command for a success, the help, the versions and
+  the wrong arguments. Read it after you change a message.
 - [`scripts/check-generated.ts`](../../scripts/check-generated.ts), at the root
   of the repository, generates the code of the examples and of the end-to-end
   tests again. It fails when that code differs from Git.
@@ -128,6 +140,7 @@ is not a dependency, since it depends on old, deprecated packages.
 | `yarn build`        | Builds the command into `dist/`                |
 | `yarn test`         | Runs the Elm tests, builds, runs `cli-tests/`  |
 | `yarn test:cli`     | Builds the command and runs `cli-tests/`       |
+| `yarn messages`     | Builds the command and prints all its messages |
 | `yarn typecheck`    | Checks the TypeScript                          |
 | `yarn elm-review`   | Runs elm-review with [`review/`](../../review) |
 | `yarn format:check` | Checks that the Elm code is formatted          |

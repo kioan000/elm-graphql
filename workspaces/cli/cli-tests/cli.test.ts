@@ -50,11 +50,16 @@ function assertSuccess(result: Run): void {
   assert.equal(result.code, 0, show(result))
 }
 
-/** The command failed, and its output, stdout or stderr, matches every pattern. */
+/**
+ * The command failed, and its output, stdout or stderr, matches every pattern.
+ * The patterns see the text without colors, with its lines joined by spaces, as
+ * the messages wrap long lines.
+ */
 function assertFailure(result: Run, ...patterns: RegExp[]): void {
   assert.equal(result.code, 1, show(result))
+  const text = (result.stdout + result.stderr).replace(/\x1b\[[0-9;]*m/g, '').replace(/\s+/g, ' ')
   for (const pattern of patterns) {
-    assert.match(result.stdout + result.stderr, pattern, show(result))
+    assert.match(text, pattern, show(result))
   }
 }
 
@@ -217,7 +222,7 @@ describe('sources of the schema', { concurrency: true }, () => {
       assertFailure(
         await run([`${url}/old-server`, '--output', 'gen'], folder()),
         /Cannot query field \\"isOneOf\\"/,
-        /try again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf/
+        /run the command again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf/
       )
       assert.equal(received.get('/old-server')?.length, 1)
     })
@@ -225,8 +230,8 @@ describe('sources of the schema', { concurrency: true }, () => {
     test('an answer in plain text that names isOneOf also makes the command fail with the hint', async () => {
       assertFailure(
         await run([`${url}/plain-text-old-server`, '--output', 'gen'], folder()),
-        /not with JSON/,
-        /try again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf/
+        /not with a JSON object/,
+        /run the command again with --one-of-as-records, or update the GraphQL server so that it knows @oneOf/
       )
       assert.equal(received.get('/plain-text-old-server')?.length, 1)
     })
@@ -249,7 +254,7 @@ describe('sources of the schema', { concurrency: true }, () => {
 
     test('an answer that is JSON but not an object fails with a message', async () => {
       const result = await run([`${url}/null`, '--output', 'gen'], folder())
-      assertFailure(result, /answered with status 200, and not with JSON/)
+      assertFailure(result, /answered with status 200, and not with a JSON object/)
       assert.doesNotMatch(result.stderr, /TypeError/, show(result))
     })
 

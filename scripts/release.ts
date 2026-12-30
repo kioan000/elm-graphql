@@ -16,6 +16,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { Command, InvalidArgumentError } from 'commander'
 import { root, run } from './tools.ts'
 
 const repository = 'https://github.com/kioan000/elm-graphql'
@@ -36,10 +37,20 @@ function fail(message: string): never {
   process.exit(1)
 }
 
-const version = process.argv[2] ?? fail('give the version, for example: yarn release 1.0.0-alpha.2')
-if (!semver.test(version)) {
-  fail(`${version} is not a semver version such as 1.0.0 or 1.0.0-alpha.2.`)
+/** The version on the command line, which must be a semver version. */
+function semverVersion(value: string): string {
+  if (!semver.test(value)) {
+    throw new InvalidArgumentError('I expected a semver version, such as 1.0.0 or 1.0.0-alpha.2.')
+  }
+  return value
 }
+
+const version = new Command('yarn release')
+  .description('Sets the version of the command, dates its section in the changelog, and packs it into archives/.')
+  .argument('<version>', 'the version of the release, such as 1.0.0 or 1.0.0-alpha.2', semverVersion)
+  .helpOption('--help', 'print this help')
+  .showHelpAfterError('(yarn release --help shows how to run it)')
+  .parse().processedArgs[0] as string
 
 const changes = execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' })
 if (changes.trim() !== '') {
