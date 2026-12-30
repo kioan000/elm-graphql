@@ -7,6 +7,50 @@ an Elm library for type-safe GraphQL, and a command that generates the Elm code
 for a GraphQL schema. To learn how to use them, read
 [the README of the library](workspaces/elm-library/README.md).
 
+## Install
+
+A project that uses elm-graphql needs two packages:
+
+| Package                                                               | What it is                                                           | Where it comes from                                                                |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| [`dillonkearns/elm-graphql`](workspaces/elm-library/README.md) 5.0.12 | The Elm library that your program and the generated code import      | package.elm-lang.org, as the original published it                                 |
+| [`@kioan000/elm-graphql`](workspaces/cli/README.md)                   | The `elm-graphql` command, which generates the Elm code for a schema | An archive that you make from this repository: the fork is not on the npm registry |
+
+1. In your Elm project, add the Elm packages, and elm and elm-format as dev
+   dependencies. The command formats the code it writes with elm-format, and
+   compiles the module of `--scalar-codecs` with elm to check it.
+
+   ```sh
+   elm install dillonkearns/elm-graphql
+   elm install elm/json
+   npm install --save-dev elm elm-format
+   ```
+
+2. Make the archive of the command. This needs Node 24, which comes with
+   Corepack.
+
+   ```sh
+   git clone https://github.com/kioan000/elm-graphql.git
+   cd elm-graphql
+   corepack enable
+   yarn install
+   yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz
+   ```
+
+3. Back in your project, install the archive as a dev dependency and generate
+   the code:
+
+   ```sh
+   npm install --save-dev /path/to/elm-graphql/workspaces/cli/elm-graphql.tgz
+   npx elm-graphql https://example.com/graphql --base StarWars --output src
+   ```
+
+npm writes the path of the archive in your `package.json`, so the rest of the
+project needs the archive at the same path: [the README of the
+command](workspaces/cli/README.md#install) suggests where to keep it.
+[The README of the library](workspaces/elm-library/README.md) explains how to
+write queries with the generated code.
+
 ## About this fork
 
 The original is less and less maintained. This fork keeps its public API: the
@@ -18,11 +62,7 @@ changes.
 
 The tooling follows [elm-toolkit](https://github.com/kioan000/elm-toolkit):
 Yarn 4 with workspaces, Node 24, TypeScript, and a generator without elm-pages.
-The fork is not on the npm registry or on package.elm-lang.org. You install the
-command from an archive, as [its README](workspaces/cli/README.md#install)
-explains. The code it generates works with the original Elm package,
-`dillonkearns/elm-graphql` 5.0.12. The code that comes from the original keeps the
-notice of its author, in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The code that comes from the original keeps the notice of its author, in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## What the repository contains
 
