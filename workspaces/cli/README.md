@@ -6,55 +6,19 @@ repository, `dillonkearns/elm-graphql`, to build type-safe queries and
 mutations, and to decode their responses.
 
 This workspace is the npm package `@kioan000/elm-graphql`. It is not on the npm
-registry: you install the archive attached to a release.
-
-## Install
-
-Each [release](https://github.com/kioan000/elm-graphql/releases) of this
-repository has the archive of the command, named after the package and its
-version. Install it by URL as a dev dependency, with elm and elm-format:
+registry: a project installs the archive attached to a
+[release](https://github.com/kioan000/elm-graphql/releases), by its URL:
 
 ```sh
 npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
 ```
 
-npm writes the URL in your `package.json`, so everyone on the project installs
-the same archive. The archive holds the command already built, which runs on
-Node 24. The command formats the code it writes with elm-format, and fails
-without it unless you pass `--skip-elm-format`. With `--scalar-codecs` it also
-runs `elm make` to check your codecs. As dev dependencies of the project, elm
-and elm-format are on the `PATH` of `npx`.
+[The documentation](../../docs/README.md) explains how to use it:
+[Install elm-graphql](../../docs/how-to/install.md), the procedures to generate
+the code, and [the reference of its options](../../docs/reference/command.md).
+This README is about the workspace.
 
-The generated code needs the Elm package `dillonkearns/elm-graphql`, version
-5.0.12 from package.elm-lang.org, and `elm/json`:
-
-```sh
-elm install dillonkearns/elm-graphql
-elm install elm/json
-```
-
-Then generate the code:
-
-```sh
-npx elm-graphql https://example.com/graphql --base StarWars --output src
-```
-
-To try a change that is not in a release yet, make the archive in a clone of
-the repository, then install `workspaces/cli/elm-graphql.tgz` instead of the
-URL:
-
-```sh
-yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz
-```
-
-Every generated file starts with a header that says not to edit it. Before it
-writes, the command looks at the Elm files in the folder of `--base`. If one of
-them has no such header, it stops and changes nothing. Otherwise it deletes them
-all and writes the new ones. The files that the original
-`@dillonkearns/elm-graphql` generated have the same header, so the command
-replaces them too.
-
-## Use it from the repository
+## Run it from the repository
 
 ```sh
 corepack enable
@@ -63,27 +27,20 @@ yarn build
 node workspaces/cli/dist/cli.js https://example.com/graphql --base StarWars --output src
 ```
 
-The schema can come from three places:
+To try a change in a project, make the archive and install
+`workspaces/cli/elm-graphql.tgz` there instead of the URL:
 
-- a URL: the command sends the introspection query to the server. `--header`
-  adds an HTTP header, for example an `authorization` token.
-- `--schema-file schema.graphql`: a schema in the GraphQL schema language, or
-  the JSON result of an introspection query.
-- `--introspection-file schema.json`: the JSON result of
-  [the introspection query](../../docs/introspection-query.gql). The query asks
-  for `isOneOf`, which a server that does not know `@oneOf` rejects. For such a
-  server, remove the field `isOneOf` from the query: the input objects are then
-  records, as with `--one-of-as-records`.
-
-`--help` lists every option. The command formats the generated code with
-elm-format, which must be on the `PATH`. `--skip-elm-format` turns that off.
+```sh
+yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz
+```
 
 ## How it works
 
 The command has two parts:
 
-- [`node/`](node): the TypeScript of the command. [`cli.ts`](node/cli.ts) reads
-  the options with commander, then fetches or reads the schema. It starts the
+- [`node/`](node): the TypeScript of the command. [`program.ts`](node/program.ts)
+  defines the options with commander, and [`cli.ts`](node/cli.ts) runs it. The
+  program reads the options, then fetches or reads the schema. It starts the
   generator with the introspection result, and writes and formats the files
   that the generator sends back.
 - [`src/`](src): the code generator, an Elm program. [`Main.elm`](src/Main.elm)
