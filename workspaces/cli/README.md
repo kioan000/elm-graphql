@@ -5,9 +5,12 @@ The generated code uses [the Elm library](../elm-library/README.md) of this
 repository, `dillonkearns/elm-graphql`, to build type-safe queries and
 mutations, and to decode their responses.
 
-This workspace is the npm package `@kioan000/elm-graphql`. It is not on the npm
-registry: a project installs the archive attached to a
-[release](https://github.com/kioan000/elm-graphql/releases), by its URL:
+This workspace is the npm package `@kioan000/elm-graphql`.
+
+## Install
+
+The command is not on the npm registry: a project installs the archive attached
+to a [release](https://github.com/kioan000/elm-graphql/releases), by its URL:
 
 ```sh
 npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
