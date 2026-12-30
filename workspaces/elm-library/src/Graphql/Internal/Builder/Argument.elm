@@ -1,9 +1,9 @@
 module Graphql.Internal.Builder.Argument exposing (Argument(..), optional, required)
 
-{-| **WARNING** `Graphql.Internal` modules are used by the `@dillonkearns/elm-graphql` command line
+{-| **WARNING** `Graphql.Internal` modules are used by the `@kioan000/elm-graphql` command line
 code generator tool. They should not be consumed through hand-written code.
 
-Internal functions for use by auto-generated code from the `@dillonkearns/elm-graphql` CLI.
+Internal functions for use by auto-generated code from the `@kioan000/elm-graphql` CLI.
 
 @docs Argument, optional, required
 

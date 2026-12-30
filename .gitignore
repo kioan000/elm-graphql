@@ -34,3 +34,7 @@ workspaces/examples/dist/
 
 # Editors
 .idea/
+
+# Archives of the command, made with yarn pack and yarn release
+*.tgz
+archives/

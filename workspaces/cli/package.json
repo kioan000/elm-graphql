@@ -1,6 +1,6 @@
 {
-  "name": "@dillonkearns/elm-graphql",
-  "version": "4.3.2",
+  "name": "@kioan000/elm-graphql",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "description": "The elm-graphql command: generates Elm code for the elm-graphql library from a GraphQL schema",
@@ -12,8 +12,19 @@
   "author": "kioan000",
   "license": "BSD-3-Clause",
   "bin": "dist/cli.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "!reproducing-issues/README.md"
+  ],
+  "engines": {
+    "node": ">= 24.15.0 < 25"
+  },
   "scripts": {
     "build": "node build.ts",
+    "prepack": "node build.ts",
     "typecheck": "node build.ts --versions-only && tsc -p tsconfig.json",
     "test": "elm-test && node build.ts && node --test \"cli-tests/*.test.ts\"",
     "test:cli": "node build.ts && node --test \"cli-tests/*.test.ts\"",

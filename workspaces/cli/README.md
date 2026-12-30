@@ -5,8 +5,54 @@ The generated code uses [the Elm library](../elm-library/README.md) of this
 repository, `dillonkearns/elm-graphql`, to build type-safe queries and
 mutations, and to decode their responses.
 
-This workspace is the npm package `@dillonkearns/elm-graphql`. The fork does not
-publish it, so build it from the repository.
+This workspace is the npm package `@kioan000/elm-graphql`. It is not on the npm
+registry: you install the archive attached to a release.
+
+## Install
+
+Each [release](https://github.com/kioan000/elm-graphql/releases) of this
+repository has the archive of the command, named after the package and its
+version. Install it by URL as a dev dependency, with elm and elm-format:
+
+```sh
+npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
+```
+
+npm writes the URL in your `package.json`, so everyone on the project installs
+the same archive. The archive holds the command already built, which runs on
+Node 24. The command formats the code it writes with elm-format, and fails
+without it unless you pass `--skip-elm-format`. With `--scalar-codecs` it also
+runs `elm make` to check your codecs. As dev dependencies of the project, elm
+and elm-format are on the `PATH` of `npx`.
+
+The generated code needs the Elm package `dillonkearns/elm-graphql`, version
+5.0.12 from package.elm-lang.org, and `elm/json`:
+
+```sh
+elm install dillonkearns/elm-graphql
+elm install elm/json
+```
+
+Then generate the code:
+
+```sh
+npx elm-graphql https://example.com/graphql --base StarWars --output src
+```
+
+To try a change that is not in a release yet, make the archive in a clone of
+the repository, then install `workspaces/cli/elm-graphql.tgz` instead of the
+URL:
+
+```sh
+yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz
+```
+
+Every generated file starts with a header that says not to edit it. Before it
+writes, the command looks at the Elm files in the folder of `--base`. If one of
+them has no such header, it stops and changes nothing. Otherwise it deletes them
+all and writes the new ones. The files that the original
+`@dillonkearns/elm-graphql` generated have the same header, so the command
+replaces them too.
 
 ## Use it from the repository
 
@@ -87,7 +133,7 @@ is not a dependency, since it depends on old, deprecated packages.
 | `yarn format:check` | Checks that the Elm code is formatted          |
 
 Run them in this folder, or from the root with
-`yarn workspace @dillonkearns/elm-graphql run <command>`.
+`yarn workspace @kioan000/elm-graphql run <command>`.
 
 ## Reproduce a problem
 

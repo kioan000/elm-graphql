@@ -1,9 +1,9 @@
 module Graphql.Internal.Builder.Object exposing (scalarDecoder, exhaustiveFragmentSelection, buildFragment, selectionForField, selectionForCompositeField)
 
-{-| **WARNING** `Graphql.Internal` modules are used by the `@dillonkearns/elm-graphql` command line
+{-| **WARNING** `Graphql.Internal` modules are used by the `@kioan000/elm-graphql` command line
 code generator tool. They should not be consumed through hand-written code.
 
-Internal functions for use by auto-generated code from the `@dillonkearns/elm-graphql` CLI.
+Internal functions for use by auto-generated code from the `@kioan000/elm-graphql` CLI.
 
 @docs scalarDecoder, exhaustiveFragmentSelection, buildFragment, selectionForField, selectionForCompositeField
 
@@ -116,5 +116,5 @@ exhaustiveFragmentSelection typeSpecificSelections =
 exhaustiveFailureMessage : List (FragmentSelectionSet decodesTo scope) -> String -> String
 exhaustiveFailureMessage typeSpecificSelections typeName =
     interpolate
-        "Unhandled type `{0}` in exhaustive fragment handling. The following types had handlers registered to handle them: [{1}]. This happens if you are parsing either a Union or Interface. Do you need to rerun the `@dillonkearns/elm-graphql` command line tool?"
+        "Unhandled type `{0}` in exhaustive fragment handling. The following types had handlers registered to handle them: [{1}]. This happens if you are parsing either a Union or Interface. Do you need to rerun the `@kioan000/elm-graphql` command line tool?"
         [ typeName, typeSpecificSelections |> List.map (\(FragmentSelectionSet fragmentType _ _) -> fragmentType) |> String.join ", " ]

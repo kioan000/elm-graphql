@@ -5,6 +5,9 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  # The release workflow runs these checks first, so a release is cut only from
+  # code that passes them.
+  workflow_call:
 
 permissions:
   contents: read

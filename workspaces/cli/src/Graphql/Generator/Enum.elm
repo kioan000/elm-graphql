@@ -107,7 +107,7 @@ enum. `++` groups to the right, as when it is written without parentheses.
 -}
 invalidValue : String -> Elm.Expression -> Elm.Expression
 invalidValue enumName string =
-    Elm.string " try re-running the @dillonkearns/elm-graphql CLI "
+    Elm.string " try re-running the @kioan000/elm-graphql CLI "
         |> Elm.Op.append string
         |> Elm.Op.append (Elm.string ("Invalid " ++ enumName ++ " type, "))
 

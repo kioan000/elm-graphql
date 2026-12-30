@@ -40,22 +40,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@dillonkearns/elm-graphql@workspace:workspaces/cli":
-  version: 0.0.0-use.local
-  resolution: "@dillonkearns/elm-graphql@workspace:workspaces/cli"
-  dependencies:
-    "@elm-toolkit/cli-lib": "catalog:"
-    "@elm-toolkit/node-elm-compiler": "catalog:"
-    commander: "npm:^15.1.0"
-    elm: "catalog:"
-    elm-test: "catalog:"
-    graphql: "npm:^17.1.0"
-    typescript: "catalog:"
-  bin:
-    elm-graphql: dist/cli.js
-  languageName: unknown
-  linkType: soft
-
 "@discoveryjs/json-ext@npm:^1.1.0":
   version: 1.1.0
   resolution: "@discoveryjs/json-ext@npm:1.1.0"
@@ -410,6 +394,22 @@ __metadata:
   checksum: 10c0/a720a6accaae71fa9e7fa06e93e382702aa5760ef2bdc3bc45c19dc2228a01cc735d36cb970c654bc5e88f1328d55d1f0d5eceef0b76bcc327a2ce863e7b0021
   languageName: node
   linkType: hard
+
+"@kioan000/elm-graphql@workspace:workspaces/cli":
+  version: 0.0.0-use.local
+  resolution: "@kioan000/elm-graphql@workspace:workspaces/cli"
+  dependencies:
+    "@elm-toolkit/cli-lib": "catalog:"
+    "@elm-toolkit/node-elm-compiler": "catalog:"
+    commander: "npm:^15.1.0"
+    elm: "catalog:"
+    elm-test: "catalog:"
+    graphql: "npm:^17.1.0"
+    typescript: "catalog:"
+  bin:
+    elm-graphql: dist/cli.js
+  languageName: unknown
+  linkType: soft
 
 "@leichtgewicht/ip-codec@npm:^2.0.1":
   version: 2.0.5
