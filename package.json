@@ -10,7 +10,7 @@
     "workspaces/*"
   ],
   "scripts": {
-    "build": "yarn workspace @dillonkearns/elm-graphql run build",
+    "build": "yarn workspace @kioan000/elm-graphql run build",
     "typecheck": "yarn workspaces foreach -A --exclude elm-graphql-workspace run typecheck && tsc -p tsconfig.json",
     "test": "yarn typecheck && yarn workspaces foreach -A --exclude elm-graphql-workspace run test && node scripts/check-generated.ts",
     "elm-review": "yarn workspaces foreach -A --exclude elm-graphql-workspace run elm-review",

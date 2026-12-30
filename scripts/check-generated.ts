@@ -6,7 +6,8 @@
 // generator writes.
 //
 // Before that, it checks that the elm-codegen helpers of the Elm package, in
-// workspaces/cli/codegen/Gen, were written from its current API.
+// workspaces/cli/codegen/Gen, were written from its current API, and that the
+// copies of the licenses in workspaces/cli match the ones at the root.
 //
 // Nothing is installed globally. The generator runs from this checkout, with the
 // Elm tools of package.json (see tools.ts).
@@ -119,8 +120,19 @@ console.log('Checking the documentation of the Elm package and the helpers made 
 const libraryHash = withLibraryDocumentation(sha256)
 if (!existsSync(libraryHelpersHash) || readFileSync(libraryHelpersHash, 'utf8').trim() !== libraryHash) {
   console.error('FAILURE: the elm-codegen helpers of the Elm package are out of date: its API changed.')
-  console.error('Run `yarn workspace @dillonkearns/elm-graphql codegen:install` and commit workspaces/cli/codegen.')
+  console.error('Run `yarn workspace @kioan000/elm-graphql codegen:install` and commit workspaces/cli/codegen.')
   process.exit(1)
+}
+
+// The package of the command carries copies of the licenses, since its archive
+// holds only the files of workspaces/cli.
+console.log('Checking the licenses in the package of the command...')
+for (const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
+  if (readFileSync(resolve(root, file), 'utf8') !== readFileSync(resolve(root, 'workspaces/cli', file), 'utf8')) {
+    console.error(`FAILURE: workspaces/cli/${file} differs from ${file} at the root.`)
+    console.error(`Copy it again: cp ${file} workspaces/cli/${file}`)
+    process.exit(1)
+  }
 }
 
 console.log('Comparing the generated code with the code in Git...')

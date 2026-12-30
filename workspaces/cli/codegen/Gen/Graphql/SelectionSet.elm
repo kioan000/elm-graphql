@@ -29,7 +29,7 @@ moduleName_ =
 
 
 {-| Maps the data coming back from the GraphQL endpoint. In this example,
-`User.name` is a function that the `@dillonkearns/elm-graphql` CLI tool created which tells us
+`User.name` is a function that the `@kioan000/elm-graphql` CLI tool created which tells us
 that the `name` field on a `User` object is a String according to your GraphQL
 schema.
 
