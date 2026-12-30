@@ -5,7 +5,7 @@
 // cli.ts runs the program.
 
 import { CliError } from '@elm-toolkit/cli-lib'
-import { Command, InvalidArgumentError, Option } from 'commander'
+import { Command, CommanderError, InvalidArgumentError, Option } from 'commander'
 import { GenerateError, type SchemaSource, generate } from './result-api.ts'
 import { printFatalError } from './fatal-error.ts'
 import { printGenerated } from './success.ts'
@@ -52,12 +52,19 @@ function header(value: string, previous: Record<string, string> | undefined): Re
 /** The source of the schema that the arguments name, or why they name none or more than one. */
 function schemaSource(url: string | undefined, options: Options): SchemaSource {
   const sources = [url, options.introspectionFile, options.schemaFile].filter((source) => source !== undefined)
-  if (sources.length !== 1) {
-    program.error('give one source of the schema: a URL, --introspection-file or --schema-file')
+  if (sources.length === 0) {
+    program.error('give a URL, --introspection-file or --schema-file', { code: 'elm-graphql.noSchemaSource' })
+  }
+  if (sources.length > 1) {
+    program.error('give only one of a URL, --introspection-file and --schema-file', {
+      code: 'elm-graphql.manySchemaSources',
+    })
   }
   const urlOnly = [options.excludeDeprecated && '--exclude-deprecated', options.header && '--header'].filter(Boolean)
   if (url === undefined && urlOnly.length > 0) {
-    program.error(`${urlOnly.join(' and ')} only ${urlOnly.length === 1 ? 'goes' : 'go'} with a URL`)
+    program.error(`${urlOnly.join(' and ')} only ${urlOnly.length === 1 ? 'goes' : 'go'} with a URL`, {
+      code: 'elm-graphql.urlOnlyOption',
+    })
   }
   if (url !== undefined) {
     return { excludeDeprecated: options.excludeDeprecated ?? false, headers: options.header ?? {}, type_: 'Url', url }
@@ -105,16 +112,11 @@ export const program: Command = new Command('elm-graphql')
     'print the versions'
   )
   .helpOption('--help', 'print this help')
-  .configureOutput({
-    // commander writes "error: " and its message; the command prints it as its other errors.
-    outputError: (message) =>
-      reportError(
-        'invalid arguments',
-        CliError.create({
-          solution: '`elm-graphql --help` lists the options.',
-          summary: message.trim().replace(/^error: /, ''),
-        })
-      ),
+  // The errors of the arguments reach cli.ts as a CommanderError, which
+  // reportArgumentError prints as the other errors.
+  .configureOutput({ outputError: () => {} })
+  .exitOverride((error) => {
+    throw error
   })
   .action(async (url: string | undefined, options: Options) => {
     const schema = schemaSource(url, options)
@@ -134,3 +136,47 @@ export const program: Command = new Command('elm-graphql')
         return reportError(GenerateError.title(generated.error), GenerateError.toCliError(generated.error))
     }
   })
+
+/** The title of an error of the arguments, by the code of commander, and its summary. */
+function argumentError(code: string, message: string): { title: string; summary: string } {
+  const invalid = /^option '(.+)' argument '(.*)' is invalid\.\s*(.*)$/s.exec(message)
+  const missing = /^option '(.+)' argument missing$/.exec(message)
+  switch (code) {
+    case 'commander.excessArguments':
+      return { title: 'too many arguments', summary: message.replace(/^too many arguments\.\s*/, '') }
+    case 'commander.unknownOption':
+      return { title: 'unknown option', summary: message.replace(/^unknown option /, '') }
+    case 'commander.optionMissingArgument':
+      return { title: 'option without a value', summary: missing ? `'${missing[1]}' needs a value` : message }
+    case 'commander.invalidArgument':
+      return {
+        title: 'invalid option value',
+        summary: invalid ? `'${invalid[2]}' for '${invalid[1]}'. ${invalid[3]}` : message,
+      }
+    case 'commander.conflictingOption':
+      return { title: 'conflicting options', summary: message }
+    case 'elm-graphql.noSchemaSource':
+      return { title: 'no schema source', summary: message }
+    case 'elm-graphql.manySchemaSources':
+      return { title: 'too many schema sources', summary: message }
+    case 'elm-graphql.urlOnlyOption':
+      return { title: 'option without a URL', summary: message }
+    default:
+      return { title: 'invalid arguments', summary: message }
+  }
+}
+
+/**
+ * Prints an error of the arguments that commander reports, with a title for
+ * its kind. The help and the versions end the same way, with exit code 0, and
+ * have nothing to print.
+ *
+ * @param error - what commander threw
+ */
+export function reportArgumentError(error: CommanderError): void {
+  if (error.exitCode === 0) {
+    return
+  }
+  const { title, summary } = argumentError(error.code, error.message.trim().replace(/^error: /, ''))
+  reportError(title, CliError.create({ solution: '`elm-graphql --help` lists the options.', summary }))
+}

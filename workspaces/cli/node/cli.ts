@@ -3,8 +3,13 @@
 // The elm-graphql command. program.ts defines its options and what it does.
 
 import { CliError } from '@elm-toolkit/cli-lib'
-import { program, reportError } from './program.ts'
+import { CommanderError } from 'commander'
+import { program, reportArgumentError, reportError } from './program.ts'
 
 program
   .parseAsync()
-  .catch((caught: unknown) => reportError('unexpected error', CliError.fromUnknown('the command stopped', caught)))
+  .catch((caught: unknown) =>
+    caught instanceof CommanderError
+      ? reportArgumentError(caught)
+      : reportError('unexpected error', CliError.fromUnknown('the command stopped', caught))
+  )
