@@ -29,8 +29,13 @@ type Options = {
  * stay on stdout.
  */
 export function reportError(title: string, error: CliError): void {
-  console.error(`${CliError.toString(error, title)}\n`)
+  console.error(errorText(title, error))
   process.exitCode = 1
+}
+
+/** The text of an error, as the command writes it. scripts/messages.ts prints it too. */
+export function errorText(title: string, error: CliError): string {
+  return `${CliError.toString(error, title)}\n`
 }
 
 /** The parts of an Elm module name, such as `["My", "Api"]` for `My.Api`. */
@@ -58,8 +63,9 @@ function schemaSource(url: string | undefined, options: Options): SchemaSource {
   if (sources.length !== 1) {
     program.error('give one source of the schema: a URL, --introspection-file or --schema-file')
   }
-  if (url === undefined && (options.excludeDeprecated || options.header !== undefined)) {
-    program.error('--exclude-deprecated and --header only go with a URL')
+  const urlOnly = [options.excludeDeprecated && '--exclude-deprecated', options.header && '--header'].filter(Boolean)
+  if (url === undefined && urlOnly.length > 0) {
+    program.error(`${urlOnly.join(' and ')} only ${urlOnly.length === 1 ? 'goes' : 'go'} with a URL`)
   }
   if (url !== undefined) {
     return { excludeDeprecated: options.excludeDeprecated ?? false, headers: options.header ?? {}, type_: 'Url', url }

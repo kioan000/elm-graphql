@@ -125,6 +125,10 @@ is not a dependency, since it depends on old, deprecated packages.
 - [`cli-tests/`](cli-tests): tests that run the built command from the
   outside. They check which options it accepts, the files it writes, and that it
   fails with exit code 1 on wrong arguments, naming the problem.
+- [`scripts/messages.ts`](scripts/messages.ts), run by `yarn messages`, prints
+  every message that a user can see: each case of `GenerateError`, from a real
+  call, and the output of the command for a success, the help, the versions and
+  the wrong arguments. Read it after you change a message.
 - [`scripts/check-generated.ts`](../../scripts/check-generated.ts), at the root
   of the repository, generates the code of the examples and of the end-to-end
   tests again. It fails when that code differs from Git.
@@ -134,6 +138,7 @@ is not a dependency, since it depends on old, deprecated packages.
 | `yarn build`        | Builds the command into `dist/`                |
 | `yarn test`         | Runs the Elm tests, builds, runs `cli-tests/`  |
 | `yarn test:cli`     | Builds the command and runs `cli-tests/`       |
+| `yarn messages`     | Builds the command and prints all its messages |
 | `yarn typecheck`    | Checks the TypeScript                          |
 | `yarn elm-review`   | Runs elm-review with [`review/`](../../review) |
 | `yarn format:check` | Checks that the Elm code is formatted          |

@@ -34,6 +34,7 @@
     "typecheck": "node build.ts --versions-only && tsc -p tsconfig.json",
     "test": "elm-test && node build.ts && node --test \"cli-tests/*.test.ts\"",
     "test:cli": "node build.ts && node --test \"cli-tests/*.test.ts\"",
+    "messages": "node build.ts && node scripts/messages.ts",
     "elm-review": "elm-review --config ../../review",
     "format:check": "elm-format --validate src tests",
     "codegen:install": "node codegen/install.ts"

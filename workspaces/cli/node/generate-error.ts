@@ -206,7 +206,7 @@ function toCliError(error: GenerateError): CliError {
     case 'AnswerNotJson':
       return CliError.create({
         details: error.text.split('\n'),
-        solution: error.oneOf ? oneOfHint : 'Check that the URL is the endpoint of the GraphQL server.',
+        solution: `Check that the URL is the endpoint of the GraphQL server.${error.oneOf ? ` ${oneOfHint}` : ''}`,
         summary: error.url,
         whatHappened: [`The server answered with status ${error.status}, and not with a JSON object. It began with:`],
       })
