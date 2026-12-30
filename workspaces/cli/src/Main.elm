@@ -2,10 +2,9 @@ port module Main exposing (main)
 
 {-| The generator of elm-graphql.
 
-`node/cli.ts` reads the command line, gets the schema and starts this
-program with them as flags. The program generates the Elm modules and sends them
-back through `generated`, and Node writes them. It does no input or output of its
-own.
+`node/generator.ts` starts this program with the schema and the options as
+flags. The program generates the Elm modules and sends them back through
+`generated`, and Node writes them. It does no input or output of its own.
 
 -}
 
@@ -25,9 +24,11 @@ import ModuleName
 port generated : Encode.Value -> Cmd msg
 
 
-{-| An error with a title, which Node prints before it exits with code 1.
+{-| Why the generation failed: `error` is `InvalidFlags`, `NamesClash` or
+`InvalidIntrospection`, and `message` gives the detail. Node turns it into a
+`GenerateError`, in `node/generate-error.ts`.
 -}
-port failed : { title : String, body : String } -> Cmd msg
+port failed : { error : String, message : String } -> Cmd msg
 
 
 
@@ -76,8 +77,8 @@ generate flagsJson =
     case Decode.decodeValue flagsDecoder flagsJson of
         Err error ->
             failed
-                { title = "Unexpected error"
-                , body = "The command started the generator with flags it does not understand:\n\n" ++ Decode.errorToString error
+                { error = "InvalidFlags"
+                , message = Decode.errorToString error
                 }
 
         Ok flags ->
@@ -95,25 +96,12 @@ generate flagsJson =
 
                 Ok (Err clashes) ->
                     failed
-                        { title = "Names that clash"
-                        , body = OneOfClashes.message clashes
+                        { error = "NamesClash"
+                        , message = OneOfClashes.message clashes
                         }
 
                 Err error ->
                     failed
-                        { title = "Invalid introspection schema"
-                        , body = invalidSchemaMessage ++ Decode.errorToString error
+                        { error = "InvalidIntrospection"
+                        , message = Decode.errorToString error
                         }
-
-
-invalidSchemaMessage : String
-invalidSchemaMessage =
-    """I couldn't understand the JSON for this schema. Here are some reasons this could fail:
-
-- You may have provided a part of the introspection schema that is incomplete or invalid. Be sure you got it using the correct introspection query, or consider using another option like `elm-graphql --schema-file` if you want to use SDL syntax instead of JSON.
-- Perhaps the schema is invalid (even well-established tools sometimes generate incorrect values)
-- Or perhaps there's an issue with elm-graphql
-
-
-
-            """

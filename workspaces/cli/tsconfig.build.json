@@ -4,6 +4,7 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "rewriteRelativeImportExtensions": true,
+    "declaration": true,
     "rootDir": "node",
     "outDir": "dist",
     "types": ["node"]

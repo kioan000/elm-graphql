@@ -12,6 +12,12 @@
   "author": "kioan000",
   "license": "BSD-3-Clause",
   "bin": "dist/cli.js",
+  "exports": {
+    "./result-api": {
+      "types": "./dist/result-api.d.ts",
+      "default": "./dist/result-api.js"
+    }
+  },
   "files": [
     "dist",
     "README.md",
@@ -33,12 +39,12 @@
     "codegen:install": "node codegen/install.ts"
   },
   "dependencies": {
+    "@elm-toolkit/cli-lib": "catalog:",
+    "@elm-toolkit/node-elm-compiler": "catalog:",
     "commander": "catalog:",
     "graphql": "^17.1.0"
   },
   "devDependencies": {
-    "@elm-toolkit/cli-lib": "catalog:",
-    "@elm-toolkit/node-elm-compiler": "catalog:",
     "elm": "catalog:",
     "elm-test": "catalog:",
     "typescript": "catalog:"
