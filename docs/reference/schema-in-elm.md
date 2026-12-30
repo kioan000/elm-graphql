@@ -129,9 +129,11 @@ user =
         (User.team Team.name)
 ```
 
-The query asks for the same field twice in `me`, once for the user and once for
-the team. The library gives each field an alias when it needs one, so you never
-write aliases.
+`me` asks for `name` twice, once for the user and once for its team. They are
+in different selections, so the query needs no alias. When one selection asks
+for the same field more than once, the library adds the aliases, as
+[Selection sets](../explanation/selection-sets.md#aliases-are-added-for-you)
+explains.
 
 ## Arguments
 
@@ -141,8 +143,12 @@ A field with arguments takes them before its selection set:
 - the optional arguments as a function that changes the record of their
   default values, which are all `Absent`.
 
-An argument is optional when its type is nullable. A field with both kinds takes
-the function of the optional ones first.
+An argument is optional in Elm when its type is nullable. A field with both
+kinds takes the function of the optional ones first.
+
+GraphQL also makes an argument optional when it has a default value, as
+`limit: Int! = 10`. The generated code does not: such an argument is required,
+and you pass its value. The same goes for an input field with a default value.
 
 ```graphql schema
 type Query {
@@ -509,6 +515,24 @@ The record of `fragments` has a field for every type that implements the
 interface, so adding a type to the schema stops the code from compiling until
 you handle it. An interface that no type implements has only its fields.
 
+There is no `__typename` field to select. To know which type the server sent,
+give each fragment a value with `SelectionSet.succeed`: the library asks for
+`__typename` and picks the fragment for you.
+
+```elm continued
+type Kind
+    = HumanKind
+    | DroidKind
+
+
+kind : SelectionSet Kind Api.Interface.Character
+kind =
+    Character.fragments
+        { onHuman = SelectionSet.succeed HumanKind
+        , onDroid = SelectionSet.succeed DroidKind
+        }
+```
+
 ## Unions
 
 A union has a type in `Api.Union`, and a module with `fragments` and
@@ -558,6 +582,9 @@ result =
         }
 ```
 
+As for an interface, `SelectionSet.succeed` in a fragment tells the types
+apart without selecting any field.
+
 ## Directives
 
 The command reads two directives of the schema:
@@ -570,3 +597,18 @@ The command reads two directives of the schema:
 The command ignores the other directives of the schema, and the generated code
 cannot add directives such as `@include` or `@skip` to a query. Use Elm instead:
 build a different selection set for each case.
+
+## Not supported
+
+These parts of GraphQL, and of common servers, have no generated code:
+
+| What                              | What to do instead                                                                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default values of arguments       | Pass the value. The argument is required in Elm, see [Arguments](#arguments).                                                                           |
+| `@include`, `@skip`               | Build a different selection set for each case.                                                                                                          |
+| `@defer`, `@stream`               | Send separate queries.                                                                                                                                  |
+| File uploads (multipart requests) | Upload the file with `elm/http`, outside GraphQL, or with a mutation that takes a URL.                                                                  |
+| Variables                         | The values of the arguments go into the text of the query. See [Selection sets](../explanation/selection-sets.md#variables-are-arguments-of-functions). |
+| `__typename`                      | Use `SelectionSet.succeed` in the fragments of an interface or a union, see [Interfaces](#interfaces).                                                  |
+
+[Back to the documentation](../README.md)

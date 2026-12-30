@@ -18,7 +18,7 @@ The steps below cover what changes.
 
    ```sh
    npm uninstall @dillonkearns/elm-graphql
-   npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
+   npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0/kioan000-elm-graphql-1.0.0.tgz elm elm-format
    ```
 
    The command is still called `elm-graphql`, so the scripts of your
@@ -125,3 +125,5 @@ CircleInputRaw`, and it is now a record, `type alias CircleInput`. Remove the
   reads those texts needs checking.
 
 [The changelog](../../CHANGELOG.md) lists every change.
+
+[Back to the documentation](../README.md)

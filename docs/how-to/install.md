@@ -23,7 +23,7 @@ command that generates it.
    [release](https://github.com/kioan000/elm-graphql/releases) by its URL.
 
    ```sh
-   npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
+   npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0/kioan000-elm-graphql-1.0.0.tgz elm elm-format
    ```
 
 3. Check that the command runs:
@@ -38,7 +38,7 @@ The command prints its version and the version of the Elm package that its
 code needs:
 
 ```text
-npm version 1.0.0-alpha.1
+npm version 1.0.0
 Targeting elm package dillonkearns/elm-graphql@5.0.12
 ```
 
@@ -56,3 +56,5 @@ project installs the same version. Next,
   this repository with
   `yarn workspace @kioan000/elm-graphql pack --out elm-graphql.tgz`, and install
   `workspaces/cli/elm-graphql.tgz` instead of the URL.
+
+[Back to the documentation](../README.md)

@@ -132,3 +132,5 @@ the argument as `Present`.
 
 The server does not allow requests from the origin of your page. Configure
 CORS on the server.
+
+[Back to the documentation](../README.md)

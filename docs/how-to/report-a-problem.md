@@ -47,3 +47,5 @@ schema lets someone else run the command and see the same thing.
 The issue has a schema and a command that show the problem on any machine.
 
 If your API is public, the URL of the server can replace the schema.
+
+[Back to the documentation](../README.md)

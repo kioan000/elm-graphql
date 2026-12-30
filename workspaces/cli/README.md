@@ -13,7 +13,7 @@ The command is not on the npm registry: a project installs the archive attached
 to a [release](https://github.com/kioan000/elm-graphql/releases), by its URL:
 
 ```sh
-npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
+npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0/kioan000-elm-graphql-1.0.0.tgz elm elm-format
 ```
 
 [The documentation](../../docs/README.md) explains how to use it:
@@ -27,7 +27,7 @@ This README is about the workspace.
 corepack enable
 yarn install
 yarn build
-node workspaces/cli/dist/cli.js https://example.com/graphql --base StarWars --output src
+node workspaces/cli/dist/cli.js https://example.com/graphql --base Api --output src
 ```
 
 To try a change in a project, make the archive and install

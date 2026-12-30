@@ -158,3 +158,5 @@ Rename one of the fields in the schema, or use --one-of-as-records to generate r
 For the other names it does not check: the code it writes does not compile.
 Examples are the types `B` and `B_`, the fields `_a` and `a_` of one type, or
 the fields `user` and `User`. Rename one of them in the schema.
+
+[Back to the documentation](../README.md)

@@ -103,3 +103,5 @@ After a new custom scalar appears in the schema, copy its type and its codec
 from the new `src/Api/ScalarCodecs.elm` into your module. The compiler error
 above the dashes names what is missing. `--skip-validation` turns the check
 off, and then the error appears when you compile your project.
+
+[Back to the documentation](../README.md)

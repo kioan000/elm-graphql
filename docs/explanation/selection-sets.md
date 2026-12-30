@@ -60,17 +60,31 @@ page =
 ## What replaces the features of GraphQL
 
 Because a selection set is an Elm value, the language does the work of some
-features of GraphQL:
+features of GraphQL. Fragments are functions or constants: `name` above can be
+reused in any selection of a user. The fields of an interface or a union are
+the exception: `fragments` selects them, as in
+[The schema in Elm](../reference/schema-in-elm.md#interfaces).
 
-- Fragments are functions or constants: `name` above can be reused in any
-  selection of a user.
-- Variables are the arguments of your functions: a function that takes an id
-  and returns a selection set is a query with a variable.
-- Aliases are added by the library when two fields would clash, such as
-  `avatar(size: SMALL)` and `avatar(size: LARGE)` in one selection.
+### Variables are arguments of functions
 
-The fields of an interface or a union are the exception: `fragments` selects
-them, as in [The schema in Elm](../reference/schema-in-elm.md#interfaces).
+A function that takes an id and returns a selection set does the job of a query
+with a variable. The library does not send GraphQL variables: it writes the
+value of each argument into the text of the query, as in
+`user(id: "1") { name }`. Keep in mind what that means on the server:
+
+- each value gives a different query text, so a cache or a list of persisted
+  queries keyed on the text sees a new query each time;
+- the values appear wherever the server logs the text of its queries, so
+  sensitive values, such as a password in a mutation, end up in those logs.
+
+### Aliases are added for you
+
+When one selection asks for the same field more than once, such as
+`avatar(size: SMALL)` and `avatar(size: LARGE)`, GraphQL needs aliases to tell
+the answers apart. The library adds them: each alias is the name of the field
+followed by a number made from its arguments, such as `avatar1234567`. The
+decoder reads the alias back, so you never write or see it, but the server logs
+show it.
 
 ## Why not Maybe for optional arguments
 
@@ -79,3 +93,5 @@ GraphQL has three cases for it: the argument is there with a value, it is not
 there, or it is there with null. A server can treat the last two differently,
 for example by deleting a value on null and keeping it when the argument is
 missing. `Present`, `Absent` and `Null` keep them apart.
+
+[Back to the documentation](../README.md)

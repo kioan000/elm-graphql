@@ -60,3 +60,5 @@ To leave out the fields that the schema marks `@deprecated`, add
   `src/Api` holds a file of yours. Move it, or choose another `--base`.
 
 [Troubleshooting](../reference/troubleshooting.md) lists the other messages.
+
+[Back to the documentation](../README.md)

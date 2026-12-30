@@ -25,8 +25,8 @@ archive, with elm and elm-format as dev dependencies:
 ```sh
 elm install dillonkearns/elm-graphql
 elm install elm/json
-npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz elm elm-format
-npx elm-graphql https://example.com/graphql --base StarWars --output src
+npm install --save-dev https://github.com/kioan000/elm-graphql/releases/download/v1.0.0/kioan000-elm-graphql-1.0.0.tgz elm elm-format
+npx elm-graphql https://example.com/graphql --base Api --output src
 ```
 
 The command needs Node 24. It formats the code it writes with elm-format, and

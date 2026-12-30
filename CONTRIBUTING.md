@@ -87,9 +87,11 @@ wording of `--help` or of the errors.
   the command can follow, as in ` ```graphql schema --base=Countries `. The
   other blocks compile against the generated code of the examples.
 - Every Elm block is formatted as elm-format writes it.
-- The options in the table of [the command](reference/command.md) are the
+- The options in the table of [the command](docs/reference/command.md) are the
   options of the command, as commander defines them in
   `workspaces/cli/node/program.ts`.
+- `docs/README.md` is the only page at the top of `docs/`, and every other page
+  ends with `[Back to the documentation](…)`, the link to it.
 
 The script reports each problem at its line in the Markdown file. The words
 after the language of a fence do not show on GitHub, which reads only the
@@ -106,7 +108,7 @@ its own.
 
 ## How the command is built
 
-[The README of the command](../workspaces/cli/README.md#how-it-works) explains
+[The README of the command](workspaces/cli/README.md#how-it-works) explains
 its two parts: the TypeScript in `node/`, which reads the options with
 commander, gets the schema and writes the files, and the Elm program in
 `src/`, which writes the code with
@@ -125,7 +127,7 @@ job.
 
 Each part declares only what it uses, and there is one lockfile. The versions
 of the shared tools are written once, in the catalog of
-[`.yarnrc.yml`](../.yarnrc.yml). The layout is the one of
+[`.yarnrc.yml`](.yarnrc.yml). The layout is the one of
 [elm-toolkit](https://github.com/kioan000/elm-toolkit).
 
 ### Node 24

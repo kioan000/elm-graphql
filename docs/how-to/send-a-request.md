@@ -142,3 +142,5 @@ lists the other options of a request, such as `withTimeout`,
 - Every request fails with `HttpError NetworkError` in the browser: the server
   does not allow requests from the origin of your page. Configure CORS on the
   server.
+
+[Back to the documentation](../README.md)

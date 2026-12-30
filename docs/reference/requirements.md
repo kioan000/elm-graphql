@@ -34,3 +34,5 @@ With a URL, the command sends the introspection query over HTTP POST, with the
 header `content-type: application/json`. The query asks for `isOneOf`, which a
 server that does not know `@oneOf` rejects. With such a server, pass
 `--one-of-as-records`.
+
+[Back to the documentation](../README.md)

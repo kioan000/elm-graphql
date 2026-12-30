@@ -50,3 +50,5 @@ keep your own modules outside that folder.
 - A response fails to decode after a deploy of the server, before you
   regenerated: the server sends a value that the old code does not know, such
   as a new enum value. Regenerate, and deploy your program again.
+
+[Back to the documentation](../README.md)

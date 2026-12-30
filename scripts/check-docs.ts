@@ -15,7 +15,8 @@
 // - The options in the table of docs/reference/command.md are the options that
 //   commander gives the command, no more and no less.
 // - docs/README.md, the index, is the only page at the top of docs/: the other
-//   pages are in tutorials/, how-to/, reference/ and explanation/.
+//   pages are in tutorials/, how-to/, reference/ and explanation/, and each one
+//   ends with a link back to the index.
 //
 // A problem is reported at its line in the Markdown file. The script builds the
 // command first, as check-generated does, and writes its files to
@@ -344,6 +345,12 @@ for (const file of files) {
       message:
         'Only the index, README.md, goes at the top of docs/. Move this page into tutorials/, how-to/, reference/ or explanation/.',
     })
+  }
+  const index = resolve(docs, 'README.md')
+  const back = `[Back to the documentation](${relative(dirname(file), index).replaceAll('\\', '/')})`
+  const lines = readFileSync(file, 'utf8').trimEnd().split('\n')
+  if (file !== index && lines.at(-1) !== back) {
+    problems.push({ file, line: lines.length, message: `The page should end with a link back to the index:\n${back}` })
   }
 }
 const all = units(files)

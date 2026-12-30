@@ -36,12 +36,16 @@ program uses:
 mkdir countries
 cd countries
 npm init -y
-npm install --save-dev elm elm-format https://github.com/kioan000/elm-graphql/releases/download/v1.0.0-alpha.1/kioan000-elm-graphql-1.0.0-alpha.1.tgz
+npm install --save-dev elm elm-format https://github.com/kioan000/elm-graphql/releases/download/v1.0.0/kioan000-elm-graphql-1.0.0.tgz
 npx elm init
 npx elm install dillonkearns/elm-graphql
 npx elm install elm/json
 npx elm install elm/http
 ```
+
+The third command installs version 1.0.0 of the command. If
+[the releases page](https://github.com/kioan000/elm-graphql/releases) has a
+later one, put its version in the URL instead, in both places.
 
 Answer `y` each time `elm` asks. The folder now has an `elm.json`, a
 `package.json`, and an empty `src`.
@@ -59,9 +63,10 @@ one function for each field of a country, such as `emoji` and `capital`, with
 its type. `src/Countries/Query.elm` has the fields you can start a query from,
 such as `country`.
 
-## 3. Write the program
+## 3. Select the fields
 
-Create `src/Main.elm` with this program:
+Create `src/Main.elm`. Start with the imports, a record for what the program
+shows, and the selection of a country:
 
 ```elm
 module Main exposing (main)
@@ -78,7 +83,7 @@ import Graphql.SelectionSet as SelectionSet exposing (SelectionSet)
 import Html exposing (Html)
 
 
-type alias Country =
+type alias CountryInfo =
     { name : String
     , emoji : String
     , capital : Maybe String
@@ -86,28 +91,71 @@ type alias Country =
     }
 
 
-query : SelectionSet (Maybe Country) RootQuery
-query =
-    Query.country { code = Id "IT" } country
-
-
-country : SelectionSet Country Countries.Object.Country
-country =
-    SelectionSet.map4 Country
+countryInfo : SelectionSet CountryInfo Countries.Object.Country
+countryInfo =
+    SelectionSet.map4 CountryInfo
         (Country.name identity)
         Country.emoji
         Country.capital
         (Country.continent Continent.name)
+```
 
+`countryInfo` is a selection set: it says which fields of a country to ask for,
+and how to decode them. `SelectionSet.map4` takes four fields and puts them into
+the record `CountryInfo`, in the order of its fields. `Country` here is the
+generated module of the type `Country`, imported under that name.
 
+- `Country.name` takes `identity` because its argument `lang` is optional, and
+  this program does not set it.
+- `Country.capital` is a `Maybe String`, because the field is nullable in the
+  schema.
+- `Country.continent` takes the selection of the continent, here only its name.
+
+## 4. Write the query
+
+Add the query, which starts from the field `country` of the query type:
+
+```elm continued
+query : SelectionSet (Maybe CountryInfo) RootQuery
+query =
+    Query.country { code = Id "IT" } countryInfo
+```
+
+`code` is a required argument of type `ID`, which the generated code wraps in
+the type `Id`, so that it does not mix with other strings. The result is a
+`Maybe`, because the field `country` is nullable: there may be no country with
+that code. The program sends this GraphQL query:
+
+```graphql
+query {
+  country(code: "IT") {
+    name
+    emoji
+    capital
+    continent {
+      name
+    }
+  }
+}
+```
+
+`Graphql.Document.serializeQuery query` gives the text that the program sends,
+if you want to see it.
+
+## 5. Send it and show the answer
+
+Add the rest of the program. `fetchCountry` turns the query into an HTTP
+request and sends it, and `GotCountry` gets the decoded answer, or an error:
+
+```elm continued
 type Model
     = Loading
-    | Loaded (Maybe Country)
+    | Loaded (Maybe CountryInfo)
     | Failed
 
 
 type Msg
-    = GotCountry (Result (Graphql.Http.Error (Maybe Country)) (Maybe Country))
+    = GotCountry (Result (Graphql.Http.Error (Maybe CountryInfo)) (Maybe CountryInfo))
 
 
 main : Program () Model Msg
@@ -161,20 +209,7 @@ view model =
             Html.text "The request failed."
 ```
 
-Three parts of it come from the generated code:
-
-- `country` is a selection set of a country. `SelectionSet.map4` takes four
-  fields and puts them into the record `Country`, in the order of its fields.
-  `Country.name` takes `identity` because its argument `lang` is optional, and
-  this program does not set it. `Country.continent` takes the selection of the
-  continent, here only its name.
-- `query` starts from the field `country` of the query type, with its required
-  argument `code`. Its type says what it decodes to, `Maybe Country`, because
-  the field is nullable: there may be no country with that code.
-- `fetchCountry` turns the query into an HTTP request and sends it.
-  `GotCountry` gets the decoded answer, or an error.
-
-## 4. Run it
+## 6. Run it
 
 Start the development server of Elm:
 
@@ -190,7 +225,7 @@ Open http://localhost:8000/src/Main.elm. After a moment the page shows:
 
 Change `"IT"` to another code, such as `"JP"`, and reload the page.
 
-## 5. Let the compiler check a query
+## 7. Let the compiler check a query
 
 Add a field that the schema does not have. Change the selection of the
 continent to ask for its population:
@@ -221,3 +256,5 @@ because `capital` is a `Maybe String`. Undo both changes.
   objects, interfaces, unions.
 - [Selection sets](../explanation/selection-sets.md): why a query is a value, and
   what replaces fragments and variables.
+
+[Back to the documentation](../README.md)

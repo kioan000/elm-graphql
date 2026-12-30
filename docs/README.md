@@ -3,7 +3,9 @@
 elm-graphql generates Elm code from the schema of a GraphQL API. With it you
 write queries as Elm values, and the compiler checks them against the schema.
 It has two parts: the command `elm-graphql`, which generates the code, and the
-Elm package `dillonkearns/elm-graphql`, which the code uses.
+Elm package `dillonkearns/elm-graphql`, which the code uses. The command comes
+from [a fork](../README.md#about-this-fork) of the original, and the Elm package
+is the original one, version 5.0.12.
 
 New to elm-graphql? Start with [Your first query](tutorials/your-first-query.md).
 
@@ -40,6 +42,8 @@ New to elm-graphql? Start with [Your first query](tutorials/your-first-query.md)
 - [Selection sets](explanation/selection-sets.md): why a query is an Elm value,
   and what replaces fragments, variables and aliases.
 - [Why the types of the answers are yours](explanation/no-generated-types.md).
+- [What elm-graphql does not do](explanation/compared-with-graphql-clients.md),
+  compared with clients such as Apollo Client.
 
 ## Other resources
 

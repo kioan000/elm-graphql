@@ -20,3 +20,5 @@ So elm-graphql gives you typed building blocks, and leaves the shape of your
 data to you. Writing the types takes some work, and in exchange the code shows
 how each field reaches your data. Elm makes the same choice for JSON: it does
 not generate decoders from types.
+
+[Back to the documentation](../README.md)

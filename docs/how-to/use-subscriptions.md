@@ -110,7 +110,10 @@ type Message {
 ## Result
 
 Each event of the server reaches `update` as JSON, `{"data": {...}}`, and
-`Graphql.Document.decoder` turns it into the value of the selection set.
+`Graphql.Document.decoder` turns it into the value of the selection set. The
+decoder reads only `data`: if an event also has `errors`, they are dropped. To
+see them, decode the field `errors` of the value yourself, or log them in the
+JavaScript.
 
 To end the subscription, keep the function that `client.subscribe` returns, and
 call it from a third port.
@@ -123,3 +126,5 @@ receives its messages through a subscription and sends them with a mutation.
 Its ports talk to a server simulated in the browser, in
 [`index.ts`](../../workspaces/examples/index.ts). With a real server, a client
 such as graphql-ws takes its place.
+
+[Back to the documentation](../README.md)

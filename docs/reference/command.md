@@ -58,3 +58,5 @@ the same header, so the command replaces them too.
 
 The command prints what went wrong. [Troubleshooting](troubleshooting.md)
 lists the messages and what to do about them.
+
+[Back to the documentation](../README.md)
