@@ -6,8 +6,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). A v
 
 ## [Unreleased]
 
-## [1.0.0-alpha.1] - 2026-12-30
-
 ### If you use elm-graphql
 
 You can switch from the original without changing your code, apart from the [breaking changes](#breaking-changes) below. Everything else is as in the original: the library has the same functions and types, the command still takes the same options, and the generated modules expose the same names with the same types.
@@ -404,5 +402,4 @@ Dependabot now checks npm, Elm and the GitHub Actions every week, and opens a si
 - `elm-graphql.onrender.com` no longer answers, so the examples use a Star Wars server that runs in the browser ([#11](https://github.com/kioan000/elm-graphql/pull/11)).
 - The end-to-end schemas are now in `workspaces/end-to-end/schemas`, each named after the modules it generates ([#47](https://github.com/kioan000/elm-graphql/pull/47)).
 
-[Unreleased]: https://github.com/kioan000/elm-graphql/compare/v1.0.0-alpha.1...HEAD
-[1.0.0-alpha.1]: https://github.com/kioan000/elm-graphql/releases/tag/v1.0.0-alpha.1
+[Unreleased]: https://github.com/kioan000/elm-graphql/commits/HEAD
