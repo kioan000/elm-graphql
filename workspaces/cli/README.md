@@ -28,8 +28,8 @@ elm install dillonkearns/elm-graphql
 elm install elm/json
 ```
 
-The command is not on the npm registry. Make its archive from this repository,
-which needs Node 24 and Corepack (Corepack comes with Node 24):
+Make the archive of the command from this repository. That needs Node 24, which
+comes with Corepack:
 
 ```sh
 git clone https://github.com/kioan000/elm-graphql.git

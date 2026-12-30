@@ -12,8 +12,8 @@ for a GraphQL schema. To learn how to use them, read
 The original is less and less maintained. This fork keeps its public API: the
 Elm package, the code the generator writes and the options of the command line
 stay the same, so a project can switch to it without changing its code, apart
-from the breaking changes in [the changelog](CHANGELOG.md). The code that the
-generator writes for every example is kept in Git, and a test fails when it
+from the breaking changes in [the changelog](CHANGELOG.md). Git holds the code that
+the generator writes for every example, and a test fails when that code
 changes.
 
 The tooling follows [elm-toolkit](https://github.com/kioan000/elm-toolkit):

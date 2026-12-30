@@ -70,10 +70,9 @@ humanSelection =
 
 GraphQL and Elm are a perfect match because GraphQL is used to enforce the types that your API takes as inputs and outputs, much like Elm's type system does within Elm. `elm-graphql` simply bridges this gap by making your Elm code aware of your GraphQL server's schema. If you are new to GraphQL, [graphql.org/learn/](http://graphql.org/learn/) is an excellent way to learn the basics.
 
-After installing the [`@kioan000/elm-graphql`](../cli/README.md#install)
-command and the Elm packages it needs (see the [Setup section](#setup) for details).
-Once you've installed everything, running the `elm-graphql` code generation tool
-is as simple as this:
+First install the [`@kioan000/elm-graphql`](../cli/README.md#install) command
+and the Elm packages it needs, as the [Setup section](#setup) explains. Then
+running the `elm-graphql` code generation tool is as simple as this:
 
 ```bash
 npx elm-graphql https://example.com/graphql --base StarWars --output src
