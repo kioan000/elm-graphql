@@ -390,7 +390,7 @@ value with no field or with two.
 
 ```graphql schema
 type Query {
-  user(by: UserBy!): User
+  user(by: UserBy!): User!
 }
 
 input UserBy @oneOf {
@@ -418,13 +418,13 @@ import Graphql.Operation exposing (RootQuery)
 import Graphql.SelectionSet exposing (SelectionSet)
 
 
-byEmail : SelectionSet (Maybe String) RootQuery
-byEmail =
+nameByEmail : SelectionSet String RootQuery
+nameByEmail =
     Query.user { by = UserBy_Email "ada@example.com" } User.name
 
 
-byMembership : SelectionSet (Maybe String) RootQuery
-byMembership =
+nameByMembership : SelectionSet String RootQuery
+nameByMembership =
     Query.user { by = UserBy_Membership { organization = Id "acme", number = 42 } } User.name
 ```
 

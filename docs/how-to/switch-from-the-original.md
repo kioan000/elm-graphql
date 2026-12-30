@@ -58,7 +58,7 @@ you set exactly one. Take this schema:
 
 ```graphql schema
 type Query {
-  user(by: UserBy!): User
+  user(by: UserBy!): User!
 }
 
 input UserBy @oneOf {
@@ -74,8 +74,8 @@ type User {
 Before, you set one field of the record:
 
 ```elm skip
-byEmail : SelectionSet (Maybe String) RootQuery
-byEmail =
+nameByEmail : SelectionSet String RootQuery
+nameByEmail =
     Query.user
         { by = buildUserBy (\fields -> { fields | email = Present "ada@example.com" }) }
         User.name
@@ -91,8 +91,8 @@ import Graphql.Operation exposing (RootQuery)
 import Graphql.SelectionSet exposing (SelectionSet)
 
 
-byEmail : SelectionSet (Maybe String) RootQuery
-byEmail =
+nameByEmail : SelectionSet String RootQuery
+nameByEmail =
     Query.user { by = UserBy_Email "ada@example.com" } User.name
 ```
 
