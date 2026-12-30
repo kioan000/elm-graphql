@@ -33,16 +33,12 @@ export function reportError(title: string, error: CliError): void {
 }
 
 /**
- * Writes an error to stderr. In a terminal it has the colors of
- * `CliError.print`, which writes with `console.info`, sent to stderr while it
- * prints. In a file or a pipe it is the text of `CliError.toString`, without
- * the codes of the colors. scripts/messages.ts prints the errors with it too.
+ * Writes an error to stderr, with the colors and the layout of
+ * `CliError.print`, as the success has them on stdout. `CliError.print` writes
+ * with `console.info`, which goes to stderr while it prints.
+ * scripts/messages.ts prints the errors with it too.
  */
 export function printError(title: string, error: CliError): void {
-  if (!process.stderr.isTTY) {
-    console.error(`${CliError.toString(error, title)}\n`)
-    return
-  }
   const info = console.info
   console.info = console.error
   try {

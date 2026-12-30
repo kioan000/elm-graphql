@@ -4,8 +4,7 @@
  * review.
  *
  * The first part prints each case of `GenerateError` as the command writes it,
- * with `GenerateError.title` and `GenerateError.toCliError`, on stderr: in
- * colors in a terminal, as text in a file. Every case comes
+ * with `GenerateError.title` and `GenerateError.toCliError`, on stderr. Every case comes
  * from a real call of the result API in dist/: on a file, on a local server
  * that answers as a server that fails would, or on a folder that cannot be
  * written. The record of the cases has a key for each `type_`, so TypeScript
@@ -13,8 +12,7 @@
  *
  * The second part runs the built command, dist/cli.js, in the cases that are not
  * a `GenerateError`: a success, the help, the versions and the errors of the
- * arguments. It prints its stdout, its stderr and its exit code. Its stderr is
- * a pipe, so its errors are text, as in a log of CI.
+ * arguments. It prints its stdout, its stderr and its exit code.
  *
  * Run it with `yarn messages` in workspaces/cli, which builds the command first.
  * The script is not part of the package.
