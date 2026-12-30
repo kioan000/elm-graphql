@@ -9,8 +9,8 @@
 //   command generates from that schema, with the base Api. The others compile
 //   against the generated code of the examples, Swapi and Github.
 // - Every Elm block is formatted as elm-format writes it.
-// - The options in the table of docs/reference/command.md are the options of
-//   the command, no more and no less.
+// - The options in the table of docs/reference/command.md are the options that
+//   commander gives the command, no more and no less.
 //
 // A problem is reported at its line in the Markdown file. The script builds the
 // command first, as check-generated does, and writes its files to
@@ -277,8 +277,11 @@ function checkFormat(unit: Unit): void {
   }
 }
 
-/** Compares the options in the table of docs/reference/command.md with those of `--help`. */
-function checkOptions(): void {
+/**
+ * Compares the options in the table of docs/reference/command.md with those of
+ * the command, as commander lists them in its help.
+ */
+async function checkOptions(): Promise<void> {
   const page = resolve(docs, 'reference/command.md')
   let text: string
   try {
@@ -294,8 +297,14 @@ function checkOptions(): void {
       documented.set(first[1], index + 1)
     }
   })
-  const help = execFileSync(process.execPath, [command, '--help'], { env: toolsEnv, encoding: 'utf8' })
-  const actual = new Set([...help.matchAll(/^\s+(--[a-z-]+)/gm)].map((match) => match[1]!))
+  // program.ts imports versions.ts, which the build writes, so it is loaded only now.
+  const { program } = await import('../workspaces/cli/node/program.ts')
+  const actual = new Set(
+    program
+      .createHelp()
+      .visibleOptions(program)
+      .flatMap((option) => (option.long === undefined ? [] : [option.long]))
+  )
   for (const option of actual) {
     if (!documented.has(option)) {
       problems.push({
@@ -330,7 +339,7 @@ for (const [index, unit] of all.entries()) {
   checkFormat(unit)
   count += unit.modules.reduce((sum, module) => sum + module.pieces.length, 0)
 }
-checkOptions()
+await checkOptions()
 
 if (problems.length > 0) {
   for (const problem of problems) {
