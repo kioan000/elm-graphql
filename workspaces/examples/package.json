@@ -14,7 +14,6 @@
     "@types/elm": "^0.19.6",
     "elm": "catalog:",
     "graphql": "^17.1.0",
-    "html-webpack-plugin": "^5.6.8",
     "ts-loader": "^10.0.0",
     "typescript": "catalog:",
     "webpack": "^5.114.3",

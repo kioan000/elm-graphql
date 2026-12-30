@@ -7,15 +7,49 @@
 // complex/elm.json for the complex example. Each has its own loader
 // rule, because Elm runs in the folder of the elm.json it uses.
 
+import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { ElmLoaderOptions } from '@elm-toolkit/webpack-elm-loader'
-import HtmlWebpackPlugin from 'html-webpack-plugin'
-import type { Configuration } from 'webpack'
+import type { Compiler, Configuration } from 'webpack'
 import type { Configuration as DevServerConfiguration } from 'webpack-dev-server'
 import { elmBinary } from '../../scripts/tools.ts'
 
 const here = import.meta.dirname
 const complex = resolve(here, 'complex')
+const template = resolve(here, 'index.html')
+
+/**
+ * Writes index.html from the template, with a script tag for each JavaScript
+ * file of the main entry (whose names carry a content hash in production).
+ * It stands in for html-webpack-plugin, whose dependencies have security
+ * alerts that no release fixes (html-minifier-terser).
+ */
+class InjectScripts {
+  readonly template: string
+
+  constructor(template: string) {
+    this.template = template
+  }
+
+  apply(compiler: Compiler) {
+    const { Compilation, sources } = compiler.webpack
+    compiler.hooks.thisCompilation.tap('InjectScripts', (compilation) => {
+      // Rebuild when the template changes (devServer.watchFiles reloads the page).
+      compilation.fileDependencies.add(this.template)
+      compilation.hooks.processAssets.tap(
+        { name: 'InjectScripts', stage: Compilation.PROCESS_ASSETS_STAGE_SUMMARIZE },
+        () => {
+          const scripts = [...(compilation.entrypoints.get('main')?.getFiles() ?? [])]
+            .filter((file) => file.endsWith('.js'))
+            .map((file) => `<script defer src="${file}"></script>`)
+            .join('\n')
+          const html = readFileSync(this.template, 'utf8').replace('</head>', `${scripts}\n</head>`)
+          compilation.emitAsset('index.html', new sources.RawSource(html))
+        }
+      )
+    })
+  }
+}
 
 /** The loader rule for the Elm files of one project. */
 function elmRule(cwd: string, include: string | undefined, exclude: string[]) {
@@ -68,6 +102,13 @@ export default (_env: unknown, { mode = 'development' }: { mode?: 'development' 
         },
       ],
     },
-    plugins: [new HtmlWebpackPlugin({ template: './index.html' })],
-    devServer: { hot: true, open: true, port: 8090, static: false } satisfies DevServerConfiguration,
+    plugins: [new InjectScripts(template)],
+    devServer: {
+      hot: true,
+      open: true,
+      port: 8090,
+      static: false,
+      // The template is not a module, so hot updates cannot apply it: reload the page.
+      watchFiles: [template],
+    } satisfies DevServerConfiguration,
   }) satisfies Configuration
