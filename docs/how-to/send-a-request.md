@@ -48,7 +48,7 @@ type User {
 
    ```elm continued
    type Msg
-       = GotUser (Result (Graphql.Http.Error String) String)
+       = NameFetched (Result (Graphql.Http.Error String) String)
    ```
 
 3. Turn the selection set into a request, with the URL of the server and the
@@ -60,7 +60,7 @@ type User {
        query
            |> Graphql.Http.queryRequest "https://example.com/graphql"
            |> Graphql.Http.withHeader "authorization" "Bearer abc123"
-           |> Graphql.Http.send GotUser
+           |> Graphql.Http.send NameFetched
    ```
 
 4. Handle the message in `update`:
@@ -73,10 +73,10 @@ type User {
    update : Msg -> Model -> ( Model, Cmd Msg )
    update msg model =
        case msg of
-           GotUser (Ok name) ->
+           NameFetched (Ok name) ->
                ( { model | name = name }, Cmd.none )
 
-           GotUser (Err _) ->
+           NameFetched (Err _) ->
                ( { model | name = "The request failed" }, Cmd.none )
    ```
 
