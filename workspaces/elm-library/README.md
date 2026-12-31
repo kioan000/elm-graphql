@@ -22,8 +22,12 @@ you can run on your machine (see [Development](../../README.md#development)).
 
 This is a fork of [dillonkearns/elm-graphql](https://github.com/dillonkearns/elm-graphql)
 that keeps its public API. [The README of the repository](../../README.md) says
-what the fork changes and how the repository is organized. The fork is not
-published, so the instructions below install the original packages.
+what the fork changes and how the repository is organized.
+
+The package in `src/` keeps the API of `dillonkearns/elm-graphql` 5.0.12, and
+the fork leaves it as it is until it needs a change. Projects install it from
+package.elm-lang.org. [The documentation](../../docs/README.md) of the
+repository explains how to use it with the command.
 
 ## Overview
 

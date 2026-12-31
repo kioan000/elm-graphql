@@ -3,8 +3,8 @@
 // 1. Sets the version in workspaces/cli/package.json.
 // 2. Turns the Unreleased section of CHANGELOG.md into the section of that
 //    version, dated today, and updates the comparison links at the bottom.
-// 3. Points the URLs of the archive in the READMEs at the release of that
-//    version.
+// 3. Points the URLs of the archive in the READMEs and in docs/ at the release
+//    of that version.
 // 4. Builds the command and packs it into archives/, as
 //    kioan000-elm-graphql-<version>.tgz, the archive that the release workflow
 //    attaches to the release of the tag v<version>.
@@ -14,17 +14,24 @@
 // version is not a semver version, or when the Unreleased section is empty.
 
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { Command, InvalidArgumentError } from 'commander'
 import { root, run } from './tools.ts'
 
 const repository = 'https://github.com/kioan000/elm-graphql'
 const packageFile = resolve(root, 'workspaces/cli/package.json')
 const changelogFile = resolve(root, 'CHANGELOG.md')
 const archives = resolve(root, 'archives')
-const readmes = ['README.md', 'workspaces/cli/README.md', 'workspaces/elm-library/README.md'].map((file) =>
-  resolve(root, file)
-)
+/** The pages that hold the URL of the archive: the READMEs and the documentation. */
+const pages = [
+  'README.md',
+  'workspaces/cli/README.md',
+  'workspaces/elm-library/README.md',
+  ...readdirSync(resolve(root, 'docs'), { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.md'))
+    .map((file) => join('docs', file)),
+].map((file) => resolve(root, file))
 const archiveUrl = /releases\/download\/v[0-9A-Za-z.-]+\/kioan000-elm-graphql-[0-9A-Za-z.-]+\.tgz/g
 
 // The pattern from semver.org, without build metadata, which npm drops.
@@ -36,10 +43,20 @@ function fail(message: string): never {
   process.exit(1)
 }
 
-const version = process.argv[2] ?? fail('give the version, for example: yarn release 1.0.0-alpha.2')
-if (!semver.test(version)) {
-  fail(`${version} is not a semver version such as 1.0.0 or 1.0.0-alpha.2.`)
+/** The version on the command line, which must be a semver version. */
+function semverVersion(value: string): string {
+  if (!semver.test(value)) {
+    throw new InvalidArgumentError('I expected a semver version, such as 1.0.0 or 1.0.0-alpha.2.')
+  }
+  return value
 }
+
+const version = new Command('yarn release')
+  .description('Sets the version of the command, dates its section in the changelog, and packs it into archives/.')
+  .argument('<version>', 'the version of the release, such as 1.0.0 or 1.0.0-alpha.2', semverVersion)
+  .helpOption('--help', 'print this help')
+  .showHelpAfterError('(yarn release --help shows how to run it)')
+  .parse().processedArgs[0] as string
 
 const changes = execFileSync('git', ['status', '--porcelain'], { cwd: root, encoding: 'utf8' })
 if (changes.trim() !== '') {
@@ -100,11 +117,11 @@ const changelog = release(readFileSync(changelogFile, 'utf8'), today)
 manifest.version = version
 writeFileSync(packageFile, `${JSON.stringify(manifest, null, 2)}\n`)
 writeFileSync(changelogFile, changelog)
-for (const readme of readmes) {
-  const text = readFileSync(readme, 'utf8')
-  writeFileSync(readme, text.replace(archiveUrl, `releases/download/v${version}/kioan000-elm-graphql-${version}.tgz`))
+for (const page of pages) {
+  const text = readFileSync(page, 'utf8')
+  writeFileSync(page, text.replace(archiveUrl, `releases/download/v${version}/kioan000-elm-graphql-${version}.tgz`))
 }
-console.log(`Set the version to ${version} in workspaces/cli/package.json, CHANGELOG.md and the READMEs.`)
+console.log(`Set the version to ${version} in workspaces/cli/package.json, CHANGELOG.md, the READMEs and docs/.`)
 
 // Yarn names a scoped archive @kioan000-elm-graphql-<version>.tgz. The at sign
 // is dropped, as npm pack does, so that the name works in a URL as it is.

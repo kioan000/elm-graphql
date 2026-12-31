@@ -33,7 +33,7 @@
     "codegen:install": "node codegen/install.ts"
   },
   "dependencies": {
-    "commander": "^15.1.0",
+    "commander": "catalog:",
     "graphql": "^17.1.0"
   },
   "devDependencies": {
