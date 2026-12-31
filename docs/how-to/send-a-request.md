@@ -13,11 +13,11 @@ The examples on this page use this schema:
 
 ```graphql schema
 type Query {
-  user(id: ID!): User
+  user(id: ID!): User!
 }
 
 type Mutation {
-  rename(id: ID!, name: String!): User
+  rename(id: ID!, name: String!): User!
 }
 
 type User {
@@ -38,7 +38,7 @@ type User {
    import Graphql.SelectionSet exposing (SelectionSet)
 
 
-   query : SelectionSet (Maybe String) RootQuery
+   query : SelectionSet String RootQuery
    query =
        Query.user { id = Id "1" } User.name
    ```
@@ -48,7 +48,7 @@ type User {
 
    ```elm continued
    type Msg
-       = GotUser (Result (Graphql.Http.Error (Maybe String)) (Maybe String))
+       = GotUser (Result (Graphql.Http.Error String) String)
    ```
 
 3. Turn the selection set into a request, with the URL of the server and the
@@ -73,11 +73,8 @@ type User {
    update : Msg -> Model -> ( Model, Cmd Msg )
    update msg model =
        case msg of
-           GotUser (Ok (Just name)) ->
+           GotUser (Ok name) ->
                ( { model | name = name }, Cmd.none )
-
-           GotUser (Ok Nothing) ->
-               ( { model | name = "No such user" }, Cmd.none )
 
            GotUser (Err _) ->
                ( { model | name = "The request failed" }, Cmd.none )
@@ -104,10 +101,10 @@ import Graphql.SelectionSet exposing (SelectionSet)
 
 
 type Msg
-    = Renamed (Result (Graphql.Http.Error (Maybe String)) (Maybe String))
+    = Renamed (Result (Graphql.Http.Error String) String)
 
 
-rename : SelectionSet (Maybe String) RootMutation
+rename : SelectionSet String RootMutation
 rename =
     Mutation.rename { id = Id "1", name = "Ada" } User.name
 

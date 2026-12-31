@@ -152,7 +152,7 @@ and you pass its value. The same goes for an input field with a default value.
 
 ```graphql schema
 type Query {
-  user(id: ID!): User
+  user(id: ID!): User!
   users(first: Int, after: String): [User!]!
   search(text: String!, limit: Int): [User!]!
 }
@@ -171,7 +171,7 @@ import Graphql.OptionalArgument exposing (OptionalArgument(..))
 import Graphql.SelectionSet exposing (SelectionSet)
 
 
-ada : SelectionSet (Maybe String) RootQuery
+ada : SelectionSet String RootQuery
 ada =
     Query.user { id = Id "1" } User.name
 
